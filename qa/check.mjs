@@ -281,8 +281,8 @@ async function flow(b, m, engine, touch) {
     assert.equal(await loc(".menu[open]").count(), 1);
     await escape();
     await press(".menu-toggle");
-    await press('.menu a[href="#dining"]');
-    await page.waitForURL("**/#dining");
+    await press('.menu a[href="#stays"]');
+    await page.waitForURL("**/#stays");
     assert.equal(await loc("dialog[open]").count(), 0);
   } else {
     await page.setViewportSize({ width: 844, height: 390 });
@@ -341,11 +341,17 @@ async function flow(b, m, engine, touch) {
     assert.equal(await el.locator(".intro").count(), 1);
     assert.equal(await el.locator(".facts small").count(), 2);
   }
-  await press(".activities .light");
-  await escape(touch ? null : ".activities .light");
-  await press(".activities .light");
-  await press(loc(".overview").nth(2));
-  await pressed(loc(".activity").nth(2));
+  assert.equal(
+    await loc(".activities .light").getAttribute("href"),
+    "/activities",
+  );
+  assert.deepEqual(
+    await loc(".restaurants a").evaluateAll((links) =>
+      links.map((a) => a.getAttribute("href")),
+    ),
+    ["/restaurants#farmhouse", "/restaurants#safari-lodge"],
+  );
+
   if (touch) {
     for (const [i, idx] of [0, 4, 1, 3, 2].entries()) {
       await press(loc(".mobile-pin").nth(i));
@@ -378,7 +384,7 @@ async function flow(b, m, engine, touch) {
     }
   }
   for (const a of await loc(
-    ".restaurants a,.feature .cta,.hero-bottom .clay,header>.cta:visible,.activities .clay",
+    ".feature .cta,.hero-bottom .clay,header>.cta:visible,.activities .clay",
   ).all()) {
     await press(a);
     assert.equal(new URL(page.url()).hash, await a.getAttribute("href"));

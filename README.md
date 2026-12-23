@@ -1,6 +1,6 @@
 # Amani Collection
 
-The Next.js App Router project serves one approved homepage at `/`. Editorial data lives in [components/content.ts](components/content.ts) and [components/questions.json](components/questions.json). Typography and photography are local. [Design inventory](docs/design.md) · [SEO map](docs/search.md) · [Draft PR](docs/draft-pr.md).
+The Next.js App Router project serves the homepage, eight linked pages and a custom 404 response. See the [detail routes and evidence](docs/pages.md). Editorial data lives in [components/content.ts](components/content.ts) and [components/questions.json](components/questions.json). Typography and photography are local. [Design inventory](docs/design.md) · [SEO map](docs/search.md) · [Draft PR](docs/draft-pr.md).
 
 ## Local preview
 

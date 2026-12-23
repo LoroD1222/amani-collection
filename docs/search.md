@@ -1,6 +1,6 @@
 # Search intent and destination map
 
-Research on 23 December 2026 used branded and regional searches plus the operator and lodge pages. The terms below are a qualitative intent map. Search volume, paid data and Search Console history were unavailable. Only the homepage is intended to be indexed here. The filter query canonicalizes to the root. No detail screen is approved for a new local URL.
+Research on 23 December 2026 used branded and regional searches plus the operator and lodge pages. The terms below are a qualitative intent map. Search volume, paid data and Search Console history were unavailable. The filter query canonicalizes to the root. The [page inventory](pages.md) maps the desktop detail designs to search intents. Only the homepage, Eserian, Activities, Restaurants, Our Story and Contact are eligible for indexing after release approval.
 
 | Search intent | Placement | Evidence and destination |
 | --- | --- | --- |

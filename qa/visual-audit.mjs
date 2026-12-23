@@ -241,7 +241,7 @@ function makeCanvas(PNG, width, height) {
   return canvas;
 }
 
-function screenshotComparator(PNG, pixelmatch, config, configDir) {
+export function screenshotComparator(PNG, pixelmatch, config, configDir) {
   return async function compare(candidate, referencePath, destination, frame) {
     const reference = resolve(configDir, referencePath);
     const source = await readFile(reference);
@@ -333,7 +333,7 @@ async function capture(
   const path = destination + ".png";
   let bytes;
   // Snap measured edges once. Locator screenshots otherwise round both edges outwards.
-  if (spec.extendBottom || (key === "footer" && width <= 700)) {
+  if (spec.snapBounds || spec.extendBottom || (key === "footer" && width <= 700)) {
     const box = await locator.boundingBox();
     const page = locator.page();
     const top = await page.evaluate(() => scrollY);
@@ -438,7 +438,7 @@ async function auditCase(
       timeout: 20000,
     });
     result.http = response?.status();
-    if (!response?.ok())
+    if (response?.status() !== (spec.expectedStatus ?? 200))
       throw new Error(`Page returned HTTP ${result.http ?? "unknown"}`);
     await page.evaluate(() => document.fonts.ready);
     await page.waitForLoadState("networkidle");
@@ -461,6 +461,7 @@ async function auditCase(
     if (result.viewport.width !== viewport.width || result.viewport.dpr !== 1)
       result.failures.push("Wrong viewport or scale");
     if (
+      !spec.detail &&
       viewport.width <= 700 &&
       !(await page.locator("dialog[open]").count()) &&
       !["sticky", "menu-closed"].includes(spec.id)
@@ -576,7 +577,7 @@ async function auditCase(
           }
         }
         if (config.record) continue;
-        if (section.id === "footer" && viewport.width <= 700) {
+        if (!spec.detail && section.id === "footer" && viewport.width <= 700) {
           // The standalone Figma footer has 84px of safe area underneath a separate fixed layer.
           // Extend the canvas by that amount for this clip only. The page and viewport retain the bar.
           await page.setViewportSize({
@@ -863,7 +864,8 @@ async function main() {
   if (failed) process.exitCode = 1;
 }
 
-main().catch((error) => {
-  console.error(error.message);
-  process.exitCode = 1;
-});
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url)
+  main().catch((error) => {
+    console.error(error.message);
+    process.exitCode = 1;
+  });

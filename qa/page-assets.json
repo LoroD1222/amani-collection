@@ -1,0 +1,180 @@
+{
+  "sources": {
+    "kingSuite": "6c2b294d",
+    "twinView": "576f5d54c6befa2e.png",
+    "eserianHouse": "fba3768d",
+    "gorgeWalk": {
+      "node": "146:2000",
+      "hash": "3d2e1ef8"
+    },
+    "ndutu": {
+      "node": "146:2003",
+      "hash": "4ba39c1d"
+    },
+    "makarot": {
+      "node": "146:2006",
+      "hash": "31bad8e7"
+    },
+    "windowSun": {
+      "node": "146:2014",
+      "hash": "5c26c78c"
+    },
+    "dinnerBush": {
+      "node": "146:2019",
+      "hash": "cf829ac9"
+    },
+    "bar": {
+      "node": "146:2024",
+      "hash": "f2e083bf"
+    },
+    "pinLamai": "efb06fc0b3c809b7.png",
+    "pinLobo": "0bf4c2cb53da689d.png",
+    "pinEserian": "ab828bbc2410cc65.png",
+    "pinLodge": "73c1ee9801f05269.png",
+    "pinFarm": "af8b2d0bdfa455b5.png",
+    "lodgeTile": "545988d0",
+    "lamaiTile": {
+      "hash": "17c110bf",
+      "node": "147:2151",
+      "crop": [
+        0.02,
+        0,
+        0.75,
+        1
+      ]
+    },
+    "balloonSky": "7031392b",
+    "crossing": {
+      "node": "156:2132",
+      "hash": "7feb2c25"
+    },
+    "balloonRide": {
+      "node": "156:2141",
+      "hash": "7031392b"
+    },
+    "walkingGiraffes": {
+      "node": "156:2145",
+      "hash": "31bad8e7"
+    },
+    "craterElephant": {
+      "node": "156:2154",
+      "hash": "187818d8"
+    },
+    "gorgeView": {
+      "node": "156:2158",
+      "hash": "3d2e1ef8"
+    },
+    "nightDinner": {
+      "node": "156:2163",
+      "hash": "cf829ac9"
+    },
+    "sunsetDrinks": {
+      "node": "156:2167",
+      "hash": "5c26c78c"
+    },
+    "coffeeRoast": {
+      "node": "156:2177",
+      "hash": "c3ea113a"
+    },
+    "tableNight": "ed5e52502cd2ea43.png",
+    "plate": {
+      "node": "156:2278",
+      "hash": "964604f7"
+    },
+    "lookout": {
+      "node": "156:2279",
+      "hash": "3d2e1ef8"
+    },
+    "tea": {
+      "node": "156:2299",
+      "hash": "ba96665f"
+    },
+    "buffetLunch": {
+      "node": "156:2302",
+      "hash": "c61c33ea"
+    },
+    "picnic": {
+      "node": "156:2305",
+      "hash": "73793f35"
+    },
+    "lodgeTable": {
+      "node": "156:2324",
+      "hash": "e987ac5f"
+    },
+    "routeEserian": {
+      "node": "157:2280",
+      "hash": "6f112a3a"
+    },
+    "routeLamai": {
+      "node": "157:2295",
+      "hash": "17c110bf"
+    },
+    "thanks": "5c26c78c",
+    "storyLawn": "534545c5",
+    "family": {
+      "node": "157:2453",
+      "hash": "da98f85f"
+    },
+    "storyLodge": {
+      "node": "157:2463",
+      "hash": "545988d0"
+    },
+    "storyFarm": {
+      "node": "157:2467",
+      "hash": "ac0e5277"
+    },
+    "storyEserian": {
+      "node": "157:2471",
+      "hash": "5c26c78c"
+    },
+    "storyRestaurant": {
+      "node": "157:2475",
+      "hash": "964604f7"
+    },
+    "storyLobo": {
+      "node": "157:2479",
+      "hash": "00c800cf"
+    },
+    "team": {
+      "node": "157:2484",
+      "hash": "617d572e"
+    },
+    "kingRoom": "99cf5982",
+    "twinRoom": "0269acba",
+    "elephantDetail": "2128ff2225a35bed.png",
+    "driveDetail": {
+      "node": "156:2136",
+      "hash": "4ba39c1d"
+    },
+    "lions-cut": "411c7041",
+    "flamingos-cut": "fea4691a",
+    "gnu-cut": "2b731ac4"
+  },
+  "svg": {
+    "Icon": "989bc29ed2b13dd6.svg",
+    "Icon1": "69520207ae77309d.svg",
+    "PhotoEserian1": "7d39a2f9be9316c4.svg",
+    "Icon2": "b6dce56f1457575b.svg",
+    "Icon3": "9180e25e1ceaf405.svg",
+    "Icon4": "b721ae369e8018fd.svg",
+    "Icon5": "ae58406a09bf4811.svg",
+    "Icon6": "5313a3c62678084f.svg",
+    "Icon7": "1d8999118360f78d.svg",
+    "Parks": "e892832d8569a7d1.svg",
+    "Lakes": "e6090f59b5dde358.svg",
+    "Border": "2af4c283b830b8ee.svg",
+    "RoadRouteWhole": "6a8e5cb963cbddcf.svg",
+    "RoadToEserianNgorongoro": "1556cb4b0047a657.svg",
+    "Pin": "c808c0c820373d07.svg",
+    "Pin1": "ab3658e127840aa5.svg",
+    "PinHalo": "7fa187c5c8ae7177.svg",
+    "Scale": "93e99ef10d1e5b43.svg",
+    "PhotoBalloon1": "b2016a28b26d1f2e.svg",
+    "RoadToAmaniLamaiLuxuryCamp": "3eec239a33603eda.svg",
+    "Marker": "6267613cc6a73d66.svg",
+    "Marker1": "3bf17da92bb28f02.svg",
+    "PhotoTheLawnAtSafariLodge1": "6c1df422ca9d9de1.svg",
+    "Plus": "f324f21b1573e6d7.svg",
+    "Minus": "98af7f7faf111bad.svg"
+  }
+}

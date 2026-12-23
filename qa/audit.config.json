@@ -1173,7 +1173,7 @@
           "selector": ".map-stay.selected a",
           "node": "62:980",
           "attributes": {
-            "href": "https://www.amanicollections.com/properties/eserian-ngorongoro/",
+            "href": "/properties/eserian-ngorongoro",
             "aria-label": "Open Eserian Ngorongoro"
           }
         },
@@ -1614,33 +1614,6 @@
           "id": "gallery",
           "selector": ".gallery[open]",
           "figmaNode": "27:203"
-        }
-      ]
-    },
-    {
-      "id": "overview",
-      "route": "/",
-      "widths": [
-        390,
-        1440
-      ],
-      "capturePage": false,
-      "steps": [
-        {
-          "action": "click",
-          "selector": ".activities .light"
-        }
-      ],
-      "expect": [
-        {
-          "selector": "dialog[open]"
-        }
-      ],
-      "sections": [
-        {
-          "id": "overview",
-          "selector": "dialog[open]",
-          "figmaNode": "7:223"
         }
       ]
     },
@@ -2349,7 +2322,7 @@
         {
           "selector": ".mobile-card a",
           "attributes": {
-            "href": "https://www.amanicollections.com/properties/eserian-ngorongoro/"
+            "href": "/properties/eserian-ngorongoro"
           }
         },
         {
@@ -2955,6 +2928,1718 @@
           "id": "without-regions",
           "selector": "#plan-your-trip",
           "figmaNode": "8:271"
+        }
+      ]
+    },
+    {
+      "id": "eserian-ngorongoro",
+      "route": "/properties/eserian-ngorongoro",
+      "figmaNode": "144:1930",
+      "expectedStatus": 200,
+      "references": {
+        "1440": {
+          "node": "144:1930",
+          "file": "references/pages/composite-144-1930.png",
+          "revision": "2026-12-23 EAT · ece806ebe40b4fdd",
+          "sha256": "ece806ebe40b4fdde69fab4db47ef95b4ba7aaabba7bba019331e8572cf20fe4"
+        }
+      },
+      "sections": [
+        {
+          "id": "cover",
+          "figmaNode": "144:1931",
+          "selector": "[data-audit-section=\"cover\"]",
+          "references": {
+            "1440": {
+              "node": "144:1931",
+              "file": "references/pages/144-1931.png",
+              "revision": "2026-12-23 EAT · 7877a9468f21ee4e",
+              "sha256": "7877a9468f21ee4e77fd41d256e257c1571e4bc197cf4f7937e90ea8a3b62eeb"
+            }
+          }
+        },
+        {
+          "id": "included",
+          "figmaNode": "144:1966",
+          "selector": "[data-audit-section=\"included\"]",
+          "references": {
+            "1440": {
+              "node": "144:1966",
+              "file": "references/pages/144-1966.png",
+              "revision": "2026-12-23 EAT · 88fc3e02f5a179cf",
+              "sha256": "88fc3e02f5a179cff82e4b116f86a21e274692555ebd3f078947cad85862b37e"
+            }
+          }
+        },
+        {
+          "id": "rooms",
+          "figmaNode": "144:2113",
+          "selector": "[data-audit-section=\"rooms\"]",
+          "references": {
+            "1440": {
+              "node": "144:2113",
+              "file": "references/pages/144-2113.png",
+              "revision": "2026-12-23 EAT · cd85aab0e8c75fbd",
+              "sha256": "cd85aab0e8c75fbdffa4ee2b23447a8e8fb1bbc4352672ced4673f273ca4b27e"
+            }
+          }
+        },
+        {
+          "id": "crater",
+          "figmaNode": "146:1992",
+          "selector": "[data-audit-section=\"crater\"]",
+          "references": {
+            "1440": {
+              "node": "146:1992",
+              "file": "references/pages/146-1992.png",
+              "revision": "2026-12-23 EAT · c1a1608764a62559",
+              "sha256": "c1a1608764a62559c3127dc0d252044d4aad7f33ccf2feca60bf98bed1c378d7"
+            }
+          }
+        },
+        {
+          "id": "days-out",
+          "figmaNode": "146:1998",
+          "selector": "[data-audit-section=\"days-out\"]",
+          "references": {
+            "1440": {
+              "node": "146:1998",
+              "file": "references/pages/146-1998.png",
+              "revision": "2026-12-23 EAT · 7d526af57214eca2",
+              "sha256": "7d526af57214eca2a1fbcaef61277b6a360d2d7f6cba6a2c8b5c39c0e243d2a8"
+            }
+          }
+        },
+        {
+          "id": "evenings",
+          "figmaNode": "146:2010",
+          "selector": "[data-audit-section=\"evenings\"]",
+          "references": {
+            "1440": {
+              "node": "146:2010",
+              "file": "references/pages/146-2010.png",
+              "revision": "2026-12-23 EAT · d4619806b31cb532",
+              "sha256": "d4619806b31cb532f99232f84eab2b257253dc24c49424667cea4829809a41fb"
+            }
+          }
+        },
+        {
+          "id": "prices",
+          "figmaNode": "146:2167",
+          "selector": "[data-audit-section=\"prices\"]",
+          "references": {
+            "1440": {
+              "node": "146:2167",
+              "file": "references/pages/146-2167.png",
+              "revision": "2026-12-23 EAT · 7f198f01b8e99d1e",
+              "sha256": "7f198f01b8e99d1ecd906570595e020ca7069e202cb91e317d6d5ec687c96750"
+            }
+          }
+        },
+        {
+          "id": "map",
+          "figmaNode": "147:2056",
+          "selector": "[data-audit-section=\"map\"]",
+          "references": {
+            "1440": {
+              "node": "147:2056",
+              "file": "references/pages/147-2056.png",
+              "revision": "2026-12-23 EAT · e17abf653fd3688b",
+              "sha256": "e17abf653fd3688b1e499be2dd47fbea1fc68b1640758be302582955f58ee274"
+            }
+          }
+        },
+        {
+          "id": "other-stays",
+          "figmaNode": "147:2130",
+          "selector": "[data-audit-section=\"other-stays\"]",
+          "references": {
+            "1440": {
+              "node": "147:2130",
+              "file": "references/pages/147-2130.png",
+              "revision": "2026-12-23 EAT · d9906f0abdbed639",
+              "sha256": "d9906f0abdbed639f15090da1a6e66140a58ef159fde665a4e550ee8eb458853"
+            }
+          }
+        },
+        {
+          "id": "footer",
+          "figmaNode": "147:2165",
+          "selector": "[data-audit-section=\"footer\"]",
+          "references": {
+            "1440": {
+              "node": "147:2165",
+              "file": "references/pages/147-2165.png",
+              "revision": "2026-12-23 EAT · ed78d5f395a22cc4",
+              "sha256": "ed78d5f395a22cc46b9eb1683507e3b2eb5511b989fe3b77b8f0419fc99b2e38"
+            }
+          }
+        },
+        {
+          "id": "booking",
+          "figmaNode": "147:2197",
+          "selector": "[data-audit-section=\"booking\"]",
+          "references": {
+            "1440": {
+              "node": "147:2197",
+              "file": "references/pages/147-2197.png",
+              "revision": "2026-12-23 EAT · fbb229e1847f8770",
+              "sha256": "fbb229e1847f8770c55ca81bd91c778024e318771953c3f88f8923ed81ad26e8"
+            }
+          }
+        }
+      ],
+      "detail": true,
+      "expect": [
+        {
+          "selector": "h1",
+          "text": "Eserian"
+        }
+      ]
+    },
+    {
+      "id": "activities",
+      "route": "/activities",
+      "figmaNode": "156:2101",
+      "expectedStatus": 200,
+      "references": {
+        "1440": {
+          "node": "156:2101",
+          "file": "references/pages/composite-156-2101.png",
+          "revision": "2026-12-23 EAT · 5e2746cf754dd1d2",
+          "sha256": "5e2746cf754dd1d2d3eb075273befa995b0fecf4ab8b0a29b15a98a3a8360551"
+        }
+      },
+      "sections": [
+        {
+          "id": "cover",
+          "figmaNode": "156:2102",
+          "selector": "[data-audit-section=\"cover\"]",
+          "references": {
+            "1440": {
+              "node": "156:2102",
+              "file": "references/pages/156-2102.png",
+              "revision": "2026-12-23 EAT · f0b3a27cab9757fa",
+              "sha256": "f0b3a27cab9757fa12f6414981681e1a2f1fcc6952d7270be35b57642e1fd69b"
+            }
+          }
+        },
+        {
+          "id": "serengeti",
+          "figmaNode": "156:2127",
+          "selector": "[data-audit-section=\"serengeti\"]",
+          "references": {
+            "1440": {
+              "node": "156:2127",
+              "file": "references/pages/156-2127.png",
+              "revision": "2026-12-23 EAT · f89c6d2b514425d9",
+              "sha256": "f89c6d2b514425d99d7482d5fb6da4eff0818736bed1c23af43ca99b743a4f1f"
+            }
+          }
+        },
+        {
+          "id": "ngorongoro",
+          "figmaNode": "156:2149",
+          "selector": "[data-audit-section=\"ngorongoro\"]",
+          "references": {
+            "1440": {
+              "node": "156:2149",
+              "file": "references/pages/156-2149.png",
+              "revision": "2026-12-23 EAT · a62c35dee680c9d1",
+              "sha256": "a62c35dee680c9d142843f50bbd0a60778f7f0981f9de95dd977d5e37dd81322"
+            }
+          }
+        },
+        {
+          "id": "arusha",
+          "figmaNode": "156:2172",
+          "selector": "[data-audit-section=\"arusha\"]",
+          "references": {
+            "1440": {
+              "node": "156:2172",
+              "file": "references/pages/156-2172.png",
+              "revision": "2026-12-23 EAT · ed0086a152afb017",
+              "sha256": "ed0086a152afb017e4ae875bfe0961e6d902c081897be4c8815ed82ecb95efea"
+            }
+          }
+        },
+        {
+          "id": "plan",
+          "figmaNode": "156:2191",
+          "selector": "[data-audit-section=\"plan\"]",
+          "references": {
+            "1440": {
+              "node": "156:2191",
+              "file": "references/pages/156-2191.png",
+              "revision": "2026-12-23 EAT · 32357d6c2fe1404b",
+              "sha256": "32357d6c2fe1404bcde1e95e07e656de8689daa454679b87b26d8d0662aaf9dc"
+            }
+          }
+        },
+        {
+          "id": "footer",
+          "figmaNode": "156:2202",
+          "selector": "[data-audit-section=\"footer\"]",
+          "references": {
+            "1440": {
+              "node": "156:2202",
+              "file": "references/pages/156-2202.png",
+              "revision": "2026-12-23 EAT · 3133711ec8998d76",
+              "sha256": "3133711ec8998d76ba71691fb4bfb9e6de7656648f044b08ee4e3b65147ce8b6"
+            }
+          }
+        }
+      ],
+      "detail": true,
+      "expect": [
+        {
+          "selector": "h1",
+          "text": "Days out"
+        }
+      ]
+    },
+    {
+      "id": "restaurants",
+      "route": "/restaurants",
+      "figmaNode": "156:2250",
+      "expectedStatus": 200,
+      "references": {
+        "1440": {
+          "node": "156:2250",
+          "file": "references/pages/composite-156-2250.png",
+          "revision": "2026-12-23 EAT · be5c43a32305276d",
+          "sha256": "be5c43a32305276d0b49ac79bdb9f7fdbfd19ef4ff5cee60825e4148cc270acd"
+        }
+      },
+      "sections": [
+        {
+          "id": "cover",
+          "figmaNode": "156:2251",
+          "selector": "[data-audit-section=\"cover\"]",
+          "references": {
+            "1440": {
+              "node": "156:2251",
+              "file": "references/pages/156-2251.png",
+              "revision": "2026-12-23 EAT · f79345bba1f82d9c",
+              "sha256": "f79345bba1f82d9cb355448e17be571004927ba06701eab7f19790123e9ace4f"
+            }
+          }
+        },
+        {
+          "id": "olduvai",
+          "figmaNode": "156:2276",
+          "selector": "[data-audit-section=\"olduvai\"]",
+          "references": {
+            "1440": {
+              "node": "156:2276",
+              "file": "references/pages/156-2276.png",
+              "revision": "2026-12-23 EAT · 8fc229ec3c113031",
+              "sha256": "8fc229ec3c11303174bac8f8bf577d51cf411465b8eaaee60bc5333a22692712"
+            }
+          }
+        },
+        {
+          "id": "farmhouse",
+          "figmaNode": "156:2296",
+          "selector": "[data-audit-section=\"farmhouse\"]",
+          "references": {
+            "1440": {
+              "node": "156:2296",
+              "file": "references/pages/156-2296.png",
+              "revision": "2026-12-23 EAT · 0842a07d96b0cc56",
+              "sha256": "0842a07d96b0cc563482a69fd3872c2fd845038ef653f236f839667f55e338bd"
+            }
+          }
+        },
+        {
+          "id": "safari-lodge",
+          "figmaNode": "156:2323",
+          "selector": "[data-audit-section=\"safari-lodge\"]",
+          "references": {
+            "1440": {
+              "node": "156:2323",
+              "file": "references/pages/156-2323.png",
+              "revision": "2026-12-23 EAT · 4a7386905d30f01b",
+              "sha256": "4a7386905d30f01bde1570ab70fee641a62d948962492a4f9007fcb19f74f76e"
+            }
+          }
+        },
+        {
+          "id": "footer",
+          "figmaNode": "156:2341",
+          "selector": "[data-audit-section=\"footer\"]",
+          "references": {
+            "1440": {
+              "node": "156:2341",
+              "file": "references/pages/156-2341.png",
+              "revision": "2026-12-23 EAT · 3133711ec8998d76",
+              "sha256": "3133711ec8998d76ba71691fb4bfb9e6de7656648f044b08ee4e3b65147ce8b6"
+            }
+          }
+        }
+      ],
+      "detail": true,
+      "expect": [
+        {
+          "selector": "h1",
+          "text": "Eat with us"
+        }
+      ]
+    },
+    {
+      "id": "your-route",
+      "route": "/your-route",
+      "figmaNode": "157:2164",
+      "expectedStatus": 200,
+      "references": {
+        "1440": {
+          "node": "157:2164",
+          "file": "references/pages/composite-157-2164.png",
+          "revision": "2026-12-23 EAT · 0e7de294727db30f",
+          "sha256": "0e7de294727db30fd626bd3b8306f2f5b552605bdcfec6375979f48cbc403812"
+        }
+      },
+      "sections": [
+        {
+          "id": "cover",
+          "figmaNode": "157:2165",
+          "selector": "[data-audit-section=\"cover\"]",
+          "references": {
+            "1440": {
+              "node": "157:2165",
+              "file": "references/pages/157-2165.png",
+              "revision": "2026-12-23 EAT · 8f33d704855d7aaa",
+              "sha256": "8f33d704855d7aaa37e0bd489579723d8ceba2e8e290868650f0940966ca9a71"
+            }
+          }
+        },
+        {
+          "id": "map",
+          "figmaNode": "157:2192",
+          "selector": "[data-audit-section=\"map\"]",
+          "references": {
+            "1440": {
+              "node": "157:2192",
+              "file": "references/pages/157-2192.png",
+              "revision": "2026-12-23 EAT · 355fbcb01a9ab60f",
+              "sha256": "355fbcb01a9ab60f513afd17cfecc93fbee5bd3d4a8e8ec9c403923699a067bb"
+            }
+          }
+        },
+        {
+          "id": "itinerary",
+          "figmaNode": "157:2277",
+          "selector": "[data-audit-section=\"itinerary\"]",
+          "references": {
+            "1440": {
+              "node": "157:2277",
+              "file": "references/pages/157-2277.png",
+              "revision": "2026-12-23 EAT · 2c9b357d01f9c3b7",
+              "sha256": "2c9b357d01f9c3b77dc86083ebac76010f1fa862f1ce0e83e3a0d3982253fc28"
+            }
+          }
+        },
+        {
+          "id": "send",
+          "figmaNode": "157:2309",
+          "selector": "[data-audit-section=\"send\"]",
+          "references": {
+            "1440": {
+              "node": "157:2309",
+              "file": "references/pages/157-2309.png",
+              "revision": "2026-12-23 EAT · fdcdcb6bc545ea1e",
+              "sha256": "fdcdcb6bc545ea1ef398e71920b871f6d2d43ba74d8193d9d8550c39b6c3cf94"
+            }
+          }
+        },
+        {
+          "id": "footer",
+          "figmaNode": "157:2353",
+          "selector": "[data-audit-section=\"footer\"]",
+          "references": {
+            "1440": {
+              "node": "157:2353",
+              "file": "references/pages/157-2353.png",
+              "revision": "2026-12-23 EAT · 5226b69f94834179",
+              "sha256": "5226b69f94834179d51248f7a1c8c1a827a75323a6cdf4174bae3b4e3d79d29c"
+            }
+          }
+        }
+      ],
+      "detail": true,
+      "expect": [
+        {
+          "selector": "h1",
+          "text": "Seven nights"
+        }
+      ]
+    },
+    {
+      "id": "thank-you",
+      "route": "/thank-you",
+      "figmaNode": "157:2385",
+      "expectedStatus": 200,
+      "references": {
+        "1440": {
+          "node": "157:2385",
+          "file": "references/pages/157-2385.png",
+          "revision": "2026-12-23 EAT · 52b7504635ec6b46",
+          "sha256": "52b7504635ec6b46b74c28ba4cdba9bc108917a166e999988a484781804b8335"
+        }
+      },
+      "sections": [
+        {
+          "id": "cover",
+          "figmaNode": "157:2385",
+          "selector": "[data-audit-section=\"cover\"]",
+          "references": {
+            "1440": {
+              "node": "157:2385",
+              "file": "references/pages/157-2385.png",
+              "revision": "2026-12-23 EAT · 52b7504635ec6b46",
+              "sha256": "52b7504635ec6b46b74c28ba4cdba9bc108917a166e999988a484781804b8335"
+            }
+          }
+        }
+      ],
+      "detail": true,
+      "expect": [
+        {
+          "selector": "h1",
+          "text": "Asante"
+        }
+      ]
+    },
+    {
+      "id": "our-story",
+      "route": "/our-story",
+      "figmaNode": "157:2431",
+      "expectedStatus": 200,
+      "references": {
+        "1440": {
+          "node": "157:2431",
+          "file": "references/pages/composite-157-2431.png",
+          "revision": "2026-12-23 EAT · a8904a91ebfd3727",
+          "sha256": "a8904a91ebfd37274d137ef187025c57b808d165a3a49ce2c8afc02daee0cf9f"
+        }
+      },
+      "sections": [
+        {
+          "id": "cover",
+          "figmaNode": "157:2432",
+          "selector": "[data-audit-section=\"cover\"]",
+          "references": {
+            "1440": {
+              "node": "157:2432",
+              "file": "references/pages/157-2432.png",
+              "revision": "2026-12-23 EAT · e034179c5eb8fb1c",
+              "sha256": "e034179c5eb8fb1ca33ffd6f1d6abb725013c8bb2de15f057778e93df300f06a"
+            }
+          }
+        },
+        {
+          "id": "family",
+          "figmaNode": "157:2452",
+          "selector": "[data-audit-section=\"family\"]",
+          "references": {
+            "1440": {
+              "node": "157:2452",
+              "file": "references/pages/157-2452.png",
+              "revision": "2026-12-23 EAT · 239299844a004687",
+              "sha256": "239299844a004687342ce3be5907bea7231aec03ce86a14134630f6e4022c8c6"
+            }
+          }
+        },
+        {
+          "id": "timeline",
+          "figmaNode": "157:2458",
+          "selector": "[data-audit-section=\"timeline\"]",
+          "references": {
+            "1440": {
+              "node": "157:2458",
+              "file": "references/pages/157-2458.png",
+              "revision": "2026-12-23 EAT · 55b807acb0bc732e",
+              "sha256": "55b807acb0bc732e7e2b11d7039f9374c452b31dad74f3773e0caf9c3497744d"
+            }
+          }
+        },
+        {
+          "id": "values",
+          "figmaNode": "157:2481",
+          "selector": "[data-audit-section=\"values\"]",
+          "references": {
+            "1440": {
+              "node": "157:2481",
+              "file": "references/pages/157-2481.png",
+              "revision": "2026-12-23 EAT · ae66b58b5eff9793",
+              "sha256": "ae66b58b5eff9793f6913e542687d851b37b218c0dbe151e86c23dff830c49eb"
+            }
+          }
+        },
+        {
+          "id": "stay",
+          "figmaNode": "157:2498",
+          "selector": "[data-audit-section=\"stay\"]",
+          "references": {
+            "1440": {
+              "node": "157:2498",
+              "file": "references/pages/157-2498.png",
+              "revision": "2026-12-23 EAT · b2b3044e6d898a6c",
+              "sha256": "b2b3044e6d898a6c96e3715b64bf02f833e0f53d6e3d8be52b87fda4d56c1f2d"
+            }
+          }
+        },
+        {
+          "id": "footer",
+          "figmaNode": "157:2510",
+          "selector": "[data-audit-section=\"footer\"]",
+          "references": {
+            "1440": {
+              "node": "157:2510",
+              "file": "references/pages/157-2510.png",
+              "revision": "2026-12-23 EAT · 5226b69f94834179",
+              "sha256": "5226b69f94834179d51248f7a1c8c1a827a75323a6cdf4174bae3b4e3d79d29c"
+            }
+          }
+        }
+      ],
+      "detail": true,
+      "expect": [
+        {
+          "selector": "h1",
+          "text": "Peace"
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "route": "/contact",
+      "figmaNode": "158:2230",
+      "expectedStatus": 200,
+      "references": {
+        "1440": {
+          "node": "158:2230",
+          "file": "references/pages/composite-158-2230.png",
+          "revision": "2026-12-23 EAT · cac63fd67d50cbd8",
+          "sha256": "cac63fd67d50cbd885dc880b5539cc69e1d09b3c42ab21d906e69dc574e79a7e"
+        }
+      },
+      "sections": [
+        {
+          "id": "cover",
+          "figmaNode": "158:2231",
+          "selector": "[data-audit-section=\"cover\"]",
+          "references": {
+            "1440": {
+              "node": "158:2231",
+              "file": "references/pages/158-2231.png",
+              "revision": "2026-12-23 EAT · 18db38772db01b70",
+              "sha256": "18db38772db01b70252d7236e9f86b6146a8c00a9dac3d1b00b1e5601f6d5524"
+            }
+          }
+        },
+        {
+          "id": "write",
+          "figmaNode": "158:2266",
+          "selector": "[data-audit-section=\"write\"]",
+          "references": {
+            "1440": {
+              "node": "158:2266",
+              "file": "references/pages/158-2266.png",
+              "revision": "2026-12-23 EAT · 65ef23b02c4a9673",
+              "sha256": "65ef23b02c4a967376b5ba3fbd3ea6da84c1d866cc9a31322a23af191aa78c12"
+            }
+          }
+        },
+        {
+          "id": "questions",
+          "figmaNode": "158:2298",
+          "selector": "[data-audit-section=\"questions\"]",
+          "references": {
+            "1440": {
+              "node": "158:2298",
+              "file": "references/pages/158-2298.png",
+              "revision": "2026-12-23 EAT · 119fe4974f8753b1",
+              "sha256": "119fe4974f8753b1e1c8de25d45281a14d470b32f42c8dfef04df1de5cfd07cd"
+            }
+          }
+        },
+        {
+          "id": "footer",
+          "figmaNode": "158:2363",
+          "selector": "[data-audit-section=\"footer\"]",
+          "references": {
+            "1440": {
+              "node": "158:2363",
+              "file": "references/pages/158-2363.png",
+              "revision": "2026-12-23 EAT · 5226b69f94834179",
+              "sha256": "5226b69f94834179d51248f7a1c8c1a827a75323a6cdf4174bae3b4e3d79d29c"
+            }
+          }
+        }
+      ],
+      "detail": true,
+      "expect": [
+        {
+          "selector": "h1",
+          "text": "Say hello"
+        }
+      ]
+    },
+    {
+      "id": "privacy-policy",
+      "route": "/privacy-policy",
+      "figmaNode": "158:2395",
+      "expectedStatus": 200,
+      "references": {
+        "1440": {
+          "node": "158:2395",
+          "file": "references/pages/158-2395.png",
+          "revision": "2026-12-23 EAT · 8cf4b573786408e5",
+          "sha256": "8cf4b573786408e570264428125ac77027acc5f3affafc9652e0a6a0b410ff3d"
+        }
+      },
+      "sections": [
+        {
+          "id": "cover",
+          "figmaNode": "158:2396",
+          "selector": "[data-audit-section=\"cover\"]",
+          "references": {
+            "1440": {
+              "node": "158:2396",
+              "file": "references/pages/158-2396.png",
+              "revision": "2026-12-23 EAT · 03839a8c36287b0f",
+              "sha256": "03839a8c36287b0f075c568c172e81bccd8e13c556b4460e8e1f11e16d9301cb"
+            }
+          }
+        },
+        {
+          "id": "policy",
+          "figmaNode": "158:2409",
+          "selector": "[data-audit-section=\"policy\"]",
+          "references": {
+            "1440": {
+              "node": "158:2409",
+              "file": "references/pages/158-2409.png",
+              "revision": "2026-12-23 EAT · a13532159873db63",
+              "sha256": "a13532159873db638731739cd53e23be9fc38cd07ff0bc67d2f3d213f66cb93e"
+            }
+          }
+        },
+        {
+          "id": "footer",
+          "figmaNode": "158:2436",
+          "selector": "[data-audit-section=\"footer\"]",
+          "references": {
+            "1440": {
+              "node": "158:2436",
+              "file": "references/pages/158-2436.png",
+              "revision": "2026-12-23 EAT · 5226b69f94834179",
+              "sha256": "5226b69f94834179d51248f7a1c8c1a827a75323a6cdf4174bae3b4e3d79d29c"
+            }
+          }
+        }
+      ],
+      "detail": true,
+      "expect": [
+        {
+          "selector": "h1",
+          "text": "Privacy"
+        }
+      ]
+    },
+    {
+      "id": "missing-page",
+      "route": "/missing-page",
+      "figmaNode": "158:2468",
+      "expectedStatus": 404,
+      "references": {
+        "1440": {
+          "node": "158:2468",
+          "file": "references/pages/158-2468.png",
+          "revision": "2026-12-23 EAT · a695404067ef6943",
+          "sha256": "a695404067ef6943441497eae8ee0682a05e54944000474b3621a7002a559420"
+        }
+      },
+      "sections": [
+        {
+          "id": "cover",
+          "figmaNode": "158:2468",
+          "selector": "[data-audit-section=\"cover\"]",
+          "references": {
+            "1440": {
+              "node": "158:2468",
+              "file": "references/pages/158-2468.png",
+              "revision": "2026-12-23 EAT · a695404067ef6943",
+              "sha256": "a695404067ef6943441497eae8ee0682a05e54944000474b3621a7002a559420"
+            }
+          }
+        }
+      ],
+      "detail": true,
+      "expect": [
+        {
+          "selector": "h1",
+          "text": "Lost?"
+        }
+      ]
+    },
+    {
+      "id": "room-twin-with-a-view",
+      "route": "/properties/eserian-ngorongoro",
+      "figmaNode": "144:2016",
+      "capturePage": false,
+      "widths": [
+        390,
+        1440
+      ],
+      "steps": [
+        {
+          "action": "click",
+          "selector": "[data-room=\"Twin with a view\"]"
+        }
+      ],
+      "sections": [
+        {
+          "id": "room",
+          "figmaNode": "144:2016",
+          "selector": "[data-state=\"Twin with a view\"]",
+          "references": {
+            "1440": {
+              "node": "144:2016",
+              "file": "references/pages/144-2016.png",
+              "revision": "2026-12-23 EAT · 74f827bb0879b112",
+              "sha256": "74f827bb0879b112fbf9689d763da0c996ea29aff0c02ca2bb7789b83781b99d"
+            }
+          },
+          "snapBounds": true
+        }
+      ],
+      "detail": true,
+      "expect": [
+        {
+          "selector": "[data-room=\"Twin with a view\"]",
+          "attributes": {
+            "aria-pressed": "true"
+          }
+        }
+      ]
+    },
+    {
+      "id": "room-king-suite",
+      "route": "/properties/eserian-ngorongoro",
+      "figmaNode": "144:2037",
+      "capturePage": false,
+      "widths": [
+        390,
+        1440
+      ],
+      "steps": [
+        {
+          "action": "click",
+          "selector": "[data-room=\"King suite\"]"
+        }
+      ],
+      "sections": [
+        {
+          "id": "room",
+          "figmaNode": "144:2037",
+          "selector": "[data-state=\"King suite\"]",
+          "references": {
+            "1440": {
+              "node": "144:2037",
+              "file": "references/pages/144-2037.png",
+              "revision": "2026-12-23 EAT · 69bef1a177acb64d",
+              "sha256": "69bef1a177acb64d9aca0d76d0cf134c425866f4a6c4c66da2dd10463e8c3c15"
+            }
+          },
+          "snapBounds": true
+        }
+      ],
+      "detail": true,
+      "expect": [
+        {
+          "selector": "[data-room=\"King suite\"]",
+          "attributes": {
+            "aria-pressed": "true"
+          }
+        }
+      ]
+    },
+    {
+      "id": "room-king-room",
+      "route": "/properties/eserian-ngorongoro",
+      "figmaNode": "144:2058",
+      "capturePage": false,
+      "widths": [
+        390,
+        1440
+      ],
+      "steps": [
+        {
+          "action": "click",
+          "selector": "[data-room=\"King room\"]"
+        }
+      ],
+      "sections": [
+        {
+          "id": "room",
+          "figmaNode": "144:2058",
+          "selector": "[data-state=\"King room\"]",
+          "references": {
+            "1440": {
+              "node": "144:2058",
+              "file": "references/pages/144-2058.png",
+              "revision": "2026-12-23 EAT · b2d326abd47e64f2",
+              "sha256": "b2d326abd47e64f20132c52a862e5bda2a98f20861fec224bd78913d8f06cf07"
+            }
+          },
+          "snapBounds": true
+        }
+      ],
+      "detail": true,
+      "expect": [
+        {
+          "selector": "[data-room=\"King room\"]",
+          "attributes": {
+            "aria-pressed": "true"
+          }
+        }
+      ]
+    },
+    {
+      "id": "room-twin-room",
+      "route": "/properties/eserian-ngorongoro",
+      "figmaNode": "144:2079",
+      "capturePage": false,
+      "widths": [
+        390,
+        1440
+      ],
+      "steps": [
+        {
+          "action": "click",
+          "selector": "[data-room=\"Twin room\"]"
+        }
+      ],
+      "sections": [
+        {
+          "id": "room",
+          "figmaNode": "144:2079",
+          "selector": "[data-state=\"Twin room\"]",
+          "references": {
+            "1440": {
+              "node": "144:2079",
+              "file": "references/pages/144-2079.png",
+              "revision": "2026-12-23 EAT · f8edcf4db2276745",
+              "sha256": "f8edcf4db22767455b720d11b62b95224288571c9dc3e7c713e8bf0c476822d9"
+            }
+          },
+          "snapBounds": true
+        }
+      ],
+      "detail": true,
+      "expect": [
+        {
+          "selector": "[data-room=\"Twin room\"]",
+          "attributes": {
+            "aria-pressed": "true"
+          }
+        }
+      ]
+    },
+    {
+      "id": "season-low",
+      "route": "/properties/eserian-ngorongoro",
+      "figmaNode": "146:2028",
+      "capturePage": false,
+      "widths": [
+        390,
+        1440
+      ],
+      "steps": [
+        {
+          "action": "click",
+          "selector": "[data-season=\"Low\"]"
+        }
+      ],
+      "sections": [
+        {
+          "id": "season",
+          "figmaNode": "146:2028",
+          "selector": "[data-state=\"Low\"]",
+          "references": {
+            "1440": {
+              "node": "146:2028",
+              "file": "references/pages/146-2028.png",
+              "revision": "2026-12-23 EAT · f8220f73620e9192",
+              "sha256": "f8220f73620e9192ab2e095be9a31b968c1a1015fd9709b8387047e0d22c3083"
+            }
+          },
+          "snapBounds": true
+        }
+      ],
+      "detail": true,
+      "expect": [
+        {
+          "selector": "[data-season=\"Low\"]",
+          "attributes": {
+            "aria-pressed": "true"
+          }
+        }
+      ]
+    },
+    {
+      "id": "season-high",
+      "route": "/properties/eserian-ngorongoro",
+      "figmaNode": "146:2072",
+      "capturePage": false,
+      "widths": [
+        390,
+        1440
+      ],
+      "steps": [
+        {
+          "action": "click",
+          "selector": "[data-season=\"High\"]"
+        }
+      ],
+      "sections": [
+        {
+          "id": "season",
+          "figmaNode": "146:2072",
+          "selector": "[data-state=\"High\"]",
+          "references": {
+            "1440": {
+              "node": "146:2072",
+              "file": "references/pages/146-2072.png",
+              "revision": "2026-12-23 EAT · 30634a1ad5c77f08",
+              "sha256": "30634a1ad5c77f0815456d4cc45ca47701fe126182a9ce9d4f94a232e6ca6f23"
+            }
+          },
+          "snapBounds": true
+        }
+      ],
+      "detail": true,
+      "expect": [
+        {
+          "selector": "[data-season=\"High\"]",
+          "attributes": {
+            "aria-pressed": "true"
+          }
+        }
+      ]
+    },
+    {
+      "id": "season-peak",
+      "route": "/properties/eserian-ngorongoro",
+      "figmaNode": "146:2116",
+      "capturePage": false,
+      "widths": [
+        390,
+        1440
+      ],
+      "steps": [
+        {
+          "action": "click",
+          "selector": "[data-season=\"Peak\"]"
+        }
+      ],
+      "sections": [
+        {
+          "id": "season",
+          "figmaNode": "146:2116",
+          "selector": "[data-state=\"Peak\"]",
+          "references": {
+            "1440": {
+              "node": "146:2116",
+              "file": "references/pages/146-2116.png",
+              "revision": "2026-12-23 EAT · 6e4e009804731b61",
+              "sha256": "6e4e009804731b61c7701d9443329229f6285f5ff3d7df9794a9a24c164e00bc"
+            }
+          },
+          "snapBounds": true
+        }
+      ],
+      "detail": true,
+      "expect": [
+        {
+          "selector": "[data-season=\"Peak\"]",
+          "attributes": {
+            "aria-pressed": "true"
+          }
+        }
+      ]
+    },
+    {
+      "id": "contact-question-1",
+      "route": "/contact",
+      "figmaNode": "158:2298",
+      "widths": [
+        390,
+        1440
+      ],
+      "detail": true,
+      "detailState": true,
+      "capturePage": false,
+      "steps": [
+        {
+          "action": "click",
+          "selector": "#questions>div:nth-child(2)>div:nth-child(1) details:nth-of-type(1) summary"
+        }
+      ],
+      "sections": [
+        {
+          "id": "state",
+          "selector": "#questions",
+          "figmaNode": "158:2298"
+        }
+      ],
+      "expect": [
+        {
+          "selector": "#questions>div:nth-child(2)>div:nth-child(1) details:nth-of-type(1) p",
+          "visible": false
+        }
+      ]
+    },
+    {
+      "id": "contact-question-2",
+      "route": "/contact",
+      "figmaNode": "158:2298",
+      "widths": [
+        390,
+        1440
+      ],
+      "detail": true,
+      "detailState": true,
+      "capturePage": false,
+      "steps": [
+        {
+          "action": "click",
+          "selector": "#questions>div:nth-child(2)>div:nth-child(1) details:nth-of-type(2) summary"
+        }
+      ],
+      "sections": [
+        {
+          "id": "state",
+          "selector": "#questions",
+          "figmaNode": "158:2298"
+        }
+      ],
+      "expect": [
+        {
+          "selector": "#questions>div:nth-child(2)>div:nth-child(1) details:nth-of-type(2) p",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "contact-question-3",
+      "route": "/contact",
+      "figmaNode": "158:2298",
+      "widths": [
+        390,
+        1440
+      ],
+      "detail": true,
+      "detailState": true,
+      "capturePage": false,
+      "steps": [
+        {
+          "action": "click",
+          "selector": "#questions>div:nth-child(2)>div:nth-child(1) details:nth-of-type(3) summary"
+        }
+      ],
+      "sections": [
+        {
+          "id": "state",
+          "selector": "#questions",
+          "figmaNode": "158:2298"
+        }
+      ],
+      "expect": [
+        {
+          "selector": "#questions>div:nth-child(2)>div:nth-child(1) details:nth-of-type(3) p",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "contact-question-4",
+      "route": "/contact",
+      "figmaNode": "158:2298",
+      "widths": [
+        390,
+        1440
+      ],
+      "detail": true,
+      "detailState": true,
+      "capturePage": false,
+      "steps": [
+        {
+          "action": "click",
+          "selector": "#questions>div:nth-child(2)>div:nth-child(1) details:nth-of-type(4) summary"
+        }
+      ],
+      "sections": [
+        {
+          "id": "state",
+          "selector": "#questions",
+          "figmaNode": "158:2298"
+        }
+      ],
+      "expect": [
+        {
+          "selector": "#questions>div:nth-child(2)>div:nth-child(1) details:nth-of-type(4) p",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "contact-question-5",
+      "route": "/contact",
+      "figmaNode": "158:2298",
+      "widths": [
+        390,
+        1440
+      ],
+      "detail": true,
+      "detailState": true,
+      "capturePage": false,
+      "steps": [
+        {
+          "action": "click",
+          "selector": "#questions>div:nth-child(2)>div:nth-child(2) details:nth-of-type(1) summary"
+        }
+      ],
+      "sections": [
+        {
+          "id": "state",
+          "selector": "#questions",
+          "figmaNode": "158:2298"
+        }
+      ],
+      "expect": [
+        {
+          "selector": "#questions>div:nth-child(2)>div:nth-child(2) details:nth-of-type(1) p",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "contact-question-6",
+      "route": "/contact",
+      "figmaNode": "158:2298",
+      "widths": [
+        390,
+        1440
+      ],
+      "detail": true,
+      "detailState": true,
+      "capturePage": false,
+      "steps": [
+        {
+          "action": "click",
+          "selector": "#questions>div:nth-child(2)>div:nth-child(2) details:nth-of-type(2) summary"
+        }
+      ],
+      "sections": [
+        {
+          "id": "state",
+          "selector": "#questions",
+          "figmaNode": "158:2298"
+        }
+      ],
+      "expect": [
+        {
+          "selector": "#questions>div:nth-child(2)>div:nth-child(2) details:nth-of-type(2) p",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "contact-question-7",
+      "route": "/contact",
+      "figmaNode": "158:2298",
+      "widths": [
+        390,
+        1440
+      ],
+      "detail": true,
+      "detailState": true,
+      "capturePage": false,
+      "steps": [
+        {
+          "action": "click",
+          "selector": "#questions>div:nth-child(2)>div:nth-child(3) details:nth-of-type(1) summary"
+        }
+      ],
+      "sections": [
+        {
+          "id": "state",
+          "selector": "#questions",
+          "figmaNode": "158:2298"
+        }
+      ],
+      "expect": [
+        {
+          "selector": "#questions>div:nth-child(2)>div:nth-child(3) details:nth-of-type(1) p",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "contact-question-8",
+      "route": "/contact",
+      "figmaNode": "158:2298",
+      "widths": [
+        390,
+        1440
+      ],
+      "detail": true,
+      "detailState": true,
+      "capturePage": false,
+      "steps": [
+        {
+          "action": "click",
+          "selector": "#questions>div:nth-child(2)>div:nth-child(3) details:nth-of-type(2) summary"
+        }
+      ],
+      "sections": [
+        {
+          "id": "state",
+          "selector": "#questions",
+          "figmaNode": "158:2298"
+        }
+      ],
+      "expect": [
+        {
+          "selector": "#questions>div:nth-child(2)>div:nth-child(3) details:nth-of-type(2) p",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "contact-question-9",
+      "route": "/contact",
+      "figmaNode": "158:2298",
+      "widths": [
+        390,
+        1440
+      ],
+      "detail": true,
+      "detailState": true,
+      "capturePage": false,
+      "steps": [
+        {
+          "action": "click",
+          "selector": "#questions>div:nth-child(2)>div:nth-child(3) details:nth-of-type(3) summary"
+        }
+      ],
+      "sections": [
+        {
+          "id": "state",
+          "selector": "#questions",
+          "figmaNode": "158:2298"
+        }
+      ],
+      "expect": [
+        {
+          "selector": "#questions>div:nth-child(2)>div:nth-child(3) details:nth-of-type(3) p",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "contact-pending",
+      "route": "/contact",
+      "figmaNode": "158:2266",
+      "widths": [
+        390,
+        1440
+      ],
+      "detail": true,
+      "detailState": true,
+      "capturePage": false,
+      "steps": [
+        {
+          "action": "fill",
+          "selector": "input[name=name]",
+          "value": "Test Traveller"
+        },
+        {
+          "action": "fill",
+          "selector": "input[name=email]",
+          "value": "test@example.invalid"
+        },
+        {
+          "action": "fill",
+          "selector": "textarea[name=message]",
+          "value": "Preview only"
+        },
+        {
+          "action": "click",
+          "selector": ".request button",
+          "waitFor": ".request button:disabled"
+        }
+      ],
+      "sections": [
+        {
+          "id": "state",
+          "selector": ".request",
+          "figmaNode": "158:2266"
+        }
+      ],
+      "mockWrites": [
+        {
+          "path": "/api/enquiry",
+          "method": "POST",
+          "status": 200,
+          "json": {
+            "fixture": true,
+            "message": "Fixture unavailable"
+          },
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "contact-error",
+      "route": "/contact",
+      "figmaNode": "158:2266",
+      "widths": [
+        390,
+        1440
+      ],
+      "detail": true,
+      "detailState": true,
+      "capturePage": false,
+      "steps": [
+        {
+          "action": "fill",
+          "selector": "input[name=name]",
+          "value": "Test Traveller"
+        },
+        {
+          "action": "fill",
+          "selector": "input[name=email]",
+          "value": "test@example.invalid"
+        },
+        {
+          "action": "fill",
+          "selector": "textarea[name=message]",
+          "value": "Preview only"
+        },
+        {
+          "action": "click",
+          "selector": ".request button",
+          "waitFor": ".request [role=alert]"
+        }
+      ],
+      "sections": [
+        {
+          "id": "state",
+          "selector": ".request",
+          "figmaNode": "158:2266"
+        }
+      ],
+      "mockWrites": [
+        {
+          "path": "/api/enquiry",
+          "method": "POST",
+          "status": 503,
+          "json": {
+            "fixture": true,
+            "message": "Fixture unavailable"
+          },
+          "pending": false
+        }
+      ]
+    },
+    {
+      "id": "contact-success",
+      "route": "/contact",
+      "figmaNode": "157:2385",
+      "widths": [
+        390,
+        1440
+      ],
+      "detail": true,
+      "detailState": true,
+      "capturePage": false,
+      "steps": [
+        {
+          "action": "fill",
+          "selector": "input[name=name]",
+          "value": "Test Traveller"
+        },
+        {
+          "action": "fill",
+          "selector": "input[name=email]",
+          "value": "test@example.invalid"
+        },
+        {
+          "action": "fill",
+          "selector": "textarea[name=message]",
+          "value": "Preview only"
+        },
+        {
+          "action": "click",
+          "selector": ".request button",
+          "waitFor": ".page-thank-you"
+        }
+      ],
+      "sections": [
+        {
+          "id": "state",
+          "selector": ".cover",
+          "figmaNode": "157:2385"
+        }
+      ],
+      "mockWrites": [
+        {
+          "path": "/api/enquiry",
+          "method": "POST",
+          "status": 200,
+          "json": {
+            "fixture": true,
+            "message": "Fixture unavailable"
+          },
+          "pending": false
+        }
+      ],
+      "expectedPath": "/thank-you"
+    },
+    {
+      "id": "your-route-pending",
+      "route": "/your-route",
+      "figmaNode": "157:2309",
+      "widths": [
+        390,
+        1440
+      ],
+      "detail": true,
+      "detailState": true,
+      "capturePage": false,
+      "steps": [
+        {
+          "action": "fill",
+          "selector": "input[name=name]",
+          "value": "Test Traveller"
+        },
+        {
+          "action": "fill",
+          "selector": "input[name=email]",
+          "value": "test@example.invalid"
+        },
+        {
+          "action": "fill",
+          "selector": "textarea[name=message]",
+          "value": "Preview only"
+        },
+        {
+          "action": "click",
+          "selector": ".request button",
+          "waitFor": ".request button:disabled"
+        }
+      ],
+      "sections": [
+        {
+          "id": "state",
+          "selector": ".request",
+          "figmaNode": "157:2309"
+        }
+      ],
+      "mockWrites": [
+        {
+          "path": "/api/enquiry",
+          "method": "POST",
+          "status": 200,
+          "json": {
+            "fixture": true,
+            "message": "Fixture unavailable"
+          },
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "your-route-error",
+      "route": "/your-route",
+      "figmaNode": "157:2309",
+      "widths": [
+        390,
+        1440
+      ],
+      "detail": true,
+      "detailState": true,
+      "capturePage": false,
+      "steps": [
+        {
+          "action": "fill",
+          "selector": "input[name=name]",
+          "value": "Test Traveller"
+        },
+        {
+          "action": "fill",
+          "selector": "input[name=email]",
+          "value": "test@example.invalid"
+        },
+        {
+          "action": "fill",
+          "selector": "textarea[name=message]",
+          "value": "Preview only"
+        },
+        {
+          "action": "click",
+          "selector": ".request button",
+          "waitFor": ".request [role=alert]"
+        }
+      ],
+      "sections": [
+        {
+          "id": "state",
+          "selector": ".request",
+          "figmaNode": "157:2309"
+        }
+      ],
+      "mockWrites": [
+        {
+          "path": "/api/enquiry",
+          "method": "POST",
+          "status": 503,
+          "json": {
+            "fixture": true,
+            "message": "Fixture unavailable"
+          },
+          "pending": false
+        }
+      ]
+    },
+    {
+      "id": "your-route-success",
+      "route": "/your-route",
+      "figmaNode": "157:2385",
+      "widths": [
+        390,
+        1440
+      ],
+      "detail": true,
+      "detailState": true,
+      "capturePage": false,
+      "steps": [
+        {
+          "action": "fill",
+          "selector": "input[name=name]",
+          "value": "Test Traveller"
+        },
+        {
+          "action": "fill",
+          "selector": "input[name=email]",
+          "value": "test@example.invalid"
+        },
+        {
+          "action": "fill",
+          "selector": "textarea[name=message]",
+          "value": "Preview only"
+        },
+        {
+          "action": "click",
+          "selector": ".request button",
+          "waitFor": ".page-thank-you"
+        }
+      ],
+      "sections": [
+        {
+          "id": "state",
+          "selector": ".cover",
+          "figmaNode": "157:2385"
+        }
+      ],
+      "mockWrites": [
+        {
+          "path": "/api/enquiry",
+          "method": "POST",
+          "status": 200,
+          "json": {
+            "fixture": true,
+            "message": "Fixture unavailable"
+          },
+          "pending": false
+        }
+      ],
+      "expectedPath": "/thank-you"
+    },
+    {
+      "id": "detail-menu",
+      "route": "/activities",
+      "figmaNode": "156:2111",
+      "widths": [
+        390
+      ],
+      "detail": true,
+      "detailState": true,
+      "capturePage": false,
+      "steps": [
+        {
+          "action": "click",
+          "selector": ".menu-toggle"
+        }
+      ],
+      "sections": [
+        {
+          "id": "state",
+          "selector": "#site-menu[open]",
+          "figmaNode": "156:2111"
+        }
+      ]
+    },
+    {
+      "id": "detail-hover",
+      "route": "/restaurants",
+      "figmaNode": "156:2267",
+      "widths": [
+        1440
+      ],
+      "detail": true,
+      "detailState": true,
+      "capturePage": false,
+      "steps": [
+        {
+          "action": "hover",
+          "selector": ".cover-copy .cta"
+        }
+      ],
+      "sections": [
+        {
+          "id": "state",
+          "selector": ".cover-copy",
+          "figmaNode": "156:2267"
+        }
+      ]
+    },
+    {
+      "id": "detail-focus",
+      "route": "/contact",
+      "figmaNode": "158:2266",
+      "widths": [
+        390,
+        1440
+      ],
+      "detail": true,
+      "detailState": true,
+      "capturePage": false,
+      "steps": [
+        {
+          "action": "focus",
+          "selector": ".request input[name=name]"
+        }
+      ],
+      "sections": [
+        {
+          "id": "state",
+          "selector": ".request",
+          "figmaNode": "158:2266"
         }
       ]
     }

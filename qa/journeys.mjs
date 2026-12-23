@@ -153,8 +153,15 @@ async function test(engine, width, b) {
         "plan-your-trip",
       ]) {
         await activate(".bottom-bar button");
-        await activate('.menu a[href="#' + id + '"]');
-        await p.waitForURL("**/#" + id);
+        const target =
+          {
+            activities: "/activities",
+            dining: "/restaurants",
+            "our-story": "/our-story",
+            questions: "/contact#questions",
+          }[id] || "#" + id;
+        await activate('.menu a[href="' + target + '"]');
+        if (target.startsWith("#")) await p.waitForURL("**/#" + id);
         assert.equal(await p.locator("dialog[open]").count(), 0);
       }
       await p.evaluate(() =>

@@ -1,0 +1,1224 @@
+{
+  "144:1932": [
+    "Photo: Eserian",
+    "fba3768d",
+    "FILL",
+    {
+      "exposure": 0,
+      "contrast": 0.04999999888241291,
+      "saturation": -0.11999999731779099,
+      "temperature": 0,
+      "tint": 0,
+      "highlights": -0.30000001192092896,
+      "shadows": 0
+    },
+    [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  ],
+  "144:1938": [
+    "Photo: Eserian",
+    "fba3768d",
+    "FILL",
+    {
+      "exposure": 0,
+      "contrast": 0.04999999888241291,
+      "saturation": -0.11999999731779099,
+      "temperature": 0,
+      "tint": 0,
+      "highlights": -0.30000001192092896,
+      "shadows": 0
+    },
+    [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  ],
+  "I144:2115;144:2038": [
+    "Photo: King suite",
+    "6c2b294d",
+    "FILL",
+    {
+      "exposure": 0,
+      "contrast": 0,
+      "saturation": -0.11999999731779099,
+      "temperature": 0,
+      "tint": 0,
+      "highlights": 0,
+      "shadows": 0
+    },
+    [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  ],
+  "146:1994": [
+    "Elephant, cut out",
+    "b6802994",
+    "FILL",
+    {
+      "exposure": 0.05999999865889549,
+      "contrast": 0,
+      "saturation": 0,
+      "temperature": 0,
+      "tint": 0,
+      "highlights": 0,
+      "shadows": 0
+    },
+    [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  ],
+  "146:2000": [
+    "Olduvai Gorge",
+    "3d2e1ef8",
+    "CROP",
+    {
+      "exposure": 0,
+      "contrast": 0,
+      "saturation": -0.10000000149011612,
+      "temperature": 0,
+      "tint": 0,
+      "highlights": 0,
+      "shadows": 0
+    },
+    [
+      [
+        0.5474869608879089,
+        0,
+        0.20000000298023224
+      ],
+      [
+        0,
+        0.949999988079071,
+        0.05000000074505806
+      ]
+    ]
+  ],
+  "146:2003": [
+    "The Ndutu plains",
+    "4ba39c1d",
+    "CROP",
+    {
+      "exposure": 0,
+      "contrast": 0,
+      "saturation": -0.10000000149011612,
+      "temperature": 0,
+      "tint": 0,
+      "highlights": 0,
+      "shadows": 0
+    },
+    [
+      [
+        0.5186653733253479,
+        0,
+        0.3199999928474426
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  ],
+  "146:2006": [
+    "Makarot Hill on foot",
+    "31bad8e7",
+    "CROP",
+    {
+      "exposure": 0,
+      "contrast": 0,
+      "saturation": -0.10000000149011612,
+      "temperature": 0,
+      "tint": 0,
+      "highlights": 0,
+      "shadows": 0
+    },
+    [
+      [
+        0.5186653733253479,
+        0,
+        0.2199999988079071
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  ],
+  "146:2014": [
+    "Photo: Sundowners",
+    "5c26c78c",
+    "CROP",
+    {
+      "exposure": 0,
+      "contrast": 0,
+      "saturation": -0.07999999821186066,
+      "temperature": 0,
+      "tint": 0,
+      "highlights": 0,
+      "shadows": 0
+    },
+    [
+      [
+        0.4650000035762787,
+        0,
+        0.27000001072883606
+      ],
+      [
+        0,
+        0.8999999761581421,
+        0.05999999865889549
+      ]
+    ]
+  ],
+  "146:2019": [
+    "Photo: Dinner in the bush",
+    "cf829ac9",
+    "CROP",
+    {
+      "exposure": 0,
+      "contrast": 0,
+      "saturation": -0.07999999821186066,
+      "temperature": 0,
+      "tint": 0,
+      "highlights": 0,
+      "shadows": 0
+    },
+    [
+      [
+        0.8333333134651184,
+        0,
+        0.07999999821186066
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  ],
+  "146:2024": [
+    "Photo: One more at the bar",
+    "f2e083bf",
+    "CROP",
+    {
+      "exposure": 0,
+      "contrast": 0,
+      "saturation": -0.07999999821186066,
+      "temperature": 0,
+      "tint": 0,
+      "highlights": 0,
+      "shadows": 0
+    },
+    [
+      [
+        0.4252222180366516,
+        0,
+        0.30000001192092896
+      ],
+      [
+        0,
+        0.8600000143051147,
+        0.07999999821186066
+      ]
+    ]
+  ],
+  "147:2057": [
+    "Terrain relief",
+    "09731b55",
+    "FILL",
+    {
+      "exposure": 0,
+      "contrast": 0,
+      "saturation": 0,
+      "temperature": 0,
+      "tint": 0,
+      "highlights": 0,
+      "shadows": 0
+    },
+    [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  ],
+  "147:2167": [
+    "Giraffes, cut out",
+    "07de7496",
+    "FILL",
+    {
+      "exposure": 0.07999999821186066,
+      "contrast": 0,
+      "saturation": 0,
+      "temperature": 0,
+      "tint": 0,
+      "highlights": 0,
+      "shadows": 0
+    },
+    [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  ],
+  "156:2103": [
+    "Photo: balloon",
+    "7031392b",
+    "FILL",
+    {
+      "exposure": -0.05000000074505806,
+      "contrast": 0,
+      "saturation": -0.25,
+      "temperature": 0,
+      "tint": 0,
+      "highlights": 0,
+      "shadows": 0
+    },
+    [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  ],
+  "156:2109": [
+    "Photo: balloon",
+    "7031392b",
+    "FILL",
+    {
+      "exposure": -0.05000000074505806,
+      "contrast": 0,
+      "saturation": -0.25,
+      "temperature": 0,
+      "tint": 0,
+      "highlights": 0,
+      "shadows": 0
+    },
+    [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  ],
+  "156:2132": [
+    "The river crossings",
+    "7feb2c25",
+    "CROP",
+    {
+      "exposure": 0,
+      "contrast": 0,
+      "saturation": -0.11999999731779099,
+      "temperature": 0,
+      "tint": 0,
+      "highlights": 0,
+      "shadows": 0
+    },
+    [
+      [
+        0.8959709405899048,
+        0,
+        0.10000000149011612
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  ],
+  "156:2136": [
+    "Game drives",
+    "4ba39c1d",
+    "CROP",
+    {
+      "exposure": 0,
+      "contrast": 0,
+      "saturation": -0.11999999731779099,
+      "temperature": 0,
+      "tint": 0,
+      "highlights": 0,
+      "shadows": 0
+    },
+    [
+      [
+        0.4540121853351593,
+        0,
+        0.3199999928474426
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  ],
+  "156:2141": [
+    "Balloon safari",
+    "7031392b",
+    "CROP",
+    {
+      "exposure": 0,
+      "contrast": 0,
+      "saturation": -0.11999999731779099,
+      "temperature": 0,
+      "tint": 0,
+      "highlights": 0,
+      "shadows": 0
+    },
+    [
+      [
+        0.7903537750244141,
+        0,
+        0.019999999552965164
+      ],
+      [
+        0,
+        0.9200000166893005,
+        0.05999999865889549
+      ]
+    ]
+  ],
+  "156:2145": [
+    "Walking safari",
+    "31bad8e7",
+    "CROP",
+    {
+      "exposure": 0,
+      "contrast": 0,
+      "saturation": -0.11999999731779099,
+      "temperature": 0,
+      "tint": 0,
+      "highlights": 0,
+      "shadows": 0
+    },
+    [
+      [
+        0.8590801954269409,
+        0,
+        0.14091983437538147
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  ],
+  "156:2154": [
+    "Into the crater",
+    "187818d8",
+    "CROP",
+    {
+      "exposure": 0,
+      "contrast": 0,
+      "saturation": -0.11999999731779099,
+      "temperature": 0,
+      "tint": 0,
+      "highlights": 0,
+      "shadows": 0
+    },
+    [
+      [
+        0.9588053226470947,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  ],
+  "156:2158": [
+    "Olduvai Gorge",
+    "3d2e1ef8",
+    "CROP",
+    {
+      "exposure": 0,
+      "contrast": 0,
+      "saturation": -0.11999999731779099,
+      "temperature": 0,
+      "tint": 0,
+      "highlights": 0,
+      "shadows": 0
+    },
+    [
+      [
+        0.9291666746139526,
+        0,
+        0.07083333283662796
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  ],
+  "156:2163": [
+    "Dinner in the bush",
+    "cf829ac9",
+    "CROP",
+    {
+      "exposure": 0,
+      "contrast": 0,
+      "saturation": -0.11999999731779099,
+      "temperature": 0,
+      "tint": 0,
+      "highlights": 0,
+      "shadows": 0
+    },
+    [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0.9821428656578064,
+        0.01785714365541935
+      ]
+    ]
+  ],
+  "156:2167": [
+    "Sundowners",
+    "5c26c78c",
+    "CROP",
+    {
+      "exposure": 0,
+      "contrast": 0,
+      "saturation": -0.11999999731779099,
+      "temperature": 0,
+      "tint": 0,
+      "highlights": 0,
+      "shadows": 0
+    },
+    [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0.9821428656578064,
+        0.01785714365541935
+      ]
+    ]
+  ],
+  "156:2177": [
+    "Photo: guests roasting coffee",
+    "c3ea113a",
+    "CROP",
+    {
+      "exposure": 0,
+      "contrast": 0,
+      "saturation": 0,
+      "temperature": 0,
+      "tint": 0,
+      "highlights": 0,
+      "shadows": 0
+    },
+    [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0.6918070316314697,
+        0.20000000298023224
+      ]
+    ]
+  ],
+  "156:2204": [
+    "Giraffes, cut out",
+    "07de7496",
+    "FILL",
+    {
+      "exposure": 0.07999999821186066,
+      "contrast": 0,
+      "saturation": 0,
+      "temperature": 0,
+      "tint": 0,
+      "highlights": 0,
+      "shadows": 0
+    },
+    [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  ],
+  "156:2252": [
+    "Photo: Farmhouse Restaurant in the evening",
+    "bdac6798",
+    "FILL",
+    {
+      "exposure": 0,
+      "contrast": 0,
+      "saturation": -0.15000000596046448,
+      "temperature": 0,
+      "tint": 0,
+      "highlights": 0,
+      "shadows": 0
+    },
+    [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  ],
+  "156:2278": [
+    "Photo: a Tanzanian plate",
+    "964604f7",
+    "CROP",
+    {
+      "exposure": 0,
+      "contrast": 0,
+      "saturation": -0.10000000149011612,
+      "temperature": 0,
+      "tint": 0,
+      "highlights": 0,
+      "shadows": 0
+    },
+    [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0.9722802639007568,
+        0.019403811544179916
+      ]
+    ]
+  ],
+  "156:2279": [
+    "Photo: the gorge",
+    "3d2e1ef8",
+    "CROP",
+    {
+      "exposure": 0,
+      "contrast": 0,
+      "saturation": -0.10000000149011612,
+      "temperature": 0,
+      "tint": 0,
+      "highlights": 0,
+      "shadows": 0
+    },
+    [
+      [
+        0.48706895112991333,
+        0,
+        0.230818971991539
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  ],
+  "156:2299": [
+    "Photo: High tea",
+    "ba96665f",
+    "CROP",
+    {
+      "exposure": 0,
+      "contrast": 0,
+      "saturation": -0.10000000149011612,
+      "temperature": 0,
+      "tint": 0,
+      "highlights": 0,
+      "shadows": 0
+    },
+    [
+      [
+        0.6639165878295898,
+        0,
+        0.16804170608520508
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  ],
+  "156:2302": [
+    "Photo: Buffet lunch",
+    "c61c33ea",
+    "CROP",
+    {
+      "exposure": 0,
+      "contrast": 0,
+      "saturation": -0.10000000149011612,
+      "temperature": 0,
+      "tint": 0,
+      "highlights": 0,
+      "shadows": 0
+    },
+    [
+      [
+        0.6639165878295898,
+        0,
+        0.16804170608520508
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  ],
+  "156:2305": [
+    "Photo: Picnic on the lawn",
+    "73793f35",
+    "CROP",
+    {
+      "exposure": 0,
+      "contrast": 0,
+      "saturation": -0.10000000149011612,
+      "temperature": 0,
+      "tint": 0,
+      "highlights": 0,
+      "shadows": 0
+    },
+    [
+      [
+        0.6639165878295898,
+        0,
+        0.16804170608520508
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  ],
+  "156:2324": [
+    "Photo: a table at Safari Lodge",
+    "e987ac5f",
+    "CROP",
+    {
+      "exposure": 0,
+      "contrast": 0,
+      "saturation": -0.10000000149011612,
+      "temperature": 0,
+      "tint": 0,
+      "highlights": 0,
+      "shadows": 0
+    },
+    [
+      [
+        0.7225806713104248,
+        0,
+        0.1664516180753708
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  ],
+  "156:2343": [
+    "Giraffes, cut out",
+    "07de7496",
+    "FILL",
+    {
+      "exposure": 0.07999999821186066,
+      "contrast": 0,
+      "saturation": 0,
+      "temperature": 0,
+      "tint": 0,
+      "highlights": 0,
+      "shadows": 0
+    },
+    [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  ],
+  "157:2433": [
+    "Photo: the lawn at Safari Lodge",
+    "534545c5",
+    "FILL",
+    {
+      "exposure": -0.05999999865889549,
+      "contrast": 0,
+      "saturation": -0.44999998807907104,
+      "temperature": 0,
+      "tint": 0,
+      "highlights": 0,
+      "shadows": 0
+    },
+    [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  ],
+  "157:2439": [
+    "Photo: the lawn at Safari Lodge",
+    "534545c5",
+    "FILL",
+    {
+      "exposure": -0.05999999865889549,
+      "contrast": 0,
+      "saturation": -0.44999998807907104,
+      "temperature": 0,
+      "tint": 0,
+      "highlights": 0,
+      "shadows": 0
+    },
+    [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  ],
+  "157:2453": [
+    "Photo: guests at Safari Lodge",
+    "da98f85f",
+    "CROP",
+    {
+      "exposure": 0,
+      "contrast": 0,
+      "saturation": -0.11999999731779099,
+      "temperature": 0,
+      "tint": 0,
+      "highlights": 0,
+      "shadows": 0
+    },
+    [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0.8997954726219177,
+        0.05511247366666794
+      ]
+    ]
+  ],
+  "157:2463": [
+    "Photo: Amani Safari Lodge",
+    "545988d0",
+    "CROP",
+    {
+      "exposure": 0,
+      "contrast": 0,
+      "saturation": -0.11999999731779099,
+      "temperature": 0,
+      "tint": 0,
+      "highlights": 0,
+      "shadows": 0
+    },
+    [
+      [
+        0.7194444537162781,
+        0,
+        0.18236111104488373
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  ],
+  "157:2467": [
+    "Photo: Amani Farmhouse",
+    "ac0e5277",
+    "CROP",
+    {
+      "exposure": 0,
+      "contrast": 0,
+      "saturation": -0.11999999731779099,
+      "temperature": 0,
+      "tint": 0,
+      "highlights": 0,
+      "shadows": 0
+    },
+    [
+      [
+        0.5569892525672913,
+        0,
+        0.22150537371635437
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  ],
+  "157:2471": [
+    "Photo: Eserian Ngorongoro",
+    "5c26c78c",
+    "CROP",
+    {
+      "exposure": 0,
+      "contrast": 0,
+      "saturation": -0.11999999731779099,
+      "temperature": 0,
+      "tint": 0,
+      "highlights": 0,
+      "shadows": 0
+    },
+    [
+      [
+        0.4543859660625458,
+        0,
+        0.22915789484977722
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  ],
+  "157:2475": [
+    "Photo: Olduvai Museum Restaurant",
+    "964604f7",
+    "CROP",
+    {
+      "exposure": 0,
+      "contrast": 0,
+      "saturation": -0.11999999731779099,
+      "temperature": 0,
+      "tint": 0,
+      "highlights": 0,
+      "shadows": 0
+    },
+    [
+      [
+        0.3849097490310669,
+        0,
+        0.2767906188964844
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  ],
+  "157:2479": [
+    "Photo: Lobo Lodge and Lobo Camp",
+    "00c800cf",
+    "CROP",
+    {
+      "exposure": 0,
+      "contrast": 0,
+      "saturation": -0.11999999731779099,
+      "temperature": 0,
+      "tint": 0,
+      "highlights": 0,
+      "shadows": 0
+    },
+    [
+      [
+        0.33205127716064453,
+        0,
+        0.41412821412086487
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  ],
+  "157:2484": [
+    "Photo: a guest and one of our team",
+    "617d572e",
+    "CROP",
+    {
+      "exposure": 0,
+      "contrast": 0,
+      "saturation": -0.11999999731779099,
+      "temperature": 0,
+      "tint": 0,
+      "highlights": 0,
+      "shadows": 0
+    },
+    [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0.5877245664596558,
+        0.21438322961330414
+      ]
+    ]
+  ],
+  "157:2512": [
+    "Giraffes, cut out",
+    "07de7496",
+    "FILL",
+    {
+      "exposure": 0.07999999821186066,
+      "contrast": 0,
+      "saturation": 0,
+      "temperature": 0,
+      "tint": 0,
+      "highlights": 0,
+      "shadows": 0
+    },
+    [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  ],
+  "157:2167": [
+    "Flamingos, cut out",
+    "0cbf82d4",
+    "FILL",
+    {
+      "exposure": 0,
+      "contrast": 0,
+      "saturation": 0,
+      "temperature": 0,
+      "tint": 0,
+      "highlights": 0,
+      "shadows": 0
+    },
+    [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  ],
+  "157:2193": [
+    "Terrain relief",
+    "09731b55",
+    "FILL",
+    {
+      "exposure": 0,
+      "contrast": 0,
+      "saturation": 0,
+      "temperature": 0,
+      "tint": 0,
+      "highlights": 0,
+      "shadows": 0
+    },
+    [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  ],
+  "157:2280": [
+    "Photo: Eserian Ngorongoro",
+    "6f112a3a",
+    "CROP",
+    {
+      "exposure": 0,
+      "contrast": 0,
+      "saturation": -0.11999999731779099,
+      "temperature": 0,
+      "tint": 0,
+      "highlights": 0,
+      "shadows": 0
+    },
+    [
+      [
+        0.8172042965888977,
+        0,
+        0.09139785170555115
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  ],
+  "157:2295": [
+    "Photo: Lamai Luxury Camp",
+    "17c110bf",
+    "CROP",
+    {
+      "exposure": 0,
+      "contrast": 0,
+      "saturation": -0.11999999731779099,
+      "temperature": 0,
+      "tint": 0,
+      "highlights": 0,
+      "shadows": 0
+    },
+    [
+      [
+        0.7661290168762207,
+        0,
+        0.07016129046678543
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  ],
+  "157:2355": [
+    "Giraffes, cut out",
+    "07de7496",
+    "FILL",
+    {
+      "exposure": 0.07999999821186066,
+      "contrast": 0,
+      "saturation": 0,
+      "temperature": 0,
+      "tint": 0,
+      "highlights": 0,
+      "shadows": 0
+    },
+    [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ]
+  ]
+}
