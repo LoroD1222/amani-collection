@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+.env*
+!.env.example
+.vercel/
+*.tsbuildinfo
+.DS_Store
+.design/
+qa/references/
+reports/
+next-env.d.ts
