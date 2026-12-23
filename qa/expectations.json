@@ -962,7 +962,7 @@
 {"selector":":scope > div:nth-of-type(1) > header > a:nth-of-type(2) > i","tag":"i","text":"","box":[1346,28,54,54],"wraps":[],"attributes":{},"style":26,"node":"29:751"},
 {"selector":":scope > div:nth-of-type(1) > header > a:nth-of-type(2) > i > img","tag":"img","text":"","box":[1362,44,22,22],"wraps":[],"attributes":{"src":"/media/arrow.svg","alt":""},"style":27,"node":"29:751"},
 {"selector":":scope > div:nth-of-type(1) > div:nth-of-type(2) > img","tag":"img","text":"","box":[0,0,1440,980],"wraps":[],"attributes":{"src":"/media/eserian-mobile-1800.webp","alt":"","data-photo":"eserian-mobile"},"style":72,"node":"29:751"},
-{"selector":"[data-audit=\"hero-title\"]","tag":"h1","text":"Wake up above the plains","box":[-2,247,1440,111],"wraps":[[61,-23,1318,157]],"attributes":{},"style":73,"node":"29:751"},
+{"selector":"[data-audit=\"hero-title\"]","tag":"h1","text":"Wake up above the plains","box":[-2,258,1440,111],"wraps":[[61,-23,1318,157]],"attributes":{},"style":73,"node":"29:751"},
 {"selector":":scope > div:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > img","tag":"img","text":"","box":[40,830,112,110],"wraps":[],"attributes":{"src":"/media/eserian-map.svg","alt":""},"style":31,"node":"29:751"},
 {"selector":":scope > div:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > div > h2","tag":"h2","text":"Makarot Hills, Ngorongoro","box":[178,841,370,32],"wraps":[],"attributes":{},"style":74,"node":"29:751"},
 {"selector":":scope > div:nth-of-type(1) > div:nth-of-type(5) > div:nth-of-type(1) > div > h2 > span:nth-of-type(1)","tag":"span","text":"Makarot Hills, Ngorongoro","box":[178,838,346,37],"wraps":[[0,0,346,37]],"attributes":{},"style":74,"node":"29:751"},

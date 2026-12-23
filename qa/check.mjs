@@ -502,7 +502,10 @@ async function rotation(b) {
   );
   await p.emulateMedia({ reducedMotion: "reduce" });
   await p.clock.fastForward(150);
-  await p.waitForTimeout(80);
+  // Wait for the media-query event to reach React before advancing the virtual clock.
+  await p
+    .locator('.play[aria-label="Play slideshow"]')
+    .waitFor({ timeout: 5000 });
   await p.clock.fastForward(9000);
   assert.match(await p.locator("h1").textContent(), /estate/);
   await p.close();

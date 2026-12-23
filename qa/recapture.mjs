@@ -76,16 +76,48 @@ try {
       page.on("pageerror", (e) => run.errors.push(e.message));
       await page.goto(base, { waitUntil: "load", timeout: 60000 });
       await page.waitForLoadState("networkidle");
-      await page.evaluate(async () => {
+      // Wait for the mobile order and corresponding srcset selection after hydration.
+      await page.waitForFunction(() =>
+        document
+          .querySelector(".tile:first-child")
+          ?.classList.contains(innerWidth <= 700 ? "eserian" : "lamai"),
+      );
+      run.decode = await page.evaluate(async () => {
         await document.fonts.ready;
+        const images = [...document.images];
+        images.forEach((image) => (image.loading = "eager"));
+        await new Promise((r) =>
+          requestAnimationFrame(() => requestAnimationFrame(r)),
+        );
+        const errors = [];
         await Promise.all(
-          [...document.images].map((i) => {
-            i.loading = "eager";
-            return i.decode();
+          images.map(async (image) => {
+            const src = image.currentSrc;
+            try {
+              await image.decode();
+            } catch (e) {
+              errors.push({
+                previous: src,
+                current: image.currentSrc,
+                error: e.message,
+              });
+            }
           }),
         );
+        return { count: images.length, errors };
       });
-      await page.waitForTimeout(320);
+      await page.waitForLoadState("networkidle");
+      await page.waitForTimeout(420);
+      run.images = await page.evaluate(() =>
+        [...document.images].map((i) => [
+          i.dataset.photo || i.alt,
+          i.currentSrc,
+          i.naturalWidth,
+          i.complete,
+        ]),
+      );
+      for (const image of run.images)
+        if (!image[2] || !image[3]) run.errors.push(image);
       const opts = { animations: "disabled", scale: "css", timeout: 60000 };
       const viewport = await page.screenshot({
         ...opts,
