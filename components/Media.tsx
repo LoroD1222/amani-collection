@@ -1,0 +1,118 @@
+import media from "./media.json";
+import type { CSSProperties, ReactNode } from "react";
+export type PhotoName = keyof typeof media;
+export function Photo({
+  name,
+  alt = "",
+  sizes = "100vw",
+  className = "",
+  eager = false,
+  priority = false,
+  style,
+}: {
+  name: PhotoName;
+  alt?: string;
+  sizes?: string;
+  className?: string;
+  eager?: boolean;
+  priority?: boolean;
+  style?: CSSProperties;
+}) {
+  const { width, height, widths } = media[name];
+  const file = (w: number) => "/media/" + name + "-" + w + ".webp";
+  return (
+    <img
+      className={"photo " + className}
+      src={file(widths[widths.length - 1])}
+      srcSet={widths.map((w) => file(w) + " " + w + "w").join(", ")}
+      sizes={sizes}
+      width={width}
+      height={height}
+      alt={alt}
+      data-photo={name}
+      style={style}
+      decoding="async"
+      loading={priority || eager ? "eager" : "lazy"}
+      fetchPriority={priority ? "high" : undefined}
+    />
+  );
+}
+export function Icon({ name, size = 20 }: { name: string; size?: number }) {
+  return (
+    <img alt="" width={size} height={size} src={"/media/" + name + ".svg"} />
+  );
+}
+export function Logo() {
+  return (
+    <img
+      className="logo"
+      width="182"
+      height="65"
+      alt="Amani Collection"
+      src="/media/logo.png"
+    />
+  );
+}
+export function Tripadvisor() {
+  return (
+    <img
+      width="194"
+      height="30"
+      alt="Tripadvisor"
+      src="/media/tripadvisor.png"
+      loading="lazy"
+    />
+  );
+}
+export function Action({
+  children,
+  href,
+  onClick,
+  tone = "clay",
+  chat = false,
+  audit,
+  target,
+}: {
+  children: ReactNode;
+  href?: string;
+  onClick?: () => void;
+  tone?: "clay" | "light" | "dark";
+  chat?: boolean;
+  audit?: string;
+  target?: string;
+}) {
+  const props = { className: "cta " + tone, onClick, "data-audit": audit };
+  const content = (
+    <>
+      <span>{children}</span>
+      <i>
+        <Icon
+          name={
+            chat
+              ? "chat"
+              : tone === "light"
+                ? "arrow-dark"
+                : tone === "dark"
+                  ? "arrow-white"
+                  : "arrow"
+          }
+          size={tone === "clay" ? 22 : 20}
+        />
+      </i>
+    </>
+  );
+  return href ? (
+    <a
+      {...props}
+      href={href}
+      target={target}
+      rel={target ? "noopener noreferrer" : undefined}
+    >
+      {content}
+    </a>
+  ) : (
+    <button type="button" {...props}>
+      {content}
+    </button>
+  );
+}

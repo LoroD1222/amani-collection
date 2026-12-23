@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="915.64" height="568.96" viewBox="0 0 915.64 568.96" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Plate mask" filter="url(#filter0_f_0_33)">
+<path d="M46.94 187.11C51.22 116.49 145.38 58.71 273.78 35.17C312.3 27.68 348.68 24.47 382.92 22.33L402.18 9.49L423.58 2L442.84 11.63L466.38 13.77L483.5 3.07L502.76 11.63L509.18 22.33C637.58 24.47 787.38 62.99 843.02 133.61C858 152.87 866.56 172.13 864.42 193.53C860.14 223.49 847.3 249.17 830.18 266.29C879.4 289.83 913.64 330.49 913.64 381.85C911.5 448.19 840.88 501.69 723.18 535.93L685.73 540.21C658.98 557.33 594.78 565.89 466.38 566.96C359.38 565.89 295.18 557.33 273.78 549.84L198.88 527.37C91.88 499.55 4.14 437.49 2 362.59C4.14 319.79 38.38 279.13 76.9 259.87C57.64 238.47 46.94 214.93 46.94 187.11Z" fill="black"/>
+</g>
+<defs>
+<filter id="filter0_f_0_33" x="0" y="0" width="915.64" height="568.96" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="1" result="effect1_foregroundBlur_0_33"/>
+</filter>
+</defs>
+</svg>
