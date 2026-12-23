@@ -462,6 +462,9 @@ header nav a:hover,
 .lodge .sky img {
   transform: scaleY(1.25);
 }
+.scene:is(.lodge, .estate) .photo {
+  filter: saturate(0.5) brightness(0.92);
+}
 .grade {
   background: linear-gradient(
     #272421c7,
@@ -2961,6 +2964,12 @@ figcaption small {
   }
   .headline {
     left: -0.14vw;
+  }
+  .lodge .headline {
+    top: calc(var(--top) + 1.5px);
+  }
+  .estate .headline {
+    top: calc(var(--top) + 1px);
   }
   .hero .place h2,
   .tile-copy strong,

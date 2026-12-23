@@ -6486,6 +6486,7 @@
               "selector": ":scope > div:nth-of-type(1) > div:nth-of-type(1) > img",
               "node": "59:714",
               "widths": [
+                768,
                 1024,
                 1280,
                 1440,
@@ -10887,6 +10888,23 @@
         {
           "selector": "h1",
           "text": "Wake up above the plains"
+        },
+        {
+          "selector": ".scene.current>.land",
+          "attributes": {
+            "data-photo": "eserian"
+          },
+          "node": "29:193"
+        },
+        {
+          "selector": ".place h2",
+          "text": "Makarot Hills, Ngorongoro",
+          "node": "29:193"
+        },
+        {
+          "selector": ".place p",
+          "text": "An hour from the crater floor. One of six Amani lodges and camps in Tanzania.",
+          "node": "29:193"
         }
       ],
       "sections": [
@@ -10930,6 +10948,19 @@
         {
           "selector": ".room-copy h3",
           "text": "King suite"
+        },
+        {
+          "selector": ".rooms>.photo",
+          "attributes": {
+            "data-photo": "king",
+            "alt": "King suite at Eserian Ngorongoro"
+          },
+          "node": "31:578"
+        },
+        {
+          "selector": ".room-copy p",
+          "text": "A wide king bed, woven rugs underfoot, and a lounge next door for slow mornings.",
+          "node": "31:578"
         }
       ],
       "sections": [
@@ -10973,6 +11004,23 @@
         {
           "selector": "h1",
           "text": "The quiet side of Arusha"
+        },
+        {
+          "selector": ".scene.current>.land",
+          "attributes": {
+            "data-photo": "lodge"
+          },
+          "node": "29:260"
+        },
+        {
+          "selector": ".place h2",
+          "text": "Mringa Coffee Estate, Arusha",
+          "node": "29:260"
+        },
+        {
+          "selector": ".place p",
+          "text": "Just off the road to the parks. One of six Amani lodges and camps in Tanzania.",
+          "node": "29:260"
         }
       ],
       "sections": [
@@ -11016,6 +11064,19 @@
         {
           "selector": ".room-copy h3",
           "text": "Four-poster room"
+        },
+        {
+          "selector": ".rooms>.photo",
+          "attributes": {
+            "data-photo": "poster",
+            "alt": "Four-poster room at Amani Safari Lodge"
+          },
+          "node": "31:598"
+        },
+        {
+          "selector": ".room-copy p",
+          "text": "Draped nets, a carved chest at the foot of the bed, and a private veranda outside.",
+          "node": "31:598"
         }
       ],
       "sections": [
@@ -11088,6 +11149,23 @@
         {
           "selector": "h1",
           "text": "Wake up on the estate"
+        },
+        {
+          "selector": ".scene.current>.land",
+          "attributes": {
+            "data-photo": "estate"
+          },
+          "node": "29:327"
+        },
+        {
+          "selector": ".place h2",
+          "text": "Dolly Estate, Arusha",
+          "node": "29:327"
+        },
+        {
+          "selector": ".place p",
+          "text": "On a golf and wildlife estate. One of six Amani lodges and camps in Tanzania.",
+          "node": "29:327"
         }
       ],
       "sections": [
@@ -11131,6 +11209,19 @@
         {
           "selector": ".room-copy h3",
           "text": "Attic bedroom"
+        },
+        {
+          "selector": ".rooms>.photo",
+          "attributes": {
+            "data-photo": "attic",
+            "alt": "Attic bedroom at Amani Farmhouse"
+          },
+          "node": "31:618"
+        },
+        {
+          "selector": ".room-copy p",
+          "text": "Tucked under the roof of the house, with the gardens and pool downstairs.",
+          "node": "31:618"
         }
       ],
       "sections": [
@@ -11201,7 +11292,21 @@
           }
         },
         {
-          "selector": ".activity:nth-child(1) .intro"
+          "selector": ".activity:nth-child(1) .intro",
+          "text": "Float over the plains, then land to a champagne breakfast.",
+          "node": "36:456"
+        },
+        {
+          "selector": ".activity:nth-child(1) .activity-name",
+          "text": "Balloon safari",
+          "node": "36:456"
+        },
+        {
+          "selector": ".activity:nth-child(1) img[data-photo]",
+          "attributes": {
+            "data-photo": "balloon"
+          },
+          "node": "36:456"
         }
       ],
       "sections": [
@@ -11231,6 +11336,19 @@
           "attributes": {
             "aria-pressed": "true"
           }
+        },
+        {
+          "selector": ".map-stay.selected a",
+          "node": "62:1307",
+          "attributes": {
+            "href": "https://www.amanicollections.com/properties/amani-lamai-luxury-camp/",
+            "aria-label": "Open Amani Lamai Luxury Camp"
+          }
+        },
+        {
+          "selector": ".map-stay.selected small",
+          "text": "Under 5 km from Kogatende airstrip",
+          "node": "62:1307"
         }
       ],
       "sections": [
@@ -11260,6 +11378,19 @@
           "attributes": {
             "aria-pressed": "true"
           }
+        },
+        {
+          "selector": ".map-stay.selected a",
+          "node": "62:1089",
+          "attributes": {
+            "href": "https://www.amanicollections.com/properties/lobo-luxury-lodge/",
+            "aria-label": "Open Lobo Luxury Lodge"
+          }
+        },
+        {
+          "selector": ".map-stay.selected small",
+          "text": "Fly to Lobo Airstrip",
+          "node": "62:1089"
         }
       ],
       "sections": [
@@ -11319,7 +11450,21 @@
           }
         },
         {
-          "selector": ".activity:nth-child(3) .intro"
+          "selector": ".activity:nth-child(3) .intro",
+          "text": "On foot with an armed ranger, at the pace of the bush.",
+          "node": "36:660"
+        },
+        {
+          "selector": ".activity:nth-child(3) .activity-name",
+          "text": "Walking safari",
+          "node": "36:660"
+        },
+        {
+          "selector": ".activity:nth-child(3) img[data-photo]",
+          "attributes": {
+            "data-photo": "walking"
+          },
+          "node": "36:660"
         }
       ],
       "sections": [
@@ -11349,6 +11494,19 @@
           "attributes": {
             "aria-pressed": "true"
           }
+        },
+        {
+          "selector": ".map-stay.selected a",
+          "node": "62:980",
+          "attributes": {
+            "href": "https://www.amanicollections.com/properties/eserian-ngorongoro/",
+            "aria-label": "Open Eserian Ngorongoro"
+          }
+        },
+        {
+          "selector": ".map-stay.selected small",
+          "text": "One hour from the crater floor",
+          "node": "62:980"
         }
       ],
       "sections": [
@@ -11408,7 +11566,21 @@
           }
         },
         {
-          "selector": ".activity:nth-child(4) .intro"
+          "selector": ".activity:nth-child(4) .intro",
+          "text": "Cold drinks in hand as the sky turns.",
+          "node": "36:762"
+        },
+        {
+          "selector": ".activity:nth-child(4) .activity-name",
+          "text": "Sundowners",
+          "node": "36:762"
+        },
+        {
+          "selector": ".activity:nth-child(4) img[data-photo]",
+          "attributes": {
+            "data-photo": "eserian"
+          },
+          "node": "36:762"
         }
       ],
       "sections": [
@@ -11438,6 +11610,19 @@
           "attributes": {
             "aria-pressed": "true"
           }
+        },
+        {
+          "selector": ".map-stay.selected a",
+          "node": "62:871",
+          "attributes": {
+            "href": "https://www.amanicollections.com/properties/amani-safari-lodge/",
+            "aria-label": "Open Amani Safari Lodge"
+          }
+        },
+        {
+          "selector": ".map-stay.selected small",
+          "text": "Old Dodoma Road, Arusha",
+          "node": "62:871"
         }
       ],
       "sections": [
@@ -11497,7 +11682,21 @@
           }
         },
         {
-          "selector": ".activity:nth-child(5) .intro"
+          "selector": ".activity:nth-child(5) .intro",
+          "text": "A lantern-lit table under the stars.",
+          "node": "36:864"
+        },
+        {
+          "selector": ".activity:nth-child(5) .activity-name",
+          "text": "Dinner in the bush",
+          "node": "36:864"
+        },
+        {
+          "selector": ".activity:nth-child(5) img[data-photo]",
+          "attributes": {
+            "data-photo": "dinner"
+          },
+          "node": "36:864"
         }
       ],
       "sections": [
@@ -11527,6 +11726,19 @@
           "attributes": {
             "aria-pressed": "true"
           }
+        },
+        {
+          "selector": ".map-stay.selected a",
+          "node": "62:765",
+          "attributes": {
+            "href": "https://www.amanicollections.com/properties/amani-farmhouse/",
+            "aria-label": "Open Amani Farmhouse"
+          }
+        },
+        {
+          "selector": ".map-stay.selected small",
+          "text": "Dolly Estate, east of Arusha",
+          "node": "62:765"
         }
       ],
       "sections": [
@@ -11584,6 +11796,19 @@
           "attributes": {
             "aria-pressed": "true"
           }
+        },
+        {
+          "selector": ".map-stay.selected a",
+          "node": "62:1198",
+          "attributes": {
+            "href": "https://www.amanicollections.com/properties/lobo-camp/",
+            "aria-label": "Open Lobo Luxury Camp"
+          }
+        },
+        {
+          "selector": ".map-stay.selected small",
+          "text": "Fly to Lobo Airstrip",
+          "node": "62:1198"
         }
       ],
       "sections": [
@@ -11616,9 +11841,100 @@
         {
           "id": "menu",
           "selector": ".menu[open]",
-          "figmaNode": "29:751"
+          "figmaNode": "29:751",
+          "elements": [
+            {
+              "selector": ":scope > button",
+              "node": "29:751",
+              "text": "×",
+              "attributes": {
+                "aria-label": "Close navigation"
+              }
+            },
+            {
+              "selector": ":scope > nav > a:nth-of-type(1)",
+              "node": "29:751",
+              "text": "Stays",
+              "attributes": {
+                "href": "#stays"
+              }
+            },
+            {
+              "selector": ":scope > nav > a:nth-of-type(2)",
+              "node": "29:751",
+              "text": "Activities",
+              "attributes": {
+                "href": "#activities"
+              }
+            },
+            {
+              "selector": ":scope > nav > a:nth-of-type(3)",
+              "node": "29:751",
+              "text": "Dining",
+              "attributes": {
+                "href": "#dining"
+              }
+            },
+            {
+              "selector": ":scope > nav > a:nth-of-type(4)",
+              "node": "29:751",
+              "text": "Our story",
+              "attributes": {
+                "href": "#our-story"
+              }
+            },
+            {
+              "selector": ":scope > nav > a:nth-of-type(5)",
+              "node": "29:751",
+              "text": "Find your way",
+              "attributes": {
+                "href": "#locations"
+              }
+            },
+            {
+              "selector": ":scope > nav > a:nth-of-type(6)",
+              "node": "29:751",
+              "text": "Safaris",
+              "attributes": {
+                "href": "#ready-made-safaris"
+              }
+            },
+            {
+              "selector": ":scope > nav > a:nth-of-type(7)",
+              "node": "29:751",
+              "text": "Find your room",
+              "attributes": {
+                "href": "#find-your-room"
+              }
+            },
+            {
+              "selector": ":scope > nav > a:nth-of-type(8)",
+              "node": "29:751",
+              "text": "Reviews",
+              "attributes": {
+                "href": "#reviews"
+              }
+            },
+            {
+              "selector": ":scope > nav > a:nth-of-type(9)",
+              "node": "29:751",
+              "text": "Questions",
+              "attributes": {
+                "href": "#questions"
+              }
+            },
+            {
+              "selector": ":scope > nav > a:nth-of-type(10)",
+              "node": "29:751",
+              "text": "Plan your trip",
+              "attributes": {
+                "href": "#plan-your-trip"
+              }
+            }
+          ]
         }
-      ]
+      ],
+      "requireInventory": true
     },
     {
       "id": "gallery",
@@ -11642,9 +11958,50 @@
         {
           "id": "gallery",
           "selector": ".gallery[open]",
-          "figmaNode": "27:203"
+          "figmaNode": "27:203",
+          "elements": [
+            {
+              "selector": ":scope > button",
+              "node": "27:203",
+              "text": "×",
+              "attributes": {
+                "aria-label": "Close gallery"
+              }
+            },
+            {
+              "selector": ":scope > img",
+              "node": "27:203",
+              "text": "",
+              "attributes": {
+                "alt": "A guest and staff member in the garden",
+                "data-photo": "visit"
+              }
+            },
+            {
+              "selector": ":scope > div > button:nth-of-type(1)",
+              "node": "27:203",
+              "text": "←",
+              "attributes": {
+                "aria-label": "Previous photo"
+              }
+            },
+            {
+              "selector": ":scope > div > p",
+              "node": "27:203",
+              "text": "A guest and staff member in the garden"
+            },
+            {
+              "selector": ":scope > div > button:nth-of-type(2)",
+              "node": "27:203",
+              "text": "→",
+              "attributes": {
+                "aria-label": "Next photo"
+              }
+            }
+          ]
         }
-      ]
+      ],
+      "requireInventory": true
     },
     {
       "id": "overview",
@@ -11668,9 +12025,100 @@
         {
           "id": "overview",
           "selector": "dialog[open]",
-          "figmaNode": "7:223"
+          "figmaNode": "7:223",
+          "elements": [
+            {
+              "selector": ":scope > button:nth-of-type(1)",
+              "node": "7:223",
+              "text": "×",
+              "attributes": {
+                "aria-label": "Close activities"
+              }
+            },
+            {
+              "selector": ":scope > h3",
+              "node": "7:223",
+              "text": "One day on safari"
+            },
+            {
+              "selector": ":scope > button:nth-of-type(2)",
+              "node": "7:223",
+              "text": "Before sunrise · Balloon safari Float over the plains, then land to a champagne breakfast. Serengeti · Optional extra, book ahead"
+            },
+            {
+              "selector": ":scope > button:nth-of-type(2) > b",
+              "node": "7:223",
+              "text": "Before sunrise · Balloon safari"
+            },
+            {
+              "selector": ":scope > button:nth-of-type(2) > small",
+              "node": "7:223",
+              "text": "Serengeti · Optional extra, book ahead"
+            },
+            {
+              "selector": ":scope > button:nth-of-type(3)",
+              "node": "7:223",
+              "text": "Morning · Game drive Look for the Big Five in the crater, or follow the migration on the Mara. Ngorongoro and Serengeti · Included at Eserian"
+            },
+            {
+              "selector": ":scope > button:nth-of-type(3) > b",
+              "node": "7:223",
+              "text": "Morning · Game drive"
+            },
+            {
+              "selector": ":scope > button:nth-of-type(3) > small",
+              "node": "7:223",
+              "text": "Ngorongoro and Serengeti · Included at Eserian"
+            },
+            {
+              "selector": ":scope > button:nth-of-type(4)",
+              "node": "7:223",
+              "text": "Afternoon · Walking safari On foot with an armed ranger, at the pace of the bush. Ngorongoro and Serengeti · Optional"
+            },
+            {
+              "selector": ":scope > button:nth-of-type(4) > b",
+              "node": "7:223",
+              "text": "Afternoon · Walking safari"
+            },
+            {
+              "selector": ":scope > button:nth-of-type(4) > small",
+              "node": "7:223",
+              "text": "Ngorongoro and Serengeti · Optional"
+            },
+            {
+              "selector": ":scope > button:nth-of-type(5)",
+              "node": "7:223",
+              "text": "Sunset · Sundowners Cold drinks in hand as the sky turns. Ngorongoro · Included at Eserian"
+            },
+            {
+              "selector": ":scope > button:nth-of-type(5) > b",
+              "node": "7:223",
+              "text": "Sunset · Sundowners"
+            },
+            {
+              "selector": ":scope > button:nth-of-type(5) > small",
+              "node": "7:223",
+              "text": "Ngorongoro · Included at Eserian"
+            },
+            {
+              "selector": ":scope > button:nth-of-type(6)",
+              "node": "7:223",
+              "text": "After dark · Dinner in the bush A lantern-lit table under the stars. Ngorongoro · Included at Eserian"
+            },
+            {
+              "selector": ":scope > button:nth-of-type(6) > b",
+              "node": "7:223",
+              "text": "After dark · Dinner in the bush"
+            },
+            {
+              "selector": ":scope > button:nth-of-type(6) > small",
+              "node": "7:223",
+              "text": "Ngorongoro · Included at Eserian"
+            }
+          ]
         }
-      ]
+      ],
+      "requireInventory": true
     },
     {
       "id": "enquiry",
@@ -11694,9 +12142,92 @@
         {
           "id": "enquiry",
           "selector": ".enquiry[open]",
-          "figmaNode": "8:271"
+          "figmaNode": "8:271",
+          "elements": [
+            {
+              "selector": ":scope > button",
+              "node": "8:271",
+              "text": "×",
+              "attributes": {
+                "aria-label": "Close enquiry"
+              }
+            },
+            {
+              "selector": ":scope > h3",
+              "node": "8:271",
+              "text": "Your trip"
+            },
+            {
+              "selector": ":scope > p",
+              "node": "8:271",
+              "text": "Ngorongoro · Serengeti · 7 nights in July · 2 guests"
+            },
+            {
+              "selector": ":scope > form > p",
+              "node": "8:271",
+              "text": "Preview only. Use test details. No enquiry will be sent or saved."
+            },
+            {
+              "selector": ":scope > form > label:nth-of-type(1)",
+              "node": "8:271",
+              "text": "Property or safari No preference Amani Lamai Luxury Camp Eserian Ngorongoro Amani Farmhouse Amani Safari Lodge Lobo Luxury Lodge Lobo Luxury Camp Lions and the crater Safari by air The classic north Lakes to Lamai Safari, then sand The long way round"
+            },
+            {
+              "selector": ":scope > form > label:nth-of-type(1) > select",
+              "node": "8:271",
+              "text": "No preference Amani Lamai Luxury Camp Eserian Ngorongoro Amani Farmhouse Amani Safari Lodge Lobo Luxury Lodge Lobo Luxury Camp Lions and the crater Safari by air The classic north Lakes to Lamai Safari, then sand The long way round"
+            },
+            {
+              "selector": ":scope > form > label:nth-of-type(2)",
+              "node": "8:271",
+              "text": "Name"
+            },
+            {
+              "selector": ":scope > form > label:nth-of-type(2) > input",
+              "node": "8:271",
+              "text": "",
+              "attributes": {
+                "name": "name",
+                "required": ""
+              }
+            },
+            {
+              "selector": ":scope > form > label:nth-of-type(3)",
+              "node": "8:271",
+              "text": "Email"
+            },
+            {
+              "selector": ":scope > form > label:nth-of-type(3) > input",
+              "node": "8:271",
+              "text": "",
+              "attributes": {
+                "name": "email",
+                "required": "",
+                "type": "email"
+              }
+            },
+            {
+              "selector": ":scope > form > label:nth-of-type(4)",
+              "node": "8:271",
+              "text": "Message (optional)"
+            },
+            {
+              "selector": ":scope > form > label:nth-of-type(4) > textarea",
+              "node": "8:271",
+              "text": "",
+              "attributes": {
+                "name": "message"
+              }
+            },
+            {
+              "selector": ":scope > form > button",
+              "node": "8:271",
+              "text": "Test enquiry"
+            }
+          ]
         }
-      ]
+      ],
+      "requireInventory": true
     },
     {
       "id": "plan",
@@ -11771,7 +12302,48 @@
         {
           "id": "form",
           "selector": ".enquiry[open]",
-          "figmaNode": "8:271"
+          "figmaNode": "8:271",
+          "elements": [
+            {
+              "selector": ":scope > button",
+              "node": "8:271",
+              "text": "×",
+              "attributes": {
+                "aria-label": "Close enquiry"
+              }
+            },
+            {
+              "selector": ":scope > h3",
+              "node": "8:271",
+              "text": "Your trip"
+            },
+            {
+              "selector": ":scope > p",
+              "node": "8:271",
+              "text": "Ngorongoro · Serengeti · 7 nights in July · 2 guests"
+            },
+            {
+              "selector": ":scope > div > p",
+              "node": "8:271",
+              "text": "Test complete. Nothing was sent or saved."
+            },
+            {
+              "selector": ":scope > div > button",
+              "node": "8:271",
+              "text": "Back to trip",
+              "attributes": {
+                "type": "button"
+              }
+            },
+            {
+              "selector": ":scope > div > button > i > img",
+              "node": "8:271",
+              "text": "",
+              "attributes": {
+                "alt": ""
+              }
+            }
+          ]
         }
       ],
       "mockWrites": [
@@ -11784,7 +12356,8 @@
             "message": "Test only"
           }
         }
-      ]
+      ],
+      "requireInventory": true
     },
     {
       "id": "retry",
@@ -11823,7 +12396,94 @@
         {
           "id": "form",
           "selector": ".enquiry[open]",
-          "figmaNode": "8:271"
+          "figmaNode": "8:271",
+          "elements": [
+            {
+              "selector": ":scope > button",
+              "node": "8:271",
+              "text": "×",
+              "attributes": {
+                "aria-label": "Close enquiry"
+              }
+            },
+            {
+              "selector": ":scope > h3",
+              "node": "8:271",
+              "text": "Your trip"
+            },
+            {
+              "selector": ":scope > p",
+              "node": "8:271",
+              "text": "Ngorongoro · Serengeti · 7 nights in July · 2 guests"
+            },
+            {
+              "selector": ":scope > form > p:nth-of-type(1)",
+              "node": "8:271",
+              "text": "Preview only. Use test details. No enquiry will be sent or saved."
+            },
+            {
+              "selector": ":scope > form > label:nth-of-type(1)",
+              "node": "8:271",
+              "text": "Property or safari No preference Amani Lamai Luxury Camp Eserian Ngorongoro Amani Farmhouse Amani Safari Lodge Lobo Luxury Lodge Lobo Luxury Camp Lions and the crater Safari by air The classic north Lakes to Lamai Safari, then sand The long way round"
+            },
+            {
+              "selector": ":scope > form > label:nth-of-type(1) > select",
+              "node": "8:271",
+              "text": "No preference Amani Lamai Luxury Camp Eserian Ngorongoro Amani Farmhouse Amani Safari Lodge Lobo Luxury Lodge Lobo Luxury Camp Lions and the crater Safari by air The classic north Lakes to Lamai Safari, then sand The long way round"
+            },
+            {
+              "selector": ":scope > form > label:nth-of-type(2)",
+              "node": "8:271",
+              "text": "Name"
+            },
+            {
+              "selector": ":scope > form > label:nth-of-type(2) > input",
+              "node": "8:271",
+              "text": "",
+              "attributes": {
+                "name": "name",
+                "required": ""
+              }
+            },
+            {
+              "selector": ":scope > form > label:nth-of-type(3)",
+              "node": "8:271",
+              "text": "Email"
+            },
+            {
+              "selector": ":scope > form > label:nth-of-type(3) > input",
+              "node": "8:271",
+              "text": "",
+              "attributes": {
+                "name": "email",
+                "required": "",
+                "type": "email"
+              }
+            },
+            {
+              "selector": ":scope > form > label:nth-of-type(4)",
+              "node": "8:271",
+              "text": "Message (optional)"
+            },
+            {
+              "selector": ":scope > form > label:nth-of-type(4) > textarea",
+              "node": "8:271",
+              "text": "",
+              "attributes": {
+                "name": "message"
+              }
+            },
+            {
+              "selector": ":scope > form > p:nth-of-type(2)",
+              "node": "8:271",
+              "text": "Test only"
+            },
+            {
+              "selector": ":scope > form > button",
+              "node": "8:271",
+              "text": "Try again"
+            }
+          ]
         }
       ],
       "mockWrites": [
@@ -11836,7 +12496,8 @@
             "message": "Test only"
           }
         }
-      ]
+      ],
+      "requireInventory": true
     }
   ]
 }
