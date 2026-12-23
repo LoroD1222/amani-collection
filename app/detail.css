@@ -1892,3 +1892,10 @@ html:has(.reserve) {
     width: min(100%, 17.3611vw);
   }
 }
+@media (min-width: 1280px) {
+  .route-actions {
+    flex-direction: row;
+    align-items: center;
+    gap: 24px;
+  }
+}

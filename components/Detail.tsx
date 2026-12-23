@@ -71,7 +71,9 @@ export function Cover({
       <Photo
         name={photo}
         priority
-        sizes={photo === "balloonSky" ? "135vw" : "100vw"}
+        sizes={
+          photo === "balloonSky" ? "(max-width: 700px) 100vw, 135vw" : "100vw"
+        }
       />
     </div>
   );
