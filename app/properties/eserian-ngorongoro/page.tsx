@@ -8,20 +8,32 @@ export const metadata = details("properties/eserian-ngorongoro");
 export default function Eserian() {
   return (
     <StayProvider>
-      <Detail id="properties/eserian-ngorongoro">
-        <Cover title="Eserian" photo="eserianHouse" mask>
-          <div>
-            <p className="subtitle">Makarot Hills, Ngorongoro</p>
-            <p>Your room, your deck, and the plains below it.</p>
-          </div>
-          <div className="duo">
+      <Detail
+        id="properties/eserian-ngorongoro"
+        intro={
+          <Cover title="Eserian" photo="eserianHouse" mask>
             <div>
-              <p className="subtitle">From $288 a night</p>
-              <small>Meals and game drives included</small>
+              <p className="subtitle">Makarot Hills, Ngorongoro</p>
+              <p>Your room, your deck, and the plains below it.</p>
             </div>
+            <div className="duo">
+              <div>
+                <p className="subtitle">From $288 a night</p>
+                <small>Meals and game drives included</small>
+              </div>
+              <Dates />
+            </div>
+          </Cover>
+        }
+        booking={
+          <aside className="reserve ink" data-audit-section="booking">
+            <p className="subtitle">Eserian Ngorongoro</p>
+            <p>From $288 a night, meals and game drives included</p>
             <Dates />
-          </div>
-        </Cover>
+          </aside>
+        }
+      >
+        {" "}
         <section className="spread included" data-audit-section="included">
           <h2 className="lead">
             High in the Makarot Hills, you look down on the Serengeti, Ndutu and
@@ -175,11 +187,6 @@ export default function Eserian() {
             })}
           </div>
         </section>
-        <aside className="reserve ink" data-audit-section="booking">
-          <p className="subtitle">Eserian Ngorongoro</p>
-          <p>From $288 a night, meals and game drives included</p>
-          <Dates />
-        </aside>
       </Detail>
     </StayProvider>
   );

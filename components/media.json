@@ -425,12 +425,12 @@
     ]
   },
   "eserianHouse": {
-    "width": 1024,
-    "height": 697,
+    "width": 1800,
+    "height": 1225,
     "widths": [
       480,
       900,
-      1024
+      1800
     ]
   },
   "gorgeWalk": {
@@ -520,30 +520,30 @@
     ]
   },
   "lodgeTile": {
-    "width": 1024,
-    "height": 683,
+    "width": 1500,
+    "height": 1000,
     "widths": [
       480,
       900,
-      1024
+      1500
     ]
   },
   "lamaiTile": {
-    "width": 1024,
-    "height": 640,
+    "width": 1440,
+    "height": 1200,
     "widths": [
       480,
       900,
-      1024
+      1440
     ]
   },
   "balloonSky": {
-    "width": 1024,
-    "height": 576,
+    "width": 1920,
+    "height": 1080,
     "widths": [
       480,
       900,
-      1024
+      1920
     ]
   },
   "crossing": {
@@ -704,12 +704,12 @@
     ]
   },
   "storyLawn": {
-    "width": 1024,
-    "height": 684,
+    "width": 1920,
+    "height": 1282,
     "widths": [
       480,
       900,
-      1024
+      1920
     ]
   },
   "family": {

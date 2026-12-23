@@ -1045,7 +1045,7 @@
 }
 .reserve {
   display: flex;
-  position: fixed;
+  position: sticky;
   bottom: 0;
   left: 0;
   right: 0;
@@ -1060,7 +1060,7 @@
   margin-left: auto;
 }
 .page-eserian-ngorongoro footer {
-  padding-bottom: 88px;
+  padding-bottom: 0;
 }
 html:has(.reserve) {
   scroll-padding-bottom: 100px;
@@ -1624,7 +1624,7 @@ html:has(.reserve) {
     width: 44px;
   }
   .page-eserian-ngorongoro footer {
-    padding-bottom: calc(80px + env(safe-area-inset-bottom));
+    padding-bottom: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1720,7 +1720,7 @@ html:has(.reserve) {
   .detail .crater h2 {
     top: var(--top);
   }
-  .detail .spread#arusha {
+  .detail .spread#ngorongoro {
     padding-bottom: calc(var(--space) + 1px);
   }
 }
@@ -1813,7 +1813,7 @@ html:has(.reserve) {
     line-height: 1.12;
   }
   .detail .spread.write {
-    padding-bottom: calc(var(--space) - 0.25px);
+    padding-bottom: var(--space);
   }
   .detail .cover .cutout {
     object-fit: cover;
@@ -1843,4 +1843,52 @@ html:has(.reserve) {
 }
 .detail .cta[aria-disabled="true"] {
   cursor: not-allowed;
+}
+
+.detail .reserve {
+  align-self: end;
+}
+.detail .legal a {
+  position: relative;
+}
+.detail .legal a::before {
+  content: "";
+  position: absolute;
+  inset: -12px 0;
+}
+.detail .next-stays .scene-card:before {
+  background: linear-gradient(
+    #1f1c1a6b,
+    #1f1c1a00 26%,
+    #1f1c1a14 42%,
+    #1f1c1aa8 62%,
+    #1f1c1af0
+  );
+}
+.detail .next-stays .scene-card .photo {
+  filter: saturate(0.62);
+}
+.detail .next-stays > div + div .scene-card .photo {
+  filter: saturate(0.82);
+}
+.detail .suites button:not([aria-pressed="true"]):hover {
+  color: var(--deep);
+}
+@media (min-width: 1201px) {
+  .page-your-route .cover-copy {
+    bottom: auto;
+    top: 34.7222vw;
+  }
+  .page-your-route .cover-copy > div {
+    margin-top: 8px;
+  }
+  .detail .nightly {
+    transform: translateY(9px);
+  }
+  .detail .days + .write {
+    min-height: 64.02778vw;
+  }
+  .detail .years p {
+    width: min(100%, 17.3611vw);
+  }
 }

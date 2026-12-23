@@ -7,9 +7,13 @@ import { pages, type PageName, searchable } from "./routes";
 
 export function Detail({
   id,
+  intro,
+  booking,
   children,
 }: {
   id: PageName;
+  intro?: ReactNode;
+  booking?: ReactNode;
   children: ReactNode;
 }) {
   const [name, description] = pages[id];
@@ -40,8 +44,12 @@ export function Detail({
       <a className="skip" href="#content">
         Skip to content
       </a>
-      <main>{children}</main>
-      {!full && <Footer detail />}
+      {intro}
+      <div className="detail-body">
+        <main>{children}</main>
+        {!full && <Footer detail />}
+        {booking}
+      </div>
     </div>
   );
 }
