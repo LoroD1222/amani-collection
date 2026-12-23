@@ -1602,7 +1602,8 @@ figcaption small {
   font-weight: 400;
 }
 .enquiry select {
-  min-height: 44px;
+  /* Native WebKit menus override min-height but honor a specified height. */
+  height: max(44px, 2.75em);
 }
 .enquiry .notice {
   background: #f0e7db;
