@@ -87,7 +87,12 @@ export const properties = [
     alt: "Artist’s impression of the camp’s timber deck and bar",
   },
 ] as const;
+export function destination(id: string, detail = false) {
+  if (id === "stays") return detail ? "/#stays" : "#stays";
+  return id === "dining" ? "/restaurants" : "/" + id;
+}
 export function stayUrl(i: number) {
+  if (i === 1) return "/properties/eserian-ngorongoro";
   return (
     "https://www.amanicollections.com/properties/" + properties[i].slug + "/"
   );

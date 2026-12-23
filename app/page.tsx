@@ -1,3 +1,4 @@
+import { Footer } from "@/components/Footer";
 import Hero, { QuickActions } from "@/components/Hero";
 import {
   Stays,
@@ -11,13 +12,7 @@ import Reviews from "@/components/Reviews";
 import Planner from "@/components/Planner";
 import { PlanLink, TripSelection } from "@/components/Selection";
 import { Action, Icon, Logo, Photo } from "@/components/Media";
-import {
-  navigation,
-  properties,
-  stayUrl,
-  contact,
-  whatsApp,
-} from "@/components/content";
+import { properties, stayUrl, contact } from "@/components/content";
 import { canonical } from "./site";
 
 function Story() {
@@ -43,7 +38,7 @@ function Story() {
             they took up after early retirement, with brothers Charles and
             Samwel beside them.
           </p>
-          <Action href={canonical + "our-story/"}>Read our story</Action>
+          <Action href="/our-story">Read our story</Action>
         </div>
       </div>
     </section>
@@ -73,7 +68,10 @@ function Dining() {
       </div>
       <div className="restaurants">
         {(["buffet", "table"] as const).map((photo, i) => (
-          <a key={photo} href="#stays">
+          <a
+            key={photo}
+            href={i ? "/restaurants#safari-lodge" : "/restaurants#farmhouse"}
+          >
             <div>
               <Photo
                 name={photo}
@@ -104,55 +102,6 @@ function Dining() {
     </section>
   );
 }
-function Footer() {
-  return (
-    <footer data-audit-section="footer" className="ink" id="footer">
-      <div className="karibu">
-        <h2>Karibu</h2>
-        <Photo name="giraffes" sizes="(max-width:700px) 711px,100vw" />
-      </div>
-      <div className="columns">
-        <div>
-          <a href="#home">
-            <Logo />
-          </a>
-          <p>Karibu means welcome. Come and see for yourself.</p>
-          <Action href={whatsApp} chat tone="light">
-            Chat on WhatsApp
-          </Action>
-        </div>
-        <nav aria-label="Stays">
-          <h3>Stays</h3>
-          {[3, 2, 1, 0, 4, 5].map((i) => (
-            <a key={i} href={stayUrl(i)}>
-              {properties[i].name}
-            </a>
-          ))}
-        </nav>
-        <nav aria-label="Explore">
-          <h3>Explore</h3>
-          <a href="#ready-made-safaris">Safaris</a>
-          {navigation.slice(1).map(([name, id]) => (
-            <a key={id} href={"#" + id}>
-              {name}
-            </a>
-          ))}
-          <a href="#questions">Questions</a>
-        </nav>
-        <div>
-          <h3>Talk to us</h3>
-          <a href="tel:+255742136679">+255 742 136 679</a>
-          <a href={"mailto:" + contact}>{contact}</a>
-          <a href="#locations">Old Dodoma Road, Mringa, Arusha</a>
-        </div>
-      </div>
-      <div className="legal row">
-        <small>© 2026 Amani Collection</small>
-        <a href={canonical + "privacy-policy/"}>Privacy policy</a>
-      </div>
-    </footer>
-  );
-}
 const schema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
@@ -174,7 +123,7 @@ const schema = {
       "@type": "ListItem",
       position: i + 1,
       name: p.name,
-      url: stayUrl(i),
+      url: new URL(stayUrl(i), canonical).href,
     })),
   },
 };

@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useState, useEffect, type FormEvent } from "react";
 import { regions, properties, safaris } from "./content";
-import { limits, months, type Party, type Trip } from "./trip";
+import { readTrip, limits, months, type Party, type Trip } from "./trip";
 import { Photo, Icon, Action } from "./Media";
 import { useSelection } from "./Selection";
 
@@ -130,6 +130,20 @@ export default function Planner() {
     adults: 2,
     children: 0,
   });
+  useEffect(() => {
+    const previous = readTrip(
+      Object.fromEntries(new URLSearchParams(location.search)),
+    );
+    if (!previous) return;
+    const frame = requestAnimationFrame(() => {
+      const { nights, adults, children } = previous;
+      setParty({ nights, adults, children });
+      setMonth(months.indexOf(previous.month));
+      setStops(previous.regions.map((r) => regions.indexOf(r)));
+      choose(previous.property || previous.safari);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [choose]);
   const [attempt, setAttempt] = useState(0);
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -149,6 +163,13 @@ export default function Planner() {
     property: property?.name ?? "",
     safari: safari?.[0] ?? "",
   };
+  const itinerary = new URLSearchParams({
+    ...trip,
+    regions: trip.regions.join(","),
+    adults: String(trip.adults),
+    children: String(trip.children),
+    nights: String(trip.nights),
+  });
   function toggle(i: number) {
     const next = stops.includes(i)
       ? stops.filter((n) => n !== i)
@@ -289,18 +310,29 @@ export default function Planner() {
               </small>
             </div>
             <div className="phone-only itinerary">{routeList}</div>
-            <button
-              className="cta clay"
-              disabled={!stops.length}
-              onClick={() => {
-                setAttempt((a) => a + 1);
-              }}
-            >
-              <span>Get my route</span>
-              <i>
-                <Icon name="arrow" size={22} />
-              </i>
-            </button>
+            <div className="route-actions">
+              <button
+                className="direct-enquiry"
+                disabled={!stops.length}
+                onClick={() => setAttempt((a) => a + 1)}
+              >
+                Enquire directly
+              </button>
+              <a
+                className="cta clay"
+                aria-disabled={!stops.length}
+                href={
+                  stops.length
+                    ? "/your-route?" + itinerary.toString()
+                    : undefined
+                }
+              >
+                <span>Get my route</span>
+                <i>
+                  <Icon name="arrow" size={22} />
+                </i>
+              </a>
+            </div>
           </div>
         </div>
       </div>

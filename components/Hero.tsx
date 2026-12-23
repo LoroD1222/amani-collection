@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Action, Logo, Photo, Icon } from "./Media";
 import {
   navigation,
+  destination,
   properties,
   regions,
   scenes,
@@ -20,10 +21,16 @@ const phonePlaces = [
   ],
   ["Amani Farmhouse", "Dolly Estate, a golf and wildlife estate near Arusha."],
 ];
-function Menu({ property }: { property: string }) {
+export function Menu({
+  property = "",
+  detail = false,
+}: {
+  property?: string;
+  detail?: boolean;
+}) {
   const dialog = useRef<HTMLDialogElement>(null);
   const links = navigation.map(([name, id]) => (
-    <a href={"#" + id} key={id}>
+    <a href={destination(id, detail)} key={id}>
       {name}
     </a>
   ));
@@ -38,10 +45,14 @@ function Menu({ property }: { property: string }) {
       >
         <span>Menu</span>
       </button>
-      <a href="#home" className="brand">
+      <a href={detail ? "/" : "#home"} className="brand">
         <Logo />
       </a>
-      <PlanLink property={property} />
+      {detail ? (
+        <Action href="/#plan-your-trip">Plan your trip</Action>
+      ) : (
+        <PlanLink property={property} />
+      )}
       <dialog
         id="site-menu"
         ref={dialog}
@@ -65,18 +76,27 @@ function Menu({ property }: { property: string }) {
           aria-label="Mobile"
         >
           {links}
-          <a className="wide-only" href="#locations">
+          <a className="wide-only" href={detail ? "/#locations" : "#locations"}>
             Find your way
           </a>
-          <a href="#ready-made-safaris">Safaris</a>
-          <a className="wide-only" href="#find-your-room">
+          <a href={detail ? "/#ready-made-safaris" : "#ready-made-safaris"}>
+            Safaris
+          </a>
+          <a
+            className="wide-only"
+            href={detail ? "/#find-your-room" : "#find-your-room"}
+          >
             Find your room
           </a>
-          <a className="wide-only" href="#reviews">
+          <a className="wide-only" href={detail ? "/#reviews" : "#reviews"}>
             Reviews
           </a>
-          <a href="#questions">Questions</a>
-          <PlanLink property={property} />
+          <a href="/contact#questions">Questions</a>
+          {detail ? (
+            <Action href="/#plan-your-trip">Plan your trip</Action>
+          ) : (
+            <PlanLink property={property} />
+          )}
         </nav>
       </dialog>
     </header>

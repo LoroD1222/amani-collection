@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Action, Icon, Photo } from "./Media";
 import {
   activities,
@@ -122,7 +122,7 @@ export function Stays() {
 }
 export function Activities() {
   const [active, setActive] = useState(1);
-  const dialog = useRef<HTMLDialogElement>(null);
+
   return (
     <section
       id="activities"
@@ -177,43 +177,12 @@ export function Activities() {
       <div className="row end-row">
         <p>Can’t choose? Tell us what you love and we’ll plan the days.</p>
         <div className="actions">
-          <Action tone="light" onClick={() => dialog.current?.showModal()}>
+          <Action tone="light" href="/activities">
             More activities
           </Action>
           <PlanLink />
         </div>
       </div>
-      <dialog ref={dialog} aria-labelledby="activity-title">
-        <button
-          className="close"
-          aria-label="Close activities"
-          onClick={() => dialog.current?.close()}
-        >
-          ×
-        </button>
-        <h3 id="activity-title">One day on safari</h3>
-        {activities.map(([time, name, , copy, where, cost], i) => (
-          <button
-            key={name}
-            className="overview"
-            onClick={() => {
-              setActive(i);
-              dialog.current?.close();
-              document
-                .querySelectorAll<HTMLButtonElement>(".activity")
-                [i]?.focus();
-            }}
-          >
-            <b>
-              {time} · {name}
-            </b>
-            <span>{copy}</span>
-            <small>
-              {where} · {cost}
-            </small>
-          </button>
-        ))}
-      </dialog>
     </section>
   );
 }

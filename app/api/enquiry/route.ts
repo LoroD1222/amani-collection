@@ -1,4 +1,4 @@
-import { validTrip } from "@/components/trip";
+import { validTrip, validContact } from "@/components/trip";
 const reply = (status: number, message: string) =>
   Response.json(
     { message, fixture: true },
@@ -58,7 +58,11 @@ export async function POST(request: Request) {
     typeof data !== "object" ||
     Array.isArray(data) ||
     data.website !== "" ||
-    !validTrip(data)
+    (data.kind === "contact" ? !validContact(data) : !validTrip(data)) ||
+    (data.phone !== undefined &&
+      (typeof data.phone !== "string" ||
+        data.phone.length > 30 ||
+        !/^[+()0-9 .-]*$/.test(data.phone)))
   )
     return reply(422, "Check the trip details and try again.");
   const { name, email, message } = data;

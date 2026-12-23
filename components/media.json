@@ -405,5 +405,405 @@
     "widths": [
       850
     ]
+  },
+  "kingSuite": {
+    "width": 1500,
+    "height": 1000,
+    "widths": [
+      480,
+      900,
+      1400
+    ]
+  },
+  "twinView": {
+    "width": 1024,
+    "height": 683,
+    "widths": [
+      480,
+      900,
+      1024
+    ]
+  },
+  "eserianHouse": {
+    "width": 1024,
+    "height": 697,
+    "widths": [
+      480,
+      900,
+      1024
+    ]
+  },
+  "gorgeWalk": {
+    "width": 876,
+    "height": 950,
+    "widths": [
+      480,
+      876
+    ]
+  },
+  "ndutu": {
+    "width": 996,
+    "height": 1080,
+    "widths": [
+      480,
+      960,
+      996
+    ]
+  },
+  "makarot": {
+    "width": 996,
+    "height": 1080,
+    "widths": [
+      480,
+      960,
+      996
+    ]
+  },
+  "windowSun": {
+    "width": 837,
+    "height": 1080,
+    "widths": [
+      480,
+      837
+    ]
+  },
+  "dinnerBush": {
+    "width": 1500,
+    "height": 1200,
+    "widths": [
+      480,
+      960,
+      1500
+    ]
+  },
+  "bar": {
+    "width": 765,
+    "height": 1032,
+    "widths": [
+      480,
+      765
+    ]
+  },
+  "pinLamai": {
+    "width": 1024,
+    "height": 640,
+    "widths": [
+      100
+    ]
+  },
+  "pinLobo": {
+    "width": 1024,
+    "height": 683,
+    "widths": [
+      100
+    ]
+  },
+  "pinEserian": {
+    "width": 1800,
+    "height": 1200,
+    "widths": [
+      100
+    ]
+  },
+  "pinLodge": {
+    "width": 1024,
+    "height": 683,
+    "widths": [
+      100
+    ]
+  },
+  "pinFarm": {
+    "width": 1024,
+    "height": 684,
+    "widths": [
+      100
+    ]
+  },
+  "lodgeTile": {
+    "width": 1024,
+    "height": 683,
+    "widths": [
+      480,
+      900,
+      1024
+    ]
+  },
+  "lamaiTile": {
+    "width": 1024,
+    "height": 640,
+    "widths": [
+      480,
+      900,
+      1024
+    ]
+  },
+  "balloonSky": {
+    "width": 1024,
+    "height": 576,
+    "widths": [
+      480,
+      900,
+      1024
+    ]
+  },
+  "crossing": {
+    "width": 1720,
+    "height": 1080,
+    "widths": [
+      480,
+      960,
+      1720
+    ]
+  },
+  "balloonRide": {
+    "width": 1517,
+    "height": 994,
+    "widths": [
+      480,
+      960,
+      1517
+    ]
+  },
+  "walkingGiraffes": {
+    "width": 1649,
+    "height": 1080,
+    "widths": [
+      480,
+      960,
+      1649
+    ]
+  },
+  "craterElephant": {
+    "width": 844,
+    "height": 1120,
+    "widths": [
+      480,
+      844
+    ]
+  },
+  "gorgeView": {
+    "width": 1487,
+    "height": 1000,
+    "widths": [
+      480,
+      960,
+      1487
+    ]
+  },
+  "nightDinner": {
+    "width": 1800,
+    "height": 1179,
+    "widths": [
+      480,
+      960,
+      1750
+    ]
+  },
+  "sunsetDrinks": {
+    "width": 1800,
+    "height": 1179,
+    "widths": [
+      480,
+      960,
+      1750
+    ]
+  },
+  "coffeeRoast": {
+    "width": 1100,
+    "height": 1015,
+    "widths": [
+      480,
+      960,
+      1100
+    ]
+  },
+  "tableNight": {
+    "width": 1024,
+    "height": 768,
+    "widths": [
+      480,
+      900,
+      1024
+    ]
+  },
+  "plate": {
+    "width": 1920,
+    "height": 1248,
+    "widths": [
+      480,
+      960,
+      1750
+    ]
+  },
+  "lookout": {
+    "width": 779,
+    "height": 1000,
+    "widths": [
+      480,
+      779
+    ]
+  },
+  "tea": {
+    "width": 956,
+    "height": 1080,
+    "widths": [
+      480,
+      956
+    ]
+  },
+  "buffetLunch": {
+    "width": 956,
+    "height": 1080,
+    "widths": [
+      480,
+      956
+    ]
+  },
+  "picnic": {
+    "width": 956,
+    "height": 1080,
+    "widths": [
+      480,
+      956
+    ]
+  },
+  "lodgeTable": {
+    "width": 1084,
+    "height": 1000,
+    "widths": [
+      480,
+      960,
+      1084
+    ]
+  },
+  "routeEserian": {
+    "width": 1226,
+    "height": 1000,
+    "widths": [
+      480,
+      960,
+      1226
+    ]
+  },
+  "routeLamai": {
+    "width": 1471,
+    "height": 1200,
+    "widths": [
+      480,
+      960,
+      1471
+    ]
+  },
+  "thanks": {
+    "width": 1800,
+    "height": 1200,
+    "widths": [
+      480,
+      900,
+      1800
+    ]
+  },
+  "storyLawn": {
+    "width": 1024,
+    "height": 684,
+    "widths": [
+      480,
+      900,
+      1024
+    ]
+  },
+  "family": {
+    "width": 1100,
+    "height": 1320,
+    "widths": [
+      480,
+      960,
+      1100
+    ]
+  },
+  "storyLodge": {
+    "width": 1079,
+    "height": 1000,
+    "widths": [
+      480,
+      960,
+      1079
+    ]
+  },
+  "storyFarm": {
+    "width": 1069,
+    "height": 1282,
+    "widths": [
+      480,
+      960,
+      1069
+    ]
+  },
+  "storyEserian": {
+    "width": 818,
+    "height": 1200,
+    "widths": [
+      480,
+      818
+    ]
+  },
+  "storyRestaurant": {
+    "width": 739,
+    "height": 1284,
+    "widths": [
+      480,
+      739
+    ]
+  },
+  "storyLobo": {
+    "width": 598,
+    "height": 1200,
+    "widths": [
+      480,
+      598
+    ]
+  },
+  "team": {
+    "width": 1100,
+    "height": 1257,
+    "widths": [
+      480,
+      960,
+      1100
+    ]
+  },
+  "kingRoom": {
+    "width": 1800,
+    "height": 1200,
+    "widths": [
+      480,
+      900,
+      1400
+    ]
+  },
+  "twinRoom": {
+    "width": 1800,
+    "height": 1200,
+    "widths": [
+      480,
+      900,
+      1400
+    ]
+  },
+  "elephantDetail": {
+    "width": 805,
+    "height": 1024,
+    "widths": [
+      480,
+      805
+    ]
+  },
+  "driveDetail": {
+    "width": 872,
+    "height": 1080,
+    "widths": [
+      480,
+      872
+    ]
   }
 }

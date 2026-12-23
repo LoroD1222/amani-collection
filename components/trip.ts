@@ -48,3 +48,44 @@ export function validTrip(data: Record<string, unknown>) {
     Number(data.nights) >= stops.length
   );
 }
+
+export type Query = Record<string, string | string[] | undefined>;
+export function readTrip(q: Query): Trip | null {
+  const { month, property = "", safari = "" } = q;
+  if (
+    typeof month !== "string" ||
+    typeof property !== "string" ||
+    typeof safari !== "string" ||
+    typeof q.regions !== "string"
+  )
+    return null;
+  const trip = {
+    month,
+    property,
+    safari,
+    regions: q.regions.split(","),
+    nights: Number(q.nights),
+    adults: Number(q.adults),
+    children: Number(q.children),
+  };
+  return validTrip(trip) ? trip : null;
+}
+export const roomNames = [
+  "King suite",
+  "Twin with a view",
+  "King room",
+  "Twin room",
+];
+export const seasons = ["Low", "High", "Peak"];
+export function validContact(d: Record<string, unknown>) {
+  return (
+    typeof d.message === "string" &&
+    !!d.message.trim() &&
+    ((d.property === "" && d.room === "" && d.season === "") ||
+      (d.property === "Eserian Ngorongoro" &&
+        typeof d.room === "string" &&
+        roomNames.includes(d.room) &&
+        typeof d.season === "string" &&
+        seasons.includes(d.season)))
+  );
+}

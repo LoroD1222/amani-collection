@@ -1,0 +1,117 @@
+import type { ReactNode } from "react";
+import { Menu } from "./Hero";
+import { Footer } from "./Footer";
+import { Photo, type PhotoName } from "./Media";
+import { canonical } from "@/app/site";
+import { pages, type PageName, searchable } from "./routes";
+
+export function Detail({
+  id,
+  children,
+}: {
+  id: PageName;
+  children: ReactNode;
+}) {
+  const [name, description] = pages[id];
+  const full = id === "not-found" || id === "thank-you";
+  const schema = {
+    "@context": "https://schema.org",
+    "@type":
+      id === "contact"
+        ? "ContactPage"
+        : id === "our-story"
+          ? "AboutPage"
+          : "WebPage",
+    name,
+    description,
+    url: canonical + id,
+    isPartOf: { "@type": "WebSite", name: "Amani Collection", url: canonical },
+  };
+  return (
+    <div className={"detail page-" + id.split("/").at(-1)}>
+      {searchable(id) && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
+          }}
+        />
+      )}
+      <a className="skip" href="#content">
+        Skip to content
+      </a>
+      <main>{children}</main>
+      {!full && <Footer detail />}
+    </div>
+  );
+}
+export function Cover({
+  title,
+  photo,
+  cutout,
+  mask,
+  children,
+}: {
+  title: string;
+  photo?: PhotoName;
+  cutout?: PhotoName;
+  mask?: boolean;
+  children: ReactNode;
+}) {
+  const scene = photo && (
+    <div className="cover-scene">
+      <Photo
+        name={photo}
+        priority
+        sizes={photo === "balloonSky" ? "135vw" : "100vw"}
+      />
+    </div>
+  );
+  return (
+    <section data-audit-section="cover" className="cover ink">
+      {scene}
+      <Menu detail />
+      <h1 id="content">{title}</h1>
+      {mask && (
+        <div className="foreground" aria-hidden>
+          {scene}
+        </div>
+      )}
+      {cutout && (
+        <>
+          <Photo
+            name={cutout}
+            priority
+            className="cutout"
+            sizes="(max-width:700px) 100vw, 56vw"
+          />
+          <div className="fade" />
+        </>
+      )}
+      <div className="cover-copy">{children}</div>
+    </section>
+  );
+}
+export function Picture({ name, alt }: { name: PhotoName; alt: string }) {
+  return <Photo name={name} sizes="(max-width:840px) 100vw, 55vw" alt={alt} />;
+}
+export function SceneCard({
+  title,
+  text,
+  note,
+  photo,
+}: {
+  title: string;
+  text: string;
+  note?: string;
+  photo: PhotoName;
+}) {
+  return (
+    <article className="scene-card ink">
+      <Picture name={photo} alt="" />
+      <h3>{title}</h3>
+      <p>{text}</p>
+      {note && <b data-audit-text>{note}</b>}
+    </article>
+  );
+}
