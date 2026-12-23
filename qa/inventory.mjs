@@ -87,7 +87,16 @@ export async function inspectRows(locator) {
           location.origin,
           "",
         );
-      const text = (el.innerText ?? "").replace(/\s+/g, " ").trim();
+      // Chromium includes option labels in the enclosing label's innerText.
+      // WebKit excludes them. Check option order and selection explicitly.
+      if (el.localName === "select") {
+        attributes.options = [...el.options].map((o) => [o.text, o.value]);
+        attributes.selected = el.value;
+      }
+      const content = el.querySelector("select")
+        ? el.textContent
+        : el.innerText;
+      const text = (content ?? "").replace(/\s+/g, " ").trim();
       const box = [b.x - base.x, b.y - base.y, b.width, b.height].map(
         Math.round,
       );

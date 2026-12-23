@@ -133,10 +133,9 @@ export default function Locations() {
           </div>
           <div className="mobile-card">
             <a key={stay.id} href={stayUrl(selected)} aria-live="polite">
-              <Photo
-                name={selected === 1 ? "sunset" : stay.photo}
-                sizes="960px"
-              />
+              <span className="map-image">
+                <Photo name={stay.photo} sizes="960px" />
+              </span>
               <h3>{selected === 0 ? "Lamai Luxury Camp" : stay.name}</h3>
               <small>{stay.access}</small>
             </a>

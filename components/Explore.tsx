@@ -93,9 +93,9 @@ export function Stays() {
                 onClick={() => choose(p.name)}
               >
                 <Photo
-                  name={i === 3 ? "lodge-tile" : p.photo}
+                  name={i === 3 && !phone ? "lodge-tile" : p.photo}
                   alt={p.alt}
-                  sizes="(max-width: 760px) 100vw, 65vw"
+                  sizes="(max-width: 700px) 820px, (max-width: 760px) 100vw, 65vw"
                 />
                 <div className="tile-top">
                   <span>{i < 4 ? "Open now" : "Opening December 2026"}</span>

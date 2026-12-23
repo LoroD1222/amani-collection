@@ -48,8 +48,8 @@ function monitor(page) {
   });
 }
 async function ready(page) {
-  await page.goto(base, { waitUntil: "load" });
-  await page.waitForLoadState("networkidle");
+  await page.goto(base, { waitUntil: "load", timeout: 20000 });
+  await page.waitForLoadState("networkidle", { timeout: 20000 });
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(220);
 }

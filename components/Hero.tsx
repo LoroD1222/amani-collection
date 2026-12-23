@@ -148,32 +148,35 @@ export default function Hero() {
             className={"scene " + photo + (i === active ? " current" : "")}
             key={photo}
           >
-            <div className="sky">
-              <Photo
-                name={photo}
-                sizes="(max-width:700px) 992px,112vw"
-                priority={i === 0}
-              />
-            </div>
+            {i !== 1 && (
+              <div className="sky">
+                <Photo
+                  name={photo}
+                  sizes="(max-width:700px) 992px,112vw"
+                  priority={i === 0}
+                />
+              </div>
+            )}
             <Photo
-              name={photo}
+              name={i === 1 ? "eserian-mobile" : photo}
               className="land"
-              sizes="(max-width:700px) 992px,112vw"
+              sizes={
+                i === 1
+                  ? "(max-width:700px) 1152px,100vw"
+                  : "(max-width:700px) 992px,112vw"
+              }
               priority={i === 0}
             />
-            {i === 1 && (
-              <Photo
-                name="eserian-mobile"
-                className="phone-only veranda"
-                sizes="1152px"
-              />
-            )}
             <div className="grade" />
             {i === active ? (
               <h1 data-audit="hero-title" className="headline">
                 {i === 0 ? (
                   <>
                     Wake up <span className="hero-line">by the Mara</span>
+                  </>
+                ) : i === 3 ? (
+                  <>
+                    Wake up <span className="hero-line">on the estate</span>
                   </>
                 ) : (
                   title
@@ -182,15 +185,17 @@ export default function Hero() {
             ) : (
               <div className="headline">{title}</div>
             )}
-            <div className="front">
-              <Photo
-                name={photo}
-                className="land"
-                sizes="(max-width:700px) 992px,112vw"
-                priority={i === 0}
-              />
-              <div className="grade" />
-            </div>
+            {i !== 1 && (
+              <div className="front">
+                <Photo
+                  name={photo}
+                  className="land"
+                  sizes="(max-width:700px) 992px,112vw"
+                  priority={i === 0}
+                />
+                <div className="grade" />
+              </div>
+            )}
           </div>
         ))}
         <div className="hero-bottom row">

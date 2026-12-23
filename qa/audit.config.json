@@ -489,7 +489,7 @@
         {
           "selector": ".scene.current>.land",
           "attributes": {
-            "data-photo": "eserian"
+            "data-photo": "eserian-mobile"
           },
           "node": "29:193"
         },

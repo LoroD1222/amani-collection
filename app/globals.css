@@ -411,13 +411,27 @@ header nav a:hover,
 .scene.eserian {
   --x: 0;
   --w: 100%;
-  --y: 27.55102%;
-  --h: 97.95918%;
+  --y: 0;
+  --h: 100%;
   --title: 7.70833vw;
-  --top: 25.20408%;
-  --mask: url(/media/eserian-mask.svg);
-  --size: 100% 67.85714%;
-  --pos: 0 23.95833vw;
+  --top: 26.32653%;
+}
+.scene.eserian .land {
+  filter: saturate(0.88) contrast(1.03);
+}
+@media (min-width: 701px) {
+  .scene.eserian .grade {
+    background: linear-gradient(
+      #1f1a16d1,
+      #1f1a169e 12%,
+      #1f1a168f 36%,
+      #1f1a164d 45%,
+      #1f1a1629 60%,
+      #1f1a1652 74%,
+      #1f1a16cc 87%,
+      var(--ink)
+    );
+  }
 }
 .scene.lodge {
   --x: 0;
@@ -453,13 +467,9 @@ header nav a:hover,
 .sky {
   transform: translateY(calc(-100% + 1px)) scaleY(-1);
 }
-.eserian .sky img,
 .lodge .sky img {
   object-fit: fill;
   transform-origin: top;
-  transform: scaleY(4.1);
-}
-.lodge .sky img {
   transform: scaleY(1.25);
 }
 .scene:is(.lodge, .estate) .photo {
@@ -565,6 +575,7 @@ header nav a:hover,
 }
 .filters button,
 .months button {
+  line-height: 1.4;
   height: 48px;
   font-size: 16px;
   font-weight: 600;
@@ -959,7 +970,7 @@ header nav a:hover,
   bottom: 1.95%;
   left: 1.66667%;
   font-size: max(11px, 0.76389cqw);
-  font-weight: 400;
+  font-weight: 500;
 }
 .pin {
   display: flex;
@@ -2356,6 +2367,7 @@ figcaption small {
 .restaurants .photo {
   filter: saturate(0.84);
 }
+.rooms [data-photo="king"],
 .room-picker button:not([aria-pressed="true"]) .photo {
   filter: saturate(0.85);
 }

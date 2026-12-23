@@ -231,16 +231,11 @@
     --y: -8.12px;
     --mask: url(/media/phone-estate.svg);
   }
-  .scene.eserian :is(.land, .sky, .front) {
-    display: none;
-  }
-  .veranda {
-    position: absolute;
-    inset: -119px auto auto calc(50% - 572px);
-    width: 1152px;
-    max-width: none;
-    height: 784px;
-    filter: saturate(0.88);
+  .scene.eserian {
+    --x: calc(50% - 572px);
+    --y: -119px;
+    --w: 1152px;
+    --h: 784px;
   }
   .scene .grade {
     background: linear-gradient(
@@ -432,6 +427,9 @@
   }
   .tile-copy small {
     font-size: 15px;
+    line-height: 20px;
+  }
+  .tile-copy small:last-of-type {
     line-height: 21px;
   }
   .tile-copy :is(p, strong) {
@@ -456,7 +454,26 @@
     max-width: none;
     filter: saturate(1.05);
   }
+  .mosaic .tile:only-child {
+    flex-basis: 100%;
+  }
+  .tile.eserian:only-child > .photo {
+    width: 228.571%;
+    left: -60.857%;
+  }
+  .mosaic .tile.safari-lodge > img {
+    object-position: 60.536% center;
+    filter: saturate(0.62);
+  }
+  .mosaic .tile.farmhouse > img {
+    object-position: center;
+  }
+  .mosaic .tile.lobo-lodge > img {
+    object-position: 64.05% center;
+  }
+  .mosaic .tile.lamai > .photo,
   .mosaic:not(.filtered) .lamai > .photo {
+    max-width: none;
     width: 269.285%;
     height: 108.696%;
     left: -17.321%;
@@ -524,6 +541,9 @@
       #1f1b17a8 66%,
       #1f1b17f0
     );
+  }
+  .activity:first-child[aria-pressed="true"]:before {
+    background: none;
   }
   .activity .time {
     position: relative;
@@ -669,7 +689,10 @@
     font: 500 3.077cqw/3.846cqw var(--sans);
   }
   .map-art .major {
-    font: 6.923cqw/8.462cqw var(--serif);
+    font: 6.66667cqw/8.33333cqw var(--serif);
+  }
+  .map-art .major:nth-of-type(3) {
+    font-size: 6.15385cqw;
   }
   .map-art .credit {
     inset: 6px 12px auto auto;
@@ -713,6 +736,26 @@
   .mobile-card a {
     display: block;
     animation: reveal 0.35s ease-out;
+  }
+  .mobile-card .map-image {
+    display: block;
+    height: 180px;
+    border-radius: 4px;
+    overflow: clip;
+    position: relative;
+  }
+  .mobile-card .map-image [data-photo="sunset"] {
+    position: absolute;
+    max-width: none;
+    width: 169.271%;
+    height: 138.889%;
+    top: -27.778%;
+    left: -32.943%;
+    filter: none;
+    object-fit: fill;
+  }
+  .mobile-card :is([data-photo="lodge"], [data-photo="farmhouse"]) {
+    filter: saturate(0.62);
   }
   .mobile-card .photo {
     height: 180px;
@@ -1008,6 +1051,9 @@
     padding: 20px;
     gap: 10px;
   }
+  .review-grid article p small {
+    font: 400 15px/20px var(--sans);
+  }
   .review-grid article p {
     font: 400 16px/24px var(--sans);
   }
@@ -1242,6 +1288,9 @@
   .columns > div:first-child {
     max-width: none;
     gap: 20px;
+  }
+  .columns .cta span {
+    font-size: 17px;
   }
   .columns .logo {
     width: 154px;
@@ -1574,6 +1623,9 @@
   .hero .place > div {
     position: relative;
     top: 1px;
+  }
+  .activity:is(:nth-child(4), :nth-child(5)) .facts {
+    min-height: 50px;
   }
   .activity .facts {
     padding-top: 8px;
