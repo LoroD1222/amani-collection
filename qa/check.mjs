@@ -433,6 +433,7 @@ async function flow(b, m, engine, touch) {
   await press(".room-copy .cta");
   await press(".send button");
   assert.equal(await loc(".enquiry select").inputValue(), "Amani Farmhouse");
+  assert.ok((await loc(".enquiry select").boundingBox()).height >= 44);
   await escape(touch ? null : ".send button");
   await press(".send button");
   await press(".submit");

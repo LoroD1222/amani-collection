@@ -1601,6 +1601,9 @@ figcaption small {
   padding: 10px;
   font-weight: 400;
 }
+.enquiry select {
+  min-height: 44px;
+}
 .enquiry .notice {
   background: #f0e7db;
   padding: 10px;
