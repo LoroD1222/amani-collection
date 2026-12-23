@@ -157,6 +157,30 @@ export default function Planner() {
     if (next.length > party.nights) setParty({ ...party, nights: next.length });
     setStops(next);
   }
+  const routeList = (
+    <ol>
+      <li>
+        Land at Kilimanjaro<small>We’ll meet you at the airport</small>
+      </li>
+      {stops.map((i, j) => {
+        const count =
+          Math.floor(party.nights / stops.length) +
+          (j >= stops.length - (party.nights % stops.length) ? 1 : 0);
+        const stay =
+          property?.region === i
+            ? property.name
+            : ["Safari Lodge", "Eserian", "Lamai Camp"][i];
+        return (
+          <li key={i}>
+            {regions[i]}
+            <small>
+              {count} {count === 1 ? "night" : "nights"} at {stay}
+            </small>
+          </li>
+        );
+      })}
+    </ol>
+  );
   return (
     <section
       data-audit-section="plan-your-trip"
@@ -172,28 +196,7 @@ export default function Planner() {
           />
           <div>
             <h2 data-audit="trip-title">Plan your trip</h2>
-            <ol>
-              <li>
-                Land at Kilimanjaro<small>We’ll meet you at the airport</small>
-              </li>
-              {stops.map((i, j) => {
-                const count =
-                  Math.floor(party.nights / stops.length) +
-                  (j >= stops.length - (party.nights % stops.length) ? 1 : 0);
-                const stay =
-                  property?.region === i
-                    ? property.name
-                    : ["Safari Lodge", "Eserian", "Lamai Camp"][i];
-                return (
-                  <li key={i}>
-                    {regions[i]}
-                    <small>
-                      {count} {count === 1 ? "night" : "nights"} at {stay}
-                    </small>
-                  </li>
-                );
-              })}
-            </ol>
+            {routeList}
           </div>
         </div>
         <div className="controls">
@@ -285,6 +288,7 @@ export default function Planner() {
                   : "Pick at least one region"}
               </small>
             </div>
+            <div className="phone-only itinerary">{routeList}</div>
             <button
               className="cta clay"
               disabled={!stops.length}

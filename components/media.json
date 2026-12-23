@@ -380,5 +380,30 @@
     "widths": [
       1024
     ]
+  },
+  "sundowners": {
+    "width": 1800,
+    "height": 1200,
+    "widths": [
+      680,
+      1200,
+      1800
+    ]
+  },
+  "eserian-mobile": {
+    "width": 1800,
+    "height": 1225,
+    "widths": [
+      680,
+      1200,
+      1800
+    ]
+  },
+  "guests-mobile": {
+    "width": 850,
+    "height": 1134,
+    "widths": [
+      850
+    ]
   }
 }

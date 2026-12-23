@@ -154,7 +154,7 @@ export const activities = [
   [
     "Sunset",
     "Sundowners",
-    "eserian",
+    "sundowners",
     "Cold drinks in hand as the sky turns.",
     "Ngorongoro",
     "Included at Eserian",

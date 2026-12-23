@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { canonical, indexable } from "./site";
 import "./globals.css";
+import "./phone.css";
 const sans = localFont({
   src: "./fonts/instrument-sans.woff2",
   weight: "400 700",

@@ -50,7 +50,9 @@ export default function Reviews() {
                 <i key={i} />
               ))}
             </span>
-            <b>4.5 out of 5</b>
+            <b aria-label="4.5 out of 5">
+              4.5<span className="wide-only"> out of 5</span>
+            </b>
             <p>Amani Safari Lodge</p>
           </div>
         </div>
@@ -65,8 +67,15 @@ export default function Reviews() {
         <figure>
           <Photo
             name="guests"
+            className="wide-only"
             sizes="(max-width:760px) 100vw, 48vw"
             alt="A guest with a member of the Amani team"
+          />
+          <Photo
+            name="guests-mobile"
+            className="phone-only"
+            alt="A guest with a member of the Amani team"
+            sizes="506px"
           />
           <blockquote>“Staff gave us a superb experience!!!”</blockquote>
           <p>

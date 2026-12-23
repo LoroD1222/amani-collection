@@ -1,0 +1,618 @@
+{
+  "118:1080": {
+    "node": "118:1080",
+    "file": "references/audit/118-1080.png",
+    "revision": "2026-12-23 EAT · f6843850c7d71cd4",
+    "sha256": "f6843850c7d71cd4f2d5c6f43da501be3472e5830eb38c5fc1d38ad7cb7e4cdd",
+    "width": 390,
+    "height": 12612
+  },
+  "118:1125": {
+    "node": "118:1125",
+    "file": "references/audit/118-1125.png",
+    "revision": "2026-12-23 EAT · 65600580290e9c2f",
+    "sha256": "65600580290e9c2f64ac8cc18209ab824aa30115d7612db6d10aecec072137c0",
+    "width": 350,
+    "height": 65
+  },
+  "118:1130": {
+    "node": "118:1130",
+    "file": "references/audit/118-1130.png",
+    "revision": "2026-12-23 EAT · 51d968024e18bf15",
+    "sha256": "51d968024e18bf15535b1324cbcb8d8c9b5b81c2eae9e9f045e7bfa81ae25775",
+    "width": 350,
+    "height": 100
+  },
+  "12:107": {
+    "node": "12:107",
+    "file": "references/audit/12-107.png",
+    "revision": "2026-12-23 EAT · f7b4713bb6fe3f84",
+    "sha256": "f7b4713bb6fe3f849d93b3a36f01255b830370aa37e0a4f066911dc68402bdcd",
+    "width": 201,
+    "height": 54
+  },
+  "120:1074": {
+    "node": "120:1074",
+    "file": "references/audit/120-1074.png",
+    "revision": "2026-12-23 EAT · e5d211b3e86f4e16",
+    "sha256": "e5d211b3e86f4e1612f565d27dac14440abc18537a9e9fa0f3479ac5db88e084",
+    "width": 390,
+    "height": 760
+  },
+  "120:1131": {
+    "node": "120:1131",
+    "file": "references/audit/120-1131.png",
+    "revision": "2026-12-23 EAT · 5e7f46f12ecc0426",
+    "sha256": "5e7f46f12ecc0426b9fca6e0403d8fc8e8c334971f9d39bafb1230fb02c29642",
+    "width": 390,
+    "height": 760
+  },
+  "120:1182": {
+    "node": "120:1182",
+    "file": "references/audit/120-1182.png",
+    "revision": "2026-12-23 EAT · e7075a19255c60b5",
+    "sha256": "e7075a19255c60b59c94abe37dec78f9c4dfbd0295973d6685a8265d31a977f1",
+    "width": 390,
+    "height": 760
+  },
+  "120:1239": {
+    "node": "120:1239",
+    "file": "references/audit/120-1239.png",
+    "revision": "2026-12-23 EAT · 6897984cabe8deea",
+    "sha256": "6897984cabe8deea9949a4490aa0d128546fae1b6af4d287d5f332ac87015bab",
+    "width": 390,
+    "height": 760
+  },
+  "120:1537": {
+    "node": "120:1537",
+    "file": "references/audit/120-1537.png",
+    "revision": "2026-12-23 EAT · 96301735a81b0a92",
+    "sha256": "96301735a81b0a92ee7c09a6c1a85c3d6b255e182be743c45bd218a1257c88d5",
+    "width": 390,
+    "height": 760
+  },
+  "120:1578": {
+    "node": "120:1578",
+    "file": "references/audit/120-1578.png",
+    "revision": "2026-12-23 EAT · 0270c9f5d20adbf5",
+    "sha256": "0270c9f5d20adbf5b24b3c95b025c98a657bded9df7a0055a343a23aaf707b39",
+    "width": 390,
+    "height": 760
+  },
+  "120:1614": {
+    "node": "120:1614",
+    "file": "references/audit/120-1614.png",
+    "revision": "2026-12-23 EAT · 5b9713e1758e5b7e",
+    "sha256": "5b9713e1758e5b7edbcf4080001699ade7613d7ca937af488e2281007a0bb653",
+    "width": 390,
+    "height": 760
+  },
+  "120:1655": {
+    "node": "120:1655",
+    "file": "references/audit/120-1655.png",
+    "revision": "2026-12-23 EAT · 5c5f09191431c304",
+    "sha256": "5c5f09191431c3047d4fe35c40fcdf74421a534a219b07961db3bad692cd936d",
+    "width": 390,
+    "height": 760
+  },
+  "120:1788": {
+    "node": "120:1788",
+    "file": "references/audit/120-1788.png",
+    "revision": "2026-12-23 EAT · e5d211b3e86f4e16",
+    "sha256": "e5d211b3e86f4e1612f565d27dac14440abc18537a9e9fa0f3479ac5db88e084",
+    "width": 390,
+    "height": 760
+  },
+  "120:1858": {
+    "node": "120:1858",
+    "file": "references/audit/120-1858.png",
+    "revision": "2026-12-23 EAT · b4b95eace2173c6e",
+    "sha256": "b4b95eace2173c6e6727f7378a80d3706ca93806963a2a4a1bfac0665f23b536",
+    "width": 390,
+    "height": 818
+  },
+  "121:1329": {
+    "node": "121:1329",
+    "file": "references/audit/121-1329.png",
+    "revision": "2026-12-23 EAT · c398220a77f7f439",
+    "sha256": "c398220a77f7f4394e8cec7e67d955557d42cfbd2d595660c2cae1c1c556a9da",
+    "width": 350,
+    "height": 804
+  },
+  "121:1366": {
+    "node": "121:1366",
+    "file": "references/audit/121-1366.png",
+    "revision": "2026-12-23 EAT · 803b5fa0477ddbf1",
+    "sha256": "803b5fa0477ddbf1312c98a52ebd1cfccae35013ae5505f718bc9c5a81adf0b4",
+    "width": 350,
+    "height": 804
+  },
+  "121:1403": {
+    "node": "121:1403",
+    "file": "references/audit/121-1403.png",
+    "revision": "2026-12-23 EAT · 6e77b91d3c49ce76",
+    "sha256": "6e77b91d3c49ce76a9f0629572e1b6ff89bf28de599077420bd5b73df7449fb4",
+    "width": 350,
+    "height": 804
+  },
+  "121:1440": {
+    "node": "121:1440",
+    "file": "references/audit/121-1440.png",
+    "revision": "2026-12-23 EAT · 9bbe39c123b5c45c",
+    "sha256": "9bbe39c123b5c45ce4b28fcd47553e244958dca31518ce7d0cece3007e46dad4",
+    "width": 350,
+    "height": 804
+  },
+  "121:1477": {
+    "node": "121:1477",
+    "file": "references/audit/121-1477.png",
+    "revision": "2026-12-23 EAT · fc7037f1b6d05473",
+    "sha256": "fc7037f1b6d05473b2285df6e6824ca2a5017d03ba3b748fe6cbabc127187489",
+    "width": 350,
+    "height": 804
+  },
+  "121:1535": {
+    "node": "121:1535",
+    "file": "references/audit/121-1535.png",
+    "revision": "2026-12-23 EAT · 101505438e217e55",
+    "sha256": "101505438e217e556d19ce76b78a671064501e3fa33fd92bea05a2133744d0d7",
+    "width": 390,
+    "height": 1380
+  },
+  "122:1375": {
+    "node": "122:1375",
+    "file": "references/audit/122-1375.png",
+    "revision": "2026-12-23 EAT · 726d593baf0093e0",
+    "sha256": "726d593baf0093e00fca3dc72e6664cd1524e59047e49ebbec0349824f695757",
+    "width": 390,
+    "height": 964
+  },
+  "122:1389": {
+    "node": "122:1389",
+    "file": "references/audit/122-1389.png",
+    "revision": "2026-12-23 EAT · f65c03a6f4936104",
+    "sha256": "f65c03a6f4936104e4abbff40f8bc8cbd4c44065e2f34973a916ff3e54ce9a37",
+    "width": 398,
+    "height": 699
+  },
+  "122:1479": {
+    "node": "122:1479",
+    "file": "references/audit/122-1479.png",
+    "revision": "2026-12-23 EAT · 94adccd8a711201b",
+    "sha256": "94adccd8a711201baf9e2a113a41c9fdc98f38774fa76d1a2ce83e6d39f6b0ba",
+    "width": 398,
+    "height": 699
+  },
+  "122:1572": {
+    "node": "122:1572",
+    "file": "references/audit/122-1572.png",
+    "revision": "2026-12-23 EAT · 645a65f94eb44658",
+    "sha256": "645a65f94eb44658762dbf96d09f1396bd720b267a43bb566ec776de86085403",
+    "width": 398,
+    "height": 699
+  },
+  "122:1665": {
+    "node": "122:1665",
+    "file": "references/audit/122-1665.png",
+    "revision": "2026-12-23 EAT · 44dc84caaecba549",
+    "sha256": "44dc84caaecba549c6b034febeb6ff24235ce39c10187ae68da3012ee02f9e70",
+    "width": 398,
+    "height": 699
+  },
+  "122:1758": {
+    "node": "122:1758",
+    "file": "references/audit/122-1758.png",
+    "revision": "2026-12-23 EAT · 4241ded968ae5c63",
+    "sha256": "4241ded968ae5c63878b4ee0b54d3c4c1efbf07b28018539250bf12191dfc32e",
+    "width": 398,
+    "height": 699
+  },
+  "122:1851": {
+    "node": "122:1851",
+    "file": "references/audit/122-1851.png",
+    "revision": "2026-12-23 EAT · d947ed883951cc4c",
+    "sha256": "d947ed883951cc4c29ae54ca143839a2f7d83853ad31661d9c78c17fbbc30fd3",
+    "width": 398,
+    "height": 699
+  },
+  "122:1975": {
+    "node": "122:1975",
+    "file": "references/audit/122-1975.png",
+    "revision": "2026-12-23 EAT · 9746c23aacca032b",
+    "sha256": "9746c23aacca032b9a5d59ebe9c211cbafe2c1ce96290874f3f29979e34fb2be",
+    "width": 390,
+    "height": 953
+  },
+  "123:1480": {
+    "node": "123:1480",
+    "file": "references/audit/123-1480.png",
+    "revision": "2026-12-23 EAT · 225148c3245b9be3",
+    "sha256": "225148c3245b9be39e1dabbf25f2ce4436e811996a597a9e0b3fc7896e18e74e",
+    "width": 390,
+    "height": 786
+  },
+  "123:1548": {
+    "node": "123:1548",
+    "file": "references/audit/123-1548.png",
+    "revision": "2026-12-23 EAT · 66aa6c7a35f0c205",
+    "sha256": "66aa6c7a35f0c205384b020fc6e2c135837d81f7e2a7959d8a5dc2ae5d2c7953",
+    "width": 390,
+    "height": 1188
+  },
+  "124:1528": {
+    "node": "124:1528",
+    "file": "references/audit/124-1528.png",
+    "revision": "2026-12-23 EAT · 672bd03a274df2b0",
+    "sha256": "672bd03a274df2b0625eb4cb3658770b5cb9174a3e804cd81143043fa2c811e8",
+    "width": 390,
+    "height": 895
+  },
+  "124:1558": {
+    "node": "124:1558",
+    "file": "references/audit/124-1558.png",
+    "revision": "2026-12-23 EAT · 0c7e5678ca102c66",
+    "sha256": "0c7e5678ca102c66f59bc6fd28b2b0049a7eedf4f2e6cb9bcedd2e30ce7951a9",
+    "width": 390,
+    "height": 895
+  },
+  "124:1588": {
+    "node": "124:1588",
+    "file": "references/audit/124-1588.png",
+    "revision": "2026-12-23 EAT · 9900fdca3fb71acd",
+    "sha256": "9900fdca3fb71acdba8128294ec45379e4c4443cad6250aef68c7b6577275456",
+    "width": 390,
+    "height": 895
+  },
+  "124:1618": {
+    "node": "124:1618",
+    "file": "references/audit/124-1618.png",
+    "revision": "2026-12-23 EAT · e1b82df2991a75d1",
+    "sha256": "e1b82df2991a75d126f93b1c8c3ee5101d130ce76f01b451a1de360d348f9739",
+    "width": 390,
+    "height": 895
+  },
+  "124:1661": {
+    "node": "124:1661",
+    "file": "references/audit/124-1661.png",
+    "revision": "2026-12-23 EAT · 672bd03a274df2b0",
+    "sha256": "672bd03a274df2b0625eb4cb3658770b5cb9174a3e804cd81143043fa2c811e8",
+    "width": 390,
+    "height": 895
+  },
+  "124:1691": {
+    "node": "124:1691",
+    "file": "references/audit/124-1691.png",
+    "revision": "2026-12-23 EAT · cf74f7c046250e21",
+    "sha256": "cf74f7c046250e21454ecd5291c639a58df0bbe8276e2c7843deae652777fdbd",
+    "width": 390,
+    "height": 1000
+  },
+  "125:1582": {
+    "node": "125:1582",
+    "file": "references/audit/125-1582.png",
+    "revision": "2026-12-23 EAT · 4762abf12193c023",
+    "sha256": "4762abf12193c0234d726566cfdf03170bf983033bfc2bfdff77b773d9dd038d",
+    "width": 390,
+    "height": 1147
+  },
+  "125:1620": {
+    "node": "125:1620",
+    "file": "references/audit/125-1620.png",
+    "revision": "2026-12-23 EAT · 5cb207a5cf6e3ee6",
+    "sha256": "5cb207a5cf6e3ee6083d4c66fc19ad4e291d903d3dd55f9346a134a5e6bc1b26",
+    "width": 390,
+    "height": 1485
+  },
+  "125:1743": {
+    "node": "125:1743",
+    "file": "references/audit/125-1743.png",
+    "revision": "2026-12-23 EAT · 3a3ea62be7acafcc",
+    "sha256": "3a3ea62be7acafcc42350b96b391251ba373d7bf0eaaab877bd13b373f5f7a1e",
+    "width": 390,
+    "height": 1248
+  },
+  "130:2124": {
+    "node": "130:2124",
+    "file": "references/audit/130-2124.png",
+    "revision": "2026-12-23 EAT · 55d8a335e16953fb",
+    "sha256": "55d8a335e16953fbcfa38d8be0ef22444ad2bc1fa7709d11e2348649f1c107d2",
+    "width": 390,
+    "height": 546
+  },
+  "130:2220": {
+    "node": "130:2220",
+    "file": "references/audit/130-2220.png",
+    "revision": "2026-12-23 EAT · 24c7e5fe03bda91c",
+    "sha256": "24c7e5fe03bda91c55599b362279bf7eaaa5e42a633ab8973cba7ba7e94c7813",
+    "width": 390,
+    "height": 546
+  },
+  "130:2260": {
+    "node": "130:2260",
+    "file": "references/audit/130-2260.png",
+    "revision": "2026-12-23 EAT · 4c45a9676960fc92",
+    "sha256": "4c45a9676960fc9247cd1e5532c98fa8d0af958c85b534bbd0c330893ee0c81b",
+    "width": 390,
+    "height": 546
+  },
+  "130:2286": {
+    "node": "130:2286",
+    "file": "references/audit/130-2286.png",
+    "revision": "2026-12-23 EAT · 32988b5c2f5f62b2",
+    "sha256": "32988b5c2f5f62b2559b7539f68f34f4555a2e4c3df86626b6d488568448cfb5",
+    "width": 390,
+    "height": 546
+  },
+  "130:2613": {
+    "node": "130:2613",
+    "file": "references/audit/130-2613.png",
+    "revision": "2026-12-23 EAT · b9d2e3eb6040fed3",
+    "sha256": "b9d2e3eb6040fed32823125c8a889442ee4b1341310d7df05e1fac0720dce38e",
+    "width": 390,
+    "height": 84
+  },
+  "27:203": {
+    "node": "27:203",
+    "file": "references/audit/27-203.png",
+    "revision": "2026-12-23 EAT · b4582eeab92ec0ad",
+    "sha256": "b4582eeab92ec0ada3e9127bdacc02fb3aa89846ecc5d6f8ad7678f1bc5e224a",
+    "width": 1440,
+    "height": 1054
+  },
+  "29:193": {
+    "node": "29:193",
+    "file": "references/audit/29-193.png",
+    "revision": "2026-12-23 EAT · dd4d23cfd6adb9ec",
+    "sha256": "dd4d23cfd6adb9ecca093687fd7c8e8c34665c10e6ca65ee6c56c9833ef19e0e",
+    "width": 1440,
+    "height": 1097
+  },
+  "29:260": {
+    "node": "29:260",
+    "file": "references/audit/29-260.png",
+    "revision": "2026-12-23 EAT · c4ae0f2a48ddfd54",
+    "sha256": "c4ae0f2a48ddfd54abbdafa19521ec3184881d8c0b8e5799bb0b4d9cf0adad13",
+    "width": 1440,
+    "height": 1097
+  },
+  "29:327": {
+    "node": "29:327",
+    "file": "references/audit/29-327.png",
+    "revision": "2026-12-23 EAT · e25527934ea11c8c",
+    "sha256": "e25527934ea11c8c0ca775956c2e05280dcbf62734bc70e8fc8b8f4b365561e8",
+    "width": 1440,
+    "height": 1097
+  },
+  "29:751": {
+    "node": "29:751",
+    "file": "references/audit/29-751.png",
+    "revision": "2026-12-23 EAT · 7c032d9cb9635b59",
+    "sha256": "7c032d9cb9635b59ea8745f26bf45b770075c9055db20c839f129410e72c35c5",
+    "width": 1440,
+    "height": 1097
+  },
+  "31:300": {
+    "node": "31:300",
+    "file": "references/audit/31-300.png",
+    "revision": "2026-12-23 EAT · 4d84c6e7845eed9f",
+    "sha256": "4d84c6e7845eed9fcf9bc9df1c75c152ce02d75f9b848cb74c826a600e57fa72",
+    "width": 172,
+    "height": 54
+  },
+  "31:312": {
+    "node": "31:312",
+    "file": "references/audit/31-312.png",
+    "revision": "2026-12-23 EAT · 3b70db45d2a6aad1",
+    "sha256": "3b70db45d2a6aad136395a53a92d2dc96b732936d70caf20bcd29c3e53704218",
+    "width": 172,
+    "height": 54
+  },
+  "31:324": {
+    "node": "31:324",
+    "file": "references/audit/31-324.png",
+    "revision": "2026-12-23 EAT · 03f45f2a9968ea89",
+    "sha256": "03f45f2a9968ea89aed26a7d94e486ea46830ab00f93fb52417069a2c9e82c8e",
+    "width": 172,
+    "height": 54
+  },
+  "31:578": {
+    "node": "31:578",
+    "file": "references/audit/31-578.png",
+    "revision": "2026-12-23 EAT · cac7ec6e02fff579",
+    "sha256": "cac7ec6e02fff57975d9b1022a74077f85409e2cd4a8856bfd01d913d1c00945",
+    "width": 1440,
+    "height": 800
+  },
+  "31:598": {
+    "node": "31:598",
+    "file": "references/audit/31-598.png",
+    "revision": "2026-12-23 EAT · 6e0d0725176b0c76",
+    "sha256": "6e0d0725176b0c764fc120463a8a233b936689c038bfb08270c895d450df2a86",
+    "width": 1440,
+    "height": 800
+  },
+  "31:618": {
+    "node": "31:618",
+    "file": "references/audit/31-618.png",
+    "revision": "2026-12-23 EAT · b9b4e55b21261a4e",
+    "sha256": "b9b4e55b21261a4e64e0c82b7d28c77f7e345963a0e5379fb225771710ce2e15",
+    "width": 1440,
+    "height": 800
+  },
+  "31:643": {
+    "node": "31:643",
+    "file": "references/audit/31-643.png",
+    "revision": "2026-12-23 EAT · 2d93f8f7e0fd5dfd",
+    "sha256": "2d93f8f7e0fd5dfd3e376e9b2fc91b89d1e2d25208be0ce717036ef8c43d9f71",
+    "width": 1440,
+    "height": 800
+  },
+  "36:456": {
+    "node": "36:456",
+    "file": "references/audit/36-456.png",
+    "revision": "2026-12-23 EAT · 6ad896ba840df9ff",
+    "sha256": "6ad896ba840df9ff0ebca3879f19cca9c7069c3792a0f5fad65a4ee9bf6e5ffa",
+    "width": 1360,
+    "height": 719
+  },
+  "36:660": {
+    "node": "36:660",
+    "file": "references/audit/36-660.png",
+    "revision": "2026-12-23 EAT · 29be9d8e1b125467",
+    "sha256": "29be9d8e1b125467d090163b2aa9a7eb57b83dc282c401b12cad3ac74ee8d44c",
+    "width": 1360,
+    "height": 719
+  },
+  "36:762": {
+    "node": "36:762",
+    "file": "references/audit/36-762.png",
+    "revision": "2026-12-23 EAT · 078fe45d33074902",
+    "sha256": "078fe45d33074902174bcfc1ba3f42760110067c3227cc2d0a00e9bfc30085a8",
+    "width": 1360,
+    "height": 719
+  },
+  "36:864": {
+    "node": "36:864",
+    "file": "references/audit/36-864.png",
+    "revision": "2026-12-23 EAT · 67483b0b34870f69",
+    "sha256": "67483b0b34870f69cda448dee287e8bd4badbbdb4741c1ae8d1fbbb9d8019e30",
+    "width": 1360,
+    "height": 719
+  },
+  "58:710": {
+    "node": "58:710",
+    "file": "references/audit/58-710.png",
+    "revision": "2026-12-23 EAT · c4f0d67b2a9d203e",
+    "sha256": "c4f0d67b2a9d203e51ee4c4f5e25547a51b12a8d01ccb48204104c054cbf05e6",
+    "width": 800,
+    "height": 85
+  },
+  "58:716": {
+    "node": "58:716",
+    "file": "references/audit/58-716.png",
+    "revision": "2026-12-23 EAT · 83828fe5992c7bbd",
+    "sha256": "83828fe5992c7bbd193f43dda734efc939991d0d916537f2b1b56d266bedcc8c",
+    "width": 800,
+    "height": 125
+  },
+  "59:712": {
+    "node": "59:712",
+    "file": "references/audit/59-712.png",
+    "revision": "2026-12-23 EAT · dffa6a1a00c766a4",
+    "sha256": "dffa6a1a00c766a45cf19f4f840016a4db539b4eda13faeb5b43703b0416ae86",
+    "width": 1440,
+    "height": 1366
+  },
+  "6:44": {
+    "node": "6:44",
+    "file": "references/audit/6-44.png",
+    "revision": "2026-12-23 EAT · 38a70d20c44f08a0",
+    "sha256": "38a70d20c44f08a0c259a46da563c5f853b8cb4b86d12a73fd41e21d0d78ee92",
+    "width": 1440,
+    "height": 14101
+  },
+  "62:1089": {
+    "node": "62:1089",
+    "file": "references/audit/62-1089.png",
+    "revision": "2026-12-23 EAT · 6a5c6c14485e2eae",
+    "sha256": "6a5c6c14485e2eae839a76f6f4c788fb8bef22cebaecf7320ad9caeb7e280cf6",
+    "width": 1440,
+    "height": 924
+  },
+  "62:1198": {
+    "node": "62:1198",
+    "file": "references/audit/62-1198.png",
+    "revision": "2026-12-23 EAT · 482375deac05725c",
+    "sha256": "482375deac05725c232d2122ad38de5e27a71dd50f9bf828625cabd825e476ee",
+    "width": 1440,
+    "height": 924
+  },
+  "62:1386": {
+    "node": "62:1386",
+    "file": "references/audit/62-1386.png",
+    "revision": "2026-12-23 EAT · a98b13e547ae09ad",
+    "sha256": "a98b13e547ae09ad833f001c47d3ea99473a3da3ce2654fe73b124fc6cd63200",
+    "width": 1440,
+    "height": 924
+  },
+  "62:765": {
+    "node": "62:765",
+    "file": "references/audit/62-765.png",
+    "revision": "2026-12-23 EAT · ca355fb0b85aa931",
+    "sha256": "ca355fb0b85aa9315a908dc42473537e883288b755ec1885ce8e6170a292531e",
+    "width": 1440,
+    "height": 924
+  },
+  "62:871": {
+    "node": "62:871",
+    "file": "references/audit/62-871.png",
+    "revision": "2026-12-23 EAT · 52cf80b979f25dda",
+    "sha256": "52cf80b979f25ddadf8adabe5f8f4b9d00296c3a9aedf9c7a81b37f005eb7d63",
+    "width": 1440,
+    "height": 924
+  },
+  "62:980": {
+    "node": "62:980",
+    "file": "references/audit/62-980.png",
+    "revision": "2026-12-23 EAT · 7e03543ea1637527",
+    "sha256": "7e03543ea1637527cb8a4299727a6128e749f8fdf1e527917a88502588d2ed55",
+    "width": 1440,
+    "height": 924
+  },
+  "65:1162": {
+    "node": "65:1162",
+    "file": "references/audit/65-1162.png",
+    "revision": "2026-12-23 EAT · 8098263aa27d259f",
+    "sha256": "8098263aa27d259f9184251fd6c63049c46ae5db8762dab166f06bf217aac63b",
+    "width": 1440,
+    "height": 1668
+  },
+  "66:1104": {
+    "node": "66:1104",
+    "file": "references/audit/66-1104.png",
+    "revision": "2026-12-23 EAT · 1b12597a72d042bc",
+    "sha256": "1b12597a72d042bc834969b35a9dc4dbf781a165e9b32e5010bcb008325af506",
+    "width": 1440,
+    "height": 1143
+  },
+  "7:192": {
+    "node": "7:192",
+    "file": "references/audit/7-192.png",
+    "revision": "2026-12-23 EAT · b6b7c6a138eea2f5",
+    "sha256": "b6b7c6a138eea2f5fa4f2c40f308836fe4a6502a571558e2398e934ac2f28dd0",
+    "width": 1440,
+    "height": 2342
+  },
+  "7:223": {
+    "node": "7:223",
+    "file": "references/audit/7-223.png",
+    "revision": "2026-12-23 EAT · 309d66432005209b",
+    "sha256": "309d66432005209b2fcc52c1c435ac67dfa126df646bea01f7c762ae6ec96694",
+    "width": 1440,
+    "height": 1026
+  },
+  "8:101": {
+    "node": "8:101",
+    "file": "references/audit/8-101.png",
+    "revision": "2026-12-23 EAT · 04dc668d8661ce81",
+    "sha256": "04dc668d8661ce817b8bf34d7e67606245b59b686d3ec70de0a8b2d1332d6db1",
+    "width": 1440,
+    "height": 1061
+  },
+  "8:238": {
+    "node": "8:238",
+    "file": "references/audit/8-238.png",
+    "revision": "2026-12-23 EAT · 473fc40bb5083a32",
+    "sha256": "473fc40bb5083a323fb3e839959313d84942db032d2f0e6c63bc04972d46a219",
+    "width": 1440,
+    "height": 711
+  },
+  "8:271": {
+    "node": "8:271",
+    "file": "references/audit/8-271.png",
+    "revision": "2026-12-23 EAT · 763062b41eaa7627",
+    "sha256": "763062b41eaa762772122ff7a2e109720ccf73225c27bc8b4f62f96ff616c8f1",
+    "width": 1440,
+    "height": 909
+  }
+}

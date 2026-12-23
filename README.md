@@ -26,9 +26,17 @@ npm test
 node qa/visual-audit.mjs --base http://127.0.0.1:3124 --config qa/audit.config.json --out reports/visual --commit "$(git rev-parse HEAD)"
 ```
 
-Use a fresh output directory for each visual run. The functional runner accepts a loopback BASE_URL, QA_DIR and optional CHROMIUM_PATH and WEBKIT_PATH. Its server tests make 11 synthetic POSTs. Allow the one-minute throttle window to reset between repeated runs. The supplied comparison runner accepts CHROMIUM_PATH and blocks non-GET writes except explicit mocks. Functional tests record layout, axe findings and timings in reports/functional. Browser and report folders are local.
+Use an empty output folder for every run. Add `--engine webkit` or `--engine chromium`, `--round 14` or `--round 15`, and `--jobs 2` to the visual command. BASE_URL defaults to the loopback preview. QA_DIR sets the functional output folder. CHROMIUM_PATH and WEBKIT_PATH override the Playwright browser paths. Browser runs mock writes by default. The optional isolated server fixture tests require CHECK_LOCAL_SERVER=1.
 
-The visual manifest checks copy, controls, links, images and desktop styles. The `figmaBox` entries are design bounds. The `at.1440` entries capture the browser regression baseline, independent of the Figma PNG comparisons. Preserve the exported references under qa/references/home-1440 when moving this checkout. These renders and raw exports are excluded from Git. See [the inventory](docs/design.md) for revision and crop bounds. A missing required PNG fails the runner.
+```sh
+QA_DIR=reports/journeys node qa/journeys.mjs
+QA_DIR=reports/motion node qa/motion.mjs
+node qa/recapture.mjs repeats 1440,390,360 10
+```
+
+Keep the original local [exports](qa/references/audit) with the checkout when moving it. Large exports and generated reports are excluded from Git. The visual runner checks the SHA-256 digests of references during comparison. The [reference catalogue](qa/revisions.json) stores all export dimensions, identities and hashes. [Design layers](qa/figma-nodes.json) hold original type, fill, image and geometry measurements. The [browser expectations](qa/expectations.json) hold section-relative DOM measurements and exact strings, attributes, links, line counts and computed styles for each case. Direct text matches include a Figma layer ID and bounds. Other rows use the state or section node. Browser values are regression expectations, independent of the Figma measurements. WebKit style and layout deviations from Chromium are logged separately. Both engines compare the original Figma images and check the content and attributes.
+
+For an intentional change, add `--record` to the visual command with a new output directory. Review observations.json before running `node qa/freeze.mjs reports/visual/observations.json reports/proposed.json`. Review the resulting differences before changing the browser expectations. This workflow never updates design images.
 
 ## Release
 

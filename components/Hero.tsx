@@ -11,9 +11,17 @@ import {
 } from "./content";
 import { PlanLink, useSelection } from "./Selection";
 
+const phonePlaces = [
+  ["Lamai Luxury Camp", "Northern Serengeti, under a kilometre from the Mara."],
+  ["Eserian Ngorongoro", "Makarot Hills, an hour from the crater floor."],
+  [
+    "Amani Safari Lodge",
+    "Mringa Coffee Estate, just off the road to the parks.",
+  ],
+  ["Amani Farmhouse", "Dolly Estate, a golf and wildlife estate near Arusha."],
+];
 function Menu({ property }: { property: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const { choose } = useSelection();
   const links = navigation.map(([name, id]) => (
     <a href={"#" + id} key={id}>
       {name}
@@ -24,16 +32,25 @@ function Menu({ property }: { property: string }) {
       <nav aria-label="Main">{links}</nav>
       <button
         className="menu-toggle"
+        aria-label="Menu"
         aria-haspopup="dialog"
         onClick={() => dialog.current?.showModal()}
       >
-        Menu
+        <span>Menu</span>
       </button>
       <a href="#home" className="brand">
         <Logo />
       </a>
       <PlanLink property={property} />
-      <dialog ref={dialog} className="menu" aria-label="Navigation">
+      <dialog
+        id="site-menu"
+        ref={dialog}
+        className="menu"
+        aria-label="Navigation"
+      >
+        <div className="phone-only">
+          <Logo />
+        </div>
         <button
           className="close"
           aria-label="Close navigation"
@@ -48,20 +65,43 @@ function Menu({ property }: { property: string }) {
           aria-label="Mobile"
         >
           {links}
-          <a href="#locations">Find your way</a>
-          <a href="#ready-made-safaris">Safaris</a>
-          <a href="#find-your-room">Find your room</a>
-          <a href="#reviews">Reviews</a>
-          <a href="#questions">Questions</a>
-          <a href="#plan-your-trip" onClick={() => choose(property)}>
-            Plan your trip
+          <a className="wide-only" href="#locations">
+            Find your way
           </a>
+          <a href="#ready-made-safaris">Safaris</a>
+          <a className="wide-only" href="#find-your-room">
+            Find your room
+          </a>
+          <a className="wide-only" href="#reviews">
+            Reviews
+          </a>
+          <a href="#questions">Questions</a>
+          <PlanLink property={property} />
         </nav>
       </dialog>
     </header>
   );
 }
 
+export function QuickActions() {
+  return (
+    <nav aria-label="Quick actions" className="bottom-bar phone-only">
+      <PlanLink />
+      <a href={whatsApp} aria-label="Chat on WhatsApp">
+        <Icon name="chat" />
+      </a>
+      <button
+        aria-label="Open menu"
+        aria-haspopup="dialog"
+        onClick={() =>
+          document.querySelector<HTMLDialogElement>("#site-menu")?.showModal()
+        }
+      >
+        <Icon name="phone-menu" />
+      </button>
+    </nav>
+  );
+}
 export default function Hero() {
   const [active, setActive] = useState(0);
   const [play, setPlay] = useState(false);
@@ -84,7 +124,7 @@ export default function Hero() {
     if (!play || manual) return;
     const timer = setTimeout(
       () => setActive((i) => (i + 1) % scenes.length),
-      7000,
+      matchMedia("(max-width: 700px)").matches ? 6000 : 7000,
     );
     return () => clearTimeout(timer);
   }, [play, manual, active]);
@@ -100,7 +140,7 @@ export default function Hero() {
       data-audit-section="hero"
       className="hero ink"
     >
-      <div className="stage">
+      <div className={"stage" + (manual ? " paused" : "")}>
         <Menu property={property} />
         {scenes.map(({ photo, title }, i) => (
           <div
@@ -109,18 +149,35 @@ export default function Hero() {
             key={photo}
           >
             <div className="sky">
-              <Photo name={photo} priority={i === 0} />
+              <Photo
+                name={photo}
+                sizes="(max-width:700px) 992px,112vw"
+                priority={i === 0}
+              />
             </div>
             <Photo
               name={photo}
               className="land"
-              sizes="112vw"
+              sizes="(max-width:700px) 992px,112vw"
               priority={i === 0}
             />
+            {i === 1 && (
+              <Photo
+                name="eserian-mobile"
+                className="phone-only veranda"
+                sizes="1152px"
+              />
+            )}
             <div className="grade" />
             {i === active ? (
               <h1 data-audit="hero-title" className="headline">
-                {title}
+                {i === 0 ? (
+                  <>
+                    Wake up <span className="hero-line">by the Mara</span>
+                  </>
+                ) : (
+                  title
+                )}
               </h1>
             ) : (
               <div className="headline">{title}</div>
@@ -129,7 +186,7 @@ export default function Hero() {
               <Photo
                 name={photo}
                 className="land"
-                sizes="112vw"
+                sizes="(max-width:700px) 992px,112vw"
                 priority={i === 0}
               />
               <div className="grade" />
@@ -140,8 +197,16 @@ export default function Hero() {
           <div className="place" aria-live={manual ? "polite" : "off"}>
             <Icon name={scene.photo + "-map"} size={112} />
             <div>
-              <h2 className="subtitle">{scene.location}</h2>
-              <p>{scene.copy} One of six Amani lodges and camps in Tanzania.</p>
+              <h2 className="subtitle">
+                <span className="wide-only">{scene.location}</span>
+                <span className="phone-only">{phonePlaces[active][0]}</span>
+              </h2>
+              <p>
+                <span className="wide-only">
+                  {scene.copy} One of six Amani lodges and camps in Tanzania.
+                </span>
+                <span className="phone-only">{phonePlaces[active][1]}</span>
+              </p>
             </div>
           </div>
           <div className="actions">
@@ -180,7 +245,14 @@ export default function Hero() {
               }
             }}
           >
-            <Photo name={i === 1 ? "eserian-picker" : photo} sizes="60px" />
+            {i === 1 && (
+              <Photo name="sunset" className="phone-only" sizes="60px" />
+            )}
+            <Photo
+              className={i === 1 ? "wide-only" : ""}
+              name={i === 1 ? "eserian-picker" : photo}
+              sizes="60px"
+            />
             <span>
               {label}
               <small>{regions[properties[property].region]}</small>

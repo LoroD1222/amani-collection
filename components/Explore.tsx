@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Action, Icon, Photo } from "./Media";
 import {
   activities,
@@ -21,7 +21,18 @@ function currentFilter() {
     filters.findIndex((r) => r.toLowerCase() === region),
   );
 }
+function subscribePhone(notify: () => void) {
+  const mq = matchMedia("(max-width: 700px)");
+  mq.addEventListener("change", notify);
+  return () => mq.removeEventListener("change", notify);
+}
 export function Stays() {
+  const phone = useSyncExternalStore(
+    subscribePhone,
+    () => matchMedia("(max-width: 700px)").matches,
+    () => false,
+  );
+  const order = phone ? [1, 0, 3, 2, 4, 5] : [0, 1, 2, 3, 4, 5];
   const [filter, setFilter] = useState(0);
   const { choose } = useSelection();
   useEffect(() => {
@@ -42,54 +53,69 @@ export function Stays() {
   return (
     <section id="stays" data-audit-section="stays" className="stays padded">
       <h2>Luxury in wild Tanzania</h2>
-      <div className="filters" role="group" aria-label="Filter stays by region">
-        {filters.map((label, i) => (
-          <button
-            key={label}
-            data-audit={"stays-" + (i ? label.toLowerCase() : "all")}
-            aria-pressed={filter === i}
-            onClick={() => change(i)}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-      <div
-        className={"mosaic" + (filter ? " filtered" : "")}
-        aria-live="polite"
-      >
-        {properties.map((p, i) =>
-          filter && p.region !== filter - 1 ? null : (
-            <a
-              key={p.id}
-              className={"tile " + p.id}
-              data-audit={"stay-" + p.id}
-              href={stayUrl(i)}
-              onClick={() => choose(p.name)}
+      <div className="stay-options">
+        <div
+          className="filters"
+          role="group"
+          aria-label="Filter stays by region"
+        >
+          {filters.map((label, i) => (
+            <button
+              key={label}
+              data-audit={"stays-" + (i ? label.toLowerCase() : "all")}
+              aria-pressed={filter === i}
+              onClick={() => change(i)}
             >
-              <Photo
-                name={i === 3 ? "lodge-tile" : p.photo}
-                alt={p.alt}
-                sizes="(max-width: 760px) 100vw, 65vw"
-              />
-              <div className="tile-top">
-                <span>{i < 4 ? "Open now" : "Opening December 2026"}</span>
-                <Icon name="open" size={52} />
-              </div>
-              <div className="tile-copy">
-                <small>{p.area}</small>
-                <h3>{p.name}</h3>
-                <p>{p.intro}</p>
-                <small>{p.features}</small>
-                <strong>
-                  {p.price
-                    ? "From $" + p.price + " a night"
-                    : "Price on request"}
-                </strong>
-              </div>
-            </a>
-          ),
-        )}
+              {i === 0 ? (
+                <>
+                  <span className="wide-only">{label}</span>
+                  <span className="phone-only">All</span>
+                </>
+              ) : (
+                label
+              )}
+            </button>
+          ))}
+        </div>
+        <div
+          key={filter}
+          className={"mosaic" + (filter ? " filtered" : "")}
+          aria-live="polite"
+        >
+          {order.map((i) => {
+            const p = properties[i];
+            return filter && p.region !== filter - 1 ? null : (
+              <a
+                key={p.id}
+                className={"tile " + p.id}
+                data-audit={"stay-" + p.id}
+                href={stayUrl(i)}
+                onClick={() => choose(p.name)}
+              >
+                <Photo
+                  name={i === 3 ? "lodge-tile" : p.photo}
+                  alt={p.alt}
+                  sizes="(max-width: 760px) 100vw, 65vw"
+                />
+                <div className="tile-top">
+                  <span>{i < 4 ? "Open now" : "Opening December 2026"}</span>
+                  <Icon name="open" size={52} />
+                </div>
+                <div className="tile-copy">
+                  <small>{p.area}</small>
+                  <h3>{p.name}</h3>
+                  <p>{p.intro}</p>
+                  <small>{p.features}</small>
+                  <strong>
+                    {p.price
+                      ? "From $" + p.price + " a night"
+                      : "Price on request"}
+                  </strong>
+                </div>
+              </a>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
@@ -119,7 +145,10 @@ export function Activities() {
             onClick={() => setActive(i)}
             data-audit={"activity-" + photo}
           >
-            <Photo name={photo} sizes="(max-width:900px) 100vw, 80vw" />
+            <Photo
+              name={photo}
+              sizes="(max-width:700px) 790px, (max-width:900px) 100vw, 80vw"
+            />
             <span className="time">
               {time}
               {active !== i && <Icon name="plus" />}
@@ -263,11 +292,12 @@ export function Rooms() {
         {rooms.map(([label, pic], i) => (
           <button
             key={pic}
+            aria-label={label}
             onClick={() => setActive(i)}
             aria-pressed={i === active}
           >
             <Photo name={pic} sizes="146px" />
-            {label}
+            <span className="wide-only">{label}</span>
           </button>
         ))}
       </div>
@@ -282,7 +312,9 @@ export function Questions() {
       data-audit-section="questions"
       id="questions"
     >
-      <Photo name="questions" />
+      <span className="faq-image">
+        <Photo name="questions" />
+      </span>
       <div>
         <h2>Before you pack</h2>
         <p>Can’t find your answer? Our team in Arusha is on WhatsApp.</p>

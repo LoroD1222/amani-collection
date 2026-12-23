@@ -1,4 +1,4 @@
-import Hero from "@/components/Hero";
+import Hero, { QuickActions } from "@/components/Hero";
 import {
   Stays,
   Activities,
@@ -109,7 +109,7 @@ function Footer() {
     <footer data-audit-section="footer" className="ink" id="footer">
       <div className="karibu">
         <h2>Karibu</h2>
-        <Photo name="giraffes" />
+        <Photo name="giraffes" sizes="(max-width:700px) 711px,100vw" />
       </div>
       <div className="columns">
         <div>
@@ -204,6 +204,7 @@ export default function Home() {
         <Planner />
       </main>
       <Footer />
+      <QuickActions />
     </TripSelection>
   );
 }

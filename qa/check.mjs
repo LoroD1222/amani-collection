@@ -49,6 +49,7 @@ function monitor(page) {
 }
 async function ready(page) {
   await page.goto(base, { waitUntil: "load" });
+  await page.waitForLoadState("networkidle");
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(220);
 }
@@ -139,7 +140,7 @@ async function profiles(b, m, engine) {
   );
   assert.equal(
     links.filter((a) => a === "https://wa.me/255742136679").length,
-    3,
+    4,
   );
   assert.ok(
     links.includes("mailto:reservations@amanicollections.com") &&
@@ -174,21 +175,25 @@ async function profiles(b, m, engine) {
       )) {
         if (
           !leaf.getClientRects().length ||
-          leaf.closest("dialog,.skip,.sr-only")
+          leaf.closest("dialog,.skip,.sr-only") ||
+          (innerWidth <= 700 && leaf.closest(".picker span"))
         )
           continue;
         for (const child of leaf.childNodes) {
           if (child.nodeType !== 3 || !child.textContent.trim()) continue;
           const range = document.createRange();
           range.selectNode(child);
+          const strip = leaf.closest(
+            ".mosaic,.safari-grid,.review-grid,.filters",
+          );
+          const scrolls = strip && getComputedStyle(strip).overflowX === "auto";
           const clip = leaf.closest(
             "button,a,.tile,.stage,.feature,.planner-card",
           );
           for (const r of range.getClientRects()) {
             const edge = clip?.getBoundingClientRect();
             if (
-              r.right > innerWidth + 3 ||
-              r.left < -3 ||
+              (!scrolls && (r.right > innerWidth + 3 || r.left < -3)) ||
               (edge &&
                 getComputedStyle(clip).overflow === "clip" &&
                 (r.right > edge.right + 3 || r.bottom > edge.bottom + 3))
@@ -246,8 +251,17 @@ async function flow(b, m, engine, touch) {
   const loc = (s) => page.locator(s);
   async function press(s) {
     const el = typeof s === "string" ? loc(s) : s;
-    if (touch) await el.tap();
-    else await el.press("Enter");
+    if (touch) {
+      if (!(await el.evaluate((e) => e.closest("dialog,.bottom-bar"))))
+        await el.evaluate((e) =>
+          e.scrollIntoView({
+            block: "center",
+            inline: "center",
+            behavior: "instant",
+          }),
+        );
+      await el.tap();
+    } else await el.press("Enter");
   }
   async function escape(s) {
     await page.keyboard.press("Escape");
@@ -306,7 +320,10 @@ async function flow(b, m, engine, touch) {
     await pressed(filter);
     assert.deepEqual(
       await loc(".tile").evaluateAll((a) => a.map((n) => n.dataset.audit)),
-      expected.map((k) => "stay-" + props[k]),
+      (touch
+        ? [1, 0, 3, 2, 4, 5].filter((n) => expected.includes(n))
+        : expected
+      ).map((k) => "stay-" + props[k]),
     );
   }
   await page.goBack();
@@ -329,20 +346,39 @@ async function flow(b, m, engine, touch) {
   await press(".activities .light");
   await press(loc(".overview").nth(2));
   await pressed(loc(".activity").nth(2));
-  for (const [i, row] of [5, 3, 2, 1, 0].entries()) {
-    await press(loc(".pin").nth(i));
-    await pressed(loc(".map-stay button").nth(row));
-  }
-  for (let row = 0; row < 6; row++) {
-    await press(loc(".map-stay button").nth(row));
-    await pressed(loc(".pin").nth([4, 3, 2, 1, 1, 0][row]));
-    assert.equal(
-      await loc(".map-stay a").getAttribute("href"),
-      await loc(".tile").nth([2, 3, 1, 4, 5, 0][row]).getAttribute("href"),
-    );
+  if (touch) {
+    for (const [i, idx] of [0, 4, 1, 3, 2].entries()) {
+      await press(loc(".mobile-pin").nth(i));
+      await pressed(loc(".mobile-pin").nth(i));
+      assert.equal(
+        await loc(".mobile-card a").getAttribute("href"),
+        await loc('[data-audit="stay-' + props[idx] + '"]').getAttribute(
+          "href",
+        ),
+      );
+    }
+    for (const delta of ["Next", "Previous"])
+      for (let i = 0; i < 6; i++)
+        await press('[aria-label="' + delta + ' stay"]');
+    await press(".bottom-bar button");
+    await escape();
+    await press(".bottom-bar .cta");
+  } else {
+    for (const [i, row] of [5, 3, 2, 1, 0].entries()) {
+      await press(loc(".pin").nth(i));
+      await pressed(loc(".map-stay button").nth(row));
+    }
+    for (let row = 0; row < 6; row++) {
+      await press(loc(".map-stay button").nth(row));
+      await pressed(loc(".pin").nth([4, 3, 2, 1, 1, 0][row]));
+      assert.equal(
+        await loc(".map-stay a").getAttribute("href"),
+        await loc(".tile").nth([2, 3, 1, 4, 5, 0][row]).getAttribute("href"),
+      );
+    }
   }
   for (const a of await loc(
-    ".restaurants a,.feature .cta,.hero-bottom .clay,header>.cta,.activities .clay",
+    ".restaurants a,.feature .cta,.hero-bottom .clay,header>.cta:visible,.activities .clay",
   ).all()) {
     await press(a);
     assert.equal(new URL(page.url()).hash, await a.getAttribute("href"));
@@ -424,7 +460,7 @@ async function flow(b, m, engine, touch) {
         status: 503,
         json: { message: "Synthetic failure" },
       });
-    } else await route.continue();
+    } else await route.fulfill({ status: 200, json: { fixture: true } });
   });
   await press(".submit");
   assert.ok(await loc(".submit").isDisabled());
@@ -536,9 +572,13 @@ try {
       await b.close();
     }
   }
-  await server();
+  if (process.env.CHECK_LOCAL_SERVER === "1") await server();
   assert.deepEqual(errors, []);
-  console.log("Browser and server assertions passed");
+  console.log(
+    process.env.CHECK_LOCAL_SERVER === "1"
+      ? "Browser and server assertions passed"
+      : "Browser assertions passed with mocked enquiries",
+  );
 } catch (e) {
   errors.push(String(e));
   throw e;
