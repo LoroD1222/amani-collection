@@ -1,5 +1,5 @@
 import { Detail, Cover, Picture } from "@/components/Detail";
-import { Action } from "@/components/Media";
+import { Action, Photo } from "@/components/Media";
 import { details } from "@/components/routes";
 export const metadata = details("our-story");
 export default function Story() {
@@ -11,7 +11,12 @@ export default function Story() {
         </p>
       </Cover>
       <section className="spread feature-pair" data-audit-section="family">
-        <Picture name="family" alt="Guests in the garden at Safari Lodge" />
+        <Photo
+          name="courtyard"
+          alt="Garden courtyard at Amani Safari Lodge"
+          sizes="(max-width: 900px) 100vw, 70vw"
+          style={{ objectPosition: "42% center", filter: "saturate(0.88)" }}
+        />
         <div>
           <h2>Edward and Lilian retired early, and got to work</h2>
           <p>
