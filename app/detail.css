@@ -1359,6 +1359,15 @@ html:has(.reserve) {
   }
 }
 @media (max-width: 700px) {
+  .route-actions {
+    position: relative;
+  }
+  .direct-enquiry {
+    position: absolute;
+    top: calc(100% + 32px);
+    align-self: center;
+    color: var(--ink);
+  }
   .detail {
     --sub: clamp(32px, 9vw, 48px);
     --edge: 20px;
@@ -1898,4 +1907,11 @@ html:has(.reserve) {
     align-items: center;
     gap: 24px;
   }
+}
+/* Keep the linked contact heading consistent with the other footer headings. */
+footer .columns h3 a[href="/contact"] {
+  display: inline;
+  font: inherit;
+  opacity: 1;
+  padding: 0;
 }

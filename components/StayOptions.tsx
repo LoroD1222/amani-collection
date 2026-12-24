@@ -1,5 +1,10 @@
 "use client";
-import { useState, createContext, useContext, type ReactNode } from "react";
+import {
+  useSyncExternalStore,
+  createContext,
+  useContext,
+  type ReactNode,
+} from "react";
 import { Action, Photo } from "./Media";
 export const roomOptions = [
   [
@@ -46,9 +51,38 @@ const Stay = createContext({
     void _n;
   },
 });
+function onHistoryChange(update: () => void) {
+  window.addEventListener("popstate", update);
+  window.addEventListener("staychange", update);
+  return () => {
+    window.removeEventListener("popstate", update);
+    window.removeEventListener("staychange", update);
+  };
+}
+
 export function StayProvider({ children }: { children: ReactNode }) {
-  const [room, setRoom] = useState(0),
-    [season, setSeason] = useState(0);
+  const query = useSyncExternalStore(
+    onHistoryChange,
+    () => location.search,
+    () => "",
+  );
+  const params = new URLSearchParams(query);
+  const room = Math.max(
+    0,
+    roomOptions.findIndex(([name]) => name === params.get("room")),
+  );
+  const season = Math.max(
+    0,
+    rates.findIndex(([name]) => name === params.get("season")),
+  );
+  function select(key: string, value: string) {
+    const url = new URL(location.href);
+    url.searchParams.set(key, value);
+    history.replaceState(null, "", url);
+    window.dispatchEvent(new Event("staychange"));
+  }
+  const setRoom = (i: number) => select("room", roomOptions[i][0]);
+  const setSeason = (i: number) => select("season", rates[i][0]);
   return (
     <Stay.Provider value={{ room, setRoom, season, setSeason }}>
       {children}

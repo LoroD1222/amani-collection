@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { Action, Icon, Photo } from "./Media";
+import { Action, Icon, Photo, SafariLogo } from "./Media";
 import {
   activities,
   properties,
@@ -223,7 +223,10 @@ export function Safaris() {
         ))}
       </div>
       <div className="row end-row">
-        <p>See the rest on the Amani Safaris site.</p>
+        <div className="safari-credit">
+          <SafariLogo />
+          <p>See the rest on the Amani Safaris site.</p>
+        </div>
         <Action href="https://amanisafari.com/">More on Amani Safaris</Action>
       </div>
     </section>

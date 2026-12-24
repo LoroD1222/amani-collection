@@ -344,6 +344,7 @@ header nav {
   font-weight: 600;
   line-height: 24px;
 }
+header a[aria-current],
 header nav a:hover,
 .columns a:not(.cta):hover,
 .legal a:hover,
@@ -1147,6 +1148,18 @@ header nav a:hover,
 .safari-grid p {
   font-size: max(14px, 3.86364cqw);
   margin-top: 6px;
+}
+.safari-credit {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.safari-credit img {
+  object-fit: cover;
+}
+.safari-credit p {
+  border-left: 1px solid #d4c4a8;
+  padding-left: 24px;
 }
 .safaris .end-row {
   border-color: var(--line);

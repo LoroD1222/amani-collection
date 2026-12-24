@@ -156,10 +156,10 @@
     border-bottom: 1px solid #ffffff2e;
     line-height: 45px;
   }
-  .menu nav a[href="#stays"] {
+  .menu nav a[href$="#stays"] {
     order: -2;
   }
-  .menu nav a[href="#ready-made-safaris"] {
+  .menu nav a[href$="#ready-made-safaris"] {
     order: -1;
   }
   .menu .cta {
@@ -792,6 +792,22 @@
     line-height: 52px;
     white-space: normal;
     max-width: 350px;
+  }
+  .safaris .end-row {
+    gap: 16px;
+  }
+  .safari-credit {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .safari-credit img {
+    width: 124px;
+    height: 31px;
+  }
+  .safari-credit p {
+    border: 0;
+    padding: 0;
   }
   .safari-grid {
     margin-block: 28px;

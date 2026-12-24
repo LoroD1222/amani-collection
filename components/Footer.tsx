@@ -45,7 +45,9 @@ export function Footer({ detail = false }: { detail?: boolean }) {
           <a href="/contact#questions">Questions</a>
         </nav>
         <div>
-          <h3>Talk to us</h3>
+          <h3>
+            <a href="/contact">Talk to us</a>
+          </h3>
           <a href="tel:+255742136679">+255 742 136 679</a>
           <a href={"mailto:" + contact}>{contact}</a>
           <a href={detail ? "/#locations" : "#locations"}>

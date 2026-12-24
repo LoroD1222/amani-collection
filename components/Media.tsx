@@ -53,6 +53,17 @@ export function Logo() {
     />
   );
 }
+export function SafariLogo() {
+  return (
+    <img
+      src="/media/safaris-logo.png"
+      alt="Amani Safaris"
+      width="136"
+      height="34"
+      loading="lazy"
+    />
+  );
+}
 export function Tripadvisor() {
   return (
     <img
@@ -72,6 +83,7 @@ export function Action({
   chat = false,
   audit,
   target,
+  current,
 }: {
   children: ReactNode;
   href?: string;
@@ -80,6 +92,7 @@ export function Action({
   chat?: boolean;
   audit?: string;
   target?: string;
+  current?: "location" | "page";
 }) {
   const props = { className: "cta " + tone, onClick, "data-audit": audit };
   const content = (
@@ -106,6 +119,7 @@ export function Action({
       {...props}
       href={href}
       target={target}
+      aria-current={current}
       rel={target ? "noopener noreferrer" : undefined}
     >
       {content}

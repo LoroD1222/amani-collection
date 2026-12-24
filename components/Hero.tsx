@@ -1,5 +1,6 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Action, Logo, Photo, Icon } from "./Media";
 import {
   navigation,
@@ -21,6 +22,15 @@ const phonePlaces = [
   ],
   ["Amani Farmhouse", "Dolly Estate, a golf and wildlife estate near Arusha."],
 ];
+function trackLocation(update: () => void) {
+  window.addEventListener("hashchange", update);
+  window.addEventListener("popstate", update);
+  return () => {
+    window.removeEventListener("hashchange", update);
+    window.removeEventListener("popstate", update);
+  };
+}
+
 export function Menu({
   property = "",
   detail = false,
@@ -29,18 +39,33 @@ export function Menu({
   detail?: boolean;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const links = navigation.map(([name, id]) => (
-    <a href={destination(id, detail)} key={id}>
-      {name}
-    </a>
-  ));
+  const path = usePathname();
+  const hash = useSyncExternalStore(
+    trackLocation,
+    () => location.hash,
+    () => "",
+  );
+  function links(inMenu = false) {
+    return navigation.map(([name, id]) => {
+      const href = inMenu && !detail ? "#" + id : destination(id, detail);
+      const stay = id === "stays" && path.startsWith("/properties/");
+      const current =
+        href === path ? "page" : stay || href === hash ? "location" : undefined;
+      return (
+        <a href={href} key={id} aria-current={current}>
+          {name}
+        </a>
+      );
+    });
+  }
   return (
     <header>
-      <nav aria-label="Main">{links}</nav>
+      <nav aria-label="Main">{links()}</nav>
       <button
         className="menu-toggle"
         aria-label="Menu"
         aria-haspopup="dialog"
+        aria-controls="site-menu"
         onClick={() => dialog.current?.showModal()}
       >
         <span>Menu</span>
@@ -49,7 +74,12 @@ export function Menu({
         <Logo />
       </a>
       {detail ? (
-        <Action href="/#plan-your-trip">Plan your trip</Action>
+        <Action
+          href="/#plan-your-trip"
+          current={path === "/your-route" ? "location" : undefined}
+        >
+          Plan your trip
+        </Action>
       ) : (
         <PlanLink property={property} />
       )}
@@ -71,15 +101,29 @@ export function Menu({
         </button>
         <nav
           onClick={(e) => {
-            if ((e.target as HTMLElement).closest("a")) dialog.current?.close();
+            const link = (e.target as HTMLElement).closest("a");
+            if (!link) return;
+            dialog.current?.close();
+            if (link.getAttribute("href")?.startsWith("#")) {
+              const section = document.getElementById(link.hash.slice(1));
+              if (section) {
+                section.tabIndex = -1;
+                section.focus({ preventScroll: true });
+              }
+            }
           }}
           aria-label="Mobile"
         >
-          {links}
+          {links(true)}
           <a className="wide-only" href={detail ? "/#locations" : "#locations"}>
             Find your way
           </a>
-          <a href={detail ? "/#ready-made-safaris" : "#ready-made-safaris"}>
+          <a
+            href={detail ? "/#ready-made-safaris" : "#ready-made-safaris"}
+            aria-current={
+              hash === "#ready-made-safaris" ? "location" : undefined
+            }
+          >
             Safaris
           </a>
           <a
@@ -91,9 +135,25 @@ export function Menu({
           <a className="wide-only" href={detail ? "/#reviews" : "#reviews"}>
             Reviews
           </a>
-          <a href="/contact#questions">Questions</a>
+          <a
+            href={detail ? "/contact#questions" : "#questions"}
+            aria-current={
+              path === "/contact"
+                ? "page"
+                : hash === "#questions"
+                  ? "location"
+                  : undefined
+            }
+          >
+            Questions
+          </a>
           {detail ? (
-            <Action href="/#plan-your-trip">Plan your trip</Action>
+            <Action
+              href="/#plan-your-trip"
+              current={path === "/your-route" ? "location" : undefined}
+            >
+              Plan your trip
+            </Action>
           ) : (
             <PlanLink property={property} />
           )}
@@ -113,6 +173,7 @@ export function QuickActions() {
       <button
         aria-label="Open menu"
         aria-haspopup="dialog"
+        aria-controls="site-menu"
         onClick={() =>
           document.querySelector<HTMLDialogElement>("#site-menu")?.showModal()
         }

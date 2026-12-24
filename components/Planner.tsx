@@ -1,42 +1,14 @@
 "use client";
-import { useRef, useState, useEffect, type FormEvent } from "react";
+import { useRef, useState, useEffect } from "react";
 import { regions, properties, safaris } from "./content";
 import { readTrip, limits, months, type Party, type Trip } from "./trip";
-import { Photo, Icon, Action } from "./Media";
+import { useEnquiry } from "./useEnquiry";
+import { Photo, Icon } from "./Media";
 import { useSelection } from "./Selection";
 
 function Enquiry({ trip, close }: { trip: Trip; close: () => void }) {
   const { interest, choose } = useSelection();
-  const [status, setStatus] = useState<
-    "ready" | "pending" | "success" | "error"
-  >("ready");
-  const [error, setError] = useState("");
-  async function submit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    if (status === "pending") return;
-    const fields = Object.fromEntries(new FormData(e.currentTarget));
-    setStatus("pending");
-    try {
-      const res = await fetch("/api/enquiry", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...fields, ...trip }),
-        signal: AbortSignal.timeout(10000),
-      });
-      const json = await res.json();
-      if (!res.ok || !json.fixture) {
-        setError(json.message || "Please try again.");
-        setStatus("error");
-        return;
-      }
-      setStatus("success");
-    } catch {
-      setStatus("error");
-      setError(
-        "The test couldn’t finish. Check your connection and try again.",
-      );
-    }
-  }
+  const { submit, pending, error } = useEnquiry(trip);
   return (
     <>
       <button aria-label="Close enquiry" className="close" onClick={close}>
@@ -49,74 +21,68 @@ function Enquiry({ trip, close }: { trip: Trip; close: () => void }) {
         {trip.adults + trip.children}{" "}
         {trip.adults + trip.children === 1 ? "guest" : "guests"}
       </p>
-      {status === "success" ? (
-        <div role="status">
-          <p>Test complete. Nothing was sent or saved.</p>
-          <Action onClick={close}>Back to trip</Action>
-        </div>
-      ) : (
-        <form onSubmit={submit}>
-          <p className="notice">
-            Preview only. Use test details. No enquiry will be sent or saved.
-          </p>
-          <label>
-            Property or safari
-            <select value={interest} onChange={(e) => choose(e.target.value)}>
-              <option value="">No preference</option>
-              <optgroup label="Stays">
-                {properties.map((p) => (
-                  <option key={p.id}>{p.name}</option>
-                ))}
-              </optgroup>
-              <optgroup label="Safaris">
-                {safaris.map(([title]) => (
-                  <option key={title}>{title}</option>
-                ))}
-              </optgroup>
-            </select>
-          </label>
-          <label>
-            Name
-            <input
-              name="name"
-              required
-              pattern=".*\S.*"
-              maxLength={100}
-              autoComplete="off"
-            />
-          </label>
-          <label>
-            Email
-            <input
-              name="email"
-              type="email"
-              required
-              maxLength={254}
-              autoComplete="off"
-            />
-          </label>
-          <label>
-            Message (optional)
-            <textarea name="message" maxLength={2000} rows={3} />
-          </label>
+      <form
+        method="post"
+        action="/api/enquiry"
+        aria-busy={pending}
+        onSubmit={submit}
+      >
+        <p className="notice">
+          Preview only. Use test details. No enquiry will be sent or saved.
+        </p>
+        <label>
+          Property or safari
+          <select value={interest} onChange={(e) => choose(e.target.value)}>
+            <option value="">No preference</option>
+            <optgroup label="Stays">
+              {properties.map((p) => (
+                <option key={p.id}>{p.name}</option>
+              ))}
+            </optgroup>
+            <optgroup label="Safaris">
+              {safaris.map(([title]) => (
+                <option key={title}>{title}</option>
+              ))}
+            </optgroup>
+          </select>
+        </label>
+        <label>
+          Name
           <input
-            type="text"
-            name="website"
-            hidden
-            tabIndex={-1}
+            name="name"
+            required
+            pattern=".*\S.*"
+            maxLength={100}
             autoComplete="off"
-            aria-label="Leave blank"
           />
-          {status === "error" && <p role="alert">{error}</p>}
-          <button className="submit" disabled={status === "pending"}>
-            {status === "pending"
-              ? "Checking…"
-              : status === "error"
-                ? "Try again"
-                : "Test enquiry"}
-          </button>
-        </form>
-      )}
+        </label>
+        <label>
+          Email
+          <input
+            name="email"
+            type="email"
+            required
+            maxLength={254}
+            autoComplete="off"
+          />
+        </label>
+        <label>
+          Message (optional)
+          <textarea name="message" maxLength={2000} rows={3} />
+        </label>
+        <input
+          type="text"
+          name="website"
+          hidden
+          tabIndex={-1}
+          autoComplete="off"
+          aria-label="Leave blank"
+        />
+        {error && <p role="alert">{error}</p>}
+        <button className="submit" disabled={pending}>
+          {pending ? "Checking…" : error ? "Try again" : "Test enquiry"}
+        </button>
+      </form>
     </>
   );
 }

@@ -1,6 +1,5 @@
 "use client";
-import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useEnquiry } from "./useEnquiry";
 import { Action, Icon } from "./Media";
 import { whatsApp } from "./content";
 import type { Trip } from "./trip";
@@ -15,46 +14,18 @@ export function RequestForm({
   season?: string;
   stay?: boolean;
 }) {
-  const router = useRouter();
-  const [pending, setPending] = useState(false),
-    [error, setError] = useState("");
-  async function submit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    if (pending) return;
-    const fields = Object.fromEntries(new FormData(e.currentTarget));
-    setPending(true);
-    setError("");
-    try {
-      const res = await fetch("/api/enquiry", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...fields,
-          ...(trip || {
-            kind: "contact",
-            property: stay ? "Eserian Ngorongoro" : "",
-            room,
-            season,
-          }),
-        }),
-        signal: AbortSignal.timeout(10000),
-      });
-      const json = await res.json();
-      if (!res.ok || json.fixture !== true) {
-        setError(json.message || "Please try again.");
-        setPending(false);
-        return;
-      }
-      router.push("/thank-you");
-    } catch {
-      setError(
-        "The test couldn’t finish. Check your connection and try again.",
-      );
-      setPending(false);
-    }
-  }
+  const { pending, error, submit } = useEnquiry(
+    trip ?? {
+      kind: "contact",
+      property: stay ? "Eserian Ngorongoro" : "",
+      room,
+      season,
+    },
+  );
   return (
     <form
+      method="post"
+      action="/api/enquiry"
       className="request"
       onSubmit={submit}
       aria-label={trip ? "Send your route" : "Write to us"}
@@ -121,7 +92,13 @@ export function RequestForm({
       <div className="duo">
         <button disabled={pending} className="cta clay">
           <span>
-            {pending ? "Testing…" : trip ? "Send my route" : "Send message"}
+            {pending
+              ? "Testing…"
+              : error
+                ? "Try again"
+                : trip
+                  ? "Send my route"
+                  : "Send message"}
           </span>
           <i>
             <Icon name="arrow" size={22} />
