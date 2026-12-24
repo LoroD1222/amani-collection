@@ -14,8 +14,7 @@ export default function Story() {
         <Photo
           name="courtyard"
           alt="Garden courtyard at Amani Safari Lodge"
-          sizes="(max-width: 900px) 100vw, 70vw"
-          style={{ objectPosition: "42% center", filter: "saturate(0.88)" }}
+          sizes="(max-width: 900px) 100vw, 41.66666vw"
         />
         <div>
           <h2>Edward and Lilian retired early, and got to work</h2>
