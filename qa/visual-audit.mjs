@@ -333,10 +333,19 @@ async function capture(
   const path = destination + ".png";
   let bytes;
   // Snap measured edges once. Locator screenshots otherwise round both edges outwards.
-  if (spec.snapBounds || spec.extendBottom || (key === "footer" && width <= 700)) {
+  if (
+    spec.snapBounds ||
+    spec.extendBottom ||
+    (key === "footer" && width <= 700)
+  ) {
     const box = await locator.boundingBox();
     const page = locator.page();
     const top = await page.evaluate(() => scrollY);
+    const adjacent =
+      spec.includeAdjacent && spec.references?.[width]
+        ? await page.locator(spec.includeAdjacent).boundingBox()
+        : null;
+    const bottom = adjacent ? adjacent.y + adjacent.height : box.y + box.height;
     bytes = await page.screenshot({
       ...screenshotOptions,
       path,
@@ -345,7 +354,10 @@ async function capture(
         x: Math.round(box.x),
         y: Math.round(top + box.y),
         width: Math.round(box.width),
-        height: Math.round(box.height) + (spec.extendBottom || 0),
+        height:
+          Math.round(top + bottom) -
+          Math.round(top + box.y) +
+          (spec.extendBottom || 0),
       },
     });
   } else bytes = await locator.screenshot({ ...screenshotOptions, path });
@@ -461,8 +473,8 @@ async function auditCase(
     if (result.viewport.width !== viewport.width || result.viewport.dpr !== 1)
       result.failures.push("Wrong viewport or scale");
     if (
-      !spec.detail &&
-      viewport.width <= 700 &&
+      (spec.frameHeights?.[viewport.width] ||
+        (!spec.detail && !spec.expectedPath && viewport.width <= 700)) &&
       !(await page.locator("dialog[open]").count()) &&
       !["sticky", "menu-closed"].includes(spec.id)
     ) {
@@ -474,7 +486,8 @@ async function auditCase(
         });
       await page.setViewportSize({
         width: viewport.width,
-        height: result.viewport.scrollHeight,
+        height:
+          spec.frameHeights?.[viewport.width] ?? result.viewport.scrollHeight,
       });
       await page.evaluate(() => scrollTo(0, 0));
       await page.evaluate(
@@ -489,6 +502,7 @@ async function auditCase(
       )
         result.failures.push("Frame height changed on full capture");
     }
+    result.captureViewport = page.viewportSize();
     result.snapshots = {};
     result.computedDifferences = [];
     const health = await page.evaluate(() => ({
@@ -716,7 +730,13 @@ async function main() {
       .filter(
         (viewport) => !spec.widths || spec.widths.includes(viewport.width),
       )
-      .map((viewport) => ({ spec, viewport })),
+      .map((viewport) => ({
+        spec,
+        viewport: {
+          ...viewport,
+          height: spec.viewportHeights?.[viewport.width] ?? viewport.height,
+        },
+      })),
   );
   if (!work.length) throw new Error("No cases match the selected widths");
   if (new Set(cases.map((spec) => id(spec.id))).size !== cases.length)

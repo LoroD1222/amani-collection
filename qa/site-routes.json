@@ -1,0 +1,92 @@
+[
+  [
+    "home",
+    "Homepage",
+    "/",
+    "6:44",
+    "Brand link, recovery buttons and shared section links",
+    "Filter all six stays, select rooms and regions, open reviews and questions, build a route or enquire directly.",
+    "Mobile frame 118:1080. The original brief asks for All six. Desktop Figma says All locations. The review count and award need confirmation."
+  ],
+  [
+    "eserian-ngorongoro",
+    "Eserian Ngorongoro",
+    "/properties/eserian-ngorongoro",
+    "144:1930",
+    "Stays tile, map, footer",
+    "Choose a room and season. Refresh, share or use Check dates to carry the selection into Contact.",
+    "Confirm current rates and inclusions."
+  ],
+  [
+    "activities",
+    "Activities",
+    "/activities",
+    "156:2101",
+    "Header, activity overview, footer",
+    "Jump to Serengeti, Ngorongoro or Arusha, then open the homepage planner.",
+    ""
+  ],
+  [
+    "restaurants",
+    "Restaurants",
+    "/restaurants",
+    "156:2250",
+    "Dining navigation, two restaurant cards, footer",
+    "Deep link to either Arusha restaurant and use Book a table to open WhatsApp.",
+    "The WhatsApp link was checked without sending a message."
+  ],
+  [
+    "your-route",
+    "Your Route",
+    "/your-route",
+    "157:2164",
+    "Get my route in the homepage planner",
+    "Refresh a custom itinerary, edit the trip, retry or submit. Trip fields stay separate from notes.",
+    "The direct URL shows the Figma sample. Custom trips use the existing planner allocation. Fixture only."
+  ],
+  [
+    "thank-you",
+    "Thank You",
+    "/thank-you",
+    "157:2385",
+    "Successful Contact, itinerary or direct enquiry",
+    "Show preview confirmation after mock acceptance and return home. Excluded from indexing.",
+    "Confirmation explicitly says no enquiry was sent or saved."
+  ],
+  [
+    "our-story",
+    "Our Story",
+    "/our-story",
+    "157:2431",
+    "Header, Read our story, footer",
+    "Read the timeline, return to stays or contact the team through Talk to us.",
+    ""
+  ],
+  [
+    "contact",
+    "Contact and Questions",
+    "/contact",
+    "158:2230",
+    "Check dates, Questions, Talk to us",
+    "Carry through a selected stay, toggle nine questions, validate, retry and reach Thank You.",
+    "Fixture only."
+  ],
+  [
+    "privacy-policy",
+    "Privacy Policy",
+    "/privacy-policy",
+    "158:2395",
+    "Privacy policy in the footer",
+    "Follow four available section anchors. Draft excluded from indexing.",
+    "Five sections and final legal copy are missing from the design."
+  ],
+  [
+    "missing-page",
+    "Page Not Found",
+    "/missing-page",
+    "158:2468",
+    "Any unmatched path",
+    "Return HTTP 404, return home or open WhatsApp.",
+    "The example URL exercises the catch-all error page."
+  ]
+]

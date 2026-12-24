@@ -16,7 +16,7 @@ const report = {
 try {
   const config = JSON.parse(readFileSync("qa/audit.config.json"));
   for (const c of config.cases.filter(
-    (c) => c.detail && c.capturePage !== false,
+    (c) => c.capturePage !== false,
   )) {
     const p = await b.newPage({
       viewport: { width: 390, height: 844 },

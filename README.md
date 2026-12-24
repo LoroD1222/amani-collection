@@ -1,5 +1,7 @@
 # Amani Collection
 
+See the [complete route map](docs/website.md) and [local comparison report](reports/site/index.html).
+
 The Next.js App Router project serves the homepage, eight linked pages and a custom 404 response. See the [detail routes and evidence](docs/pages.md). Editorial data lives in [components/content.ts](components/content.ts) and [components/questions.json](components/questions.json). Typography and photography are local. [Design inventory](docs/design.md) · [SEO map](docs/search.md) · [Draft PR](docs/draft-pr.md).
 
 ## Local preview
@@ -34,7 +36,7 @@ QA_DIR=reports/motion node qa/motion.mjs
 node qa/recapture.mjs repeats 1440,390,360 10
 ```
 
-Keep the original local [exports](qa/references/audit) with the checkout when moving it. Large exports and generated reports are excluded from Git. The visual runner checks the SHA-256 digests of references during comparison. The [reference catalogue](qa/revisions.json) stores all export dimensions, identities and hashes. [Design layers](qa/figma-nodes.json) hold original type, fill, image and geometry measurements. The [browser expectations](qa/expectations.json) hold section-relative DOM measurements and exact strings, attributes, links, line counts and computed styles for each case. Direct text matches include a Figma layer ID and bounds. Other rows use the state or section node. Browser values are regression expectations, independent of the Figma measurements. WebKit style and layout deviations from Chromium are logged separately. Both engines compare the original Figma images and check the content and attributes.
+Keep the original local [exports](qa/references) with the checkout when moving it. Large exports and generated reports are excluded from Git. The visual runner checks the SHA-256 digests of references during comparison. The [reference catalogue](qa/revisions.json) stores all export dimensions, identities and hashes. [Design layers](qa/figma-nodes.json) hold original type, fill, image and geometry measurements. The [browser expectations](qa/expectations.json) hold section-relative DOM measurements and exact strings, attributes, links, line counts and computed styles for each case. Direct text matches include a Figma layer ID and bounds. Other rows use the state or section node. Browser values are regression expectations, independent of the Figma measurements. WebKit style and layout deviations from Chromium are logged separately. Both engines compare the original Figma images and check the content and attributes.
 
 For an intentional change, add `--record` to the visual command with a new output directory. Review observations.json before running `node qa/freeze.mjs reports/visual/observations.json reports/proposed.json`. Review the resulting differences before changing the browser expectations. This workflow never updates design images.
 

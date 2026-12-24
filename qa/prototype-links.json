@@ -1,0 +1,1301 @@
+{
+  "canvas": {
+    "pages": [
+      [
+        "0:1",
+        "Page 1"
+      ]
+    ],
+    "flows": [
+      {
+        "nodeId": "6:44",
+        "name": "Flow 1"
+      },
+      {
+        "nodeId": "118:1080",
+        "name": "Mobile"
+      }
+    ],
+    "frames": [
+      [
+        "1:6",
+        "Desktop - 3",
+        1440,
+        11709
+      ],
+      [
+        "4:27",
+        "Amani components",
+        706,
+        1899
+      ],
+      [
+        "5:2",
+        "Amani home, version 1",
+        1440,
+        10056
+      ],
+      [
+        "6:44",
+        "Amani home, version 2",
+        1440,
+        14101
+      ],
+      [
+        "7:40",
+        "Amani components, version 2",
+        1496,
+        6770
+      ],
+      [
+        "29:750",
+        "Previous hero and numbers strip (kept for reference)",
+        1440,
+        8501
+      ],
+      [
+        "118:1080",
+        "Amani home, mobile",
+        390,
+        12657
+      ],
+      [
+        "118:1081",
+        "Amani components, mobile",
+        2660,
+        7383
+      ],
+      [
+        "129:1628",
+        "Amani home, mobile, first version (kept for reference)",
+        390,
+        15896
+      ],
+      [
+        "144:1930",
+        "Stay page, Eserian Ngorongoro",
+        1440,
+        8851
+      ],
+      [
+        "151:2101",
+        "Photos for the subpages",
+        1440,
+        680
+      ],
+      [
+        "156:2101",
+        "Activities page",
+        1440,
+        6228
+      ],
+      [
+        "156:2250",
+        "Restaurants page",
+        1440,
+        4961
+      ],
+      [
+        "157:2164",
+        "Your route page",
+        1440,
+        5525
+      ],
+      [
+        "157:2385",
+        "Thank you page",
+        1440,
+        900
+      ],
+      [
+        "157:2431",
+        "Our story page",
+        1440,
+        5411
+      ],
+      [
+        "158:2230",
+        "Contact and questions page",
+        1440,
+        4236
+      ],
+      [
+        "158:2395",
+        "Privacy page, for all plain text pages",
+        1440,
+        2649
+      ],
+      [
+        "158:2468",
+        "Page not found",
+        1440,
+        900
+      ]
+    ]
+  },
+  "destinations": {
+    "6:44": [
+      [
+        "I29:751;29:139",
+        "Activities",
+        "NAVIGATE",
+        "156:2101",
+        "Activities page"
+      ],
+      [
+        "I29:751;29:140",
+        "Dining",
+        "NAVIGATE",
+        "156:2250",
+        "Restaurants page"
+      ],
+      [
+        "I29:751;29:143",
+        "Our story",
+        "NAVIGATE",
+        "157:2431",
+        "Our story page"
+      ],
+      [
+        "7:128",
+        "Tile: Eserian Ngorongoro",
+        "NAVIGATE",
+        "144:1930",
+        "Stay page, Eserian Ngorongoro"
+      ],
+      [
+        "I36:992;36:638",
+        "Secondary button",
+        "NAVIGATE",
+        "156:2101",
+        "Activities page"
+      ],
+      [
+        "29:861",
+        "Button v2",
+        "NAVIGATE",
+        "157:2431",
+        "Our story page"
+      ],
+      [
+        "76:1104",
+        "Safari: Lions and the crater",
+        "URL",
+        "https://amanisafari.com/3-day-northern-safari-amani-safari/",
+        null
+      ],
+      [
+        "76:1113",
+        "Safari: Safari by air",
+        "URL",
+        "https://amanisafari.com/4-day-luxury-fly-in-northern-tanzania-safari/",
+        null
+      ],
+      [
+        "76:1122",
+        "Safari: The classic north",
+        "URL",
+        "https://amanisafari.com/5-day-classic-northern-tanzania-safari/",
+        null
+      ],
+      [
+        "76:1131",
+        "Safari: Lakes to Lamai",
+        "URL",
+        "https://amanisafari.com/7-day-northern-circuit-explorer-safari/",
+        null
+      ],
+      [
+        "76:1140",
+        "Safari: Safari, then sand",
+        "URL",
+        "https://amanisafari.com/7-day-northern-tanzania-safari-zanzibar-escape/",
+        null
+      ],
+      [
+        "76:1149",
+        "Safari: The long way round",
+        "URL",
+        "https://amanisafari.com/9-day-ultimate-northern-tanzania-safari-experience/",
+        null
+      ],
+      [
+        "65:1151",
+        "Button v2",
+        "URL",
+        "https://amanisafari.com/",
+        null
+      ],
+      [
+        "59:728",
+        "Secondary button",
+        "SCROLL_TO",
+        "8:271",
+        "Plan your trip"
+      ],
+      [
+        "59:730",
+        "Restaurant: Farmhouse Restaurant",
+        "NAVIGATE",
+        "156:2250",
+        "Restaurants page"
+      ],
+      [
+        "59:735",
+        "Restaurant: Safari Lodge Restaurant",
+        "NAVIGATE",
+        "156:2250",
+        "Restaurants page"
+      ],
+      [
+        "57:622",
+        "Button v2",
+        "NAVIGATE",
+        "157:2164",
+        "Your route page"
+      ],
+      [
+        "66:1121",
+        "Eserian Ngorongoro",
+        "NAVIGATE",
+        "144:1930",
+        "Stay page, Eserian Ngorongoro"
+      ],
+      [
+        "66:1128",
+        "Activities",
+        "NAVIGATE",
+        "156:2101",
+        "Activities page"
+      ],
+      [
+        "66:1129",
+        "Dining",
+        "NAVIGATE",
+        "156:2250",
+        "Restaurants page"
+      ],
+      [
+        "66:1130",
+        "Our story",
+        "NAVIGATE",
+        "157:2431",
+        "Our story page"
+      ],
+      [
+        "66:1131",
+        "Questions",
+        "NAVIGATE",
+        "158:2230",
+        "Contact and questions page"
+      ],
+      [
+        "66:1140",
+        "Privacy policy",
+        "NAVIGATE",
+        "158:2395",
+        "Privacy page, for all plain text pages"
+      ]
+    ],
+    "118:1080": [
+      [
+        "I120:1788;120:1100",
+        "Mobile button",
+        "SCROLL_TO",
+        "120:1858",
+        "Stays"
+      ],
+      [
+        "121:1579",
+        "Mobile button",
+        "SCROLL_TO",
+        "125:1620",
+        "Plan your trip"
+      ],
+      [
+        "123:1485",
+        "Safari: Lions and the crater",
+        "URL",
+        "https://amanisafari.com/3-day-northern-safari-amani-safari/",
+        null
+      ],
+      [
+        "123:1494",
+        "Safari: Safari by air",
+        "URL",
+        "https://amanisafari.com/4-day-luxury-fly-in-northern-tanzania-safari/",
+        null
+      ],
+      [
+        "123:1503",
+        "Safari: The classic north",
+        "URL",
+        "https://amanisafari.com/5-day-classic-northern-tanzania-safari/",
+        null
+      ],
+      [
+        "123:1512",
+        "Safari: Lakes to Lamai",
+        "URL",
+        "https://amanisafari.com/7-day-northern-circuit-explorer-safari/",
+        null
+      ],
+      [
+        "123:1521",
+        "Safari: Safari, then sand",
+        "URL",
+        "https://amanisafari.com/7-day-northern-tanzania-safari-zanzibar-escape/",
+        null
+      ],
+      [
+        "123:1530",
+        "Safari: The long way round",
+        "URL",
+        "https://amanisafari.com/9-day-ultimate-northern-tanzania-safari-experience/",
+        null
+      ],
+      [
+        "123:1541",
+        "Mobile button",
+        "URL",
+        "https://amanisafari.com/",
+        null
+      ],
+      [
+        "123:1561",
+        "Mobile button",
+        "SCROLL_TO",
+        "125:1620",
+        "Plan your trip"
+      ],
+      [
+        "123:1568",
+        "Restaurant: Farmhouse Restaurant",
+        "SCROLL_TO",
+        "120:1858",
+        "Stays"
+      ],
+      [
+        "123:1578",
+        "Restaurant: Safari Lodge Restaurant",
+        "SCROLL_TO",
+        "120:1858",
+        "Stays"
+      ],
+      [
+        "I124:1661;124:1552",
+        "Mobile button",
+        "SCROLL_TO",
+        "125:1620",
+        "Plan your trip"
+      ],
+      [
+        "125:1614",
+        "Mobile button",
+        "URL",
+        "https://wa.me/255742136679",
+        null
+      ],
+      [
+        "125:1751",
+        "Mobile button",
+        "URL",
+        "https://wa.me/255742136679",
+        null
+      ],
+      [
+        "125:1760",
+        "Amani Safari Lodge",
+        "SCROLL_TO",
+        "120:1858",
+        "Stays"
+      ],
+      [
+        "125:1761",
+        "Amani Farmhouse",
+        "SCROLL_TO",
+        "120:1858",
+        "Stays"
+      ],
+      [
+        "125:1762",
+        "Eserian Ngorongoro",
+        "SCROLL_TO",
+        "120:1858",
+        "Stays"
+      ],
+      [
+        "125:1763",
+        "Amani Lamai Luxury Camp",
+        "SCROLL_TO",
+        "120:1858",
+        "Stays"
+      ],
+      [
+        "125:1764",
+        "Lobo Luxury Lodge",
+        "SCROLL_TO",
+        "120:1858",
+        "Stays"
+      ],
+      [
+        "125:1765",
+        "Lobo Luxury Camp",
+        "SCROLL_TO",
+        "120:1858",
+        "Stays"
+      ],
+      [
+        "125:1768",
+        "Safaris",
+        "SCROLL_TO",
+        "123:1480",
+        "Ready-made safaris"
+      ],
+      [
+        "125:1769",
+        "Activities",
+        "SCROLL_TO",
+        "121:1535",
+        "Activities"
+      ],
+      [
+        "125:1770",
+        "Dining",
+        "SCROLL_TO",
+        "123:1548",
+        "Dining"
+      ],
+      [
+        "125:1771",
+        "Our story",
+        "SCROLL_TO",
+        "122:1375",
+        "Our story"
+      ],
+      [
+        "125:1772",
+        "Questions",
+        "SCROLL_TO",
+        "125:1582",
+        "Questions"
+      ],
+      [
+        "125:1851",
+        "Link: Stays",
+        "SCROLL_TO",
+        "120:1858",
+        "Stays"
+      ],
+      [
+        "125:1853",
+        "Link: Safaris",
+        "SCROLL_TO",
+        "123:1480",
+        "Ready-made safaris"
+      ],
+      [
+        "125:1855",
+        "Link: Activities",
+        "SCROLL_TO",
+        "121:1535",
+        "Activities"
+      ],
+      [
+        "125:1857",
+        "Link: Dining",
+        "SCROLL_TO",
+        "123:1548",
+        "Dining"
+      ],
+      [
+        "125:1859",
+        "Link: Our story",
+        "SCROLL_TO",
+        "122:1375",
+        "Our story"
+      ],
+      [
+        "125:1861",
+        "Link: Questions",
+        "SCROLL_TO",
+        "125:1582",
+        "Questions"
+      ],
+      [
+        "I130:2613;129:2108",
+        "Mobile button",
+        "SCROLL_TO",
+        "125:1620",
+        "Plan your trip"
+      ],
+      [
+        "I130:2613;129:2114",
+        "Chat on WhatsApp",
+        "URL",
+        "https://wa.me/255742136679",
+        null
+      ]
+    ],
+    "144:1930": [
+      [
+        "144:1942",
+        "Stays",
+        "NAVIGATE",
+        "6:44",
+        "Amani home, version 2"
+      ],
+      [
+        "144:1943",
+        "Activities",
+        "NAVIGATE",
+        "156:2101",
+        "Activities page"
+      ],
+      [
+        "144:1944",
+        "Dining",
+        "NAVIGATE",
+        "156:2250",
+        "Restaurants page"
+      ],
+      [
+        "144:1945",
+        "Our story",
+        "NAVIGATE",
+        "157:2431",
+        "Our story page"
+      ],
+      [
+        "144:1946",
+        "Amani logo",
+        "NAVIGATE",
+        "6:44",
+        "Amani home, version 2"
+      ],
+      [
+        "144:1948",
+        "Button v2",
+        "NAVIGATE",
+        "6:44",
+        "Amani home, version 2"
+      ],
+      [
+        "147:2122",
+        "Secondary button",
+        "URL",
+        "https://wa.me/255742136679",
+        null
+      ],
+      [
+        "147:2185",
+        "Activities",
+        "NAVIGATE",
+        "156:2101",
+        "Activities page"
+      ],
+      [
+        "147:2186",
+        "Dining",
+        "NAVIGATE",
+        "156:2250",
+        "Restaurants page"
+      ],
+      [
+        "147:2187",
+        "Our story",
+        "NAVIGATE",
+        "157:2431",
+        "Our story page"
+      ],
+      [
+        "147:2188",
+        "Questions",
+        "NAVIGATE",
+        "158:2230",
+        "Contact and questions page"
+      ],
+      [
+        "147:2196",
+        "Privacy policy",
+        "NAVIGATE",
+        "158:2395",
+        "Privacy page, for all plain text pages"
+      ]
+    ],
+    "156:2101": [
+      [
+        "156:2113",
+        "Stays",
+        "NAVIGATE",
+        "6:44",
+        "Amani home, version 2"
+      ],
+      [
+        "156:2115",
+        "Dining",
+        "NAVIGATE",
+        "156:2250",
+        "Restaurants page"
+      ],
+      [
+        "156:2116",
+        "Our story",
+        "NAVIGATE",
+        "157:2431",
+        "Our story page"
+      ],
+      [
+        "156:2117",
+        "Amani logo",
+        "NAVIGATE",
+        "6:44",
+        "Amani home, version 2"
+      ],
+      [
+        "156:2119",
+        "Button v2",
+        "NAVIGATE",
+        "6:44",
+        "Amani home, version 2"
+      ],
+      [
+        "156:2124",
+        "Go to Serengeti",
+        "SCROLL_TO",
+        "156:2127",
+        "Serengeti"
+      ],
+      [
+        "156:2125",
+        "Go to Ngorongoro",
+        "SCROLL_TO",
+        "156:2149",
+        "Ngorongoro"
+      ],
+      [
+        "156:2126",
+        "Go to Arusha",
+        "SCROLL_TO",
+        "156:2172",
+        "Arusha"
+      ],
+      [
+        "156:2194",
+        "Button v2",
+        "NAVIGATE",
+        "6:44",
+        "Amani home, version 2"
+      ],
+      [
+        "156:2215",
+        "Eserian Ngorongoro",
+        "NAVIGATE",
+        "144:1930",
+        "Stay page, Eserian Ngorongoro"
+      ],
+      [
+        "156:2223",
+        "Dining",
+        "NAVIGATE",
+        "156:2250",
+        "Restaurants page"
+      ],
+      [
+        "156:2224",
+        "Our story",
+        "NAVIGATE",
+        "157:2431",
+        "Our story page"
+      ],
+      [
+        "156:2225",
+        "Questions",
+        "NAVIGATE",
+        "158:2230",
+        "Contact and questions page"
+      ],
+      [
+        "156:2233",
+        "Privacy policy",
+        "NAVIGATE",
+        "158:2395",
+        "Privacy page, for all plain text pages"
+      ]
+    ],
+    "156:2250": [
+      [
+        "156:2257",
+        "Stays",
+        "NAVIGATE",
+        "6:44",
+        "Amani home, version 2"
+      ],
+      [
+        "156:2258",
+        "Activities",
+        "NAVIGATE",
+        "156:2101",
+        "Activities page"
+      ],
+      [
+        "156:2260",
+        "Our story",
+        "NAVIGATE",
+        "157:2431",
+        "Our story page"
+      ],
+      [
+        "156:2261",
+        "Amani logo",
+        "NAVIGATE",
+        "6:44",
+        "Amani home, version 2"
+      ],
+      [
+        "156:2263",
+        "Button v2",
+        "NAVIGATE",
+        "6:44",
+        "Amani home, version 2"
+      ],
+      [
+        "156:2267",
+        "Button v2",
+        "URL",
+        "https://wa.me/255742136679",
+        null
+      ],
+      [
+        "156:2287",
+        "Button v2",
+        "URL",
+        "https://wa.me/255742136679",
+        null
+      ],
+      [
+        "156:2314",
+        "Button v2",
+        "URL",
+        "https://wa.me/255742136679",
+        null
+      ],
+      [
+        "156:2332",
+        "Button v2",
+        "URL",
+        "https://wa.me/255742136679",
+        null
+      ],
+      [
+        "156:2354",
+        "Eserian Ngorongoro",
+        "NAVIGATE",
+        "144:1930",
+        "Stay page, Eserian Ngorongoro"
+      ],
+      [
+        "156:2361",
+        "Activities",
+        "NAVIGATE",
+        "156:2101",
+        "Activities page"
+      ],
+      [
+        "156:2363",
+        "Our story",
+        "NAVIGATE",
+        "157:2431",
+        "Our story page"
+      ],
+      [
+        "156:2364",
+        "Questions",
+        "NAVIGATE",
+        "158:2230",
+        "Contact and questions page"
+      ],
+      [
+        "156:2372",
+        "Privacy policy",
+        "NAVIGATE",
+        "158:2395",
+        "Privacy page, for all plain text pages"
+      ]
+    ],
+    "157:2164": [
+      [
+        "157:2171",
+        "Stays",
+        "NAVIGATE",
+        "6:44",
+        "Amani home, version 2"
+      ],
+      [
+        "157:2172",
+        "Activities",
+        "NAVIGATE",
+        "156:2101",
+        "Activities page"
+      ],
+      [
+        "157:2173",
+        "Dining",
+        "NAVIGATE",
+        "156:2250",
+        "Restaurants page"
+      ],
+      [
+        "157:2174",
+        "Our story",
+        "NAVIGATE",
+        "157:2431",
+        "Our story page"
+      ],
+      [
+        "157:2175",
+        "Amani logo",
+        "NAVIGATE",
+        "6:44",
+        "Amani home, version 2"
+      ],
+      [
+        "157:2177",
+        "Button v2",
+        "NAVIGATE",
+        "6:44",
+        "Amani home, version 2"
+      ],
+      [
+        "157:2182",
+        "Secondary button",
+        "NAVIGATE",
+        "6:44",
+        "Amani home, version 2"
+      ],
+      [
+        "157:2337",
+        "Button v2",
+        "NAVIGATE",
+        "157:2385",
+        "Thank you page"
+      ],
+      [
+        "157:2345",
+        "Secondary button",
+        "URL",
+        "https://wa.me/255742136679",
+        null
+      ],
+      [
+        "157:2366",
+        "Eserian Ngorongoro",
+        "NAVIGATE",
+        "144:1930",
+        "Stay page, Eserian Ngorongoro"
+      ],
+      [
+        "157:2373",
+        "Activities",
+        "NAVIGATE",
+        "156:2101",
+        "Activities page"
+      ],
+      [
+        "157:2374",
+        "Dining",
+        "NAVIGATE",
+        "156:2250",
+        "Restaurants page"
+      ],
+      [
+        "157:2375",
+        "Our story",
+        "NAVIGATE",
+        "157:2431",
+        "Our story page"
+      ],
+      [
+        "157:2376",
+        "Questions",
+        "NAVIGATE",
+        "158:2230",
+        "Contact and questions page"
+      ],
+      [
+        "157:2384",
+        "Privacy policy",
+        "NAVIGATE",
+        "158:2395",
+        "Privacy page, for all plain text pages"
+      ]
+    ],
+    "157:2385": [
+      [
+        "157:2389",
+        "Stays",
+        "NAVIGATE",
+        "6:44",
+        "Amani home, version 2"
+      ],
+      [
+        "157:2390",
+        "Activities",
+        "NAVIGATE",
+        "156:2101",
+        "Activities page"
+      ],
+      [
+        "157:2391",
+        "Dining",
+        "NAVIGATE",
+        "156:2250",
+        "Restaurants page"
+      ],
+      [
+        "157:2392",
+        "Our story",
+        "NAVIGATE",
+        "157:2431",
+        "Our story page"
+      ],
+      [
+        "157:2393",
+        "Amani logo",
+        "NAVIGATE",
+        "6:44",
+        "Amani home, version 2"
+      ],
+      [
+        "157:2395",
+        "Button v2",
+        "NAVIGATE",
+        "6:44",
+        "Amani home, version 2"
+      ],
+      [
+        "157:2401",
+        "Button v2",
+        "NAVIGATE",
+        "6:44",
+        "Amani home, version 2"
+      ]
+    ],
+    "157:2431": [
+      [
+        "157:2443",
+        "Stays",
+        "NAVIGATE",
+        "6:44",
+        "Amani home, version 2"
+      ],
+      [
+        "157:2444",
+        "Activities",
+        "NAVIGATE",
+        "156:2101",
+        "Activities page"
+      ],
+      [
+        "157:2445",
+        "Dining",
+        "NAVIGATE",
+        "156:2250",
+        "Restaurants page"
+      ],
+      [
+        "157:2447",
+        "Amani logo",
+        "NAVIGATE",
+        "6:44",
+        "Amani home, version 2"
+      ],
+      [
+        "157:2449",
+        "Button v2",
+        "NAVIGATE",
+        "6:44",
+        "Amani home, version 2"
+      ],
+      [
+        "157:2501",
+        "Button v2",
+        "NAVIGATE",
+        "6:44",
+        "Amani home, version 2"
+      ],
+      [
+        "157:2523",
+        "Eserian Ngorongoro",
+        "NAVIGATE",
+        "144:1930",
+        "Stay page, Eserian Ngorongoro"
+      ],
+      [
+        "157:2530",
+        "Activities",
+        "NAVIGATE",
+        "156:2101",
+        "Activities page"
+      ],
+      [
+        "157:2531",
+        "Dining",
+        "NAVIGATE",
+        "156:2250",
+        "Restaurants page"
+      ],
+      [
+        "157:2533",
+        "Questions",
+        "NAVIGATE",
+        "158:2230",
+        "Contact and questions page"
+      ],
+      [
+        "157:2541",
+        "Privacy policy",
+        "NAVIGATE",
+        "158:2395",
+        "Privacy page, for all plain text pages"
+      ]
+    ],
+    "158:2230": [
+      [
+        "158:2237",
+        "Stays",
+        "NAVIGATE",
+        "6:44",
+        "Amani home, version 2"
+      ],
+      [
+        "158:2238",
+        "Activities",
+        "NAVIGATE",
+        "156:2101",
+        "Activities page"
+      ],
+      [
+        "158:2239",
+        "Dining",
+        "NAVIGATE",
+        "156:2250",
+        "Restaurants page"
+      ],
+      [
+        "158:2240",
+        "Our story",
+        "NAVIGATE",
+        "157:2431",
+        "Our story page"
+      ],
+      [
+        "158:2241",
+        "Amani logo",
+        "NAVIGATE",
+        "6:44",
+        "Amani home, version 2"
+      ],
+      [
+        "158:2243",
+        "Button v2",
+        "NAVIGATE",
+        "6:44",
+        "Amani home, version 2"
+      ],
+      [
+        "158:2247",
+        "Button v2",
+        "URL",
+        "https://wa.me/255742136679",
+        null
+      ],
+      [
+        "158:2289",
+        "Button v2",
+        "NAVIGATE",
+        "157:2385",
+        "Thank you page"
+      ],
+      [
+        "158:2290",
+        "Secondary button",
+        "URL",
+        "https://wa.me/255742136679",
+        null
+      ],
+      [
+        "158:2376",
+        "Eserian Ngorongoro",
+        "NAVIGATE",
+        "144:1930",
+        "Stay page, Eserian Ngorongoro"
+      ],
+      [
+        "158:2383",
+        "Activities",
+        "NAVIGATE",
+        "156:2101",
+        "Activities page"
+      ],
+      [
+        "158:2384",
+        "Dining",
+        "NAVIGATE",
+        "156:2250",
+        "Restaurants page"
+      ],
+      [
+        "158:2385",
+        "Our story",
+        "NAVIGATE",
+        "157:2431",
+        "Our story page"
+      ],
+      [
+        "158:2394",
+        "Privacy policy",
+        "NAVIGATE",
+        "158:2395",
+        "Privacy page, for all plain text pages"
+      ]
+    ],
+    "158:2395": [
+      [
+        "158:2399",
+        "Stays",
+        "NAVIGATE",
+        "6:44",
+        "Amani home, version 2"
+      ],
+      [
+        "158:2400",
+        "Activities",
+        "NAVIGATE",
+        "156:2101",
+        "Activities page"
+      ],
+      [
+        "158:2401",
+        "Dining",
+        "NAVIGATE",
+        "156:2250",
+        "Restaurants page"
+      ],
+      [
+        "158:2402",
+        "Our story",
+        "NAVIGATE",
+        "157:2431",
+        "Our story page"
+      ],
+      [
+        "158:2403",
+        "Amani logo",
+        "NAVIGATE",
+        "6:44",
+        "Amani home, version 2"
+      ],
+      [
+        "158:2405",
+        "Button v2",
+        "NAVIGATE",
+        "6:44",
+        "Amani home, version 2"
+      ],
+      [
+        "158:2449",
+        "Eserian Ngorongoro",
+        "NAVIGATE",
+        "144:1930",
+        "Stay page, Eserian Ngorongoro"
+      ],
+      [
+        "158:2456",
+        "Activities",
+        "NAVIGATE",
+        "156:2101",
+        "Activities page"
+      ],
+      [
+        "158:2457",
+        "Dining",
+        "NAVIGATE",
+        "156:2250",
+        "Restaurants page"
+      ],
+      [
+        "158:2458",
+        "Our story",
+        "NAVIGATE",
+        "157:2431",
+        "Our story page"
+      ],
+      [
+        "158:2459",
+        "Questions",
+        "NAVIGATE",
+        "158:2230",
+        "Contact and questions page"
+      ]
+    ],
+    "158:2468": [
+      [
+        "158:2474",
+        "Stays",
+        "NAVIGATE",
+        "6:44",
+        "Amani home, version 2"
+      ],
+      [
+        "158:2475",
+        "Activities",
+        "NAVIGATE",
+        "156:2101",
+        "Activities page"
+      ],
+      [
+        "158:2476",
+        "Dining",
+        "NAVIGATE",
+        "156:2250",
+        "Restaurants page"
+      ],
+      [
+        "158:2477",
+        "Our story",
+        "NAVIGATE",
+        "157:2431",
+        "Our story page"
+      ],
+      [
+        "158:2478",
+        "Amani logo",
+        "NAVIGATE",
+        "6:44",
+        "Amani home, version 2"
+      ],
+      [
+        "158:2480",
+        "Button v2",
+        "NAVIGATE",
+        "6:44",
+        "Amani home, version 2"
+      ],
+      [
+        "158:2484",
+        "Button v2",
+        "NAVIGATE",
+        "6:44",
+        "Amani home, version 2"
+      ],
+      [
+        "158:2493",
+        "Secondary button",
+        "URL",
+        "https://wa.me/255742136679",
+        null
+      ]
+    ]
+  }
+}

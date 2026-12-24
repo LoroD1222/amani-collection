@@ -1,0 +1,92 @@
+[
+  [
+    "Route coverage",
+    "Open, reload and resolve every page, including an arbitrary nested path. Compare entry links with the prototype.",
+    "All ten screens existed. Added a direct Contact link to the shared footer. Checked all rendered internal destinations and fragment IDs in both engines. The unknown path returns HTTP 404.",
+    "native/traversal/results.json"
+  ],
+  [
+    "Page structure",
+    "Check section order, boundary coordinates, total heights and the position of fixed or sticky bars.",
+    "The mobile safari reference grew by 45px. Added its credit block and returned the planner to its designed height. Captured Eserian at frame height in addition to the usual sticky viewport.",
+    "baseline/index.json"
+  ],
+  [
+    "Typography and wording",
+    "Check visible Figma strings, headings, wrapping, field labels, placeholders and price descriptions.",
+    "Reviewed the unmatched layers separately. Verified the four rate labels, both placeholders and five list items. Kept the requested All six wording. The review claim and missing legal sections remain open.",
+    "text-review.json"
+  ],
+  [
+    "Spacing",
+    "Compare the planner, safari credit, footer, sections and section-level button bounds.",
+    "Reserved the mobile gap below the planner for the direct enquiry action. Corrected spacing around the logo and measured edges before rounding section screenshots. Check every size mismatch in the gallery.",
+    "final/chromium/report.md"
+  ],
+  [
+    "Colour and focus",
+    "Check focus visibility, active links, button contrast and hover interruption.",
+    "Added an underline and current-location semantics to matching navigation items. Kept the darker accessible clay colour. Captured focused and hovered controls separately from settled screens.",
+    "native/journeys/journeys.json"
+  ],
+  [
+    "Photography and assets",
+    "Check local asset hashes, image loading, alt attributes, object positions and crop comparisons.",
+    "Added the original Safaris PNG at the two designed sizes. Replaced the older group photo with the approved courtyard image after the new full-frame comparison exposed the change. Checked visible images in both engines. Compare remaining crop and rendering differences with the individual Figma exports.",
+    "coverage.json"
+  ],
+  [
+    "Navigation",
+    "Exercise keyboard, touch, menu dismissal, section jumps, browser history and refresh.",
+    "Restored homepage mobile section jumps. Added focus transfer and section tracking. Room and season persist in shareable stay URLs. Verified that activity, restaurant and planner anchors land in view.",
+    "native/traversal/results.json"
+  ],
+  [
+    "Calls to action",
+    "Trace stays, itinerary, activities, restaurants, story, contact, privacy and error recovery links.",
+    "Connected the footer contact heading and tested the stay, restaurant, itinerary, contact, privacy and recovery flows. Checked property and safari URLs without contacting operators. Tripadvisor blocked automated requests.",
+    "external.txt"
+  ],
+  [
+    "Phones",
+    "Check 360, 390 and 430px, mobile controls, bottom navigation, rotation and overflow.",
+    "Verified the 390px homepage against its updated 1× frame. Tested other layouts for behavior and fit. The original phone menu layer is hidden in Figma. Its standalone export produced a single pixel and was excluded.",
+    "final/home-verified/results.json"
+  ],
+  [
+    "Tablets and desktops",
+    "Check 768, 1024, 1280, 1440 and 1920px and footer or booking bar visibility.",
+    "Used 900px desktop viewport height on detail screens, including confirmation and 404. The standalone 1440px stay comparison includes the booking strip in the footer as in Figma. Normal scrolling was checked separately.",
+    "final/webkit/report.md"
+  ],
+  [
+    "Interactions",
+    "Check all stay filters, map pins, room and season buttons, nine contact FAQs, gallery, planner limits and selection transfer.",
+    "Ran the keyboard and touch checks with synthetic data. Confirmed that selecting a property or a safari populates the corresponding field. No new links were invented for destinations lacking approved frames.",
+    "final/selections/results.json"
+  ],
+  [
+    "Motion",
+    "Check automatic hero cycling, keyboard interruption, reduced motion, hover transitions, clickability and layout stability.",
+    "Tested reduced-motion behavior and compared the position of each detail page header button before and after interruption. Motion timings come from local browser sampling.",
+    "motion/results.json"
+  ],
+  [
+    "Enquiries",
+    "Hold submissions pending, fail and retry with input preserved, reject invalid fields and check the confirmation URL.",
+    "Shared one submission handler across three forms. Explicit POST protects names and addresses from falling into a query string. Thank You appears on successful fixture acceptance. The mock payload keeps itinerary fields and notes separate.",
+    "native/journeys/journeys.json"
+  ],
+  [
+    "Regression",
+    "Rebuild, run lint and type checks, check both browser engines, accessibility, page errors, metadata, canonical links, indexing and layout shifts.",
+    "A WebKit load wait and a virtual clock slideshow check timed out while captures were running. The complete homepage retest passed. Reviewed the browser inventories separately from original design data. The preview remains excluded from public indexing.",
+    "final/home-verified/results.json"
+  ],
+  [
+    "Final comparison",
+    "Compare each full page, section and state at its own dimensions. List outstanding differences and repeat captures separately.",
+    "Recorded unscaled pairs and pixel diffs. The totals in this report count size changes as differences. Repeatability is reported separately. No hosted deployment or live enquiry delivery was tested.",
+    "summary.json"
+  ]
+]

@@ -111,10 +111,6 @@
     },
     "thanks": "5c26c78c",
     "storyLawn": "534545c5",
-    "family": {
-      "node": "157:2453",
-      "hash": "da98f85f"
-    },
     "storyLodge": {
       "node": "157:2463",
       "hash": "545988d0"
@@ -148,7 +144,11 @@
     },
     "lions-cut": "411c7041",
     "flamingos-cut": "fea4691a",
-    "gnu-cut": "2b731ac4"
+    "gnu-cut": "2b731ac4",
+    "courtyard": {
+      "node": "157:2453",
+      "hash": "873cb9c6"
+    }
   },
   "svg": {
     "Icon": "989bc29ed2b13dd6.svg",

@@ -9,7 +9,12 @@ const commit = execFileSync("git", ["rev-parse", "HEAD"], {
   encoding: "utf8",
 }).trim();
 const config = JSON.parse(fs.readFileSync("qa/audit.config.json"));
-const pages = config.cases.filter((c) => c.detail && c.capturePage !== false);
+const pages = config.cases.filter(
+  (c) =>
+    (c.detail || (process.argv.includes("--repeat") && c.id === "home")) &&
+    c.capturePage !== false &&
+    (!process.env.QA_PAGE || c.id === process.env.QA_PAGE),
+);
 const snapshot = {},
   rows = [];
 const repeat = process.argv.includes("--repeat");
@@ -58,14 +63,21 @@ async function worker() {
     const part = folder + "/" + width;
     fs.mkdirSync(part, { recursive: true });
     for (const spec of pages) {
+      // Keep the full desktop and phone home scenes in view for the
+      // repeat test. Standard scrolling and card paint have separate checks.
+      const frame =
+        spec.id === "home" && repeat
+          ? { width, height: width === 1440 ? 14101 : 12657 }
+          : viewport;
+      await p.setViewportSize(frame);
       const dest = part + "/" + spec.id;
       const row = {
         engine,
         commit,
         base,
-        ...viewport,
+        ...frame,
         id: spec.id,
-        node: spec.figmaNode,
+        node: spec.references?.[width]?.node ?? spec.figmaNode,
         route: spec.route,
         failures: [],
       };
@@ -77,7 +89,7 @@ async function worker() {
           timeout: 55000,
         });
         row.status = response?.status();
-        if (row.status !== spec.expectedStatus)
+        if (row.status !== (spec.expectedStatus ?? 200))
           row.failures.push("HTTP " + row.status);
         await p.mouse.move(1, 1);
         await p.evaluate(async () => {
@@ -133,7 +145,43 @@ async function worker() {
                   n.offsetWidth &&
                   n.scrollWidth > n.clientWidth + 3 &&
                   !n.closest(".route-window") &&
-                  !n.matches(".skip"),
+                  !n.matches(".skip") &&
+                  (!n.matches("button") ||
+                    (() => {
+                      // Cropped photos and decorative icons can overflow a control.
+                      // Check the individual text spans against its visible edges.
+                      const box = n.getBoundingClientRect();
+                      const tree = document.createTreeWalker(
+                        n,
+                        NodeFilter.SHOW_TEXT,
+                      );
+                      for (
+                        let text = tree.nextNode();
+                        text;
+                        text = tree.nextNode()
+                      ) {
+                        if (!text.textContent.trim()) continue;
+                        // A screen-reader label can extend past its clipped box.
+                        let parent = text.parentElement;
+                        while (
+                          parent &&
+                          parent !== n &&
+                          getComputedStyle(parent).clipPath !== "inset(50%)"
+                        ) {
+                          parent = parent.parentElement;
+                        }
+                        if (parent !== n) continue;
+                        const range = document.createRange();
+                        range.selectNodeContents(text);
+                        for (const r of range.getClientRects())
+                          if (
+                            r.width &&
+                            (r.left < box.left - 3 || r.right > box.right + 3)
+                          )
+                            return true;
+                      }
+                      return false;
+                    })()),
               )
               .map((n) => n.textContent.slice(0, 30)),
           }));
@@ -253,3 +301,5 @@ console.log(
   rows.filter((r) => r.failures.length).length,
   "flagged",
 );
+
+if (rows.some((r) => r.failures.length)) process.exitCode = 1;

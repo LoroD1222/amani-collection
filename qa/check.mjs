@@ -476,9 +476,10 @@ async function flow(b, m, engine, touch) {
     path: dir + "/" + engine + (touch ? "-phone" : "-desktop") + "-retry.png",
   });
   await press(".submit");
-  await loc(".enquiry [role=status]").waitFor();
+  await page.waitForURL("**/thank-you");
+  assert.equal(new URL(page.url()).search, "");
+  await loc(".page-thank-you").waitFor();
   assert.equal(attempts, 2);
-  await escape();
   await page.close();
 }
 async function rotation(b) {

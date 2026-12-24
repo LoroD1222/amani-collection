@@ -884,8 +884,8 @@
     ]
   ],
   "157:2453": [
-    "Photo: guests at Safari Lodge",
-    "da98f85f",
+    "Photo: courtyard at Safari Lodge (swap for the family)",
+    "873cb9c6",
     "CROP",
     {
       "exposure": 0,
@@ -898,14 +898,14 @@
     },
     [
       [
-        1,
+        0.5555555820465088,
         0,
-        0
+        0.18666666746139526
       ],
       [
         0,
-        0.8997954726219177,
-        0.05511247366666794
+        1,
+        0
       ]
     ]
   ],
