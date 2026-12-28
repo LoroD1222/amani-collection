@@ -169,6 +169,21 @@ for (const engine of ["chromium", "webkit"]) {
         .getByRole("dialog", { name: "Stays", exact: true })
         .isVisible(),
     );
+    const popover = page.locator("#stays-popover");
+    await popover.evaluate((el) =>
+      Promise.all(el.getAnimations().map((animation) => animation.finished)),
+    );
+    const trigger = nav.getByRole("button", { name: "Stays", exact: true });
+    await checkSelected(trigger, "Open Stays keeps the glass highlight");
+    const popBounds = await popover.boundingBox(),
+      triggerBounds = await trigger.boundingBox();
+    assert.ok(Math.abs(popBounds.x - triggerBounds.x) < 2);
+    assert.ok(
+      Math.abs(popBounds.y - triggerBounds.y - triggerBounds.height - 12) < 2,
+    );
+    assert.equal(await popover.getByRole("link").count(), 6);
+    await page.screenshot({ path: folder + "/stays-1038.png" });
+    receipt.checks.push("Anchored desktop popover and six destinations");
     await page.keyboard.press("Escape");
     assert.ok(
       await nav
@@ -190,6 +205,34 @@ for (const engine of ["chromium", "webkit"]) {
       .boundingBox();
     assert.ok(navBounds.x + navBounds.width + 6 <= logoBounds.x);
     receipt.checks.push("Navigation clears the centered logo at 961 px");
+    await page.setViewportSize({ width: 768, height: 1024 });
+    await page.goto(base + "/restaurants");
+    await page.getByRole("button", { name: "Menu", exact: true }).click();
+    const drawer = page.getByRole("dialog", {
+      name: "Navigation",
+      exact: true,
+    });
+    const drawerBox = await drawer.boundingBox();
+    assert.ok(drawerBox.x < 1 && drawerBox.width <= 370);
+    await page.screenshot({ path: folder + "/drawer-768.png" });
+    const drawerStays = drawer.getByRole("button", {
+      name: "Stays",
+      exact: true,
+    });
+    await drawerStays.click();
+    assert.equal(
+      await drawer.locator("#drawer-stay-list a:visible").count(),
+      6,
+    );
+    await page.screenshot({ path: folder + "/drawer-stays-768.png" });
+    await page.keyboard.press("Escape");
+    assert.equal(await drawerStays.getAttribute("aria-expanded"), "false");
+    assert.ok(await drawer.isVisible());
+    await page.mouse.click(660, 250);
+    assert.ok(!(await drawer.isVisible()));
+    receipt.checks.push(
+      "Tablet drawer placement, inline stays, Escape and outside dismissal",
+    );
     await page.setViewportSize({ width: 390, height: 844 });
     assert.ok((await nav.count()) === 0 || !(await nav.isVisible()));
     await page.getByRole("button", { name: "Menu", exact: true }).click();
@@ -198,6 +241,14 @@ for (const engine of ["chromium", "webkit"]) {
         .getByRole("dialog", { name: "Navigation", exact: true })
         .isVisible(),
     );
+    await drawerStays.click();
+    await page.screenshot({ path: folder + "/drawer-stays-390.png" });
+    const stayLink = drawer.locator(
+      '#drawer-stay-list a[href="/properties/amani-farmhouse"]',
+    );
+    await stayLink.click();
+    await page.waitForURL("**/properties/amani-farmhouse");
+    receipt.checks.push("Phone stay selection opens the correct property");
     receipt.checks.push("Phone menu opens at 390 px");
     const video = page.video();
     await context.close();

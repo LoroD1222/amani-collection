@@ -20,6 +20,7 @@ export function GlassNavigation({ children }: { children: ReactNode }) {
     function position() {
       if (!nav) return;
       const selected =
+        nav.querySelector<HTMLElement>('[aria-expanded="true"]') ??
         hovered ??
         item(document.activeElement) ??
         nav.querySelector<HTMLElement>("[aria-current]");
@@ -59,7 +60,7 @@ export function GlassNavigation({ children }: { children: ReactNode }) {
     current.observe(nav, {
       subtree: true,
       attributes: true,
-      attributeFilter: ["aria-current"],
+      attributeFilter: ["aria-current", "aria-expanded"],
     });
     nav.addEventListener("pointerover", point);
     nav.addEventListener("pointerleave", leave);

@@ -34,6 +34,27 @@ function trackLocation(update: () => void) {
   };
 }
 
+function StayChoices({ path }: { path: string }) {
+  return (
+    <ul className="nav-stay-list">
+      {properties.map((p, index) => (
+        <li key={p.id}>
+          <a
+            href={stayUrl(index)}
+            aria-current={path === stayUrl(index) ? "page" : undefined}
+          >
+            <Photo name={p.photo} sizes="52px" />
+            <span>
+              <strong>{p.name}</strong>
+              <small>{p.area}</small>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function Menu({
   property = "",
   detail = false,
@@ -42,7 +63,40 @@ export function Menu({
   detail?: boolean;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const staysMenu = useRef<HTMLDialogElement>(null);
+  const staysMenu = useRef<HTMLDivElement>(null);
+  const staysTrigger = useRef<HTMLButtonElement>(null);
+  const drawerStaysTrigger = useRef<HTMLButtonElement>(null);
+  const [showStays, setShowStays] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  function placeStays() {
+    const trigger = staysTrigger.current;
+    const panel = staysMenu.current;
+    if (!trigger || !panel) return;
+    const rect = trigger.getBoundingClientRect();
+    if (!rect.width || rect.bottom <= 0) {
+      panel.hidePopover();
+      return;
+    }
+    panel.style.setProperty("--stays-left", rect.left + "px");
+    panel.style.setProperty("--stays-top", rect.bottom + 12 + "px");
+  }
+  useEffect(() => {
+    if (!showStays) return;
+    window.addEventListener("resize", placeStays);
+    window.addEventListener("scroll", placeStays, { passive: true });
+    return () => {
+      window.removeEventListener("resize", placeStays);
+      window.removeEventListener("scroll", placeStays);
+    };
+  }, [showStays]);
+  useEffect(() => {
+    const wide = matchMedia("(min-width: 961px)");
+    const closeDrawer = () => {
+      if (wide.matches) dialog.current?.close();
+    };
+    wide.addEventListener("change", closeDrawer);
+    return () => wide.removeEventListener("change", closeDrawer);
+  }, []);
   const path = usePathname();
   const hash = useSyncExternalStore(
     trackLocation,
@@ -55,20 +109,48 @@ export function Menu({
       const stay = id === "stays" && path.startsWith("/properties/");
       const current =
         href === path ? "page" : stay || href === hash ? "location" : undefined;
-      if (id === "stays")
+      if (id === "stays") {
+        const label = (
+          <>
+            Stays
+            <span className="nav-chevron" aria-hidden="true" />
+          </>
+        );
+        if (inMenu)
+          return (
+            <div className="drawer-stays" key={id}>
+              <button
+                type="button"
+                ref={drawerStaysTrigger}
+                aria-current={current}
+                aria-expanded={expanded}
+                aria-controls="drawer-stay-list"
+                onClick={() => setExpanded(!expanded)}
+              >
+                {label}
+              </button>
+              <div id="drawer-stay-list" hidden={!expanded}>
+                <StayChoices path={path} />
+              </div>
+            </div>
+          );
         return (
           <button
+            type="button"
             key={id}
+            ref={staysTrigger}
+            className="stays-trigger"
             aria-current={current}
             aria-haspopup="dialog"
-            onClick={() => {
-              dialog.current?.close();
-              staysMenu.current?.showModal();
-            }}
+            aria-expanded={showStays}
+            aria-controls="stays-popover"
+            popoverTarget="stays-popover"
+            onClick={placeStays}
           >
-            Stays ⌄
+            {label}
           </button>
         );
+      }
       if (!inMenu) {
         return (
           <Link
@@ -90,22 +172,21 @@ export function Menu({
   }
   return (
     <header>
-      <dialog ref={staysMenu} className="stays-menu" aria-label="Stays">
-        <button
-          className="panel-close"
-          aria-label="Close stays menu"
-          onClick={() => staysMenu.current?.close()}
-        >
-          ×
-        </button>
-        <h2>Stays</h2>
-        {properties.map((p, i) => (
-          <a key={p.slug} href={stayUrl(i)}>
-            {p.name}
-            <small>{p.area}</small>
-          </a>
-        ))}
-      </dialog>
+      <div
+        id="stays-popover"
+        role="dialog"
+        ref={staysMenu}
+        popover="auto"
+        aria-label="Stays"
+        onToggle={(e) => {
+          const open = e.newState === "open";
+          setShowStays(open);
+          if (open && staysTrigger.current?.matches(":focus-visible"))
+            staysMenu.current?.querySelector<HTMLAnchorElement>("a")?.focus();
+        }}
+      >
+        <StayChoices path={path} />
+      </div>
       <GlassNavigation>{links()}</GlassNavigation>
       <button
         className="menu-toggle"
@@ -134,17 +215,37 @@ export function Menu({
         ref={dialog}
         className="menu"
         aria-label="Navigation"
+        onClose={() => setExpanded(false)}
+        onCancel={(event) => {
+          if (expanded) {
+            event.preventDefault();
+            setExpanded(false);
+            drawerStaysTrigger.current?.focus();
+          }
+        }}
+        onClick={(event) => {
+          if (event.target !== event.currentTarget) return;
+          const r = event.currentTarget.getBoundingClientRect();
+          if (
+            event.clientX < r.left ||
+            event.clientX > r.right ||
+            event.clientY < r.top ||
+            event.clientY > r.bottom
+          )
+            dialog.current?.close();
+        }}
       >
-        <div className="phone-only">
+        <div className="drawer-top">
           <Logo />
+          <button
+            type="button"
+            className="drawer-close"
+            aria-label="Close navigation"
+            onClick={() => dialog.current?.close()}
+          >
+            <span aria-hidden="true">×</span>
+          </button>
         </div>
-        <button
-          className="close"
-          aria-label="Close navigation"
-          onClick={() => dialog.current?.close()}
-        >
-          ×
-        </button>
         <nav
           onClick={(e) => {
             const link = (e.target as HTMLElement).closest("a");
@@ -160,39 +261,44 @@ export function Menu({
           }}
           aria-label="Mobile"
         >
-          {links(true)}
-          <a className="wide-only" href={detail ? "/#locations" : "#locations"}>
-            Find your way
-          </a>
-          <a
-            href={detail ? "/#ready-made-safaris" : "#ready-made-safaris"}
-            aria-current={
-              hash === "#ready-made-safaris" ? "location" : undefined
-            }
-          >
-            Safaris
-          </a>
-          <a
-            className="wide-only"
-            href={detail ? "/#find-your-room" : "#find-your-room"}
-          >
-            Find your room
-          </a>
-          <a className="wide-only" href={detail ? "/#reviews" : "#reviews"}>
-            Reviews
-          </a>
-          <a
-            href={detail ? "/contact#questions" : "#questions"}
-            aria-current={
-              path === "/contact"
-                ? "page"
-                : hash === "#questions"
-                  ? "location"
-                  : undefined
-            }
-          >
-            Questions
-          </a>
+          <div className="drawer-primary">{links(true)}</div>
+          <div className="drawer-secondary">
+            <a
+              className="wide-only"
+              href={detail ? "/#locations" : "#locations"}
+            >
+              Find your way
+            </a>
+            <a
+              href={detail ? "/#ready-made-safaris" : "#ready-made-safaris"}
+              aria-current={
+                hash === "#ready-made-safaris" ? "location" : undefined
+              }
+            >
+              Safaris
+            </a>
+            <a
+              className="wide-only"
+              href={detail ? "/#find-your-room" : "#find-your-room"}
+            >
+              Find your room
+            </a>
+            <a className="wide-only" href={detail ? "/#reviews" : "#reviews"}>
+              Reviews
+            </a>
+            <a
+              href={detail ? "/contact#questions" : "#questions"}
+              aria-current={
+                path === "/contact"
+                  ? "page"
+                  : hash === "#questions"
+                    ? "location"
+                    : undefined
+              }
+            >
+              Questions
+            </a>
+          </div>
           {detail ? (
             <Action
               href="/plan-your-trip"
