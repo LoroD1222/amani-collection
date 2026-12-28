@@ -124,12 +124,22 @@ export async function checkSequences(out) {
                 layer: a.effect.target.className,
                 property: a.transitionProperty,
                 duration: a.effect.getTiming().duration,
-                easing: a.effect.getKeyframes()[0].easing,
+                effectEasing: a.effect.getTiming().easing,
+                keyframeEasing: a.effect.getKeyframes()[0].easing,
+                cssEasing: getComputedStyle(a.effect.target)
+                  .transitionTimingFunction,
               }));
             });
             const plate = timings.filter((t) => t.layer === "dish-plate");
             assert.ok(plate.length);
             assert.ok(plate.every((t) => t.duration === (phone ? 350 : 700)));
+            assert.ok(
+              plate.every((p) =>
+                p.cssEasing
+                  .split(", ")
+                  .every((v) => v === (phone ? "ease-out" : "ease-in-out")),
+              ),
+            );
             assert.ok(
               plate.some(
                 (t) => t.property === (phone ? "opacity" : "transform"),
@@ -209,6 +219,60 @@ export async function checkSequences(out) {
           },
           true,
         );
+        await check(
+          "itinerary-map",
+          async (p) => {
+            await p.goto(base + "/activities#itineraries");
+            const map = p.locator(".route-preview");
+            const pin = map.getByRole("button", {
+              name: /Ngorongoro\s*Day 2/,
+            });
+            await pin.click();
+            assert.equal(await map.getAttribute("data-route-day"), "2");
+            assert.equal(await pin.getAttribute("aria-pressed"), "true");
+            assert.match(
+              await map.locator("article h3").innerText(),
+              /Ngorongoro/,
+            );
+            assert.ok(await map.locator(".day-leg[data-active=true]").count());
+            const timing = await map
+              .locator(".day-leg")
+              .first()
+              .evaluate((el) => ({
+                duration: getComputedStyle(el).transitionDuration,
+                easing: getComputedStyle(el).transitionTimingFunction,
+              }));
+            assert.deepEqual(timing, {
+              duration: "0.45s",
+              easing: "ease-in-out",
+            });
+            await p.waitForTimeout(480);
+            await map
+              .getByRole("button", { name: "Next day", exact: true })
+              .click();
+            assert.equal(await map.getAttribute("data-route-day"), "3");
+            await map
+              .getByRole("button", { name: "Previous day", exact: true })
+              .press("Enter");
+            assert.equal(await map.getAttribute("data-route-day"), "2");
+            await p.emulateMedia({ reducedMotion: "reduce" });
+            await map.locator(".day-picker button").first().focus();
+            await map.locator(".day-picker button").first().press("Enter");
+            assert.equal(await map.getAttribute("data-route-day"), "1");
+            const reduced = await map
+              .locator(".day-leg")
+              .first()
+              .evaluate((el) => getComputedStyle(el).transitionDuration);
+            assert.equal(parseFloat(reduced), 0);
+            return {
+              timing,
+              reduced,
+              reference: "364:3439",
+              stops: ["Tarangire", "Ngorongoro", "Lake Manyara"],
+            };
+          },
+          true,
+        );
         await check("hero", async (p) => {
           await p.goto(base);
           await p.locator(".hero .headline").first().waitFor();
@@ -259,15 +323,22 @@ export async function checkSequences(out) {
             cycles.map((i) => i.index),
             [1, 2, 3, 0],
           );
+          const sceneTiming = () =>
+            p.locator(".scene.current").evaluate((e) => ({
+              duration: getComputedStyle(e).transitionDuration,
+              easing: getComputedStyle(e).transitionTimingFunction,
+            }));
+          const autoplay = await sceneTiming();
+          assert.equal(autoplay.duration, phone ? "0.8s" : "0.7s");
+          assert.equal(autoplay.easing, "ease-in-out");
           await picker.nth(1).click();
           assert.equal(
             await p.getByRole("button", { name: "Play slideshow" }).isVisible(),
             true,
           );
-          const css = await p.locator(".scene.current").evaluate((e) => ({
-            duration: getComputedStyle(e).transitionDuration,
-            easing: getComputedStyle(e).transitionTimingFunction,
-          }));
+          const manual = await sceneTiming();
+          assert.equal(manual.duration, phone ? "0.35s" : "0.7s");
+          assert.equal(manual.easing, phone ? "ease-out" : "ease-in-out");
           await p.emulateMedia({ reducedMotion: "reduce" });
           await wait(phone ? 6200 : 7200);
           assert.equal(
@@ -277,7 +348,8 @@ export async function checkSequences(out) {
           return {
             cycles,
             expectedDelayMs: phone ? 6000 : 7000,
-            css,
+            autoplay,
+            manual,
             reference: phone ? "120:1788" : "29:751",
           };
         });

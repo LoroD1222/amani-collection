@@ -4146,19 +4146,67 @@
       "sections": [
         {
           "id": "cover",
-          "selector": "[data-audit-section=\"cover\"]"
+          "selector": "[data-audit-section=\"cover\"]",
+          "references": {
+            "1440": {
+              "node": "158:2231",
+              "file": "references/rebuild/legacy/158-2231.png",
+              "revision": "2026-12-23 EAT · 18db38772db01b70",
+              "sha256": "18db38772db01b70252d7236e9f86b6146a8c00a9dac3d1b00b1e5601f6d5524",
+              "originalArchive": "references/pages/158-2231.png"
+            }
+          },
+          "requiredReferenceWidths": [
+            1440
+          ]
         },
         {
           "id": "write",
-          "selector": "[data-audit-section=\"write\"]"
+          "selector": "[data-audit-section=\"write\"]",
+          "references": {
+            "1440": {
+              "node": "158:2266",
+              "file": "references/rebuild/legacy/158-2266.png",
+              "revision": "2026-12-23 EAT · 65ef23b02c4a9673",
+              "sha256": "65ef23b02c4a967376b5ba3fbd3ea6da84c1d866cc9a31322a23af191aa78c12",
+              "originalArchive": "references/pages/158-2266.png"
+            }
+          },
+          "requiredReferenceWidths": [
+            1440
+          ]
         },
         {
           "id": "questions",
-          "selector": "[data-audit-section=\"questions\"]"
+          "selector": "[data-audit-section=\"questions\"]",
+          "references": {
+            "1440": {
+              "node": "158:2298",
+              "file": "references/rebuild/legacy/158-2298.png",
+              "revision": "2026-12-23 EAT · 119fe4974f8753b1",
+              "sha256": "119fe4974f8753b1e1c8de25d45281a14d470b32f42c8dfef04df1de5cfd07cd",
+              "originalArchive": "references/pages/158-2298.png"
+            }
+          },
+          "requiredReferenceWidths": [
+            1440
+          ]
         },
         {
           "id": "footer",
-          "selector": "[data-audit-section=\"footer\"]"
+          "selector": "[data-audit-section=\"footer\"]",
+          "references": {
+            "1440": {
+              "node": "158:2363",
+              "file": "references/rebuild/legacy/158-2363.png",
+              "revision": "2026-12-23 EAT · 5226b69f94834179",
+              "sha256": "5226b69f94834179d51248f7a1c8c1a827a75323a6cdf4174bae3b4e3d79d29c",
+              "originalArchive": "references/pages/158-2363.png"
+            }
+          },
+          "requiredReferenceWidths": [
+            1440
+          ]
         }
       ],
       "widths": [
@@ -4166,7 +4214,21 @@
         1440
       ],
       "detail": true,
-      "expectedStatus": 200
+      "expectedStatus": 200,
+      "figmaNode": "158:2230",
+      "referenceLineage": "archived December 2026 legacy design",
+      "references": {
+        "1440": {
+          "node": "158:2230",
+          "file": "references/rebuild/legacy/158-2230.png",
+          "revision": "2026-12-24 EAT · e37c00d7e1c0a61b",
+          "sha256": "e37c00d7e1c0a61bf9eab8f8415fca93066d30e6b42dc242ec6b0e85c1c40881",
+          "originalArchive": "references/site/158-2230.png"
+        }
+      },
+      "requiredReferenceWidths": [
+        1440
+      ]
     },
     {
       "id": "privacy",
@@ -4174,11 +4236,35 @@
       "sections": [
         {
           "id": "policy",
-          "selector": "[data-audit-section=\"policy\"]"
+          "selector": "[data-audit-section=\"policy\"]",
+          "references": {
+            "1440": {
+              "node": "158:2409",
+              "file": "references/rebuild/legacy/158-2409.png",
+              "revision": "2026-12-23 EAT · a13532159873db63",
+              "sha256": "a13532159873db638731739cd53e23be9fc38cd07ff0bc67d2f3d213f66cb93e",
+              "originalArchive": "references/pages/158-2409.png"
+            }
+          },
+          "requiredReferenceWidths": [
+            1440
+          ]
         },
         {
           "id": "footer",
-          "selector": "[data-audit-section=\"footer\"]"
+          "selector": "[data-audit-section=\"footer\"]",
+          "references": {
+            "1440": {
+              "node": "158:2436",
+              "file": "references/rebuild/legacy/158-2436.png",
+              "revision": "2026-12-23 EAT · 5226b69f94834179",
+              "sha256": "5226b69f94834179d51248f7a1c8c1a827a75323a6cdf4174bae3b4e3d79d29c",
+              "originalArchive": "references/pages/158-2436.png"
+            }
+          },
+          "requiredReferenceWidths": [
+            1440
+          ]
         }
       ],
       "widths": [
@@ -4186,7 +4272,21 @@
         1440
       ],
       "detail": true,
-      "expectedStatus": 200
+      "expectedStatus": 200,
+      "figmaNode": "158:2395",
+      "referenceLineage": "archived December 2026 legacy design",
+      "references": {
+        "1440": {
+          "node": "158:2395",
+          "file": "references/rebuild/legacy/158-2395.png",
+          "revision": "2026-12-24 EAT · c93a43a1c9254ee7",
+          "sha256": "c93a43a1c9254ee70138789be8bd44a5d0ce1bce50386f368bf85b2aa8cb85c1",
+          "originalArchive": "references/site/158-2395.png"
+        }
+      },
+      "requiredReferenceWidths": [
+        1440
+      ]
     },
     {
       "id": "itinerary",
@@ -4194,23 +4294,83 @@
       "sections": [
         {
           "id": "cover",
-          "selector": "[data-audit-section=\"cover\"]"
+          "selector": "[data-audit-section=\"cover\"]",
+          "references": {
+            "1440": {
+              "node": "157:2165",
+              "file": "references/rebuild/legacy/157-2165.png",
+              "revision": "2026-12-23 EAT · 8f33d704855d7aaa",
+              "sha256": "8f33d704855d7aaa37e0bd489579723d8ceba2e8e290868650f0940966ca9a71",
+              "originalArchive": "references/pages/157-2165.png"
+            }
+          },
+          "requiredReferenceWidths": [
+            1440
+          ]
         },
         {
           "id": "map",
-          "selector": "[data-audit-section=\"map\"]"
+          "selector": "[data-audit-section=\"map\"]",
+          "references": {
+            "1440": {
+              "node": "157:2192",
+              "file": "references/rebuild/legacy/157-2192.png",
+              "revision": "2026-12-23 EAT · 355fbcb01a9ab60f",
+              "sha256": "355fbcb01a9ab60f513afd17cfecc93fbee5bd3d4a8e8ec9c403923699a067bb",
+              "originalArchive": "references/pages/157-2192.png"
+            }
+          },
+          "requiredReferenceWidths": [
+            1440
+          ]
         },
         {
           "id": "itinerary",
-          "selector": "[data-audit-section=\"itinerary\"]"
+          "selector": "[data-audit-section=\"itinerary\"]",
+          "references": {
+            "1440": {
+              "node": "157:2277",
+              "file": "references/rebuild/legacy/157-2277.png",
+              "revision": "2026-12-23 EAT · 2c9b357d01f9c3b7",
+              "sha256": "2c9b357d01f9c3b77dc86083ebac76010f1fa862f1ce0e83e3a0d3982253fc28",
+              "originalArchive": "references/pages/157-2277.png"
+            }
+          },
+          "requiredReferenceWidths": [
+            1440
+          ]
         },
         {
           "id": "send",
-          "selector": "[data-audit-section=\"send\"]"
+          "selector": "[data-audit-section=\"send\"]",
+          "references": {
+            "1440": {
+              "node": "157:2309",
+              "file": "references/rebuild/legacy/157-2309.png",
+              "revision": "2026-12-23 EAT · fdcdcb6bc545ea1e",
+              "sha256": "fdcdcb6bc545ea1ef398e71920b871f6d2d43ba74d8193d9d8550c39b6c3cf94",
+              "originalArchive": "references/pages/157-2309.png"
+            }
+          },
+          "requiredReferenceWidths": [
+            1440
+          ]
         },
         {
           "id": "footer",
-          "selector": "[data-audit-section=\"footer\"]"
+          "selector": "[data-audit-section=\"footer\"]",
+          "references": {
+            "1440": {
+              "node": "157:2353",
+              "file": "references/rebuild/legacy/157-2353.png",
+              "revision": "2026-12-23 EAT · 5226b69f94834179",
+              "sha256": "5226b69f94834179d51248f7a1c8c1a827a75323a6cdf4174bae3b4e3d79d29c",
+              "originalArchive": "references/pages/157-2353.png"
+            }
+          },
+          "requiredReferenceWidths": [
+            1440
+          ]
         }
       ],
       "widths": [
@@ -4218,7 +4378,21 @@
         1440
       ],
       "detail": true,
-      "expectedStatus": 200
+      "expectedStatus": 200,
+      "figmaNode": "157:2164",
+      "referenceLineage": "archived December 2026 legacy design",
+      "references": {
+        "1440": {
+          "node": "157:2164",
+          "file": "references/rebuild/legacy/157-2164.png",
+          "revision": "2026-12-24 EAT · d19c689509b002d5",
+          "sha256": "d19c689509b002d52cb67d7422e10fedaced2b1bb1902f80ac5dcbc1d1a3a8dd",
+          "originalArchive": "references/site/157-2164.png"
+        }
+      },
+      "requiredReferenceWidths": [
+        1440
+      ]
     },
     {
       "id": "confirmation",
@@ -4226,7 +4400,19 @@
       "sections": [
         {
           "id": "cover",
-          "selector": "[data-audit-section=\"cover\"]"
+          "selector": "[data-audit-section=\"cover\"]",
+          "references": {
+            "1440": {
+              "node": "157:2385",
+              "file": "references/rebuild/legacy/157-2385.png",
+              "revision": "2026-12-24 EAT · a9e927b48b2b6146",
+              "sha256": "a9e927b48b2b6146fb140ab5b913598bb5abcaa5a76d5058b280063808d8217f",
+              "originalArchive": "references/site/157-2385.png"
+            }
+          },
+          "requiredReferenceWidths": [
+            1440
+          ]
         }
       ],
       "widths": [
@@ -4234,7 +4420,21 @@
         1440
       ],
       "detail": true,
-      "expectedStatus": 200
+      "expectedStatus": 200,
+      "figmaNode": "157:2385",
+      "referenceLineage": "archived December 2026 legacy design",
+      "references": {
+        "1440": {
+          "node": "157:2385",
+          "file": "references/rebuild/legacy/157-2385.png",
+          "revision": "2026-12-24 EAT · a9e927b48b2b6146",
+          "sha256": "a9e927b48b2b6146fb140ab5b913598bb5abcaa5a76d5058b280063808d8217f",
+          "originalArchive": "references/site/157-2385.png"
+        }
+      },
+      "requiredReferenceWidths": [
+        1440
+      ]
     },
     {
       "id": "missing",
@@ -4242,7 +4442,19 @@
       "sections": [
         {
           "id": "cover",
-          "selector": "[data-audit-section=\"cover\"]"
+          "selector": "[data-audit-section=\"cover\"]",
+          "references": {
+            "1440": {
+              "node": "158:2468",
+              "file": "references/rebuild/legacy/158-2468.png",
+              "revision": "2026-12-24 EAT · d800729ead7f7547",
+              "sha256": "d800729ead7f7547ff659bcf47b5686df3529be76b0fc757eafb65afc6acbe6f",
+              "originalArchive": "references/site/158-2468.png"
+            }
+          },
+          "requiredReferenceWidths": [
+            1440
+          ]
         }
       ],
       "widths": [
@@ -4250,7 +4462,21 @@
         1440
       ],
       "detail": true,
-      "expectedStatus": 404
+      "expectedStatus": 404,
+      "figmaNode": "158:2468",
+      "referenceLineage": "archived December 2026 legacy design",
+      "references": {
+        "1440": {
+          "node": "158:2468",
+          "file": "references/rebuild/legacy/158-2468.png",
+          "revision": "2026-12-24 EAT · d800729ead7f7547",
+          "sha256": "d800729ead7f7547ff659bcf47b5686df3529be76b0fc757eafb65afc6acbe6f",
+          "originalArchive": "references/site/158-2468.png"
+        }
+      },
+      "requiredReferenceWidths": [
+        1440
+      ]
     },
     {
       "id": "route-1",
@@ -4271,9 +4497,30 @@
       "sections": [
         {
           "id": "route",
-          "selector": ".route-preview"
+          "selector": ".route-preview",
+          "references": {
+            "1440": {
+              "node": "364:3239",
+              "composedParent": "364:11783",
+              "componentSet": "364:3439",
+              "file": "references/rebuild/route-components/364-11783.png",
+              "bounds": [
+                0,
+                620,
+                1440,
+                750
+              ],
+              "revision": "Live Figma component export 2026-12-28",
+              "sha256": "9de1ecfa792bb7c3a95c4664d188aee0cf3715c0be1c3193e929fc5d563b9b8e"
+            }
+          },
+          "requiredReferenceWidths": [
+            1440
+          ],
+          "snapBounds": true
         }
-      ]
+      ],
+      "referenceLineage": "current composed itinerary component"
     },
     {
       "id": "route-2",
@@ -4294,9 +4541,30 @@
       "sections": [
         {
           "id": "route",
-          "selector": ".route-preview"
+          "selector": ".route-preview",
+          "references": {
+            "1440": {
+              "node": "364:3440",
+              "composedParent": "364:11918",
+              "componentSet": "364:3719",
+              "file": "references/rebuild/route-components/364-11918.png",
+              "bounds": [
+                0,
+                620,
+                1440,
+                750
+              ],
+              "revision": "Live Figma component export 2026-12-28",
+              "sha256": "dbd857fc5c10f62714f0d035cc42d37443d068b1b048b6459a56a7c978d7747f"
+            }
+          },
+          "requiredReferenceWidths": [
+            1440
+          ],
+          "snapBounds": true
         }
-      ]
+      ],
+      "referenceLineage": "current composed itinerary component"
     },
     {
       "id": "route-3",
@@ -4317,9 +4585,30 @@
       "sections": [
         {
           "id": "route",
-          "selector": ".route-preview"
+          "selector": ".route-preview",
+          "references": {
+            "1440": {
+              "node": "364:3720",
+              "composedParent": "364:12053",
+              "componentSet": "364:4062",
+              "file": "references/rebuild/route-components/364-12053.png",
+              "bounds": [
+                0,
+                620,
+                1440,
+                750
+              ],
+              "revision": "Live Figma component export 2026-12-28",
+              "sha256": "9d0e79ec061853abbc6cfa2eeca9a1440a8b9dc09b552e08de3f19968918a1be"
+            }
+          },
+          "requiredReferenceWidths": [
+            1440
+          ],
+          "snapBounds": true
         }
-      ]
+      ],
+      "referenceLineage": "current composed itinerary component"
     },
     {
       "id": "route-4",
@@ -4340,9 +4629,30 @@
       "sections": [
         {
           "id": "route",
-          "selector": ".route-preview"
+          "selector": ".route-preview",
+          "references": {
+            "1440": {
+              "node": "364:4063",
+              "composedParent": "364:12190",
+              "componentSet": "364:4703",
+              "file": "references/rebuild/route-components/364-12190.png",
+              "bounds": [
+                0,
+                620,
+                1440,
+                750
+              ],
+              "revision": "Live Figma component export 2026-12-28",
+              "sha256": "d1920558bde3e1cd1f4ca919fc8ffbcd56d8c44a750e12c8ea7c780e5fd60a67"
+            }
+          },
+          "requiredReferenceWidths": [
+            1440
+          ],
+          "snapBounds": true
         }
-      ]
+      ],
+      "referenceLineage": "current composed itinerary component"
     },
     {
       "id": "route-5",
@@ -4363,9 +4673,30 @@
       "sections": [
         {
           "id": "route",
-          "selector": ".route-preview"
+          "selector": ".route-preview",
+          "references": {
+            "1440": {
+              "node": "364:4704",
+              "composedParent": "364:12349",
+              "componentSet": "364:5255",
+              "file": "references/rebuild/route-components/364-12349.png",
+              "bounds": [
+                0,
+                620,
+                1440,
+                750
+              ],
+              "revision": "Live Figma component export 2026-12-28",
+              "sha256": "6fef2aa93d973838f2d25f93e4d20dcc940e836ab70af1ee0737afbb89a829bb"
+            }
+          },
+          "requiredReferenceWidths": [
+            1440
+          ],
+          "snapBounds": true
         }
-      ]
+      ],
+      "referenceLineage": "current composed itinerary component"
     },
     {
       "id": "route-6",
@@ -4386,9 +4717,30 @@
       "sections": [
         {
           "id": "route",
-          "selector": ".route-preview"
+          "selector": ".route-preview",
+          "references": {
+            "1440": {
+              "node": "364:5256",
+              "composedParent": "364:12497",
+              "componentSet": "364:6067",
+              "file": "references/rebuild/route-components/364-12497.png",
+              "bounds": [
+                0,
+                620,
+                1440,
+                750
+              ],
+              "revision": "Live Figma component export 2026-12-28",
+              "sha256": "7afd3f17cbee29bb238dbac9981ea333e6b11384ac927102862c3a2027ebe1b0"
+            }
+          },
+          "requiredReferenceWidths": [
+            1440
+          ],
+          "snapBounds": true
         }
-      ]
+      ],
+      "referenceLineage": "current composed itinerary component"
     },
     {
       "id": "route-7",
@@ -4409,9 +4761,30 @@
       "sections": [
         {
           "id": "route",
-          "selector": ".route-preview"
+          "selector": ".route-preview",
+          "references": {
+            "1440": {
+              "node": "364:6068",
+              "composedParent": "364:12657",
+              "componentSet": "364:7145",
+              "file": "references/rebuild/route-components/364-12657.png",
+              "bounds": [
+                0,
+                620,
+                1440,
+                750
+              ],
+              "revision": "Live Figma component export 2026-12-28",
+              "sha256": "2d364ce4e61f00cd1b3915b909e56beaa9f1d23f006803a4401a513b0dfeacd0"
+            }
+          },
+          "requiredReferenceWidths": [
+            1440
+          ],
+          "snapBounds": true
         }
-      ]
+      ],
+      "referenceLineage": "current composed itinerary component"
     },
     {
       "id": "route-8",
@@ -4432,9 +4805,30 @@
       "sections": [
         {
           "id": "route",
-          "selector": ".route-preview"
+          "selector": ".route-preview",
+          "references": {
+            "1440": {
+              "node": "364:7146",
+              "composedParent": "364:12834",
+              "componentSet": "364:8625",
+              "file": "references/rebuild/route-components/364-12834.png",
+              "bounds": [
+                0,
+                620,
+                1440,
+                750
+              ],
+              "revision": "Live Figma component export 2026-12-28",
+              "sha256": "2c79858fe897e760841b729a08666b3bc411b8eb1879a62ae9a6c656e435b61e"
+            }
+          },
+          "requiredReferenceWidths": [
+            1440
+          ],
+          "snapBounds": true
         }
-      ]
+      ],
+      "referenceLineage": "current composed itinerary component"
     },
     {
       "id": "route-9",
@@ -4455,9 +4849,30 @@
       "sections": [
         {
           "id": "route",
-          "selector": ".route-preview"
+          "selector": ".route-preview",
+          "references": {
+            "1440": {
+              "node": "364:8626",
+              "composedParent": "364:13026",
+              "componentSet": "364:10562",
+              "file": "references/rebuild/route-components/364-13026.png",
+              "bounds": [
+                0,
+                620,
+                1440,
+                750
+              ],
+              "revision": "Live Figma component export 2026-12-28",
+              "sha256": "6d16a8827e8c6a84f22d78c786f07a1b4500231dfde3059228ea96baaf5d43f7"
+            }
+          },
+          "requiredReferenceWidths": [
+            1440
+          ],
+          "snapBounds": true
         }
-      ]
+      ],
+      "referenceLineage": "current composed itinerary component"
     },
     {
       "id": "amani-farmhouse-gallery",

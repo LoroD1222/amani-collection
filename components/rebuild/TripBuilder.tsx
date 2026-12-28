@@ -284,7 +284,11 @@ export function TripBuilder({ stay }: { stay: string }) {
                       type="button"
                       key={i}
                       data-pin={i}
-                      aria-label={"Choose nights at " + short[i]}
+                      aria-label={
+                        short[i] +
+                        (nights[i] ? " " + nights[i] : "") +
+                        ", choose nights"
+                      }
                       onClick={() => {
                         if (step === 4) go(0);
                         setHighlight(i);

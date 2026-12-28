@@ -1346,3 +1346,694 @@
     height: 17.949cqw;
   }
 }
+
+/* Day locations and highlighted roads share the coordinates of the 1440 px map. */
+#itineraries {
+  padding: clamp(48px, 6.5vw, 104px) 0 0;
+}
+#itineraries > h2,
+#itineraries > p {
+  margin-inline: var(--g);
+}
+#itineraries > h2 {
+  font-size: clamp(48px, 7.8vw, 135px);
+  line-height: 1.05;
+}
+#itineraries .route-cards {
+  padding-inline: var(--g);
+  margin-top: clamp(32px, 6vw, 100px);
+  gap: 1px;
+}
+#itineraries .route-cards > button {
+  position: relative;
+  height: clamp(320px, 43.06vw, 760px);
+  min-height: 0;
+  border-radius: 0;
+  flex: 1 1 0;
+  overflow: hidden;
+  color: var(--paper);
+  text-align: left;
+}
+#itineraries .route-cards > button[aria-pressed="true"] {
+  flex-grow: 4.8;
+}
+.route-cards strong,
+.route-cards span {
+  position: relative;
+  z-index: 1;
+  display: block;
+}
+#itineraries .route-cards strong {
+  font-size: clamp(48px, 6vw, 108px);
+  line-height: 1;
+}
+#itineraries .route-cards [aria-pressed="true"] strong {
+  font-size: clamp(100px, 16vw, 320px);
+}
+.route-preview {
+  position: relative;
+  background:
+    linear-gradient(0deg, #f0ebe1 0%, #f0ebe100 57%),
+    url("/media/collection/acc0c5128e15ae43454018376dde88ce3fa3237b-1440.webp")
+      center bottom/100% auto no-repeat,
+    #e3dbc4;
+  padding: 0 0 2.778vw;
+  color: var(--ink);
+}
+.route-terrain {
+  position: relative;
+  height: 31.25vw;
+}
+.route-terrain svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.map-leg {
+  stroke: white;
+  stroke-width: 2.5;
+  opacity: 0.8;
+}
+.day-leg {
+  opacity: 0;
+}
+.day-leg[data-active="true"] {
+  opacity: 1;
+}
+.day-leg-edge {
+  stroke: white;
+  stroke-width: 9;
+}
+.day-leg-color {
+  stroke: var(--clay);
+  stroke-width: 5;
+}
+.route-pin {
+  position: absolute;
+  left: var(--map-x);
+  top: var(--map-y);
+  transform: translate(-50%, calc(-100% - 1.9vw));
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  white-space: nowrap;
+  background: var(--paper);
+  border: 0;
+  border-radius: 4px;
+  color: var(--ink);
+  padding: 0.35em 0.55em;
+  font: 600 clamp(10px, 1.08vw, 18px) var(--sans);
+}
+.route-pin::after,
+.route-pin::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  background: white;
+}
+.route-pin::before {
+  width: 2px;
+  height: 1.9vw;
+}
+.route-pin::after {
+  width: 0.8vw;
+  height: 0.8vw;
+  border-radius: 50%;
+  transform: translate(-45%, 1.5vw);
+}
+.route-pin small {
+  color: #79421e;
+  font-size: 0.82em;
+}
+.route-pin[data-active="true"] {
+  background: var(--ink);
+  color: white;
+  z-index: 1;
+}
+.route-pin[data-active="true"] small {
+  color: #ffcf9f;
+}
+.route-pin[data-active="true"]::after {
+  background: var(--clay);
+  outline: 3px solid white;
+}
+.route-day-info {
+  display: grid;
+  grid-template-columns: 5fr 3fr;
+  align-items: end;
+  gap: 5.5vw;
+  padding: 0 var(--g);
+}
+.route-day-info article {
+  display: flex;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background: white;
+  min-height: 17.22vw;
+}
+.day-photo {
+  display: block;
+  width: 37.5%;
+  align-self: stretch;
+  object-fit: cover;
+  height: auto;
+  min-height: 100%;
+}
+.day-reading {
+  position: relative;
+  flex: 1;
+  padding: clamp(16px, 1.5vw, 32px);
+  min-width: 0;
+}
+.day-reading h3,
+.route-price h3 {
+  font: clamp(22px, 2.1vw, 38px)/1.08 var(--serif);
+  margin: 8px 0;
+}
+.day-reading p,
+.route-price p {
+  font: clamp(15px, 1.14vw, 21px)/1.45 var(--sans);
+  margin: 8px 0;
+}
+.day-reading strong {
+  display: block;
+  padding: 12px 68px 0 0;
+  font-size: clamp(13px, 1vw, 18px);
+}
+.route-preview .day-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+.route-preview .day-picker button,
+.day-arrows button {
+  border: 0;
+  border-radius: 2px;
+  background: #ece7dd;
+  color: var(--ink);
+  min-width: 25px;
+  min-height: 25px;
+  padding: 2px 4px;
+}
+.route-preview .day-picker button[aria-pressed="true"] {
+  color: white;
+  background: var(--ink);
+}
+.day-arrows {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  margin: 4px 0 0;
+}
+.day-arrows button {
+  width: 32px;
+  height: 32px;
+}
+.day-arrows button:disabled {
+  opacity: 0.45;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .day-leg,
+  .route-pin {
+    transition:
+      opacity 450ms ease-in-out,
+      background-color 450ms ease-in-out,
+      color 450ms ease-in-out;
+  }
+  #itineraries .route-cards > button {
+    transition: flex-grow 450ms ease-in-out;
+  }
+}
+@media (max-width: 760px) {
+  #itineraries .route-cards > button {
+    height: 320px;
+    min-width: 74px;
+    flex-shrink: 0;
+  }
+  #itineraries .route-cards > button[aria-pressed="true"] {
+    min-width: 190px;
+  }
+  .route-preview {
+    padding-bottom: 24px;
+    background-size:
+      auto,
+      auto 100%;
+  }
+  .route-terrain {
+    height: 230px;
+    overflow: auto;
+  }
+  .route-terrain svg {
+    min-width: 760px;
+  }
+  .route-pin {
+    left: calc(var(--map-x) * 1);
+    top: var(--map-y);
+    font-size: 11px;
+    transform: translate(-50%, calc(-100% - 10px));
+  }
+  .route-map-canvas {
+    position: relative;
+    width: max(760px, 100%);
+    height: 100%;
+  }
+  .route-day-info {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .route-day-info article {
+    flex-direction: column;
+  }
+  .day-photo {
+    width: 100%;
+    height: 190px;
+    min-height: 0;
+  }
+  .day-reading strong {
+    padding-right: 0;
+  }
+  .route-preview .day-picker button,
+  .day-arrows button {
+    min-width: 34px;
+    min-height: 34px;
+  }
+}
+@media (min-width: 761px) {
+  .route-map-canvas {
+    position: absolute;
+    inset: 0;
+  }
+}
+
+.dining-reservations {
+  position: relative;
+  background: var(--ink);
+}
+.reservations-picture {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 1.5;
+  background: var(--paper);
+}
+.reservations-picture img {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+.reservation-field {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -3;
+}
+.reservations-picture::before,
+.reservations-picture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.reservations-picture::before {
+  z-index: -2;
+  background: linear-gradient(to bottom, var(--paper), transparent 44%);
+}
+.reservations-picture::after {
+  background: linear-gradient(transparent 66%, #272421 100%);
+}
+.reservations-picture h2 {
+  position: absolute;
+  left: 2.5%;
+  top: 7.5%;
+  font: clamp(68px, 9.72vw, 190px)/1 var(--serif);
+  letter-spacing: -0.045em;
+  color: var(--ink);
+}
+.reservation-waiter {
+  top: 7.5%;
+  left: 25.69%;
+  width: 48.75%;
+  height: auto;
+}
+.dining-reservations .restaurant-hours {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  pointer-events: none;
+  padding: 0;
+}
+.table-contact {
+  position: absolute;
+  top: 7.5%;
+  left: 67.56%;
+  right: 2.78%;
+  color: var(--ink);
+}
+.table-contact p {
+  max-width: 23ch;
+  font: clamp(17px, 1.46vw, 26px)/1.42 var(--sans);
+  margin: 0 0 20px;
+}
+.table-contact .cta {
+  display: flex;
+  width: 100%;
+  pointer-events: auto;
+  margin: 0 0 10px;
+}
+.dining-reservations dl {
+  position: absolute;
+  left: 2.78%;
+  right: 2.78%;
+  bottom: 5.4%;
+  color: white;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2vw;
+}
+.dining-reservations dt {
+  font-size: clamp(20px, 2.1vw, 38px);
+}
+.dining-reservations dd {
+  margin: 6px 0 0;
+}
+[data-audit-section="timeline"] {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--ink);
+  color: white;
+  isolation: isolate;
+}
+.year-scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: 50.63vw;
+  color: white;
+}
+.year-scene img {
+  position: absolute;
+  left: 0;
+  top: -2.78vw;
+  width: 100%;
+  height: 63.89vw;
+  object-fit: cover;
+  z-index: -3;
+}
+.year-scene::before,
+.year-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.year-scene::before {
+  z-index: -2;
+  background: linear-gradient(var(--ink), transparent 40%);
+}
+.year-scene h2 {
+  position: absolute;
+  inset: -4.03vw 0 auto;
+  text-align: center;
+  font: 42.9vw/1 var(--serif);
+  letter-spacing: -0.065em;
+}
+.year-scene .year-foreground {
+  z-index: 1;
+}
+.year-scene::after {
+  z-index: 2;
+  background: linear-gradient(transparent 58%, var(--ink) 100%);
+}
+.year-caption {
+  position: absolute;
+  bottom: 11.5vw;
+  left: var(--g);
+  right: var(--g);
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  z-index: 3;
+}
+.year-caption p {
+  max-width: 32ch;
+  font: clamp(18px, 1.8vw, 32px)/1.25 var(--serif);
+}
+.year-controls {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.1vw;
+  padding: 1.25vw var(--g) 2.5vw;
+}
+.year-controls button,
+.year-controls button[aria-pressed="true"] {
+  border: 0;
+  border-top: 3px solid #77716b;
+  color: #fff;
+  background: transparent;
+  border-radius: 0;
+  text-align: left;
+  padding: 8px 0;
+}
+.year-controls button[aria-pressed="true"] {
+  border-top-color: #fff;
+}
+.year-controls strong,
+.year-controls span {
+  display: block;
+}
+.year-controls strong {
+  font: clamp(20px, 1.8vw, 30px) var(--serif);
+}
+@media (min-width: 761px) {
+  .catalog-wall[data-audit-section="activities"] h1 {
+    width: 100%;
+    max-width: none;
+    font-size: min(8.45vw, 169px);
+    letter-spacing: -0.04em;
+  }
+  [data-audit-overlay="restaurant-details"] .panel-copy h2 {
+    font: clamp(34px, 3.2vw, 54px)/1.08 var(--serif);
+  }
+}
+@media (max-width: 760px) {
+  .reservations-picture {
+    aspect-ratio: 390/699;
+  }
+  .reservations-picture h2 {
+    top: 7.4%;
+    left: 4.6%;
+    font-size: 21.54vw;
+  }
+  .reservation-field {
+    top: 24%;
+    left: -50%;
+    width: 207%;
+    height: 77%;
+  }
+  .reservations-picture::before {
+    background: linear-gradient(var(--paper) 24%, transparent 60%);
+  }
+  .reservation-waiter {
+    top: 29.9%;
+    left: 3.1%;
+    width: 100.8%;
+  }
+  .dining-reservations .restaurant-hours {
+    position: relative;
+    inset: auto;
+    padding: 4px var(--g) 48px;
+    pointer-events: auto;
+  }
+  .table-contact,
+  .dining-reservations dl {
+    position: static;
+    color: white;
+  }
+  .table-contact p {
+    max-width: 28ch;
+    margin-bottom: 16px;
+  }
+  .dining-reservations dl {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 28px;
+  }
+  .dining-reservations dt {
+    font-size: 23px;
+  }
+  .year-scene {
+    height: 118vw;
+  }
+  .year-scene img {
+    left: -76.92vw;
+    top: 1vw;
+    width: 203.1vw;
+    max-width: none;
+    height: 129.74vw;
+  }
+  .year-scene h2 {
+    top: 28.7vw;
+    font-size: 41.34vw;
+  }
+  .year-controls {
+    order: 1;
+    gap: 8px;
+    padding: 4px var(--g);
+  }
+  .year-controls button,
+  .year-controls button[aria-pressed="true"] {
+    min-width: 0;
+    text-align: center;
+    font-size: 16px;
+  }
+  .year-controls span {
+    display: none;
+  }
+  .year-caption {
+    position: static;
+    order: 2;
+    display: block;
+    padding: 10px var(--g) 48px;
+  }
+  .year-caption p {
+    font-size: 24px;
+    margin: 0 0 18px;
+  }
+  .year-caption .cta {
+    display: flex;
+    width: 100%;
+  }
+}
+
+/* The desktop dish card overlaps the view by 138 units on the 1440 px frame. */
+@media (min-width: 761px) {
+  .food-feature {
+    padding-bottom: 1.11vw;
+  }
+  .food-feature > .big-scene {
+    height: 61.806vw;
+    min-height: 0;
+    padding: 6.1vw 2.5vw;
+  }
+  .food-feature .big-scene h2 {
+    font-size: 9.3vw;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+  .food-slider {
+    margin: -9.583vw 2.778vw 0;
+    grid-template-columns: 540fr 820fr;
+    border-radius: 2px;
+    height: 44.444vw;
+  }
+  .food-slider > div {
+    padding: 3.61vw 3.89vw;
+    position: relative;
+  }
+  .food-slider > .collection-photo {
+    height: 100%;
+    min-height: 0;
+    min-width: 0;
+  }
+  .food-slider h3 {
+    font-size: 3.55vw;
+  }
+  .food-slider h4 {
+    position: absolute;
+    bottom: 5.6vw;
+    left: 3.89vw;
+    font-size: 1.9vw;
+    margin: 0;
+  }
+  .food-slider small {
+    position: absolute;
+    bottom: 3.5vw;
+    left: 3.89vw;
+  }
+  .food-slider .gallery-control {
+    position: absolute;
+    right: 3.89vw;
+    bottom: 3.61vw;
+    margin: 0;
+  }
+  section:is(#dinner-in-the-bush, #dinner-on-the-plains, #lunch-with-a-view)
+    .food-feature {
+    background: var(--ink);
+    padding-bottom: 5.55vw;
+  }
+  section:is(#dinner-in-the-bush, #dinner-on-the-plains, #lunch-with-a-view)
+    .food-slider {
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .stay-closing:has(.closing-mark) {
+    min-height: 67.36vw;
+  }
+  .stay-closing:has(.closing-mark)::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 28vw;
+    background: linear-gradient(var(--paper), transparent);
+    z-index: -1;
+  }
+  .stay-closing .closing-mark {
+    position: absolute;
+    top: 6.18%;
+    left: 50%;
+    width: 15.55%;
+    transform: translateX(-50%);
+  }
+  .closing-mark .logo {
+    width: 100%;
+    height: auto;
+    filter: brightness(0);
+  }
+  .room-description h2 {
+    font-size: clamp(60px, 9.4vw, 166px);
+  }
+}
+@media (max-width: 760px) {
+  .closing-mark {
+    display: none;
+  }
+  .food-feature > .big-scene {
+    height: 140vw;
+    min-height: 0;
+    padding: 15vw var(--g) 0;
+  }
+  .food-feature .big-scene h2 {
+    font-size: clamp(44px, 12vw, 74px);
+    line-height: 1;
+  }
+  .food-slider {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 0;
+  }
+  .food-slider > div {
+    padding: 26px var(--g);
+  }
+  .food-slider > .collection-photo {
+    order: 1;
+    width: 100%;
+    height: 74.35vw;
+    min-height: 0;
+  }
+  .food-slider h4,
+  .food-slider small {
+    margin: 4px 0;
+  }
+}

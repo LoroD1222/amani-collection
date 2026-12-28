@@ -1,12 +1,13 @@
 "use client";
 import { useState } from "react";
 import { Menu } from "../Hero";
-import { Action } from "../Media";
+import { Action, Photo } from "../Media";
 import { whatsApp } from "../content";
 import { Picture } from "./Picture";
 import { Overlay } from "./Overlay";
 import wall from "./activity-wall.json";
 import routes from "./itineraries.json";
+import { ItineraryMap } from "./ItineraryMap";
 import { DishTable } from "./DishTable";
 import dining from "./dining.json";
 const photo = (hash: string, image: string) => ({ hash, image });
@@ -22,9 +23,7 @@ export function Activities() {
     [route, setRoute] = useState(0),
     [day, setDay] = useState(0);
   const options: Record<string, string[]> = wall.filters;
-  const current = item === null ? null : wall.cards[item],
-    journey = routes[route],
-    stop = journey.days[day];
+  const current = item === null ? null : wall.cards[item];
   return (
     <div className="catalog-page">
       <Menu detail />
@@ -60,10 +59,9 @@ export function Activities() {
                     event.currentTarget.focus({ preventScroll: true });
                     setItem(i);
                   }}
-                  aria-label={"View " + c.name + " details"}
                 >
                   <Picture
-                    photo={photo(c.hash, c.name)}
+                    photo={photo(c.hash, "")}
                     priority={i === 0}
                     sizes="(max-width:700px) 50vw, 40vw"
                   />
@@ -102,27 +100,7 @@ export function Activities() {
             </button>
           ))}
         </div>
-        <div className="route-preview" data-route-selected={route}>
-          <h3>{journey.name}</h3>
-          <div className="choice-row" aria-label="Choose itinerary day">
-            {journey.days.map((_, i) => (
-              <button
-                aria-pressed={i === day}
-                key={i}
-                onClick={() => setDay(i)}
-              >
-                Day {i + 1}
-              </button>
-            ))}
-          </div>
-          <article key={route + "-" + day}>
-            <h3>{stop.title}</h3>
-            <p>{stop.copy}</p>
-            <strong>{stop.night}</strong>
-          </article>
-          <p>{stop.direction}</p>
-          <Action href="/plan-your-trip">Get a price</Action>
-        </div>
+        <ItineraryMap route={route} day={day} onDay={setDay} />
       </section>
       {current && (
         <Overlay
@@ -242,11 +220,10 @@ export function Dining() {
                     event.currentTarget.focus({ preventScroll: true });
                     setOpen(i);
                   }}
-                  aria-label={"View " + c.text[2] + " details"}
                 >
                   <Picture
                     sizes="(max-width:700px) 100vw, 55vw"
-                    photo={photo(c.hash, c.text[2])}
+                    photo={photo(c.hash, "")}
                     priority={i === 0}
                   />
                   <small>{c.text[0]}</small>
@@ -263,31 +240,45 @@ export function Dining() {
         </div>
       </section>
       <DishTable openRestaurant={setOpen} />
-      <section className="big-scene" data-audit-section="reservations">
-        <Picture photo={photo(dining.waiter, "Amani host serving drinks")} />
-        <div>
-          <h2>Book a table</h2>
-          <p>Call or write to us and we’ll keep a table for you.</p>
-          <Action href="tel:+255742136679">{dining.times[2]}</Action>
-          <a className="reservation-email" href={"mailto:" + dining.times[3]}>
-            {dining.times[3]}
-          </a>
-        </div>
-      </section>
-      <section
-        className="restaurant-hours"
-        data-audit-section="opening-times"
-        aria-label="Opening times"
-      >
-        <dl>
-          {[4, 6, 8].map((i) => (
-            <div key={dining.times[i]}>
-              <dt>{dining.times[i]}</dt>
-              <dd>{dining.times[i + 1]}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
+      <div className="dining-reservations">
+        <section
+          className="reservations-picture"
+          data-audit-section="reservations"
+        >
+          <Photo className="reservation-field" name="reservations/field" />
+          <h2>
+            Book a<br />
+            table
+          </h2>
+          <Photo
+            className="reservation-waiter"
+            name="reservations/waiter"
+            alt="Amani host serving drinks"
+            sizes="(max-width:700px) 100vw, 49vw"
+          />
+        </section>
+        <section
+          className="restaurant-hours"
+          data-audit-section="opening-times"
+          aria-label="Opening times and reservations"
+        >
+          <div className="table-contact">
+            <p>Call or write to us and we’ll keep a table for you.</p>
+            <Action href="tel:+255742136679">{dining.times[2]}</Action>
+            <Action tone="dark" href={"mailto:" + dining.times[3]}>
+              {dining.times[3]}
+            </Action>
+          </div>
+          <dl>
+            {[4, 6, 8].map((i) => (
+              <div key={dining.times[i]}>
+                <dt>{dining.times[i]}</dt>
+                <dd>{dining.times[i + 1]}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      </div>
       {current && (
         <Overlay
           id="restaurant-details"

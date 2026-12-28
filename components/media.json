@@ -813,5 +813,7 @@
       600,
       1000
     ]
-  }
+  },
+  "reservations/field": {"width":1440,"height":960,"widths":[480,1440]},
+  "reservations/waiter": {"width":702,"height":888,"widths":[480,702]}
 }

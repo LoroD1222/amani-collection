@@ -2,7 +2,7 @@ import { getArt, StayArt } from "./StayArt";
 import { notFound } from "next/navigation";
 import { Menu, QuickActions } from "../Hero";
 import { Footer } from "../Footer";
-import { Action } from "../Media";
+import { Action, Logo } from "../Media";
 import { properties, stayUrl, whatsApp } from "../content";
 import catalog from "./stays.json";
 import { anchor, type StayDesign, type Section } from "./model";
@@ -172,6 +172,11 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
     return (
       <div className="big-scene stay-closing">
         <Picture photo={s.photos[0]} />
+        {/closing picture|ready when you are/i.test(s.name) && (
+          <span className="closing-mark">
+            <Logo />
+          </span>
+        )}
         <div>
           <h2>{t[0]}</h2>
           <div className="closing-row">

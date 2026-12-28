@@ -2,26 +2,31 @@
  {
   "name": "2022",
   "copy": "Amani Safari Lodge opens in Arusha, among the coffee.",
-  "hash": "2498c3b110f1f95aaee69588c99d40366c6875f9"
+  "hash": "2498c3b110f1f95aaee69588c99d40366c6875f9",
+  "foreground": "128a8ad6524a6028af2ba3ca59c3c08c7e48c70c"
  },
  {
   "name": "2024",
   "copy": "Amani Farmhouse follows, with a big garden and a pool.",
-  "hash": "32115d83a6d1f6ad7f33925eb41a613614400ac2"
+  "hash": "32115d83a6d1f6ad7f33925eb41a613614400ac2",
+  "foreground": "ccd9be41d9e7ce675c1dc6e755bf2574851079c9"
  },
  {
   "name": "2025",
   "copy": "Eserian opens in the Makarot Hills, looking down on the plains.",
-  "hash": "2c252adedc35b52363a5a744ca0c44f7bed7ac92"
+  "hash": "2c252adedc35b52363a5a744ca0c44f7bed7ac92",
+  "foreground": "98eccf4fd8490ac55347370e99fe627644bd70f3"
  },
  {
   "name": "2026",
   "copy": "Lunch at Olduvai Gorge, and a bed by the Mara River at Lamai Camp.",
-  "hash": "d79986e6365b34769b01c46a4d6b21f70f0008ac"
+  "hash": "d79986e6365b34769b01c46a4d6b21f70f0008ac",
+  "foreground": "81ea4029bb6a709b8a9011a9ce715060f76b1b84"
  },
  {
   "name": "Next",
   "copy": "Lobo Lodge and Lobo Camp, in the north of the Serengeti.",
-  "hash": "00c800cf0130ae83a7992b05019275dcdc76ba7b"
+  "hash": "00c800cf0130ae83a7992b05019275dcdc76ba7b",
+  "foreground": "3190a925350baaf00ceea80c20a9693368b625a4"
  }
 ]
