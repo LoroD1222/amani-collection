@@ -66,6 +66,12 @@ export function DishTable({
       </div>
       <div
         className="dish-stage"
+        style={
+          {
+            "--phone-light": unit(layout.phoneLightY),
+            "--phone-shadow": unit(layout.phoneShadowY),
+          } as CSSProperties
+        }
         onTouchStart={(event) => {
           const p = event.touches[0];
           touch.current = { x: p.clientX, y: p.clientY };
@@ -157,7 +163,10 @@ export function DishTable({
       <div className="dish-description" aria-live="polite">
         {dishes.map((d, i) => (
           <div key={d.name} aria-hidden={i !== index}>
-            <strong>{d.location}</strong>
+            <strong>
+              {d.location.split(", ")[0]},{" "}
+              <span>{d.location.split(", ")[1]}</span>
+            </strong>
             <p>{d.copy}</p>
           </div>
         ))}

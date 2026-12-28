@@ -1,3 +1,4 @@
+import { checkSequences } from "./rebuild-sequences.mjs";
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { base, launch } from "./browser.mjs";
@@ -118,3 +119,5 @@ try {
 } finally {
   await browser.close();
 }
+
+await checkSequences(out);

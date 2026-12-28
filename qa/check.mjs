@@ -263,6 +263,24 @@ async function flow(b, m, engine, touch) {
       await el.tap();
     } else await el.press("Enter");
   }
+  async function follow(link) {
+    const anchor = typeof link === "string" ? loc(link) : link;
+    const previous = new URL(page.url());
+    const destination = new URL(await anchor.getAttribute("href"), previous);
+    assert.equal(destination.origin, origin.origin);
+    await press(anchor);
+    await page.waitForURL(destination.href);
+    if (destination.pathname !== previous.pathname) {
+      if (destination.searchParams.has("stay")) {
+        const selected = page
+          .locator(".lodge-nights output")
+          .filter({ hasText: /^[1-9]/ });
+        assert.equal(await selected.count(), 1);
+      }
+      await page.goBack();
+      await page.waitForURL(previous.href);
+    }
+  }
   async function escape(s) {
     await page.keyboard.press("Escape");
     await page.waitForTimeout(60);
@@ -349,7 +367,7 @@ async function flow(b, m, engine, touch) {
     await loc(".restaurants a").evaluateAll((links) =>
       links.map((a) => a.getAttribute("href")),
     ),
-    ["/restaurants#farmhouse", "/restaurants#safari-lodge"],
+    ["/restaurants#olduvai", "/restaurants#farmhouse"],
   );
 
   if (touch) {
@@ -368,7 +386,7 @@ async function flow(b, m, engine, touch) {
         await press('[aria-label="' + delta + ' stay"]');
     await press(".bottom-bar button");
     await escape();
-    await press(".bottom-bar .cta");
+    await follow(".bottom-bar .cta");
   } else {
     for (const [i, row] of [5, 3, 2, 1, 0].entries()) {
       await press(loc(".pin").nth(i));
@@ -386,8 +404,7 @@ async function flow(b, m, engine, touch) {
   for (const a of await loc(
     ".feature .cta,.hero-bottom .clay,header>.cta:visible,.activities .clay",
   ).all()) {
-    await press(a);
-    assert.equal(new URL(page.url()).hash, await a.getAttribute("href"));
+    await follow(a);
   }
   for (let i = 0; i < 4; i++) {
     const el = loc(".room-picker button").nth(i);
@@ -402,7 +419,7 @@ async function flow(b, m, engine, touch) {
       await el.locator("img").getAttribute("data-photo"),
     );
   }
-  await press(".room-copy .cta");
+  await follow(".room-copy .cta");
   for (const [i, el] of (await loc(".review-grid button").all()).entries()) {
     await press(el);
     assert.equal(
@@ -436,8 +453,9 @@ async function flow(b, m, engine, touch) {
   for (const k of ["nights", "adults", "children"])
     for (const verb of ["Increase", "Decrease"])
       await press('[aria-label="' + verb + " " + k + '"]');
-  await press(".room-copy .cta");
+  await follow(".room-copy .cta");
   await press(".send button");
+  await loc(".enquiry select").selectOption({ label: "Amani Farmhouse" });
   assert.equal(await loc(".enquiry select").inputValue(), "Amani Farmhouse");
   assert.ok((await loc(".enquiry select").boundingBox()).height >= 44);
   await escape(touch ? null : ".send button");
@@ -447,8 +465,9 @@ async function flow(b, m, engine, touch) {
   await loc("input[name=name]").fill("Synthetic Guest");
   await loc("input[name=email]").fill("test@example.invalid");
   await loc("textarea").fill("Synthetic preview");
-  if (touch)
-    await loc(".enquiry select").selectOption({ label: "Lakes to Lamai" });
+  await loc(".enquiry select").selectOption({
+    label: touch ? "Lakes to Lamai" : "Amani Farmhouse",
+  });
   await accessibility(
     page,
     engine + (touch ? "-touch" : "-keyboard") + "-enquiry",

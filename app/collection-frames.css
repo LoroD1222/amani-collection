@@ -930,7 +930,7 @@
   height: 6.53cqw;
   background-image: url("/media/dishes/shadow.webp");
 }
-.dish-plate {
+.dish-show .dish-plate {
   position: absolute;
   top: 0;
   left: 0;
@@ -1077,7 +1077,7 @@
   .dish-title span + span {
     display: block;
   }
-  .dish-plate {
+  .dish-show .dish-plate {
     transform: translate(var(--phone-x), var(--phone-y))
       scale(var(--phone-scale));
     opacity: 0;
@@ -1103,9 +1103,12 @@
     max-width: none;
   }
   .dish-description strong {
-    font-size: 26px;
+    display: block;
+    line-height: 1.2;
+    font-size: 21px;
   }
   .dish-description p {
+    line-height: 1.45;
     font-size: 17px;
     margin-top: 6px;
   }
@@ -1122,7 +1125,7 @@
     margin: 0 20px;
   }
   .dish-link .cta {
-    height: 54px;
+    height: 56px;
     font-size: 16px;
   }
   .dish-link .cta span {
@@ -1317,5 +1320,29 @@
   }
   .faq-split details::details-content {
     transition-duration: 280ms;
+  }
+}
+@media (max-width: 760px) {
+  .dish-description strong span {
+    display: block;
+  }
+  .dish-show .dish-picks button {
+    font-weight: 500;
+    padding-inline: 18px;
+  }
+  .dish-show .dish-link {
+    margin-top: -2px;
+  }
+  .dish-title {
+    letter-spacing: 0;
+  }
+  .dish-light {
+    top: var(--phone-light);
+  }
+  .dish-shadow {
+    left: 5.128cqw;
+    top: var(--phone-shadow);
+    width: 89.744cqw;
+    height: 17.949cqw;
   }
 }

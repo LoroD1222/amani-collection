@@ -3443,7 +3443,8 @@
               "revision": "Approved Figma full-frame export 2026-12-28",
               "sha256": "c0cc7c2b09307a3db2ee7dd4e814c69bbc24e499c2842a41332151eb0db20d95"
             }
-          }
+          },
+          "snapBounds": true
         },
         {
           "id": "reservations",
