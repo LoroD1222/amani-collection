@@ -273,7 +273,13 @@ export function Rooms({
     <div className="rooms-feature">
       <div className="room-scene">
         <h2 className="room-intro">{heading}</h2>
-        <Picture key={b.room} photo={r.photos[0]} />
+        <div className="room-photos">
+          {options.map((option, i) => (
+            <div key={option.name} aria-hidden={i !== b.room}>
+              <Picture photo={option.photos[0]} />
+            </div>
+          ))}
+        </div>
       </div>
       <div className="room-description">
         <small>{r.text[4 + 2 * b.room]}</small>
@@ -345,7 +351,7 @@ export function Prices({
         <Book />
       </div>
       <div className="rate-picture">
-        <Picture photo={section.photos[0]} />
+        <Picture photo={v?.photos[0] || section.photos[0]} />
         <div key={v?.name}>
           <p>{lines[at + 2]}</p>
           <h2>{lines[at + 3]}</h2>

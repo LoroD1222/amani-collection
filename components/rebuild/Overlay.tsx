@@ -10,11 +10,13 @@ export function Overlay({
   title,
   close,
   children,
+  onKeyDown,
 }: {
   id: string;
   title: string;
   close: () => void;
   children: ReactNode;
+  onKeyDown?: React.KeyboardEventHandler<HTMLDialogElement>;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   useLayoutEffect(() => {
@@ -35,6 +37,7 @@ export function Overlay({
       data-audit-overlay={id}
       aria-label={title}
       ref={ref}
+      onKeyDown={onKeyDown}
       onCancel={(e) => {
         e.preventDefault();
         close();
@@ -67,23 +70,37 @@ export function Gallery({
   start?: number;
 }) {
   const [index, setIndex] = useState(start),
-    touch = useRef(0);
+    touch = useRef<{ x: number; y: number } | null>(null);
   const go = (n: number) =>
     setIndex((i) => (i + n + photos.length) % photos.length);
   return (
-    <Overlay id="photo-gallery" title="Photo gallery" close={close}>
+    <Overlay
+      id="photo-gallery"
+      title="Photo gallery"
+      close={close}
+      onKeyDown={(e) => {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          go(e.key === "ArrowRight" ? 1 : -1);
+        }
+      }}
+    >
       <div
         className="gallery-stage"
         onTouchStart={(e) => {
-          touch.current = e.touches[0].clientX;
+          touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
         }}
         onTouchEnd={(e) => {
-          const dx = e.changedTouches[0].clientX - touch.current;
-          if (Math.abs(dx) > 45) go(dx > 0 ? -1 : 1);
+          const p = e.changedTouches[0],
+            start = touch.current;
+          touch.current = null;
+          if (!start) return;
+          const dx = p.clientX - start.x;
+          if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(p.clientY - start.y))
+            go(dx > 0 ? -1 : 1);
         }}
-        onKeyDown={(e) => {
-          if (e.key === "ArrowRight") go(1);
-          if (e.key === "ArrowLeft") go(-1);
+        onTouchCancel={() => {
+          touch.current = null;
         }}
       >
         <Picture key={index} photo={photos[index]} priority />

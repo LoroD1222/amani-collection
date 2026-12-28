@@ -885,7 +885,7 @@
   color: #faf8f4;
 }
 .dish-show .dish-picks button[aria-pressed="true"] {
-  background: #b5622a;
+  background: #ae5b25;
 }
 .dish-stage {
   position: absolute;
@@ -1263,5 +1263,59 @@
   .page-our-story [data-audit-section="values"] > .collection-photo,
   .story-desktop-cta {
     display: none;
+  }
+}
+.room-photos {
+  display: grid;
+  height: 100%;
+  isolation: isolate;
+}
+.room-photos > div {
+  grid-area: 1/1;
+  min-height: 0;
+  opacity: 1;
+}
+.room-photos > [aria-hidden="true"] {
+  opacity: 0;
+}
+@media (max-width: 700px) {
+  .room-photos {
+    height: auto;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .room-photos > div {
+    transition: opacity 350ms ease-out;
+  }
+  .rate-picture > div {
+    animation: reveal 200ms ease-out;
+  }
+  .excursions button {
+    transition-duration: 400ms;
+  }
+  .page-our-story [data-audit-section="timeline"] .collection-photo {
+    animation: reveal 450ms ease-out;
+  }
+  .faq-split details::details-content {
+    interpolate-size: allow-keywords;
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 300ms ease-out,
+      content-visibility 300ms allow-discrete;
+  }
+  .faq-split details[open]::details-content {
+    block-size: auto;
+  }
+}
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+  .gallery-stage > .collection-photo {
+    animation-duration: 250ms;
+  }
+  .page-our-story [data-audit-section="timeline"] .collection-photo {
+    animation-duration: 400ms;
+  }
+  .faq-split details::details-content {
+    transition-duration: 280ms;
   }
 }

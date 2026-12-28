@@ -10,7 +10,7 @@ export function Years() {
   return (
     <section data-audit-section="timeline">
       <div className="big-scene">
-        <Picture photo={{ hash: v.hash, image: v.copy }} />
+        <Picture key={v.hash} photo={{ hash: v.hash, image: v.copy }} />
         <div>
           <h2>{v.name}</h2>
           <p>{v.copy}</p>
