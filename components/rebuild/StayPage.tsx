@@ -68,7 +68,18 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
     );
   }
   if (["Rooms", "The tents", "The villas"].includes(s.name))
-    return <Rooms options={o.rooms || []} />;
+    return (
+      <Rooms
+        options={o.rooms || []}
+        heading={
+          s.name === "The tents"
+            ? "Step inside your tent"
+            : s.name === "The villas"
+              ? "Inside the villa"
+              : "Choose your room"
+        }
+      />
+    );
   if (s.name === "Prices")
     return (
       <div className="stay-pad sand">
@@ -152,6 +163,30 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
           </div>
         </div>
       </>
+    );
+  }
+  if (/call to action|be one of the first/i.test(s.name)) {
+    const action = t.find((v) =>
+      /^(Plan your stay|Check dates|Ask about dates|Plan your trip)$/i.test(v),
+    );
+    return (
+      <div className="big-scene stay-closing">
+        <Picture photo={s.photos[0]} />
+        <div>
+          <h2>{t[0]}</h2>
+          <div className="closing-row">
+            <div>
+              {t
+                .slice(1)
+                .filter((v) => v !== action)
+                .map((v) => (
+                  <p key={v}>{v}</p>
+                ))}
+            </div>
+            <Book label={action || "Check dates"} />
+          </div>
+        </div>
+      </div>
     );
   }
   const title = t.find((v) => v.length > 3) || s.name;

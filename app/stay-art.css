@@ -142,7 +142,7 @@
   }
   .stay-hero[data-stay="eserian-ngorongoro"] .art-bg {
     left: -45.641%;
-    top: -34.3421%;
+    top: -23.6842%;
     width: 169.2308%;
     height: 130.2632%;
   }
@@ -166,7 +166,7 @@
   }
   .stay-hero[data-stay="amani-safari-lodge"] .art-bg {
     left: -128.2051%;
-    top: 8.8158%;
+    top: 14.7368%;
     width: 250%;
     height: 85.5263%;
   }
@@ -190,7 +190,7 @@
   }
   .stay-hero[data-stay="amani-lamai-luxury-camp"] .art-bg {
     left: -20.2564%;
-    top: -26.3158%;
+    top: -22.1053%;
     width: 143.5897%;
     height: 110.5263%;
   }
@@ -205,9 +205,9 @@
   }
   .stay-hero[data-stay="amani-lamai-luxury-camp"] .art-cut {
     left: -20.2564%;
-    top: 7.2643%;
+    top: 11.475%;
     width: 143.5897%;
-    height: 30.7018%;
+    height: 30.7017%;
   }
   .stay-hero[data-stay="amani-farmhouse"] {
     height: 194.8718vw;
@@ -229,16 +229,16 @@
   }
   .stay-hero[data-stay="amani-farmhouse"] .art-cut {
     left: -20.7692%;
-    top: 9.6782%;
+    top: 9.6776%;
     width: 164.1026%;
-    height: 32.924%;
+    height: 32.9239%;
   }
   .stay-hero[data-stay="lobo-luxury-lodge"] {
     height: 194.8718vw;
   }
   .stay-hero[data-stay="lobo-luxury-lodge"] .art-bg {
     left: -84.6154%;
-    top: -0.2632%;
+    top: 7.6316%;
     width: 292.3077%;
     height: 100%;
   }
@@ -253,7 +253,7 @@
   }
   .stay-hero[data-stay="lobo-luxury-lodge"] .art-cut {
     left: -84.6154%;
-    top: -0.2632%;
+    top: 7.6316%;
     width: 292.3077%;
     height: 46.657%;
   }
@@ -261,10 +261,10 @@
     height: 194.8718vw;
   }
   .stay-hero[data-stay="lobo-camp"] .art-bg {
-    left: -43.5897%;
-    top: -65.7895%;
-    width: 194.8718%;
-    height: 150%;
+    left: -38.4615%;
+    top: -51.5789%;
+    width: 179.4872%;
+    height: 138.1579%;
   }
   .stay-hero[data-stay="lobo-camp"] h1 {
     left: 4.762%;
@@ -280,5 +280,109 @@
     top: 18.6842%;
     width: 100%;
     height: 17.1053%;
+  }
+  .stay-hero[data-stay="eserian-ngorongoro"]:after {
+    background:
+      linear-gradient(
+          180deg,
+          rgb(84, 118, 158) 0%,
+          rgba(84, 118, 158, 0.97) 42%,
+          rgba(84, 118, 158, 0.75) 58%,
+          rgba(84, 118, 158, 0.25) 80%,
+          rgba(84, 118, 158, 0) 100%
+        )
+        left top / 100% 47.3684% no-repeat,
+      linear-gradient(
+          180deg,
+          rgba(39, 36, 33, 0) 0%,
+          rgba(39, 36, 33, 0.15) 30%,
+          rgba(39, 36, 33, 0.74) 52%,
+          rgba(39, 36, 33, 0.96) 75%,
+          rgb(39, 36, 33) 100%
+        )
+        left bottom / 100% 50% no-repeat;
+  }
+  .stay-hero[data-stay="amani-safari-lodge"]:after {
+    background:
+      linear-gradient(
+          180deg,
+          rgb(98, 124, 152) 0%,
+          rgb(98, 124, 152) 37%,
+          rgba(98, 124, 152, 0.75) 55%,
+          rgba(98, 124, 152, 0.25) 80%,
+          rgba(98, 124, 152, 0) 100%
+        )
+        left top / 100% 39.4737% no-repeat,
+      linear-gradient(
+          180deg,
+          rgba(39, 36, 33, 0) 0%,
+          rgba(39, 36, 33, 0.4) 30%,
+          rgba(39, 36, 33, 0.8) 52%,
+          rgba(39, 36, 33, 0.96) 75%,
+          rgb(39, 36, 33) 100%
+        )
+        left bottom / 100% 50% no-repeat;
+  }
+  .stay-hero[data-stay="amani-lamai-luxury-camp"]:after {
+    background:
+      linear-gradient(to bottom, #2724219e, #27242161, #27242100) left top /
+        100% 47.3684% no-repeat,
+      linear-gradient(
+          180deg,
+          rgba(39, 36, 33, 0) 0%,
+          rgba(39, 36, 33, 0.4) 30%,
+          rgba(39, 36, 33, 0.8) 52%,
+          rgba(39, 36, 33, 0.96) 75%,
+          rgb(39, 36, 33) 100%
+        )
+        left bottom / 100% 50% no-repeat;
+  }
+  .stay-hero[data-stay="amani-farmhouse"]:after {
+    background:
+      linear-gradient(to bottom, #2724219e, #27242161, #27242100) left top /
+        100% 47.3684% no-repeat,
+      linear-gradient(
+          180deg,
+          rgba(39, 36, 33, 0) 0%,
+          rgba(39, 36, 33, 0.4) 30%,
+          rgba(39, 36, 33, 0.8) 52%,
+          rgba(39, 36, 33, 0.96) 75%,
+          rgb(39, 36, 33) 100%
+        )
+        left bottom / 100% 50% no-repeat;
+  }
+  .stay-hero[data-stay="lobo-luxury-lodge"]:after {
+    background:
+      linear-gradient(
+          180deg,
+          rgb(39, 36, 33) 0%,
+          rgb(39, 36, 33) 16%,
+          rgba(39, 36, 33, 0.4) 50%,
+          rgba(39, 36, 33, 0) 100%
+        )
+        left top / 100% 47.3684% no-repeat,
+      linear-gradient(
+          180deg,
+          rgba(39, 36, 33, 0) 0%,
+          rgba(39, 36, 33, 0.4) 30%,
+          rgba(39, 36, 33, 0.8) 52%,
+          rgba(39, 36, 33, 0.96) 75%,
+          rgb(39, 36, 33) 100%
+        )
+        left bottom / 100% 50% no-repeat;
+  }
+  .stay-hero[data-stay="lobo-camp"]:after {
+    background:
+      linear-gradient(to bottom, #2834488c, #28344861, #28344800) left top /
+        100% 55.2632% no-repeat,
+      linear-gradient(
+          180deg,
+          rgba(39, 36, 33, 0) 0%,
+          rgba(39, 36, 33, 0.18) 25%,
+          rgba(39, 36, 33, 0.78) 50%,
+          rgb(39, 36, 33) 70%,
+          rgb(39, 36, 33) 100%
+        )
+        left bottom / 100% 50% no-repeat;
   }
 }

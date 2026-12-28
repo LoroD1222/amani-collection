@@ -2,7 +2,7 @@ import { chromium, webkit } from "playwright";
 import fs from "node:fs/promises";
 const results = [],
   sam = new Map(),
-  base = "http://127.0.0.1:3124";
+  base = process.env.BASE_URL || "http://127.0.0.1:3124";
 const pages = JSON.parse(
   await fs.readFile("qa/audit.rebuild.config.json"),
 ).cases.slice(0, 11);
@@ -54,7 +54,7 @@ for (const [engine, driver] of Object.entries({ chromium, webkit })) {
   await b.close();
 }
 await fs.writeFile(
-  "reports/rebuild/breakpoints.json",
+  (process.env.QA_DIR || "reports/rebuild") + "/breakpoints.json",
   JSON.stringify({ results, samples: Object.fromEntries(sam) }, null, 2),
 );
 console.log(results.filter((v) => v.overflow > 0));

@@ -6,6 +6,7 @@ import "./phone.css";
 import "./detail.css";
 import "./collection.css";
 import "./stay-art.css";
+import "./collection-frames.css";
 const sans = localFont({
   src: "./fonts/instrument-sans.woff2",
   weight: "400 700",

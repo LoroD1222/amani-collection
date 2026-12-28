@@ -5,11 +5,19 @@ export function Enquiry({
   summary,
   disabled = false,
   formId,
+  draft,
+  onDraftChange,
   done,
 }: {
   label: string;
   summary: string;
   formId?: string;
+  draft?: { name: string; replyTo: string; message: string };
+  onDraftChange?: (value: {
+    name: string;
+    replyTo: string;
+    message: string;
+  }) => void;
   disabled?: boolean;
   done: () => void;
 }) {
@@ -59,16 +67,35 @@ export function Enquiry({
       id={formId}
       className="collection-form"
       aria-label={label}
+      onChange={(event) => {
+        const field = event.target;
+        if (
+          draft &&
+          (field instanceof HTMLInputElement ||
+            field instanceof HTMLTextAreaElement) &&
+          (field.name === "name" ||
+            field.name === "replyTo" ||
+            field.name === "message")
+        )
+          onDraftChange?.({ ...draft, [field.name]: field.value });
+      }}
       onSubmit={submit}
     >
       <label>
         Your name
-        <input name="name" required maxLength={100} autoComplete="name" />
+        <input
+          name="name"
+          defaultValue={draft?.name}
+          required
+          maxLength={100}
+          autoComplete="name"
+        />
       </label>
       <label>
         Email or WhatsApp number
         <input
           name="replyTo"
+          defaultValue={draft?.replyTo}
           required
           maxLength={254}
           placeholder="So we can write back"
@@ -78,6 +105,7 @@ export function Enquiry({
         Anything we should know?
         <textarea
           name="message"
+          defaultValue={draft?.message}
           maxLength={2000}
           placeholder="Flights, food, a birthday"
         />

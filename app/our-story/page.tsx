@@ -14,6 +14,10 @@ export default function Story() {
         <Picture photo={hero.photos[0]} priority />
         <Menu detail />
         <h1 id="content">Peace</h1>
+        <Picture
+          className="story-house"
+          photo={{ ...hero.photos[1], image: "" }}
+        />
       </section>
       <section className="stay-pad" data-audit-section="meaning">
         <h2 className="story-lead">{meaning.text[0]}</h2>
@@ -35,6 +39,16 @@ export default function Story() {
               <p>{words.text[i + 1]}</p>
             </div>
           ))}
+          <div className="story-desktop-cta">
+            <p>{words.text[7]}</p>
+            <Action href="/plan-your-trip">Plan your trip</Action>
+          </div>
+        </div>
+      </section>
+      <section className="story-evening" data-audit-section="evening-drinks">
+        <Picture photo={words.photos[0]} />
+        <div>
+          <p>{words.text[7]}</p>
           <Action href="/plan-your-trip">Plan your trip</Action>
         </div>
       </section>

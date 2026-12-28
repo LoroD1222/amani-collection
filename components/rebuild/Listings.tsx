@@ -7,6 +7,7 @@ import { Picture } from "./Picture";
 import { Overlay } from "./Overlay";
 import wall from "./activity-wall.json";
 import routes from "./itineraries.json";
+import { DishTable } from "./DishTable";
 import dining from "./dining.json";
 const photo = (hash: string, image: string) => ({ hash, image });
 const gameFacts = [
@@ -49,7 +50,7 @@ export function Activities() {
             </button>
           ))}
         </div>
-        <div className="activity-grid">
+        <div className="activity-grid" data-complete={filter === "Everything"}>
           {wall.cards.map(
             (c, i) =>
               options[filter].includes(c.name) && (
@@ -129,9 +130,48 @@ export function Activities() {
           title={current.name}
           close={() => setItem(null)}
         >
-          <Picture photo={photo(current.hash, current.name)} priority />
-          <div className="panel-copy">
+          <div className="activity-scene">
+            <Picture
+              photo={photo(
+                item === 0
+                  ? "187818d82193105c262f3403b45df03d63e9ef65"
+                  : current.hash,
+                current.name,
+              )}
+              priority
+            />
             <h2>{current.name}</h2>
+            {item === 0 && (
+              <Picture
+                className="scene-foreground"
+                photo={photo("b6802994148b11dc9cafc43e8917cea8e9b5e9a6", "")}
+              />
+            )}
+            <div className="activity-switch">
+              {[-1, 1].map((delta) => (
+                <button
+                  key={delta}
+                  aria-label={delta < 0 ? "Previous activity" : "Next activity"}
+                  onClick={() => {
+                    const available = wall.cards
+                      .map((card, i) =>
+                        options[filter].includes(card.name) ? i : -1,
+                      )
+                      .filter((i) => i >= 0);
+                    setItem(
+                      available[
+                        (available.indexOf(item!) + delta + available.length) %
+                          available.length
+                      ],
+                    );
+                  }}
+                >
+                  {delta < 0 ? "←" : "→"}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="panel-copy">
             <p>
               {item === 0
                 ? "You ride in a private 4x4 with a roof that pops up, so everyone gets a clear view. Your guide knows who was seen where this morning."
@@ -151,6 +191,13 @@ export function Activities() {
             <Action tone="dark" href={whatsApp}>
               Ask about it
             </Action>
+            <a
+              className="itinerary-link"
+              href="/activities#itineraries"
+              onClick={() => setItem(null)}
+            >
+              Trips on Amani Safaris <span aria-hidden>→</span>
+            </a>
           </div>
         </Overlay>
       )}
@@ -159,12 +206,8 @@ export function Activities() {
 }
 export function Dining() {
   const [location, setLocation] = useState("All locations"),
-    [open, setOpen] = useState<number | null>(null),
-    [dish, setDish] = useState(
-      dining.dishes.findIndex((d) => d.name === "Crispy cutlets"),
-    );
-  const current = open === null ? null : dining.cards[open],
-    plate = dining.dishes[dish];
+    [open, setOpen] = useState<number | null>(null);
+  const current = open === null ? null : dining.cards[open];
   return (
     <div className="catalog-page">
       <Menu detail />
@@ -184,7 +227,10 @@ export function Dining() {
           </div>
           <p>Three are open to everyone, Eserian is for our guests.</p>
         </div>
-        <div className="restaurant-grid">
+        <div
+          className="restaurant-grid"
+          data-complete={location === "All locations"}
+        >
           {dining.cards.map(
             (c, i) =>
               (location === "All locations" ||
@@ -216,64 +262,31 @@ export function Dining() {
           )}
         </div>
       </section>
-      <section className="dish-show ink" data-audit-section="dishes">
-        <div className="catalog-intro">
-          <h3>What’s on the table</h3>
-          <div className="choice-row">
-            {dining.dishes.map((d, i) => (
-              <button
-                key={d.name}
-                aria-pressed={dish === i}
-                onClick={() => setDish(i)}
-              >
-                {d.name}
-              </button>
-            ))}
-          </div>
-        </div>
-        <h2>{plate.name}</h2>
-        <Picture
-          key={dish}
-          photo={photo(plate.hash, plate.name)}
-          sizes="65vw"
-        />
-        <p>{plate.copy}</p>
-        <strong>{plate.location}</strong>
-        <div className="gallery-control">
-          <button
-            onClick={() =>
-              setOpen(
-                plate.location.startsWith("Safari")
-                  ? 1
-                  : plate.location.startsWith("Farmhouse")
-                    ? 2
-                    : 0,
-              )
-            }
-          >
-            See the restaurant
-          </button>
-          <button
-            aria-label="Previous dish"
-            onClick={() => setDish((dish + 4) % 5)}
-          >
-            ←
-          </button>
-          <button
-            aria-label="Next dish"
-            onClick={() => setDish((dish + 1) % 5)}
-          >
-            →
-          </button>
-        </div>
-      </section>
+      <DishTable openRestaurant={setOpen} />
       <section className="big-scene" data-audit-section="reservations">
         <Picture photo={photo(dining.waiter, "Amani host serving drinks")} />
         <div>
           <h2>Book a table</h2>
           <p>Call or write to us and we’ll keep a table for you.</p>
-          <Action href="tel:+255742136679">Call +255 742 136 679</Action>
+          <Action href="tel:+255742136679">{dining.times[2]}</Action>
+          <a className="reservation-email" href={"mailto:" + dining.times[3]}>
+            {dining.times[3]}
+          </a>
         </div>
+      </section>
+      <section
+        className="restaurant-hours"
+        data-audit-section="opening-times"
+        aria-label="Opening times"
+      >
+        <dl>
+          {[4, 6, 8].map((i) => (
+            <div key={dining.times[i]}>
+              <dt>{dining.times[i]}</dt>
+              <dd>{dining.times[i + 1]}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
       {current && (
         <Overlay
@@ -281,13 +294,42 @@ export function Dining() {
           title={current.text[2]}
           close={() => setOpen(null)}
         >
-          <Picture photo={photo(current.hash, current.text[2])} priority />
+          <Picture
+            photo={photo(
+              open === 0
+                ? "964604f767d89f0bc5363d9d3f52c4be339e8325"
+                : current.hash,
+              current.text[2],
+            )}
+            priority
+          />
           <div className="panel-copy">
             <h2>{current.text[2]}</h2>
-            <p>{current.text[3]}</p>
-            <p>{current.text[1]}</p>
-            <p>{current.text[4]}</p>
-            <p>{current.text[5]}</p>
+            <p>
+              {open === 0
+                ? "Tanzanian dishes, grilled meat and fresh salads, all freshly made. It’s right on the road between Ngorongoro and the Serengeti, next to the museum."
+                : current.text[3]}
+            </p>
+            <dl className="restaurant-facts">
+              {(open === 0
+                ? [
+                    ["Where", current.text[1]],
+                    ["Open", "Every day"],
+                    ["Sit down", "Hot lunch"],
+                    ["In a hurry", "Lunch box to take with you"],
+                  ]
+                : [
+                    ["Where", current.text[1]],
+                    ["Open", current.text[4]],
+                    ["Dining", current.text[5]],
+                  ]
+              ).map(([label, value]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
             <Action href={whatsApp}>Book a table</Action>
           </div>
         </Overlay>

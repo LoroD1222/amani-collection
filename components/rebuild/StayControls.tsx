@@ -259,19 +259,27 @@ export function Book({ label = "Check dates" }: { label?: string }) {
     </Action>
   );
 }
-export function Rooms({ options }: { options: Option[] }) {
+export function Rooms({
+  options,
+  heading,
+}: {
+  options: Option[];
+  heading: string;
+}) {
   const b = useContext(Booking);
   const r = options[b.room];
   if (!r) return null;
   return (
     <div className="rooms-feature">
-      <div className="big-scene">
+      <div className="room-scene">
+        <h2 className="room-intro">{heading}</h2>
         <Picture key={b.room} photo={r.photos[0]} />
-        <div>
-          <h2>{r.text[0]}</h2>
-          <p>{r.text[1]}</p>
-          <Book />
-        </div>
+      </div>
+      <div className="room-description">
+        <small>{r.text[4 + 2 * b.room]}</small>
+        <h2>{r.text[0]}</h2>
+        <p>{r.text[1]}</p>
+        <Book />
       </div>
       <div className="room-tabs">
         {options.map((v, i) => (
@@ -281,7 +289,10 @@ export function Rooms({ options }: { options: Option[] }) {
             onClick={() => b.choose(i)}
           >
             <Picture photo={v.photos[0]} sizes="100px" />
-            {v.text[0]}
+            <span>
+              {v.text[0]}
+              <small>{v.text[4 + 2 * i]}</small>
+            </span>
           </button>
         ))}
       </div>
@@ -364,11 +375,11 @@ export function Photos({
               setStart(
                 Math.max(
                   0,
-                  all.findIndex((a) => a.hash === p.hash),
+                  i === 0 ? 0 : all.findIndex((a) => a.hash === p.hash),
                 ),
               );
             }}
-            aria-label={"Open gallery: " + p.image}
+            aria-label={i === 0 ? "See all photos" : "Open gallery: " + p.image}
           >
             <Picture photo={p} sizes="65vw" />
             {i === 0 && <span>See all photos ↗</span>}

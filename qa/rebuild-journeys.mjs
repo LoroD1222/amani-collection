@@ -207,7 +207,13 @@ for (const engine of engines) {
             .all()) {
             await d.click();
             assert.equal(
-              await page.locator(".dish-show>h2").innerText(),
+              (
+                await page
+                  .locator(
+                    ".dish-layer[data-selected=true] .dish-title span:visible",
+                  )
+                  .innerText()
+              ).replace(/\s+/g, " "),
               await d.innerText(),
             );
           }

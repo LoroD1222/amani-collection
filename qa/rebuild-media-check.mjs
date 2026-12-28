@@ -1,7 +1,7 @@
 import { chromium, webkit } from "playwright";
 import fs from "node:fs/promises";
 const findings = [];
-const base = "http://127.0.0.1:3124";
+const base = process.env.BASE_URL || "http://127.0.0.1:3124";
 const inventory = JSON.parse(await fs.readFile("qa/audit.rebuild.config.json"));
 for (const [engine, driver] of Object.entries({ chromium, webkit })) {
   const browser = await driver.launch();
@@ -65,7 +65,7 @@ for (const [engine, driver] of Object.entries({ chromium, webkit })) {
   }
 }
 await fs.writeFile(
-  "reports/rebuild/browser-health.json",
+  (process.env.QA_DIR || "reports/rebuild") + "/browser-health.json",
   JSON.stringify(findings, null, 2),
 );
 console.log(

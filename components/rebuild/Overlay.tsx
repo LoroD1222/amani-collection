@@ -93,7 +93,7 @@ export function Gallery({
             ←
           </button>
           <span aria-live="polite">
-            {index + 1} / {photos.length}
+            {index + 1} of {photos.length}
           </span>
           <button onClick={() => go(1)} aria-label="Next photo">
             →

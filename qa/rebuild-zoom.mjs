@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { chromium } from "playwright";
 import { base } from "./browser.mjs";
 
-const out = "reports/rebuild/zoom";
+const out = process.env.QA_DIR || "reports/rebuild/zoom";
 const temp = await mkdtemp(join(tmpdir(), "amani-zoom-"));
 const extension = join(temp, "extension");
 await mkdir(extension);

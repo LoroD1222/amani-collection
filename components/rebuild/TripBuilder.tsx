@@ -1,5 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { Menu } from "../Hero";
 import { properties, whatsApp } from "../content";
 import { months } from "../trip";
@@ -73,11 +74,36 @@ export function TripBuilder({ stay }: { stay: string }) {
   const title = useRef<HTMLHeadingElement>(null);
   const [highlight, setHighlight] = useState(-1);
   const total = nights.reduce((a, b) => a + b, 0);
+  const transition = useRef<ViewTransition | null>(null);
+  const [draft, setDraft] = useState({ name: "", replyTo: "", message: "" });
   function go(n: number) {
-    setStep(n);
-    requestAnimationFrame(() => {
+    if (n === step) return;
+    const change = () => {
+      flushSync(() => setStep(n));
       title.current?.focus({ preventScroll: true });
       window.scrollTo({ top: 0, behavior: "instant" });
+    };
+    transition.current?.skipTransition();
+    if (
+      !document.startViewTransition ||
+      !matchMedia(
+        "(max-width: 700px) and (prefers-reduced-motion: no-preference)",
+      ).matches
+    ) {
+      change();
+      return;
+    }
+    document.documentElement.setAttribute(
+      "data-planner-push",
+      n > step ? "left" : "right",
+    );
+    const active = document.startViewTransition(change);
+    transition.current = active;
+    void active.finished.finally(() => {
+      if (transition.current === active) {
+        document.documentElement.removeAttribute("data-planner-push");
+        transition.current = null;
+      }
     });
   }
   const summary = [
@@ -236,6 +262,8 @@ export function TripBuilder({ stay }: { stay: string }) {
                 label="Send my trip"
                 summary={summary.join(" · ")}
                 formId="planner-enquiry"
+                draft={draft}
+                onDraftChange={setDraft}
                 done={() => setSent(true)}
               />
             </>
