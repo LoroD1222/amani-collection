@@ -3,6 +3,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Book } from "./rebuild/StayControls";
 import { Action, Logo, Photo, Icon } from "./Media";
+import { GlassNavigation } from "./GlassNavigation";
 import {
   navigation,
   destination,
@@ -57,6 +58,7 @@ export function Menu({
         return (
           <button
             key={id}
+            aria-current={current}
             aria-haspopup="dialog"
             onClick={() => {
               dialog.current?.close();
@@ -91,7 +93,7 @@ export function Menu({
           </a>
         ))}
       </dialog>
-      <nav aria-label="Main">{links()}</nav>
+      <GlassNavigation>{links()}</GlassNavigation>
       <button
         className="menu-toggle"
         aria-label="Menu"

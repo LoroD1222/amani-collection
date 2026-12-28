@@ -1,0 +1,169 @@
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { mkdir, writeFile } from "node:fs/promises";
+import { base, launch } from "./browser.mjs";
+
+const out =
+  process.env.QA_DIR || "reports/rebuild/verification/glass-navigation";
+await mkdir(out, { recursive: true });
+const results = [];
+for (const engine of ["chromium", "webkit"]) {
+  const browser = await launch(engine);
+  try {
+    const folder = out + "/" + engine;
+    await mkdir(folder, { recursive: true });
+    const context = await browser.newContext({
+      viewport: { width: 1038, height: 1074 },
+      recordVideo: { dir: folder, size: { width: 1038, height: 640 } },
+    });
+    const page = await context.newPage();
+    const nav = page.getByRole("navigation", { name: "Main", exact: true });
+    const link = (name) => nav.getByRole("link", { name, exact: true });
+    const receipt = { engine, checks: [] };
+    const measure = () =>
+      nav.evaluate((el) => {
+        const style = getComputedStyle(el, "::after");
+        return {
+          x: new DOMMatrixReadOnly(style.transform).m41,
+          width: parseFloat(style.width),
+          duration: style.transitionDuration,
+          fill: style.backgroundImage,
+          blur: getComputedStyle(el, "::before").getPropertyValue(
+            "backdrop-filter",
+          ),
+        };
+      });
+    const checkSelected = async (target, name) => {
+      const expected = await target.evaluate((el) => [
+        el.offsetLeft,
+        el.offsetWidth,
+      ]);
+      await page.waitForFunction(
+        ({ x, width }) => {
+          const pill = getComputedStyle(
+            document.querySelector(".glass-navigation"),
+            "::after",
+          );
+          return (
+            Math.abs(new DOMMatrixReadOnly(pill.transform).m41 - x) < 1 &&
+            Math.abs(parseFloat(pill.width) - width) < 1 &&
+            +pill.opacity === 1
+          );
+        },
+        { x: expected[0], width: expected[1] },
+      );
+      receipt.checks.push(name);
+    };
+    await page.goto(base + "/restaurants");
+    await page.evaluate(() => document.fonts.ready);
+    await checkSelected(link("Dining"), "Current restaurant route");
+    await nav.locator("..").screenshot({ path: folder + "/header-1038.png" });
+    const start = await measure();
+    assert.match(start.blur, /blur/);
+    await nav.evaluate((el) => {
+      window.glassFrames = [];
+      function sample(t) {
+        window.glassFrames.push([
+          t,
+          new DOMMatrixReadOnly(getComputedStyle(el, "::after").transform).m41,
+        ]);
+        if (window.glassFrames.length < 120) requestAnimationFrame(sample);
+      }
+      requestAnimationFrame(sample);
+    });
+    await link("Activities").hover();
+    await checkSelected(link("Activities"), "Pointer transition");
+    const end = await measure();
+    const frames = await page.evaluate(() => window.glassFrames);
+    assert.ok(
+      frames.some(
+        ([, x]) =>
+          x > Math.min(start.x, end.x) + 1 && x < Math.max(start.x, end.x) - 1,
+      ),
+      "Interpolated position",
+    );
+    receipt.start = start;
+    receipt.end = end;
+    receipt.samples = frames;
+    await link("Our story").hover();
+    await link("Dining").hover();
+    await nav.getByRole("button", { name: /Stays/ }).hover();
+    await checkSelected(
+      nav.getByRole("button", { name: /Stays/ }),
+      "Rapid pointer reversal",
+    );
+    await page.mouse.move(550, 180);
+    await checkSelected(link("Dining"), "Pointer leave restores current route");
+    await link("Activities").focus();
+    const nextLink = engine === "webkit" ? "Alt+Tab" : "Tab";
+    await page.keyboard.press(nextLink);
+    assert.equal(
+      await link("Dining").evaluate((el) => el === document.activeElement),
+      true,
+    );
+    await checkSelected(link("Dining"), "Keyboard focus follows " + nextLink);
+    await page.keyboard.press(nextLink);
+    await checkSelected(link("Our story"), "Keyboard focus reaches Our story");
+    await page.keyboard.press("Enter");
+    await page.waitForURL("**/our-story");
+    await checkSelected(link("Our story"), "Selected route after navigation");
+    await nav.getByRole("button", { name: /Stays/ }).focus();
+    await page.keyboard.press("Enter");
+    assert.ok(
+      await page
+        .getByRole("dialog", { name: "Stays", exact: true })
+        .isVisible(),
+    );
+    await page.keyboard.press("Escape");
+    assert.ok(
+      await nav
+        .getByRole("button", { name: /Stays/ })
+        .evaluate((el) => el === document.activeElement),
+    );
+    receipt.checks.push("Stays dialog and focus return");
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await link("Activities").focus();
+    await checkSelected(link("Activities"), "Reduced-motion destination");
+    assert.ok(
+      (await measure()).duration.split(",").every((v) => parseFloat(v) === 0),
+    );
+    await page.setViewportSize({ width: 961, height: 900 });
+    const navBounds = await nav.boundingBox();
+    const logoBounds = await page
+      .locator("header > .brand")
+      .first()
+      .boundingBox();
+    assert.ok(navBounds.x + navBounds.width + 15 <= logoBounds.x);
+    receipt.checks.push("Navigation clears the centered logo at 961 px");
+    await page.setViewportSize({ width: 390, height: 844 });
+    assert.ok((await nav.count()) === 0 || !(await nav.isVisible()));
+    await page.getByRole("button", { name: "Menu", exact: true }).click();
+    assert.ok(
+      await page
+        .getByRole("dialog", { name: "Navigation", exact: true })
+        .isVisible(),
+    );
+    receipt.checks.push("Phone menu opens at 390 px");
+    const video = page.video();
+    await context.close();
+    await video.saveAs(folder + "/switching.webm");
+    await video.delete();
+    results.push(receipt);
+    console.log(engine, receipt.checks.length, "checks passed");
+  } finally {
+    await browser.close();
+  }
+}
+await writeFile(
+  out + "/report.json",
+  JSON.stringify(
+    {
+      revision: execFileSync("git", ["rev-parse", "HEAD"], {
+        encoding: "utf8",
+      }).trim(),
+      results,
+    },
+    null,
+    2,
+  ),
+);
