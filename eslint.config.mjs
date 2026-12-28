@@ -6,7 +6,7 @@ export default defineConfig([
   ...typescript,
   globalIgnores([".next/**", ".design/**", "reports/**", "next-env.d.ts"]),
   {
-    files: ["components/Media.tsx"],
+    files: ["components/Media.tsx", "components/rebuild/Picture.tsx", "components/rebuild/StayArt.tsx"],
     // Original assets are optimized offline into responsive WebP sets.
     rules: { "@next/next/no-img-element": "off" },
   },

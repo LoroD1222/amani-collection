@@ -1,0 +1,93 @@
+{
+ "cards": [
+  {
+   "hash": "964604f767d89f0bc5363d9d3f52c4be339e8325",
+   "text": [
+    "Open to everyone",
+    "Olduvai Gorge Museum, Ngorongoro",
+    "Olduvai Restaurant",
+    "The one place in the conservation area for a hot meal on the road.",
+    "Open every day. Tanzanian dishes, grilled meat and fresh salads",
+    "Hot lunch or lunch box"
+   ]
+  },
+  {
+   "hash": "aed02b7ef3c5b83e695950583d4ce310e72b5cbe",
+   "text": [
+    "Open to everyone",
+    "Mringa Coffee Estate, Arusha",
+    "Safari Lodge Restaurant",
+    "A quiet table among the coffee trees.",
+    "Breakfast, lunch and dinner",
+    "Hot lunch $20"
+   ]
+  },
+  {
+   "hash": "bfb2a9583a3f149e75b38f455c23e7d7dc737bf7",
+   "text": [
+    "Open to everyone",
+    "Dolly Estate, Arusha",
+    "Farmhouse Restaurant",
+    "High tea, buffets and picnics in the garden.",
+    "Breakfast, lunch and dinner",
+    "Hot lunch $20"
+   ]
+  },
+  {
+   "hash": "cf829ac9ba1bed3898104efc4badc581c0b682f3",
+   "text": [
+    "For our guests",
+    "Makarot Hills, Ngorongoro",
+    "Eserian Ngorongoro",
+    "Dinner out in the bush, by lantern.",
+    "All meals, bush breakfast and bush dinner",
+    "Included in your stay"
+   ]
+  }
+ ],
+ "dishes": [
+  {
+   "name": "Crispy cutlets",
+   "hash": "ce0d895b3b8003be41fcf2a3e2c600b2ef3428ab",
+   "copy": "With potatoes and tomato sauce, served in the garden.",
+   "location": "Safari Lodge Restaurant, Arusha"
+  },
+  {
+   "name": "Garden lunch",
+   "hash": "2d84efd6f4cfc161dca42f5ca93ff00c74d3f817",
+   "copy": "With roast potatoes, carrots and green beans.",
+   "location": "Safari Lodge Restaurant, Arusha"
+  },
+  {
+   "name": "Samosas",
+   "hash": "ba96665f86dd50b982ab8bc76c57e477cdfa8bba",
+   "copy": "Part of high tea, with sandwiches on the plate below.",
+   "location": "Farmhouse Restaurant, Arusha"
+  },
+  {
+   "name": "Avocado salad",
+   "hash": "bfb2a9583a3f149e75b38f455c23e7d7dc737bf7",
+   "copy": "Light and fresh, for a slow lunch.",
+   "location": "Farmhouse Restaurant, Arusha"
+  },
+  {
+   "name": "Tanzanian lunch",
+   "hash": "267b131816297b5a98becc3ca7670524a5d47729",
+   "copy": "Served hot, halfway to the Serengeti.",
+   "location": "Olduvai Restaurant, Ngorongoro"
+  }
+ ],
+ "times": [
+  "Book a\ntable",
+  "Call or write to us and\nwe’ll keep a table for you.",
+  "Call +255 742 136 679",
+  "reservations@amanicollections.com",
+  "Olduvai Restaurant",
+  "Open every day",
+  "Safari Lodge Restaurant",
+  "Open every day, 8:30 am to 10 pm",
+  "Farmhouse Restaurant",
+  "Call us for opening times"
+ ],
+ "waiter": "7cd666a957ec316f3c23d2fafc56514273830cec"
+}

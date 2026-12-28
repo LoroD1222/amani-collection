@@ -1,0 +1,132 @@
+"use client";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Action } from "../Media";
+import { Picture } from "./Picture";
+import type { PhotoSlot } from "./model";
+import { whatsApp } from "../content";
+
+export function Overlay({
+  id,
+  title,
+  close,
+  children,
+}: {
+  id: string;
+  title: string;
+  close: () => void;
+  children: ReactNode;
+}) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const el = ref.current!;
+    el.showModal();
+    return () => {
+      el.close();
+    };
+  }, []);
+  return (
+    <dialog
+      className="collection-dialog"
+      data-audit-overlay={id}
+      aria-label={title}
+      ref={ref}
+      onCancel={(e) => {
+        e.preventDefault();
+        close();
+      }}
+      onClick={(e) => {
+        if (e.target === ref.current) close();
+      }}
+    >
+      <div className="collection-panel">
+        <button
+          autoFocus
+          className="panel-close"
+          type="button"
+          onClick={close}
+          aria-label="Close"
+        >
+          ×
+        </button>
+        {children}
+      </div>
+    </dialog>
+  );
+}
+export function Gallery({
+  photos,
+  close,
+  start = 0,
+}: {
+  photos: PhotoSlot[];
+  close: () => void;
+  start?: number;
+}) {
+  const [index, setIndex] = useState(start),
+    touch = useRef(0);
+  const go = (n: number) =>
+    setIndex((i) => (i + n + photos.length) % photos.length);
+  return (
+    <Overlay id="photo-gallery" title="Photo gallery" close={close}>
+      <div
+        className="gallery-stage"
+        onTouchStart={(e) => {
+          touch.current = e.touches[0].clientX;
+        }}
+        onTouchEnd={(e) => {
+          const dx = e.changedTouches[0].clientX - touch.current;
+          if (Math.abs(dx) > 45) go(dx > 0 ? -1 : 1);
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight") go(1);
+          if (e.key === "ArrowLeft") go(-1);
+        }}
+      >
+        <Picture key={index} photo={photos[index]} priority />
+        <div className="gallery-control">
+          <button onClick={() => go(-1)} aria-label="Previous photo">
+            ←
+          </button>
+          <span aria-live="polite">
+            {index + 1} / {photos.length}
+          </span>
+          <button onClick={() => go(1)} aria-label="Next photo">
+            →
+          </button>
+        </div>
+      </div>
+    </Overlay>
+  );
+}
+export function Confirmation({
+  trip = false,
+  summary,
+  close,
+}: {
+  trip?: boolean;
+  summary: string[];
+  close: () => void;
+}) {
+  return (
+    <Overlay
+      id={trip ? "trip-sent" : "request-sent"}
+      title="Request confirmation"
+      close={close}
+    >
+      <div className="confirm-picture" />
+      <div className="panel-copy">
+        <h2>Asante!</h2>
+        <p>Preview request complete. Nothing was sent or booked.</p>
+        <ul>
+          {summary.map((s) => (
+            <li key={s}>{s}</li>
+          ))}
+        </ul>
+        <Action onClick={close}>Back to the page</Action>{" "}
+        <Action tone="dark" href={whatsApp}>
+          Message us on WhatsApp
+        </Action>
+      </div>
+    </Overlay>
+  );
+}

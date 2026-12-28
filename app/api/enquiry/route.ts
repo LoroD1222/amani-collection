@@ -53,6 +53,26 @@ export async function POST(request: Request) {
   } catch {
     return reply(400, "Invalid form data.");
   }
+  if (data?.kind === "collection") {
+    const valid =
+      data.website === "" &&
+      typeof data.name === "string" &&
+      data.name.trim().length > 0 &&
+      data.name.length <= 100 &&
+      typeof data.replyTo === "string" &&
+      data.replyTo.length <= 254 &&
+      (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.replyTo) ||
+        (/^\+?[()\d .-]{7,30}$/.test(data.replyTo) &&
+          data.replyTo.replace(/\D/g, "").length >= 7)) &&
+      typeof data.summary === "string" &&
+      data.summary.length > 0 &&
+      data.summary.length <= 3000 &&
+      typeof data.message === "string" &&
+      data.message.length <= 2000;
+    return valid
+      ? reply(200, "Preview request complete.")
+      : reply(422, "Enter your name and a valid email or WhatsApp number.");
+  }
   if (
     !data ||
     typeof data !== "object" ||

@@ -1,0 +1,284 @@
+.stay-hero[data-stay="eserian-ngorongoro"] {
+  height: 63.8889vw;
+}
+.stay-hero[data-stay="eserian-ngorongoro"] .art-bg {
+  left: 0%;
+  top: 0%;
+  width: 100%;
+  height: 104.3478%;
+}
+.stay-hero[data-stay="eserian-ngorongoro"] h1 {
+  left: 3.9236%;
+  top: 23.4474%;
+  width: 92.1528%;
+  height: 14.3478%;
+  font-size: 9.16667vw;
+  width: auto;
+  height: auto;
+}
+.stay-hero[data-stay="amani-safari-lodge"] {
+  height: 66.6667vw;
+}
+.stay-hero[data-stay="amani-safari-lodge"] .art-bg {
+  left: 0%;
+  top: -18.2292%;
+  width: 100%;
+  height: 128.0893%;
+}
+.stay-hero[data-stay="amani-safari-lodge"] h1 {
+  left: 2.7223%;
+  top: 12.1875%;
+  width: 94.6528%;
+  height: 13.8542%;
+  font-size: 9.2423vw;
+  width: auto;
+  height: auto;
+}
+.stay-hero[data-stay="amani-safari-lodge"] .art-cut {
+  left: 0%;
+  top: 20.2698%;
+  width: 100%;
+  height: 14.625%;
+}
+.stay-hero[data-stay="amani-lamai-luxury-camp"] {
+  height: 72.2222vw;
+}
+.stay-hero[data-stay="amani-lamai-luxury-camp"] .art-bg {
+  left: 0%;
+  top: 0%;
+  width: 100%;
+  height: 100%;
+}
+.stay-hero[data-stay="amani-lamai-luxury-camp"] h1 {
+  left: 2.5076%;
+  top: 12.0998%;
+  width: 95%;
+  height: 12.5%;
+  font-size: 9.00752vw;
+  width: auto;
+  height: auto;
+}
+.stay-hero[data-stay="amani-lamai-luxury-camp"] .art-cut {
+  left: 0%;
+  top: -6.1298%;
+  width: 100%;
+  height: 57.6923%;
+}
+.stay-hero[data-stay="amani-farmhouse"] {
+  height: 69.4444vw;
+}
+.stay-hero[data-stay="amani-farmhouse"] .art-bg {
+  left: 0%;
+  top: -65.9%;
+  width: 100%;
+  height: 216%;
+}
+.stay-hero[data-stay="amani-farmhouse"] h1 {
+  left: 2.7173%;
+  top: 12.8042%;
+  width: 94.6528%;
+  height: 14.5%;
+  font-size: 10.07306vw;
+  width: auto;
+  height: auto;
+}
+.stay-hero[data-stay="amani-farmhouse"] .art-cut {
+  left: 0%;
+  top: -0.275%;
+  width: 100%;
+  height: 56.25%;
+}
+.stay-hero[data-stay="lobo-luxury-lodge"] {
+  height: 72.2222vw;
+}
+.stay-hero[data-stay="lobo-luxury-lodge"] .art-bg {
+  left: -4.1667%;
+  top: 0%;
+  width: 119.4444%;
+  height: 110.2564%;
+}
+.stay-hero[data-stay="lobo-luxury-lodge"] h1 {
+  left: 2.4811%;
+  top: 11.624%;
+  width: 94.8611%;
+  height: 13.6538%;
+  font-size: 9.88624vw;
+  width: auto;
+  height: auto;
+}
+.stay-hero[data-stay="lobo-luxury-lodge"] .art-cut {
+  left: -4.1667%;
+  top: 0%;
+  width: 119.4444%;
+  height: 51.453%;
+}
+.stay-hero[data-stay="lobo-camp"] {
+  height: 59.7222vw;
+}
+.stay-hero[data-stay="lobo-camp"] .art-bg {
+  left: 0%;
+  top: -16.2791%;
+  width: 108.3333%;
+  height: 120.9302%;
+}
+.stay-hero[data-stay="lobo-camp"] h1 {
+  left: 2.4829%;
+  top: 17.5581%;
+  width: 95.0694%;
+  height: 16.5116%;
+  font-size: 9.82867vw;
+  width: auto;
+  height: auto;
+}
+.stay-hero[data-stay="lobo-camp"] .art-cut {
+  left: 0%;
+  top: 28.6761%;
+  width: 108.3333%;
+  height: 25.0363%;
+}
+@media (max-width: 700px) {
+  .stay-hero[data-stay="eserian-ngorongoro"] {
+    height: 194.8718vw;
+  }
+  .stay-hero[data-stay="eserian-ngorongoro"] .art-bg {
+    left: -45.641%;
+    top: -34.3421%;
+    width: 169.2308%;
+    height: 130.2632%;
+  }
+  .stay-hero[data-stay="eserian-ngorongoro"] h1 {
+    left: 4.7621%;
+    top: 12.1073%;
+    width: 71.5385%;
+    height: 12.6316%;
+    font-size: 12.20513vw;
+    width: auto;
+    height: auto;
+  }
+  .stay-hero[data-stay="eserian-ngorongoro"] .art-cut {
+    left: 0%;
+    top: 20.3947%;
+    width: 100%;
+    height: 17.1053%;
+  }
+  .stay-hero[data-stay="amani-safari-lodge"] {
+    height: 194.8718vw;
+  }
+  .stay-hero[data-stay="amani-safari-lodge"] .art-bg {
+    left: -128.2051%;
+    top: 8.8158%;
+    width: 250%;
+    height: 85.5263%;
+  }
+  .stay-hero[data-stay="amani-safari-lodge"] h1 {
+    left: 5.055%;
+    top: 12.1073%;
+    width: 79.7436%;
+    height: 12.6316%;
+    font-size: 12.20513vw;
+    width: auto;
+    height: auto;
+  }
+  .stay-hero[data-stay="amani-safari-lodge"] .art-cut {
+    left: 0%;
+    top: 19.8684%;
+    width: 100%;
+    height: 17.1053%;
+  }
+  .stay-hero[data-stay="amani-lamai-luxury-camp"] {
+    height: 194.8718vw;
+  }
+  .stay-hero[data-stay="amani-lamai-luxury-camp"] .art-bg {
+    left: -20.2564%;
+    top: -26.3158%;
+    width: 143.5897%;
+    height: 110.5263%;
+  }
+  .stay-hero[data-stay="amani-lamai-luxury-camp"] h1 {
+    left: 4.7621%;
+    top: 12.1086%;
+    width: 85.641%;
+    height: 12.6316%;
+    font-size: 12.20513vw;
+    width: auto;
+    height: auto;
+  }
+  .stay-hero[data-stay="amani-lamai-luxury-camp"] .art-cut {
+    left: -20.2564%;
+    top: 7.2643%;
+    width: 143.5897%;
+    height: 30.7018%;
+  }
+  .stay-hero[data-stay="amani-farmhouse"] {
+    height: 194.8718vw;
+  }
+  .stay-hero[data-stay="amani-farmhouse"] .art-bg {
+    left: -20.7692%;
+    top: -28.6842%;
+    width: 164.1026%;
+    height: 126.3158%;
+  }
+  .stay-hero[data-stay="amani-farmhouse"] h1 {
+    left: 5.055%;
+    top: 12.0438%;
+    width: 69.2308%;
+    height: 12.6316%;
+    font-size: 12.20513vw;
+    width: auto;
+    height: auto;
+  }
+  .stay-hero[data-stay="amani-farmhouse"] .art-cut {
+    left: -20.7692%;
+    top: 9.6782%;
+    width: 164.1026%;
+    height: 32.924%;
+  }
+  .stay-hero[data-stay="lobo-luxury-lodge"] {
+    height: 194.8718vw;
+  }
+  .stay-hero[data-stay="lobo-luxury-lodge"] .art-bg {
+    left: -84.6154%;
+    top: -0.2632%;
+    width: 292.3077%;
+    height: 100%;
+  }
+  .stay-hero[data-stay="lobo-luxury-lodge"] h1 {
+    left: 4.762%;
+    top: 12.1073%;
+    width: 78.2051%;
+    height: 12.6316%;
+    font-size: 12.20513vw;
+    width: auto;
+    height: auto;
+  }
+  .stay-hero[data-stay="lobo-luxury-lodge"] .art-cut {
+    left: -84.6154%;
+    top: -0.2632%;
+    width: 292.3077%;
+    height: 46.657%;
+  }
+  .stay-hero[data-stay="lobo-camp"] {
+    height: 194.8718vw;
+  }
+  .stay-hero[data-stay="lobo-camp"] .art-bg {
+    left: -43.5897%;
+    top: -65.7895%;
+    width: 194.8718%;
+    height: 150%;
+  }
+  .stay-hero[data-stay="lobo-camp"] h1 {
+    left: 4.762%;
+    top: 12.1027%;
+    width: 78.2051%;
+    height: 12.6316%;
+    font-size: 12.20513vw;
+    width: auto;
+    height: auto;
+  }
+  .stay-hero[data-stay="lobo-camp"] .art-cut {
+    left: 0%;
+    top: 18.6842%;
+    width: 100%;
+    height: 17.1053%;
+  }
+}

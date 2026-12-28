@@ -28,7 +28,11 @@ export function PlanLink({
   const { choose } = useSelection();
   return (
     <Action
-      href="#plan-your-trip"
+      href={
+        property
+          ? "/plan-your-trip?stay=" + encodeURIComponent(property)
+          : "/plan-your-trip"
+      }
       tone={light ? "light" : "clay"}
       onClick={() => {
         if (property) choose(property);

@@ -1,0 +1,32 @@
+import { readdir, stat, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import sharp from "sharp";
+
+const root = "public";
+const limit = 250_000;
+const images = [];
+for (const entry of await readdir(root, {
+  recursive: true,
+  withFileTypes: true,
+})) {
+  if (!entry.isFile() || !/\.(avif|webp|png|jpe?g|gif|svg)$/i.test(entry.name))
+    continue;
+  const path = join(entry.parentPath, entry.name);
+  const bytes = (await stat(path)).size;
+  const { width, height } = await sharp(path).metadata();
+  images.push({ path, width, height, bytes });
+}
+images.sort((a, b) => b.bytes - a.bytes);
+const failures = images.filter((image) => image.bytes >= limit);
+if (process.argv[2])
+  await writeFile(
+    process.argv[2],
+    JSON.stringify({ limit, images, failures }, null, 2),
+  );
+console.log(
+  images.length + " images checked. Largest is " + images[0].bytes + " bytes.",
+);
+if (failures.length) {
+  console.table(failures);
+  process.exitCode = 1;
+}

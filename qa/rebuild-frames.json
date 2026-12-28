@@ -1,0 +1,406 @@
+{
+  "fileKey": "kdqktcMqSfhAqtr56ZStRY",
+  "page": "0:1",
+  "verifiedDate": "2026-12-28",
+  "routeStatus": "Seed paths. Preserve verified existing public paths and confirm new slugs and overlay launch actions against the prototype.",
+  "cases": [
+    {
+      "id": "home",
+      "route": "/",
+      "kind": "page",
+      "frames": [
+        {
+          "node": "6:44",
+          "title": "Amani home, version 2",
+          "width": 1440,
+          "height": 14101
+        },
+        {
+          "node": "118:1080",
+          "title": "Amani home, mobile",
+          "width": 390,
+          "height": 12749,
+          "handoffHeight": 12657
+        }
+      ]
+    },
+    {
+      "id": "eserian-ngorongoro",
+      "route": "/properties/eserian-ngorongoro",
+      "kind": "page",
+      "frames": [
+        {
+          "node": "206:2159",
+          "title": "Stay page, Eserian Ngorongoro",
+          "width": 1440,
+          "height": 14192
+        },
+        {
+          "node": "529:6139",
+          "title": "Stay page, Eserian Ngorongoro, mobile",
+          "width": 390,
+          "height": 13828
+        }
+      ]
+    },
+    {
+      "id": "amani-safari-lodge",
+      "route": "/properties/amani-safari-lodge",
+      "kind": "page",
+      "frames": [
+        {
+          "node": "481:4943",
+          "title": "Stay page, Amani Safari Lodge",
+          "width": 1440,
+          "height": 14275
+        },
+        {
+          "node": "529:6245",
+          "title": "Stay page, Amani Safari Lodge, mobile",
+          "width": 390,
+          "height": 13651
+        }
+      ]
+    },
+    {
+      "id": "amani-lamai-luxury-camp",
+      "route": "/properties/amani-lamai-luxury-camp",
+      "kind": "page",
+      "frames": [
+        {
+          "node": "482:5203",
+          "title": "Stay page, Amani Lamai Luxury Camp",
+          "width": 1440,
+          "height": 14120
+        },
+        {
+          "node": "529:6356",
+          "title": "Stay page, Amani Lamai Luxury Camp, mobile",
+          "width": 390,
+          "height": 12983
+        }
+      ]
+    },
+    {
+      "id": "amani-farmhouse",
+      "route": "/properties/amani-farmhouse",
+      "kind": "page",
+      "frames": [
+        {
+          "node": "494:5653",
+          "title": "Stay page, Amani Farmhouse",
+          "width": 1440,
+          "height": 14295
+        },
+        {
+          "node": "529:6466",
+          "title": "Stay page, Amani Farmhouse, mobile",
+          "width": 390,
+          "height": 13437
+        }
+      ]
+    },
+    {
+      "id": "lobo-luxury-lodge",
+      "route": "/properties/lobo-luxury-lodge",
+      "kind": "page",
+      "frames": [
+        {
+          "node": "495:5866",
+          "title": "Stay page, Lobo Luxury Lodge",
+          "width": 1440,
+          "height": 13051
+        },
+        {
+          "node": "529:6578",
+          "title": "Stay page, Lobo Luxury Lodge, mobile",
+          "width": 390,
+          "height": 12407
+        }
+      ]
+    },
+    {
+      "id": "lobo-luxury-camp",
+      "route": "/properties/lobo-luxury-camp",
+      "kind": "page",
+      "frames": [
+        {
+          "node": "496:6012",
+          "title": "Stay page, Lobo Luxury Camp",
+          "width": 1440,
+          "height": 11995
+        },
+        {
+          "node": "529:6691",
+          "title": "Stay page, Lobo Luxury Camp, mobile",
+          "width": 390,
+          "height": 10803,
+          "handoffHeight": 11417
+        }
+      ]
+    },
+    {
+      "id": "activities",
+      "route": "/activities",
+      "kind": "page",
+      "frames": [
+        {
+          "node": "299:2829",
+          "title": "Activities page",
+          "width": 1440,
+          "height": 5121
+        },
+        {
+          "node": "635:9088",
+          "title": "Activities page, mobile",
+          "width": 390,
+          "height": 5621,
+          "handoffHeight": 5631
+        }
+      ]
+    },
+    {
+      "id": "our-story",
+      "route": "/our-story",
+      "kind": "page",
+      "frames": [
+        {
+          "node": "369:4461",
+          "title": "Our story page",
+          "width": 1440,
+          "height": 5241
+        },
+        {
+          "node": "635:9089",
+          "title": "Our story page, mobile",
+          "width": 390,
+          "height": 4537
+        }
+      ]
+    },
+    {
+      "id": "dining",
+      "route": "/restaurants",
+      "kind": "page",
+      "frames": [
+        {
+          "node": "411:4555",
+          "title": "Dining page",
+          "width": 1440,
+          "height": 4867
+        },
+        {
+          "node": "635:9090",
+          "title": "Dining page, mobile",
+          "width": 390,
+          "height": 5512,
+          "handoffHeight": 5516
+        }
+      ]
+    },
+    {
+      "id": "plan-your-trip",
+      "route": "/plan-your-trip",
+      "kind": "page",
+      "frames": [
+        {
+          "node": "562:8572",
+          "title": "Plan your trip page",
+          "width": 1440,
+          "height": 2611
+        },
+        {
+          "node": "572:8608",
+          "title": "Plan your trip page, mobile",
+          "width": 390,
+          "height": 3385
+        }
+      ]
+    },
+    {
+      "id": "booking-panel",
+      "route": "/properties/eserian-ngorongoro",
+      "kind": "overlay",
+      "frames": [
+        {
+          "node": "280:2731",
+          "title": "Booking panel, opens on top of the page",
+          "width": 1440,
+          "height": 900
+        }
+      ]
+    },
+    {
+      "id": "request-sent",
+      "route": "/properties/eserian-ngorongoro",
+      "kind": "overlay",
+      "frames": [
+        {
+          "node": "280:3338",
+          "title": "Request sent, opens on top of the page",
+          "width": 1440,
+          "height": 900
+        }
+      ]
+    },
+    {
+      "id": "photo-gallery",
+      "route": "/properties/eserian-ngorongoro",
+      "kind": "overlay",
+      "frames": [
+        {
+          "node": "280:4373",
+          "title": "Photo gallery, opens on top of the page",
+          "width": 1440,
+          "height": 900
+        }
+      ]
+    },
+    {
+      "id": "activity-details",
+      "route": "/activities",
+      "kind": "overlay",
+      "frames": [
+        {
+          "node": "325:2921",
+          "title": "Activity details, opens on top of the page",
+          "width": 1440,
+          "height": 900
+        },
+        {
+          "node": "635:10131",
+          "title": "Activity details, mobile, opens on top of the page",
+          "width": 390,
+          "height": 760
+        }
+      ]
+    },
+    {
+      "id": "restaurant-details",
+      "route": "/restaurants",
+      "kind": "overlay",
+      "frames": [
+        {
+          "node": "419:4871",
+          "title": "Restaurant details, opens on top of the page",
+          "width": 1440,
+          "height": 900
+        },
+        {
+          "node": "640:9532",
+          "title": "Restaurant details, mobile, opens on top of the page",
+          "width": 390,
+          "height": 760
+        }
+      ]
+    },
+    {
+      "id": "trip-sent",
+      "route": "/plan-your-trip",
+      "kind": "overlay",
+      "frames": [
+        {
+          "node": "569:8713",
+          "title": "Trip sent, opens on top of the page",
+          "width": 1440,
+          "height": 900
+        },
+        {
+          "node": "572:9553",
+          "title": "Trip sent, mobile, opens on top of the page",
+          "width": 390,
+          "height": 760
+        }
+      ]
+    },
+    {
+      "id": "planner-step-2",
+      "route": "/plan-your-trip",
+      "kind": "step",
+      "frames": [
+        {
+          "node": "583:8970",
+          "title": "Plan your trip, step 2, mobile",
+          "width": 390,
+          "height": 844
+        }
+      ]
+    },
+    {
+      "id": "planner-step-3",
+      "route": "/plan-your-trip",
+      "kind": "step",
+      "frames": [
+        {
+          "node": "583:9069",
+          "title": "Plan your trip, step 3, mobile",
+          "width": 390,
+          "height": 844
+        }
+      ]
+    },
+    {
+      "id": "planner-step-4",
+      "route": "/plan-your-trip",
+      "kind": "step",
+      "frames": [
+        {
+          "node": "583:9111",
+          "title": "Plan your trip, step 4, mobile",
+          "width": 390,
+          "height": 1129
+        }
+      ]
+    },
+    {
+      "id": "planner-step-5",
+      "route": "/plan-your-trip",
+      "kind": "step",
+      "frames": [
+        {
+          "node": "583:9175",
+          "title": "Plan your trip, step 5, mobile",
+          "width": 390,
+          "height": 1165
+        }
+      ]
+    }
+  ],
+  "variantSources": [
+    {
+      "node": "7:40",
+      "coverage": "desktop room, pricing, FAQ, gallery, navigation, activity, dining and planner component variants"
+    },
+    {
+      "node": "118:1081",
+      "coverage": "home mobile variants"
+    },
+    {
+      "node": "530:6199",
+      "coverage": "mobile stay room, pricing, FAQ and activity variants"
+    },
+    {
+      "node": "364:3238",
+      "coverage": "nine trip route variants; use their actual selected states",
+      "nodes": [
+        "364:3439",
+        "364:3719",
+        "364:4062",
+        "364:4703",
+        "364:5255",
+        "364:6067",
+        "364:7145",
+        "364:8625",
+        "364:10562"
+      ]
+    },
+    {
+      "node": "574:8675",
+      "coverage": "stays menu states"
+    },
+    {
+      "node": "582:9416",
+      "coverage": "step-by-step trip planner variants"
+    }
+  ]
+}

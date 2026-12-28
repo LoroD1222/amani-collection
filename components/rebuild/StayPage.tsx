@@ -1,0 +1,235 @@
+import { getArt, StayArt } from "./StayArt";
+import { notFound } from "next/navigation";
+import { Menu } from "../Hero";
+import { Footer } from "../Footer";
+import { Action } from "../Media";
+import { properties, stayUrl, whatsApp } from "../content";
+import catalog from "./stays.json";
+import { anchor, type StayDesign, type Section } from "./model";
+import { Picture } from "./Picture";
+import {
+  StayControls,
+  Book,
+  Prices,
+  Photos,
+  Rooms,
+  Questions,
+  FeatureOptions,
+} from "./StayControls";
+export const stays: Record<string, StayDesign> = catalog;
+function Facts({ lines }: { lines: string[] }) {
+  return (
+    <dl className="fact-grid">
+      {lines.map(
+        (label, i) =>
+          i % 2 === 0 && (
+            <div key={i}>
+              <dt>{label}</dt>
+              <dd>{lines[i + 1]}</dd>
+            </div>
+          ),
+      )}
+    </dl>
+  );
+}
+function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
+  const o = stay.options,
+    t = s.text;
+  if (s.name === "Overview") {
+    const stop = t.indexOf("See all photos");
+    const at = t.findIndex((v, i) => i > stop && /^At the /.test(v));
+    const gallery =
+      o.gallery
+        ?.map((v) => ({ ...v.photos[0], image: v.text[0] }))
+        .filter((p) => p.hash) || s.photos;
+    return (
+      <div className="stay-pad">
+        <h2>{t[0]}</h2>
+        <div className="overview-grid">
+          <div>
+            <p>{t[1]}</p>
+            <p>{t[2]}</p>
+          </div>
+          <Facts
+            lines={t.slice(3, stop).filter((v) => v !== "Artist’s impression")}
+          />
+        </div>
+        <Photos photos={s.photos} all={gallery} />
+        {at >= 0 && (
+          <div className="overview-grid">
+            <div>
+              <h3>{t[at]}</h3>
+              <p>{t[at + 1]}</p>
+            </div>
+            <Facts lines={t.slice(at + 2)} />
+          </div>
+        )}
+      </div>
+    );
+  }
+  if (["Rooms", "The tents", "The villas"].includes(s.name))
+    return <Rooms options={o.rooms || []} />;
+  if (s.name === "Prices")
+    return (
+      <div className="stay-pad sand">
+        <Prices options={o.prices || []} section={s} />
+      </div>
+    );
+  if (s.name === "Questions")
+    return (
+      <div className="stay-pad faq-split">
+        <div>
+          <h2>{t[0]}</h2>
+          <p>{t[1]}</p>
+          <Action href={whatsApp}>Chat on WhatsApp</Action>
+        </div>
+        <div>
+          <Questions options={o.questions || []} />
+        </div>
+      </div>
+    );
+  if (s.name === "Other stays") {
+    const related = properties.filter((p) => t.includes(p.name));
+    return (
+      <div className="stay-pad sand">
+        <h2>{t[0]}</h2>
+        <p>{t[1]}</p>
+        <div className="related-grid">
+          {related.map((p) => (
+            <a href={stayUrl(properties.indexOf(p))} key={p.slug}>
+              <Picture
+                photo={s.photos.find((ph) => ph.image.includes(p.name))}
+              />
+              <div>
+                <small>{p.area}</small>
+                <h3>{p.name}</h3>
+                <p>{p.intro}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    );
+  }
+  const group =
+    s.name === "What’s included"
+      ? "included"
+      : s.name === "Things to do"
+        ? "days"
+        : s.name === "Getting here"
+          ? "map"
+          : /lunch|dinner/i.test(s.name)
+            ? "food"
+            : /Who lives|Lions for/i.test(s.name)
+              ? "wildlife"
+              : "";
+  if (group && o[group]?.length)
+    return (
+      <>
+        <FeatureOptions options={o[group]} section={s} />
+        {group === "food" && (
+          <a className="section-link" href="/restaurants">
+            See our restaurants ↗
+          </a>
+        )}
+        {group === "days" && (
+          <a className="section-link" href="/activities">
+            Explore activities ↗
+          </a>
+        )}
+      </>
+    );
+  const title = t.find((v) => v.length > 3) || s.name;
+  return (
+    <>
+      <div className="big-scene">
+        <Picture photo={s.photos[0]} />
+        <div>
+          <h2>{title}</h2>
+        </div>
+      </div>
+      <div className="feature-options copy-columns">
+        {t
+          .filter(
+            (v) =>
+              v !== title &&
+              !/^(Plan your stay|Check dates|Read all the reviews)$/.test(v),
+          )
+          .map((v, i) => (
+            <p key={i}>{v}</p>
+          ))}
+      </div>
+      {/call to action|be one of|view is ready/i.test(s.name) && (
+        <div className="section-link">
+          <Book />
+        </div>
+      )}
+    </>
+  );
+}
+export function StayPage({ slug }: { slug: string }) {
+  const stay = stays[slug],
+    p = properties.find((p) => p.slug === slug);
+  if (!stay || !p) notFound();
+  const [hero, , ...sections] = stay.sections;
+  const art = getArt(slug),
+    loc = hero.text.indexOf("Plan your trip") + 1;
+  return (
+    <StayControls
+      name={p.name}
+      rooms={stay.options.rooms || []}
+      rates={stay.options.prices || []}
+      photo={hero.photos[0]}
+    >
+      <a className="skip" href="#content">
+        Skip to content
+      </a>
+      <main id="content" className="new-stay">
+        <section
+          className="stay-hero ink"
+          data-stay={slug}
+          data-audit-section="hero"
+        >
+          <StayArt art={art} alt={hero.photos[0].image} />
+          <Menu detail />
+          <h1>
+            <span>{art.desktop.title}</span>
+            <span>{art.mobile.title}</span>
+          </h1>
+          <StayArt art={art} front />
+          <div className="stay-booking-row">
+            <div>
+              <h3>{hero.text[loc]}</h3>
+              <p>{hero.text[loc + 1]}</p>
+            </div>
+            <div>
+              <Book label={hero.text[loc + 2]} />
+              <Action tone="light" href={whatsApp} chat>
+                Chat on WhatsApp
+              </Action>
+            </div>
+          </div>
+        </section>
+        <nav className="section-tabs" aria-label="On this page">
+          {sections
+            .filter((s) => !s.name.includes("call to action"))
+            .map((s) => (
+              <a key={s.id} href={"#" + anchor(s.name)}>
+                {s.name.split(",")[0]}
+              </a>
+            ))}
+        </nav>
+        {sections.map((s) => (
+          <section
+            id={anchor(s.name)}
+            data-audit-section={anchor(s.name)}
+            key={s.id}
+          >
+            <SectionBody s={s} stay={stay} />
+          </section>
+        ))}
+      </main>
+      <Footer detail />
+    </StayControls>
+  );
+}

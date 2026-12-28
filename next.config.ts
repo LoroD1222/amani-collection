@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 import { indexable } from "./app/site";
 const config: NextConfig = {
   devIndicators: false,
+  images: { unoptimized: true },
   poweredByHeader: false,
   async headers() {
     return [

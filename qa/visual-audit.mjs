@@ -1,8 +1,9 @@
 import sharp from "sharp";
+import { storeCapture } from "./repeat-evidence.mjs";
 import { createHash } from "node:crypto";
 import { inspectRows, compareRows } from "./inventory.mjs";
 import { createRequire } from "node:module";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { link, mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
@@ -318,6 +319,7 @@ export function screenshotComparator(PNG, pixelmatch, config, configDir) {
   };
 }
 
+const comparisonCache = new Map();
 async function capture(
   locator,
   options,
@@ -348,7 +350,6 @@ async function capture(
     const bottom = adjacent ? adjacent.y + adjacent.height : box.y + box.height;
     bytes = await page.screenshot({
       ...screenshotOptions,
-      path,
       fullPage: true,
       clip: {
         x: Math.round(box.x),
@@ -360,10 +361,12 @@ async function capture(
           (spec.extendBottom || 0),
       },
     });
-  } else bytes = await locator.screenshot({ ...screenshotOptions, path });
+  } else bytes = await locator.screenshot(screenshotOptions);
+  const hash = await storeCapture(path, bytes);
   const frame = spec.references?.[width];
   const record = {
     name: key,
+    sha256: hash,
     candidate: `${destination}.png`,
     figmaNode: frame?.node ?? spec.figmaNode,
     gitRevision,
@@ -379,10 +382,24 @@ async function capture(
   if (!frame.file || !frame.node || !frame.revision)
     return { ...record, status: "invalid reference metadata" };
   try {
+    const cacheKey = JSON.stringify([hash, frame]);
+    let cached = comparisonCache.get(cacheKey);
+    if (cached) {
+      const result = await cached.result;
+      await link(cached.path + ".diff.png", destination + ".diff.png");
+      if (result.sideBySide)
+        await link(cached.path + ".pair.png", destination + ".pair.png");
+    } else {
+      cached = {
+        path: destination,
+        result: compare(PNG.sync.read(bytes), frame.file, destination, frame),
+      };
+      comparisonCache.set(cacheKey, cached);
+    }
     return {
       ...record,
       figmaRevision: frame.revision,
-      ...(await compare(PNG.sync.read(bytes), frame.file, destination, frame)),
+      ...(await cached.result),
     };
   } catch (error) {
     return {
@@ -406,6 +423,7 @@ async function auditCase(
 ) {
   const result = {
     id: spec.id,
+    capturedAt: new Date().toISOString(),
     width: viewport.width,
     height: viewport.height,
     captures: [],
@@ -503,6 +521,14 @@ async function auditCase(
         result.failures.push("Frame height changed on full capture");
     }
     result.captureViewport = page.viewportSize();
+    if (!config.record && spec.detail) {
+      const bytes = await page.screenshot({
+        animations: "disabled",
+        caret: "hide",
+        scale: "css",
+      });
+      await storeCapture(resolve(folder, "viewport.png"), bytes);
+    }
     result.snapshots = {};
     result.computedDifferences = [];
     const health = await page.evaluate(() => ({

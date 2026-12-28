@@ -1,0 +1,497 @@
+[
+ {
+  "id": "364:3439",
+  "name": "Lions and the crater",
+  "days": [
+   {
+    "title": "Tarangire",
+    "copy": "Breakfast in Arusha, two or three hours by road, then an afternoon drive among the baobabs.",
+    "night": "Night at Silale Lodge",
+    "direction": "3 days, from Kilimanjaro airport to Arusha"
+   },
+   {
+    "title": "Ngorongoro Crater",
+    "copy": "Half a day on the crater floor with a picnic lunch, and sunset from the highlands.",
+    "night": "Night at Eserian",
+    "direction": "3 days, from Kilimanjaro airport to Arusha"
+   },
+   {
+    "title": "Lake Manyara",
+    "copy": "Breakfast in the bush, then a short drive to look for lions up in the trees. Back in Arusha by evening.",
+    "night": "3 days, from Kilimanjaro airport to Arusha",
+    "direction": "3 days, from Kilimanjaro airport to Arusha"
+   }
+  ],
+  "photo": "4bd1b01bcde82c95fb42b3a26d0e7d186474f842"
+ },
+ {
+  "id": "364:3719",
+  "name": "Safari by air",
+  "days": [
+   {
+    "title": "Tarangire",
+    "copy": "Land, change planes, and be on a game drive by the afternoon.",
+    "night": "Night at Silale Lodge",
+    "direction": "4 days, starting and ending at Kilimanjaro airport"
+   },
+   {
+    "title": "Lake Natron",
+    "copy": "Fly north to the flamingos and the volcano, and visit a Maasai village.",
+    "night": "Night at a camp near the lake",
+    "direction": "4 days, starting and ending at Kilimanjaro airport"
+   },
+   {
+    "title": "Ngorongoro Crater",
+    "copy": "By road into the highlands with a picnic on the way, then an afternoon in the crater.",
+    "night": "Night at Eserian",
+    "direction": "4 days, starting and ending at Kilimanjaro airport"
+   },
+   {
+    "title": "Back to the airport",
+    "copy": "Early breakfast in the bush, a short walk if you like, then the drive down.",
+    "night": "4 days, starting and ending at Kilimanjaro airport",
+    "direction": "4 days, starting and ending at Kilimanjaro airport"
+   }
+  ],
+  "photo": "0c8d56eaae36036267b53d3aec3ccbbc2fc9f288"
+ },
+ {
+  "id": "364:4062",
+  "name": "The classic north",
+  "days": [
+   {
+    "title": "Arusha",
+    "copy": "We meet you at the airport and take you to your first bed.",
+    "night": "Night at Safari Lodge or the Farmhouse",
+    "direction": "5 days, starting and ending at Kilimanjaro airport"
+   },
+   {
+    "title": "Tarangire",
+    "copy": "A full day with the elephants, and a picnic in the park.",
+    "night": "Night at Silale Lodge",
+    "direction": "5 days, starting and ending at Kilimanjaro airport"
+   },
+   {
+    "title": "The Rift Valley",
+    "copy": "One more morning in Tarangire, then up along the edge of the valley.",
+    "night": "Night at Eserian",
+    "direction": "5 days, starting and ending at Kilimanjaro airport"
+   },
+   {
+    "title": "Ngorongoro Crater",
+    "copy": "Down early and there all day, with lunch by the hippo pool.",
+    "night": "Night at Eserian",
+    "direction": "5 days, starting and ending at Kilimanjaro airport"
+   },
+   {
+    "title": "Back to Arusha",
+    "copy": "A slow drive down, lunch at the Farmhouse, then the airport.",
+    "night": "5 days, starting and ending at Kilimanjaro airport",
+    "direction": "5 days, starting and ending at Kilimanjaro airport"
+   }
+  ],
+  "photo": "187818d82193105c262f3403b45df03d63e9ef65"
+ },
+ {
+  "id": "364:4703",
+  "name": "Lakes to Lamai",
+  "days": [
+   {
+    "title": "Arusha",
+    "copy": "Airport pick-up and a quiet first evening in the garden.",
+    "night": "Night at the Farmhouse",
+    "direction": "7 days, from Kilimanjaro airport to Arusha"
+   },
+   {
+    "title": "Lake Manyara",
+    "copy": "A full day in the park, with a picnic and a good look up into the trees.",
+    "night": "Night at Lake Manyara Lodge",
+    "direction": "7 days, from Kilimanjaro airport to Arusha"
+   },
+   {
+    "title": "Ngorongoro Crater",
+    "copy": "Half a day on the crater floor, with lunch down there.",
+    "night": "Night at Eserian",
+    "direction": "7 days, from Kilimanjaro airport to Arusha"
+   },
+   {
+    "title": "Olduvai Gorge",
+    "copy": "A walk with a guide, the museum, and lunch at our restaurant next door.",
+    "night": "Night at a camp in the central Serengeti",
+    "direction": "7 days, from Kilimanjaro airport to Arusha"
+   },
+   {
+    "title": "Lobo",
+    "copy": "North through the Serengeti, with a picnic in the bush.",
+    "night": "Night at Lobo Lodge",
+    "direction": "7 days, from Kilimanjaro airport to Arusha"
+   },
+   {
+    "title": "Lamai",
+    "copy": "A whole day in the far north, ending with a sundowner.",
+    "night": "Night at Lamai Camp",
+    "direction": "7 days, from Kilimanjaro airport to Arusha"
+   },
+   {
+    "title": "Fly back",
+    "copy": "One last drive at sunrise, then a flight over it all to Arusha.",
+    "night": "7 days, from Kilimanjaro airport to Arusha",
+    "direction": "7 days, from Kilimanjaro airport to Arusha"
+   }
+  ],
+  "photo": "88c1324bb4324d20ef6d32eeafa8b18a2639b888"
+ },
+ {
+  "id": "364:5255",
+  "name": "Safari then sand",
+  "days": [
+   {
+    "title": "Arusha",
+    "copy": "Airport pick-up, and a coffee tour if you still have the energy.",
+    "night": "Night at Safari Lodge",
+    "direction": "7 days, from Kilimanjaro airport to Zanzibar airport"
+   },
+   {
+    "title": "Tarangire",
+    "copy": "Two game drives, a picnic and a sundowner.",
+    "night": "Night at Silale Lodge",
+    "direction": "7 days, from Kilimanjaro airport to Zanzibar airport"
+   },
+   {
+    "title": "The Rift Valley",
+    "copy": "One more morning drive, then up into the highlands.",
+    "night": "Night at Lake Manyara Lodge or Eserian",
+    "direction": "7 days, from Kilimanjaro airport to Zanzibar airport"
+   },
+   {
+    "title": "Ngorongoro Crater",
+    "copy": "A full day on the crater floor, then the drive back.",
+    "night": "Night at Arusha",
+    "direction": "7 days, from Kilimanjaro airport to Zanzibar airport"
+   },
+   {
+    "title": "Zanzibar",
+    "copy": "Fly out to the island. The rest of the day is yours.",
+    "night": "Night at a beach resort",
+    "direction": "7 days, from Kilimanjaro airport to Zanzibar airport"
+   },
+   {
+    "title": "Zanzibar",
+    "copy": "Snorkel, walk around Stone Town, or sail out at sunset.",
+    "night": "Night at a beach resort",
+    "direction": "7 days, from Kilimanjaro airport to Zanzibar airport"
+   },
+   {
+    "title": "Spices, then home",
+    "copy": "A morning on a spice farm, a last hour on the beach, and the airport.",
+    "night": "7 days, from Kilimanjaro airport to Zanzibar airport",
+    "direction": "7 days, from Kilimanjaro airport to Zanzibar airport"
+   }
+  ],
+  "photo": "e42728458d3573b44b3b325b2c47eaac09d56647"
+ },
+ {
+  "id": "364:6067",
+  "name": "The long way round",
+  "days": [
+   {
+    "title": "Arusha",
+    "copy": "Airport pick-up, and a walk or a coffee tour before dinner.",
+    "night": "Night at Safari Lodge",
+    "direction": "9 days, starting and ending at Kilimanjaro airport"
+   },
+   {
+    "title": "Tarangire",
+    "copy": "A full day among elephants and baobabs, with a picnic.",
+    "night": "Night at Silale Lodge",
+    "direction": "9 days, starting and ending at Kilimanjaro airport"
+   },
+   {
+    "title": "Tarangire",
+    "copy": "Two more drives, or swap one for a walk with a guide.",
+    "night": "Night at Silale Lodge",
+    "direction": "9 days, starting and ending at Kilimanjaro airport"
+   },
+   {
+    "title": "Lake Manyara",
+    "copy": "Along the Rift Valley, with a village visit if you like.",
+    "night": "Night at Lake Manyara Lodge",
+    "direction": "9 days, starting and ending at Kilimanjaro airport"
+   },
+   {
+    "title": "Up to the highlands",
+    "copy": "Lions in the trees in the morning, Eserian by sunset.",
+    "night": "Night at Eserian",
+    "direction": "9 days, starting and ending at Kilimanjaro airport"
+   },
+   {
+    "title": "Ngorongoro Crater",
+    "copy": "Down early and there all day, with lunch by the hippo pool.",
+    "night": "Night at Eserian",
+    "direction": "9 days, starting and ending at Kilimanjaro airport"
+   },
+   {
+    "title": "Olduvai Gorge",
+    "copy": "The museum, lunch at our restaurant, then into the Serengeti.",
+    "night": "Night at a camp in the central Serengeti",
+    "direction": "9 days, starting and ending at Kilimanjaro airport"
+   },
+   {
+    "title": "Serengeti",
+    "copy": "Two game drives. Book ahead and you can add a balloon flight.",
+    "night": "Night at Lamai Camp",
+    "direction": "9 days, starting and ending at Kilimanjaro airport"
+   },
+   {
+    "title": "Fly back",
+    "copy": "Fly to Arusha, have lunch at Safari Lodge, then head for the airport.",
+    "night": "9 days, starting and ending at Kilimanjaro airport",
+    "direction": "9 days, starting and ending at Kilimanjaro airport"
+   }
+  ],
+  "photo": "e9d8f5dc26ea681d5971e6c17a1a768ca3ed611b"
+ },
+ {
+  "id": "364:7145",
+  "name": "Bush lake and beach",
+  "days": [
+   {
+    "title": "Arusha",
+    "copy": "Airport pick-up and a first night in the coffee fields.",
+    "night": "Night at Safari Lodge",
+    "direction": "10 days, from Kilimanjaro airport to Zanzibar airport"
+   },
+   {
+    "title": "Tarangire",
+    "copy": "A full day’s drive with a picnic in the bush.",
+    "night": "Night at Silale Lodge",
+    "direction": "10 days, from Kilimanjaro airport to Zanzibar airport"
+   },
+   {
+    "title": "Lake Natron",
+    "copy": "Maasai villages on the way, flamingos when you get there.",
+    "night": "Night at a camp near the lake",
+    "direction": "10 days, from Kilimanjaro airport to Zanzibar airport"
+   },
+   {
+    "title": "Fly to the Serengeti",
+    "copy": "Fly north, and see your first herds before you reach camp.",
+    "night": "Night at Lamai Camp",
+    "direction": "10 days, from Kilimanjaro airport to Zanzibar airport"
+   },
+   {
+    "title": "Serengeti",
+    "copy": "Out in the morning and again in the afternoon. Dinner in the bush.",
+    "night": "Night at Lamai Camp",
+    "direction": "10 days, from Kilimanjaro airport to Zanzibar airport"
+   },
+   {
+    "title": "Olduvai Gorge",
+    "copy": "South across the plains, with the museum and lunch at our restaurant.",
+    "night": "Night at Eserian",
+    "direction": "10 days, from Kilimanjaro airport to Zanzibar airport"
+   },
+   {
+    "title": "Ngorongoro Crater",
+    "copy": "Down early for a day in the crater, then on to Lake Eyasi.",
+    "night": "Night at a lodge near Lake Eyasi",
+    "direction": "10 days, from Kilimanjaro airport to Zanzibar airport"
+   },
+   {
+    "title": "Lake Eyasi",
+    "copy": "Meet the Hadzabe and the Datoga, then drive back to Arusha.",
+    "night": "Night at Safari Lodge",
+    "direction": "10 days, from Kilimanjaro airport to Zanzibar airport"
+   },
+   {
+    "title": "Zanzibar",
+    "copy": "Fly to the island and do nothing at all.",
+    "night": "Night at a beach resort",
+    "direction": "10 days, from Kilimanjaro airport to Zanzibar airport"
+   },
+   {
+    "title": "Zanzibar",
+    "copy": "Stone Town, spices or snorkelling before you fly home.",
+    "night": "10 days, from Kilimanjaro airport to Zanzibar airport",
+    "direction": "10 days, from Kilimanjaro airport to Zanzibar airport"
+   }
+  ],
+  "photo": "2d03e678f05d8e3ee7bf170c839dc83686026d84"
+ },
+ {
+  "id": "364:8625",
+  "name": "By road and by plane",
+  "days": [
+   {
+    "title": "Arusha",
+    "copy": "Airport pick-up and a first night in the coffee fields.",
+    "night": "Night at Safari Lodge",
+    "direction": "12 days, starting and ending at Kilimanjaro airport"
+   },
+   {
+    "title": "Tarangire for the day",
+    "copy": "A full day of game drives, and back to the same bed.",
+    "night": "Night at Safari Lodge",
+    "direction": "12 days, starting and ending at Kilimanjaro airport"
+   },
+   {
+    "title": "The Farmhouse",
+    "copy": "A slow day. Golf, a horse, a bike, or none of it.",
+    "night": "Night at the Farmhouse",
+    "direction": "12 days, starting and ending at Kilimanjaro airport"
+   },
+   {
+    "title": "Tarangire",
+    "copy": "By road or by small plane, in time for an afternoon drive.",
+    "night": "Night at Silale Lodge",
+    "direction": "12 days, starting and ending at Kilimanjaro airport"
+   },
+   {
+    "title": "Tarangire",
+    "copy": "Morning and afternoon drives, or a walk with a guide.",
+    "night": "Night at Silale Lodge",
+    "direction": "12 days, starting and ending at Kilimanjaro airport"
+   },
+   {
+    "title": "Lake Natron",
+    "copy": "Along the Rift Valley, with a stop in a Maasai village.",
+    "night": "Night at a camp near the lake",
+    "direction": "12 days, starting and ending at Kilimanjaro airport"
+   },
+   {
+    "title": "Fly to the Serengeti",
+    "copy": "Fly in from Manyara and be on a drive by the afternoon.",
+    "night": "Night at a camp in the central Serengeti",
+    "direction": "12 days, starting and ending at Kilimanjaro airport"
+   },
+   {
+    "title": "Heading north",
+    "copy": "Drives all the way up. Add a balloon flight before breakfast.",
+    "night": "Night at Lamai Camp or Lobo Lodge",
+    "direction": "12 days, starting and ending at Kilimanjaro airport"
+   },
+   {
+    "title": "Northern Serengeti",
+    "copy": "A whole day up here, in the car or on foot.",
+    "night": "Night at Lamai Camp or Lobo Lodge",
+    "direction": "12 days, starting and ending at Kilimanjaro airport"
+   },
+   {
+    "title": "Olduvai Gorge",
+    "copy": "South again, with a stop at the gorge and the museum.",
+    "night": "Night at Eserian",
+    "direction": "12 days, starting and ending at Kilimanjaro airport"
+   },
+   {
+    "title": "Ngorongoro Crater",
+    "copy": "Down early for a drive in the crater, then on to Lake Eyasi.",
+    "night": "Night at a lodge near Lake Eyasi",
+    "direction": "12 days, starting and ending at Kilimanjaro airport"
+   },
+   {
+    "title": "Lake Eyasi",
+    "copy": "Meet the Hadzabe and the Datoga, then drive to the airport.",
+    "night": "12 days, starting and ending at Kilimanjaro airport",
+    "direction": "12 days, starting and ending at Kilimanjaro airport"
+   }
+  ],
+  "photo": "0aa4a67979f1627f32459750bb20b610c653b56e"
+ },
+ {
+  "id": "364:10562",
+  "name": "The grand tour",
+  "days": [
+   {
+    "title": "Arusha",
+    "copy": "Airport pick-up and a first night in the coffee fields.",
+    "night": "Night at Safari Lodge",
+    "direction": "15 days, from Kilimanjaro airport to Zanzibar airport"
+   },
+   {
+    "title": "Tarangire",
+    "copy": "A full day’s drive with a picnic in the bush.",
+    "night": "Night at Silale Lodge",
+    "direction": "15 days, from Kilimanjaro airport to Zanzibar airport"
+   },
+   {
+    "title": "Tarangire",
+    "copy": "Two drives, a guided walk, and dinner in the bush.",
+    "night": "Night at Silale Lodge",
+    "direction": "15 days, from Kilimanjaro airport to Zanzibar airport"
+   },
+   {
+    "title": "Lake Natron",
+    "copy": "Along the Rift Valley to the flamingos, past Maasai villages.",
+    "night": "Night at a camp near the lake",
+    "direction": "15 days, from Kilimanjaro airport to Zanzibar airport"
+   },
+   {
+    "title": "Fly to the Serengeti",
+    "copy": "Fly in from Manyara and drive to camp the long way.",
+    "night": "Night at a camp in the central Serengeti",
+    "direction": "15 days, from Kilimanjaro airport to Zanzibar airport"
+   },
+   {
+    "title": "Serengeti",
+    "copy": "All day with the big cats. Add a balloon flight if you like.",
+    "night": "Night at the same camp",
+    "direction": "15 days, from Kilimanjaro airport to Zanzibar airport"
+   },
+   {
+    "title": "Heading north",
+    "copy": "A day’s drive through the hills to Lobo.",
+    "night": "Night at Lobo Lodge",
+    "direction": "15 days, from Kilimanjaro airport to Zanzibar airport"
+   },
+   {
+    "title": "Northern Serengeti",
+    "copy": "Out with the herds, if they’re here. Dinner in the bush.",
+    "night": "Night at Lamai Camp",
+    "direction": "15 days, from Kilimanjaro airport to Zanzibar airport"
+   },
+   {
+    "title": "Northern Serengeti",
+    "copy": "Another drive, a walk, or a balloon at sunrise.",
+    "night": "Night at Lamai Camp",
+    "direction": "15 days, from Kilimanjaro airport to Zanzibar airport"
+   },
+   {
+    "title": "Olduvai Gorge",
+    "copy": "South across the plains, with lunch at our restaurant.",
+    "night": "Night at Eserian",
+    "direction": "15 days, from Kilimanjaro airport to Zanzibar airport"
+   },
+   {
+    "title": "Ngorongoro Crater",
+    "copy": "Down early and there all day, with a picnic on the floor.",
+    "night": "Night at Eserian",
+    "direction": "15 days, from Kilimanjaro airport to Zanzibar airport"
+   },
+   {
+    "title": "Lake Eyasi",
+    "copy": "A day with the Hadzabe and the Datoga by the lake.",
+    "night": "Night at a lodge near Lake Eyasi",
+    "direction": "15 days, from Kilimanjaro airport to Zanzibar airport"
+   },
+   {
+    "title": "Back to Arusha",
+    "copy": "An easy drive through the highlands, and a proper shower.",
+    "night": "Night at Safari Lodge",
+    "direction": "15 days, from Kilimanjaro airport to Zanzibar airport"
+   },
+   {
+    "title": "Zanzibar",
+    "copy": "Fly to the island and be on the beach by sunset.",
+    "night": "Night at a beach resort",
+    "direction": "15 days, from Kilimanjaro airport to Zanzibar airport"
+   },
+   {
+    "title": "Zanzibar",
+    "copy": "Stone Town, spices or a sail before you fly home.",
+    "night": "15 days, from Kilimanjaro airport to Zanzibar airport",
+    "direction": "15 days, from Kilimanjaro airport to Zanzibar airport"
+   }
+  ],
+  "photo": "7b9a4ea4b70ebae569186d2c08d525187f0ac966"
+ }
+]

@@ -1,0 +1,94 @@
+[
+ {
+  "name": "Hero",
+  "text": [
+   "Peace",
+   "Stays",
+   "Activities",
+   "Dining",
+   "Our story",
+   "Plan your trip"
+  ],
+  "photos": [
+   {
+    "hash": "2603175442edeab9929455ac7ec7a85a5298a323",
+    "image": "Photo: the garden at Amani Safari Lodge"
+   },
+   {
+    "hash": "4b4bae7b04d1e6dcde3b0e1ae5545cfaeef95551",
+    "image": "The house, in front of the headline"
+   },
+   {
+    "hash": "7b383287a78bb391e89302be54166848f6f73afc",
+    "image": "Amani logo"
+   }
+  ]
+ },
+ {
+  "name": "What Amani means",
+  "text": [
+   "It’s what Amani means in Swahili. Edward and Lilian Mrosso retired early to build a place in Tanzania as peaceful as its name.",
+   "Edward’s brothers Charles and Samwel joined in. It began with one lodge in the coffee country outside Arusha. Today you can stay with us from there to the crater, and all the way up to the Mara."
+  ],
+  "photos": []
+ },
+ {
+  "name": "The founders",
+  "text": [
+   "How Amani started"
+  ],
+  "photos": [
+   {
+    "hash": "ded6739aa02508df2f3b072a2e1b35f497af2f6d",
+    "image": "Photo: the owners of Amani, watching the sun go down"
+   }
+  ]
+ },
+ {
+  "name": "The years",
+  "text": [
+   "2022",
+   "Amani Safari Lodge opens in Arusha, among the coffee.",
+   "See the lodge",
+   "2022",
+   "Safari Lodge",
+   "2024",
+   "Farmhouse",
+   "2025",
+   "Eserian",
+   "2026",
+   "Olduvai and Lamai",
+   "Next",
+   "Lobo"
+  ],
+  "photos": [
+   {
+    "hash": "2498c3b110f1f95aaee69588c99d40366c6875f9",
+    "image": "Photo: Safari Lodge"
+   },
+   {
+    "hash": "128a8ad6524a6028af2ba3ca59c3c08c7e48c70c",
+    "image": "Building, in front of the year"
+   }
+  ]
+ },
+ {
+  "name": "Three words you’ll hear",
+  "text": [
+   "Nyumbani",
+   "At home. That’s how we want you to feel.",
+   "Pole pole",
+   "Slowly, slowly. We go at your pace.",
+   "Asante",
+   "Thank you. You’ll hear it a lot, and say it too.",
+   "Plan your trip",
+   "Tell us when you’d like to come, and we’ll help you plan the rest."
+  ],
+  "photos": [
+   {
+    "hash": "db5c638d1e4b5b5cbb938e6448e76dd21a807979",
+    "image": "Photo: an evening drink at Lamai"
+   }
+  ]
+ }
+]

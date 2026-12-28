@@ -1,0 +1,109 @@
+{
+ "cards": [
+  {
+   "name": "Game drives",
+   "hash": "e49c23d38c42699a845093ba8801c3bd435e6423",
+   "note": "Included at Eserian"
+  },
+  {
+   "name": "Balloon flights",
+   "hash": "40ac16c54a5ca4b1e62ffbd2362727e592e45faa",
+   "note": "About $600 a person"
+  },
+  {
+   "name": "Walking safaris",
+   "hash": "3a6be6c52a3c4ea8d62638a27b27e4ae64dfc50c",
+   "note": "Included at Eserian"
+  },
+  {
+   "name": "Maasai villages",
+   "hash": "de134bed149f504a93ce41483ef65ccc835236c9",
+   "note": "Included at Eserian"
+  },
+  {
+   "name": "Olduvai Gorge",
+   "hash": "3d2e1ef81376fcf60c2e8cb23909156d41c1d260",
+   "note": "Included at Eserian"
+  },
+  {
+   "name": "Sundowners",
+   "hash": "db5c638d1e4b5b5cbb938e6448e76dd21a807979",
+   "note": "At Eserian and Lamai"
+  },
+  {
+   "name": "Coffee tour",
+   "hash": "c3ea113a124688cd648b46a68aca9962764cd95f",
+   "note": "Free at Safari Lodge"
+  },
+  {
+   "name": "River crossings",
+   "hash": "c2b878f4725385ae295afc25deef4da2fea69668",
+   "note": "July to October"
+  },
+  {
+   "name": "Birdwatching",
+   "hash": "975aba76353a097691087da57fe94473608d7c69",
+   "note": "Best from November"
+  },
+  {
+   "name": "Lake Natron",
+   "hash": "b59007912d0bd872bf0bed700d82731980a657b0",
+   "note": "On four of our trips"
+  },
+  {
+   "name": "Dinner in the bush",
+   "hash": "cf829ac9ba1bed3898104efc4badc581c0b682f3",
+   "note": "Included at Eserian"
+  },
+  {
+   "name": "Pool afternoons",
+   "hash": "27b43a2295bd71e5e9506cbfb38f05df84fcf0e2",
+   "note": "At Safari Lodge and the Farmhouse"
+  }
+ ],
+ "filters": {
+  "Everything": [
+   "Game drives",
+   "Balloon flights",
+   "Walking safaris",
+   "Maasai villages",
+   "Olduvai Gorge",
+   "Sundowners",
+   "Coffee tour",
+   "River crossings",
+   "Birdwatching",
+   "Lake Natron",
+   "Dinner in the bush",
+   "Pool afternoons"
+  ],
+  "Wildlife": [
+   "Game drives",
+   "Balloon flights",
+   "Lake Natron",
+   "River crossings",
+   "Birdwatching"
+  ],
+  "On foot": [
+   "Walking safaris",
+   "Olduvai Gorge",
+   "Birdwatching",
+   "Coffee tour"
+  ],
+  "Meet people": [
+   "Maasai villages",
+   "Coffee tour"
+  ],
+  "Food and drinks": [
+   "Dinner in the bush",
+   "Sundowners",
+   "Coffee tour",
+   "Olduvai Gorge"
+  ],
+  "Slow days": [
+   "Pool afternoons",
+   "Coffee tour",
+   "Birdwatching",
+   "Sundowners"
+  ]
+ }
+}

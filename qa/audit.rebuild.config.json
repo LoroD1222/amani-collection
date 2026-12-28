@@ -1,0 +1,4235 @@
+{
+  "pixelThreshold": 0.1,
+  "maxDiffRatio": 0.01,
+  "boxTolerance": 2,
+  "viewports": [
+    {
+      "width": 360,
+      "height": 800
+    },
+    {
+      "width": 390,
+      "height": 844
+    },
+    {
+      "width": 430,
+      "height": 932
+    },
+    {
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "width": 1024,
+      "height": 768
+    },
+    {
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "width": 844,
+      "height": 390
+    }
+  ],
+  "cases": [
+    {
+      "id": "home",
+      "route": "/",
+      "figmaNode": "6:44",
+      "detail": true,
+      "sections": [
+        {
+          "id": "hero",
+          "selector": "[data-audit-section=\"hero\"]",
+          "references": {
+            "1440": {
+              "node": "29:751",
+              "file": "references/rebuild/6-44.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "ea123aed2d4e5117836f6b45fbb61a3188b211b75488d593cdf8dbcbfd0b4533",
+              "bounds": [
+                0,
+                0,
+                1440,
+                1097
+              ]
+            },
+            "390": {
+              "node": "120:1788",
+              "file": "references/rebuild/118-1080.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "838f90494441807958d7d2e40889e5b848bcc000e880658a9bd6f0d1eb5bd21f",
+              "bounds": [
+                0,
+                0,
+                390,
+                760
+              ]
+            }
+          }
+        },
+        {
+          "id": "stays",
+          "selector": "[data-audit-section=\"stays\"]",
+          "references": {
+            "1440": {
+              "node": "7:192",
+              "file": "references/rebuild/6-44.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "ea123aed2d4e5117836f6b45fbb61a3188b211b75488d593cdf8dbcbfd0b4533",
+              "bounds": [
+                0,
+                1097,
+                1440,
+                2342
+              ]
+            },
+            "390": {
+              "node": "120:1858",
+              "file": "references/rebuild/118-1080.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "838f90494441807958d7d2e40889e5b848bcc000e880658a9bd6f0d1eb5bd21f",
+              "bounds": [
+                0,
+                760,
+                390,
+                818
+              ]
+            }
+          }
+        },
+        {
+          "id": "activities",
+          "selector": "[data-audit-section=\"activities\"]",
+          "references": {
+            "1440": {
+              "node": "7:223",
+              "file": "references/rebuild/6-44.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "ea123aed2d4e5117836f6b45fbb61a3188b211b75488d593cdf8dbcbfd0b4533",
+              "bounds": [
+                0,
+                3439,
+                1440,
+                1026
+              ]
+            },
+            "390": {
+              "node": "121:1535",
+              "file": "references/rebuild/118-1080.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "838f90494441807958d7d2e40889e5b848bcc000e880658a9bd6f0d1eb5bd21f",
+              "bounds": [
+                0,
+                1578,
+                390,
+                1380
+              ]
+            }
+          }
+        },
+        {
+          "id": "our-story",
+          "selector": "[data-audit-section=\"our-story\"]",
+          "references": {
+            "1440": {
+              "node": "8:101",
+              "file": "references/rebuild/6-44.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "ea123aed2d4e5117836f6b45fbb61a3188b211b75488d593cdf8dbcbfd0b4533",
+              "bounds": [
+                0,
+                4465,
+                1440,
+                1061
+              ]
+            },
+            "390": {
+              "node": "122:1375",
+              "file": "references/rebuild/118-1080.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "838f90494441807958d7d2e40889e5b848bcc000e880658a9bd6f0d1eb5bd21f",
+              "bounds": [
+                0,
+                2958,
+                390,
+                964
+              ]
+            }
+          }
+        },
+        {
+          "id": "locations",
+          "selector": "[data-audit-section=\"locations\"]",
+          "references": {
+            "1440": {
+              "node": "62:1386",
+              "file": "references/rebuild/6-44.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "ea123aed2d4e5117836f6b45fbb61a3188b211b75488d593cdf8dbcbfd0b4533",
+              "bounds": [
+                0,
+                5526,
+                1440,
+                924
+              ]
+            },
+            "390": {
+              "node": "122:1975",
+              "file": "references/rebuild/118-1080.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "838f90494441807958d7d2e40889e5b848bcc000e880658a9bd6f0d1eb5bd21f",
+              "bounds": [
+                0,
+                3922,
+                390,
+                941
+              ]
+            }
+          }
+        },
+        {
+          "id": "ready-made-safaris",
+          "selector": "[data-audit-section=\"ready-made-safaris\"]",
+          "references": {
+            "1440": {
+              "node": "65:1162",
+              "file": "references/rebuild/6-44.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "ea123aed2d4e5117836f6b45fbb61a3188b211b75488d593cdf8dbcbfd0b4533",
+              "bounds": [
+                0,
+                6450,
+                1440,
+                1668
+              ]
+            },
+            "390": {
+              "node": "123:1480",
+              "file": "references/rebuild/118-1080.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "838f90494441807958d7d2e40889e5b848bcc000e880658a9bd6f0d1eb5bd21f",
+              "bounds": [
+                0,
+                4863,
+                390,
+                831
+              ]
+            }
+          }
+        },
+        {
+          "id": "dining",
+          "selector": "[data-audit-section=\"dining\"]",
+          "references": {
+            "1440": {
+              "node": "59:712",
+              "file": "references/rebuild/6-44.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "ea123aed2d4e5117836f6b45fbb61a3188b211b75488d593cdf8dbcbfd0b4533",
+              "bounds": [
+                0,
+                8118,
+                1440,
+                1366
+              ]
+            },
+            "390": {
+              "node": "123:1548",
+              "file": "references/rebuild/118-1080.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "838f90494441807958d7d2e40889e5b848bcc000e880658a9bd6f0d1eb5bd21f",
+              "bounds": [
+                0,
+                5694,
+                390,
+                1280
+              ]
+            }
+          }
+        },
+        {
+          "id": "find-your-room",
+          "selector": "[data-audit-section=\"find-your-room\"]",
+          "references": {
+            "1440": {
+              "node": "31:643",
+              "file": "references/rebuild/6-44.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "ea123aed2d4e5117836f6b45fbb61a3188b211b75488d593cdf8dbcbfd0b4533",
+              "bounds": [
+                0,
+                9484,
+                1440,
+                800
+              ]
+            },
+            "390": {
+              "node": "124:1661",
+              "file": "references/rebuild/118-1080.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "838f90494441807958d7d2e40889e5b848bcc000e880658a9bd6f0d1eb5bd21f",
+              "bounds": [
+                0,
+                6974,
+                390,
+                895
+              ]
+            }
+          }
+        },
+        {
+          "id": "reviews",
+          "selector": "[data-audit-section=\"reviews\"]",
+          "references": {
+            "1440": {
+              "node": "27:203",
+              "file": "references/rebuild/6-44.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "ea123aed2d4e5117836f6b45fbb61a3188b211b75488d593cdf8dbcbfd0b4533",
+              "bounds": [
+                0,
+                10284,
+                1440,
+                1054
+              ]
+            },
+            "390": {
+              "node": "124:1691",
+              "file": "references/rebuild/118-1080.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "838f90494441807958d7d2e40889e5b848bcc000e880658a9bd6f0d1eb5bd21f",
+              "bounds": [
+                0,
+                7869,
+                390,
+                1000
+              ]
+            }
+          }
+        },
+        {
+          "id": "questions",
+          "selector": "[data-audit-section=\"questions\"]",
+          "references": {
+            "1440": {
+              "node": "8:238",
+              "file": "references/rebuild/6-44.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "ea123aed2d4e5117836f6b45fbb61a3188b211b75488d593cdf8dbcbfd0b4533",
+              "bounds": [
+                0,
+                11338,
+                1440,
+                711
+              ]
+            },
+            "390": {
+              "node": "125:1582",
+              "file": "references/rebuild/118-1080.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "838f90494441807958d7d2e40889e5b848bcc000e880658a9bd6f0d1eb5bd21f",
+              "bounds": [
+                0,
+                8869,
+                390,
+                1147
+              ]
+            }
+          }
+        },
+        {
+          "id": "plan-your-trip",
+          "selector": "[data-audit-section=\"plan-your-trip\"]",
+          "references": {
+            "1440": {
+              "node": "8:271",
+              "file": "references/rebuild/6-44.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "ea123aed2d4e5117836f6b45fbb61a3188b211b75488d593cdf8dbcbfd0b4533",
+              "bounds": [
+                0,
+                12049,
+                1440,
+                909
+              ]
+            },
+            "390": {
+              "node": "125:1620",
+              "file": "references/rebuild/118-1080.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "838f90494441807958d7d2e40889e5b848bcc000e880658a9bd6f0d1eb5bd21f",
+              "bounds": [
+                0,
+                10016,
+                390,
+                1485
+              ]
+            }
+          }
+        },
+        {
+          "id": "footer",
+          "selector": "[data-audit-section=\"footer\"]",
+          "references": {
+            "1440": {
+              "node": "66:1104",
+              "file": "references/rebuild/6-44.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "ea123aed2d4e5117836f6b45fbb61a3188b211b75488d593cdf8dbcbfd0b4533",
+              "bounds": [
+                0,
+                12958,
+                1440,
+                1143
+              ]
+            }
+          }
+        }
+      ],
+      "references": {
+        "390": {
+          "node": "118:1080",
+          "file": "references/rebuild/118-1080.png",
+          "revision": "Figma native export 2026-12-28",
+          "sha256": "838f90494441807958d7d2e40889e5b848bcc000e880658a9bd6f0d1eb5bd21f"
+        },
+        "1440": {
+          "node": "6:44",
+          "file": "references/rebuild/6-44.png",
+          "revision": "Figma native export 2026-12-28",
+          "sha256": "ea123aed2d4e5117836f6b45fbb61a3188b211b75488d593cdf8dbcbfd0b4533"
+        }
+      },
+      "requiredReferenceWidths": [
+        1440,
+        390
+      ]
+    },
+    {
+      "id": "eserian-ngorongoro",
+      "route": "/properties/eserian-ngorongoro",
+      "figmaNode": "206:2159",
+      "detail": true,
+      "sections": [
+        {
+          "id": "hero",
+          "selector": "[data-audit-section=\"hero\"]",
+          "references": {
+            "1440": {
+              "node": "206:2160",
+              "file": "references/rebuild/206-2159.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "0b999d26b5955cd6e68dc57656419ed4f1e8f46b9a4ccb711845dde9588861cb",
+              "bounds": [
+                0,
+                0,
+                1440,
+                920
+              ]
+            },
+            "390": {
+              "node": "529:6140",
+              "file": "references/rebuild/529-6139.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "d1a4313956fc20fa673729a1c2289b998c92831888aadc1170573bf9d8e962ba",
+              "bounds": [
+                0,
+                0,
+                390,
+                760
+              ]
+            }
+          }
+        },
+        {
+          "id": "on-this-page",
+          "selector": ".section-tabs",
+          "references": {
+            "1440": {
+              "node": "207:2177",
+              "file": "references/rebuild/206-2159.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "0b999d26b5955cd6e68dc57656419ed4f1e8f46b9a4ccb711845dde9588861cb",
+              "bounds": [
+                0,
+                920,
+                1440,
+                66
+              ]
+            },
+            "390": {
+              "node": "529:6171",
+              "file": "references/rebuild/529-6139.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "d1a4313956fc20fa673729a1c2289b998c92831888aadc1170573bf9d8e962ba",
+              "bounds": [
+                0,
+                760,
+                390,
+                56
+              ]
+            }
+          }
+        },
+        {
+          "id": "overview",
+          "selector": "[data-audit-section=\"overview\"]",
+          "references": {
+            "1440": {
+              "node": "207:2187",
+              "file": "references/rebuild/206-2159.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "0b999d26b5955cd6e68dc57656419ed4f1e8f46b9a4ccb711845dde9588861cb",
+              "bounds": [
+                0,
+                986,
+                1440,
+                1463
+              ]
+            },
+            "390": {
+              "node": "529:6181",
+              "file": "references/rebuild/529-6139.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "d1a4313956fc20fa673729a1c2289b998c92831888aadc1170573bf9d8e962ba",
+              "bounds": [
+                0,
+                816,
+                390,
+                1354
+              ]
+            }
+          }
+        },
+        {
+          "id": "rooms",
+          "selector": "[data-audit-section=\"rooms\"]",
+          "references": {
+            "1440": {
+              "node": "257:2610",
+              "file": "references/rebuild/206-2159.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "0b999d26b5955cd6e68dc57656419ed4f1e8f46b9a4ccb711845dde9588861cb",
+              "bounds": [
+                0,
+                2449,
+                1440,
+                977
+              ]
+            },
+            "390": {
+              "node": "530:6349",
+              "file": "references/rebuild/529-6139.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "d1a4313956fc20fa673729a1c2289b998c92831888aadc1170573bf9d8e962ba",
+              "bounds": [
+                0,
+                2170,
+                390,
+                895
+              ]
+            }
+          }
+        },
+        {
+          "id": "whats-included",
+          "selector": "[data-audit-section=\"whats-included\"]",
+          "references": {
+            "1440": {
+              "node": "207:2450",
+              "file": "references/rebuild/206-2159.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "0b999d26b5955cd6e68dc57656419ed4f1e8f46b9a4ccb711845dde9588861cb",
+              "bounds": [
+                0,
+                3426,
+                1440,
+                957
+              ]
+            },
+            "390": {
+              "node": "531:6444",
+              "file": "references/rebuild/529-6139.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "d1a4313956fc20fa673729a1c2289b998c92831888aadc1170573bf9d8e962ba",
+              "bounds": [
+                0,
+                3065,
+                390,
+                676
+              ]
+            }
+          }
+        },
+        {
+          "id": "things-to-do",
+          "selector": "[data-audit-section=\"things-to-do\"]",
+          "references": {
+            "1440": {
+              "node": "208:2451",
+              "file": "references/rebuild/206-2159.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "0b999d26b5955cd6e68dc57656419ed4f1e8f46b9a4ccb711845dde9588861cb",
+              "bounds": [
+                0,
+                4383,
+                1440,
+                883
+              ]
+            },
+            "390": {
+              "node": "531:6464",
+              "file": "references/rebuild/529-6139.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "d1a4313956fc20fa673729a1c2289b998c92831888aadc1170573bf9d8e962ba",
+              "bounds": [
+                0,
+                4693,
+                390,
+                715
+              ]
+            }
+          }
+        },
+        {
+          "id": "lunch-at-olduvai",
+          "selector": "[data-audit-section=\"lunch-at-olduvai\"]",
+          "references": {
+            "1440": {
+              "node": "215:3373",
+              "file": "references/rebuild/206-2159.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "0b999d26b5955cd6e68dc57656419ed4f1e8f46b9a4ccb711845dde9588861cb",
+              "bounds": [
+                0,
+                5266,
+                1440,
+                1408
+              ]
+            },
+            "390": {
+              "node": "531:6496",
+              "file": "references/rebuild/529-6139.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "d1a4313956fc20fa673729a1c2289b998c92831888aadc1170573bf9d8e962ba",
+              "bounds": [
+                0,
+                5408,
+                390,
+                1052
+              ]
+            }
+          }
+        },
+        {
+          "id": "ready-when-you-are-call-to-action",
+          "selector": "[data-audit-section=\"ready-when-you-are-call-to-action\"]",
+          "references": {
+            "1440": {
+              "node": "261:2614",
+              "file": "references/rebuild/206-2159.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "0b999d26b5955cd6e68dc57656419ed4f1e8f46b9a4ccb711845dde9588861cb",
+              "bounds": [
+                0,
+                6674,
+                1440,
+                970
+              ]
+            },
+            "390": {
+              "node": "531:6520",
+              "file": "references/rebuild/529-6139.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "d1a4313956fc20fa673729a1c2289b998c92831888aadc1170573bf9d8e962ba",
+              "bounds": [
+                0,
+                8965,
+                390,
+                635
+              ]
+            }
+          }
+        },
+        {
+          "id": "prices",
+          "selector": "[data-audit-section=\"prices\"]",
+          "references": {
+            "1440": {
+              "node": "208:3319",
+              "file": "references/rebuild/206-2159.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "0b999d26b5955cd6e68dc57656419ed4f1e8f46b9a4ccb711845dde9588861cb",
+              "bounds": [
+                0,
+                7644,
+                1440,
+                860
+              ]
+            },
+            "390": {
+              "node": "532:7342",
+              "file": "references/rebuild/529-6139.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "d1a4313956fc20fa673729a1c2289b998c92831888aadc1170573bf9d8e962ba",
+              "bounds": [
+                0,
+                3741,
+                390,
+                952
+              ]
+            }
+          }
+        },
+        {
+          "id": "reviews",
+          "selector": "[data-audit-section=\"reviews\"]",
+          "references": {
+            "1440": {
+              "node": "279:2686",
+              "file": "references/rebuild/206-2159.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "0b999d26b5955cd6e68dc57656419ed4f1e8f46b9a4ccb711845dde9588861cb",
+              "bounds": [
+                0,
+                8504,
+                1440,
+                1247
+              ]
+            },
+            "390": {
+              "node": "533:7005",
+              "file": "references/rebuild/529-6139.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "d1a4313956fc20fa673729a1c2289b998c92831888aadc1170573bf9d8e962ba",
+              "bounds": [
+                0,
+                6460,
+                390,
+                923
+              ]
+            }
+          }
+        },
+        {
+          "id": "getting-here",
+          "selector": "[data-audit-section=\"getting-here\"]",
+          "references": {
+            "1440": {
+              "node": "208:3378",
+              "file": "references/rebuild/206-2159.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "0b999d26b5955cd6e68dc57656419ed4f1e8f46b9a4ccb711845dde9588861cb",
+              "bounds": [
+                0,
+                9751,
+                1440,
+                1126
+              ]
+            },
+            "390": {
+              "node": "533:7205",
+              "file": "references/rebuild/529-6139.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "d1a4313956fc20fa673729a1c2289b998c92831888aadc1170573bf9d8e962ba",
+              "bounds": [
+                0,
+                7383,
+                390,
+                740
+              ]
+            }
+          }
+        },
+        {
+          "id": "questions",
+          "selector": "[data-audit-section=\"questions\"]",
+          "references": {
+            "1440": {
+              "node": "208:3453",
+              "file": "references/rebuild/206-2159.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "0b999d26b5955cd6e68dc57656419ed4f1e8f46b9a4ccb711845dde9588861cb",
+              "bounds": [
+                0,
+                10877,
+                1440,
+                1205
+              ]
+            },
+            "390": {
+              "node": "533:7367",
+              "file": "references/rebuild/529-6139.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "d1a4313956fc20fa673729a1c2289b998c92831888aadc1170573bf9d8e962ba",
+              "bounds": [
+                0,
+                8123,
+                390,
+                842
+              ]
+            }
+          }
+        },
+        {
+          "id": "other-stays",
+          "selector": "[data-audit-section=\"other-stays\"]",
+          "references": {
+            "1440": {
+              "node": "208:3498",
+              "file": "references/rebuild/206-2159.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "0b999d26b5955cd6e68dc57656419ed4f1e8f46b9a4ccb711845dde9588861cb",
+              "bounds": [
+                0,
+                12082,
+                1440,
+                967
+              ]
+            },
+            "390": {
+              "node": "534:7340",
+              "file": "references/rebuild/529-6139.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "d1a4313956fc20fa673729a1c2289b998c92831888aadc1170573bf9d8e962ba",
+              "bounds": [
+                0,
+                9600,
+                390,
+                812
+              ]
+            }
+          }
+        },
+        {
+          "id": "footer",
+          "selector": "[data-audit-section=\"footer\"]",
+          "references": {
+            "1440": {
+              "node": "208:3531",
+              "file": "references/rebuild/206-2159.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "0b999d26b5955cd6e68dc57656419ed4f1e8f46b9a4ccb711845dde9588861cb",
+              "bounds": [
+                0,
+                13049,
+                1440,
+                1143
+              ]
+            },
+            "390": {
+              "node": "534:7377",
+              "file": "references/rebuild/529-6139.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "d1a4313956fc20fa673729a1c2289b998c92831888aadc1170573bf9d8e962ba",
+              "bounds": [
+                0,
+                10412,
+                390,
+                1260
+              ]
+            }
+          }
+        }
+      ],
+      "references": {
+        "390": {
+          "node": "529:6139",
+          "file": "references/rebuild/529-6139.png",
+          "revision": "Figma native export 2026-12-28",
+          "sha256": "d1a4313956fc20fa673729a1c2289b998c92831888aadc1170573bf9d8e962ba"
+        },
+        "1440": {
+          "node": "206:2159",
+          "file": "references/rebuild/206-2159.png",
+          "revision": "Figma native export 2026-12-28",
+          "sha256": "0b999d26b5955cd6e68dc57656419ed4f1e8f46b9a4ccb711845dde9588861cb"
+        }
+      },
+      "requiredReferenceWidths": [
+        1440,
+        390
+      ]
+    },
+    {
+      "id": "amani-safari-lodge",
+      "route": "/properties/amani-safari-lodge",
+      "figmaNode": "481:4943",
+      "detail": true,
+      "sections": [
+        {
+          "id": "hero",
+          "selector": "[data-audit-section=\"hero\"]",
+          "references": {
+            "1440": {
+              "node": "481:4944",
+              "file": "references/rebuild/481-4943.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "f91233c5fdd43a4fccb728e4c5ef9f397d88bc54f151528f3db9622ebcfa4d41",
+              "bounds": [
+                0,
+                0,
+                1440,
+                960
+              ]
+            },
+            "390": {
+              "node": "529:6246",
+              "file": "references/rebuild/529-6245.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "653b62f097dcc65ddcec51c5ca38fdb0c8b50b54d83da7125f8eccb551887973",
+              "bounds": [
+                0,
+                0,
+                390,
+                760
+              ]
+            }
+          }
+        },
+        {
+          "id": "on-this-page",
+          "selector": ".section-tabs",
+          "references": {
+            "1440": {
+              "node": "481:4972",
+              "file": "references/rebuild/481-4943.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "f91233c5fdd43a4fccb728e4c5ef9f397d88bc54f151528f3db9622ebcfa4d41",
+              "bounds": [
+                0,
+                960,
+                1440,
+                66
+              ]
+            },
+            "390": {
+              "node": "529:6277",
+              "file": "references/rebuild/529-6245.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "653b62f097dcc65ddcec51c5ca38fdb0c8b50b54d83da7125f8eccb551887973",
+              "bounds": [
+                0,
+                760,
+                390,
+                56
+              ]
+            }
+          }
+        },
+        {
+          "id": "overview",
+          "selector": "[data-audit-section=\"overview\"]",
+          "references": {
+            "1440": {
+              "node": "481:4983",
+              "file": "references/rebuild/481-4943.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "f91233c5fdd43a4fccb728e4c5ef9f397d88bc54f151528f3db9622ebcfa4d41",
+              "bounds": [
+                0,
+                1026,
+                1440,
+                1496
+              ]
+            },
+            "390": {
+              "node": "529:6286",
+              "file": "references/rebuild/529-6245.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "653b62f097dcc65ddcec51c5ca38fdb0c8b50b54d83da7125f8eccb551887973",
+              "bounds": [
+                0,
+                816,
+                390,
+                1289
+              ]
+            }
+          }
+        },
+        {
+          "id": "rooms",
+          "selector": "[data-audit-section=\"rooms\"]",
+          "references": {
+            "1440": {
+              "node": "481:5234",
+              "file": "references/rebuild/481-4943.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "f91233c5fdd43a4fccb728e4c5ef9f397d88bc54f151528f3db9622ebcfa4d41",
+              "bounds": [
+                0,
+                2522,
+                1440,
+                977
+              ]
+            },
+            "390": {
+              "node": "530:6528",
+              "file": "references/rebuild/529-6245.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "653b62f097dcc65ddcec51c5ca38fdb0c8b50b54d83da7125f8eccb551887973",
+              "bounds": [
+                0,
+                2105,
+                390,
+                895
+              ]
+            }
+          }
+        },
+        {
+          "id": "whats-included",
+          "selector": "[data-audit-section=\"whats-included\"]",
+          "references": {
+            "1440": {
+              "node": "552:7598",
+              "file": "references/rebuild/481-4943.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "f91233c5fdd43a4fccb728e4c5ef9f397d88bc54f151528f3db9622ebcfa4d41",
+              "bounds": [
+                0,
+                3499,
+                1440,
+                957
+              ]
+            },
+            "390": {
+              "node": "554:8507",
+              "file": "references/rebuild/529-6245.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "653b62f097dcc65ddcec51c5ca38fdb0c8b50b54d83da7125f8eccb551887973",
+              "bounds": [
+                0,
+                3000,
+                390,
+                676
+              ]
+            }
+          }
+        },
+        {
+          "id": "things-to-do",
+          "selector": "[data-audit-section=\"things-to-do\"]",
+          "references": {
+            "1440": {
+              "node": "552:7653",
+              "file": "references/rebuild/481-4943.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "f91233c5fdd43a4fccb728e4c5ef9f397d88bc54f151528f3db9622ebcfa4d41",
+              "bounds": [
+                0,
+                4456,
+                1440,
+                883
+              ]
+            },
+            "390": {
+              "node": "554:8529",
+              "file": "references/rebuild/529-6245.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "653b62f097dcc65ddcec51c5ca38fdb0c8b50b54d83da7125f8eccb551887973",
+              "bounds": [
+                0,
+                4628,
+                390,
+                742
+              ]
+            }
+          }
+        },
+        {
+          "id": "lunch-in-the-garden",
+          "selector": "[data-audit-section=\"lunch-in-the-garden\"]",
+          "references": {
+            "1440": {
+              "node": "552:7837",
+              "file": "references/rebuild/481-4943.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "f91233c5fdd43a4fccb728e4c5ef9f397d88bc54f151528f3db9622ebcfa4d41",
+              "bounds": [
+                0,
+                5339,
+                1440,
+                1408
+              ]
+            },
+            "390": {
+              "node": "554:8561",
+              "file": "references/rebuild/529-6245.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "653b62f097dcc65ddcec51c5ca38fdb0c8b50b54d83da7125f8eccb551887973",
+              "bounds": [
+                0,
+                5370,
+                390,
+                998
+              ]
+            }
+          }
+        },
+        {
+          "id": "closing-picture-call-to-action",
+          "selector": "[data-audit-section=\"closing-picture-call-to-action\"]",
+          "references": {
+            "1440": {
+              "node": "552:7894",
+              "file": "references/rebuild/481-4943.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "f91233c5fdd43a4fccb728e4c5ef9f397d88bc54f151528f3db9622ebcfa4d41",
+              "bounds": [
+                0,
+                6747,
+                1440,
+                970
+              ]
+            },
+            "390": {
+              "node": "554:8589",
+              "file": "references/rebuild/529-6245.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "653b62f097dcc65ddcec51c5ca38fdb0c8b50b54d83da7125f8eccb551887973",
+              "bounds": [
+                0,
+                8875,
+                390,
+                635
+              ]
+            }
+          }
+        },
+        {
+          "id": "prices",
+          "selector": "[data-audit-section=\"prices\"]",
+          "references": {
+            "1440": {
+              "node": "481:5089",
+              "file": "references/rebuild/481-4943.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "f91233c5fdd43a4fccb728e4c5ef9f397d88bc54f151528f3db9622ebcfa4d41",
+              "bounds": [
+                0,
+                7717,
+                1440,
+                860
+              ]
+            },
+            "390": {
+              "node": "532:8276",
+              "file": "references/rebuild/529-6245.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "653b62f097dcc65ddcec51c5ca38fdb0c8b50b54d83da7125f8eccb551887973",
+              "bounds": [
+                0,
+                3676,
+                390,
+                952
+              ]
+            }
+          }
+        },
+        {
+          "id": "reviews",
+          "selector": "[data-audit-section=\"reviews\"]",
+          "references": {
+            "1440": {
+              "node": "511:6123",
+              "file": "references/rebuild/481-4943.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "f91233c5fdd43a4fccb728e4c5ef9f397d88bc54f151528f3db9622ebcfa4d41",
+              "bounds": [
+                0,
+                8577,
+                1440,
+                1281
+              ]
+            },
+            "390": {
+              "node": "533:7065",
+              "file": "references/rebuild/529-6245.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "653b62f097dcc65ddcec51c5ca38fdb0c8b50b54d83da7125f8eccb551887973",
+              "bounds": [
+                0,
+                6368,
+                390,
+                947
+              ]
+            }
+          }
+        },
+        {
+          "id": "getting-here",
+          "selector": "[data-audit-section=\"getting-here\"]",
+          "references": {
+            "1440": {
+              "node": "552:7906",
+              "file": "references/rebuild/481-4943.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "f91233c5fdd43a4fccb728e4c5ef9f397d88bc54f151528f3db9622ebcfa4d41",
+              "bounds": [
+                0,
+                9858,
+                1440,
+                1126
+              ]
+            },
+            "390": {
+              "node": "554:8601",
+              "file": "references/rebuild/529-6245.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "653b62f097dcc65ddcec51c5ca38fdb0c8b50b54d83da7125f8eccb551887973",
+              "bounds": [
+                0,
+                7315,
+                390,
+                740
+              ]
+            }
+          }
+        },
+        {
+          "id": "questions",
+          "selector": "[data-audit-section=\"questions\"]",
+          "references": {
+            "1440": {
+              "node": "481:5133",
+              "file": "references/rebuild/481-4943.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "f91233c5fdd43a4fccb728e4c5ef9f397d88bc54f151528f3db9622ebcfa4d41",
+              "bounds": [
+                0,
+                10984,
+                1440,
+                1179
+              ]
+            },
+            "390": {
+              "node": "533:7532",
+              "file": "references/rebuild/529-6245.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "653b62f097dcc65ddcec51c5ca38fdb0c8b50b54d83da7125f8eccb551887973",
+              "bounds": [
+                0,
+                8055,
+                390,
+                820
+              ]
+            }
+          }
+        },
+        {
+          "id": "other-stays",
+          "selector": "[data-audit-section=\"other-stays\"]",
+          "references": {
+            "1440": {
+              "node": "481:5142",
+              "file": "references/rebuild/481-4943.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "f91233c5fdd43a4fccb728e4c5ef9f397d88bc54f151528f3db9622ebcfa4d41",
+              "bounds": [
+                0,
+                12163,
+                1440,
+                969
+              ]
+            },
+            "390": {
+              "node": "534:7468",
+              "file": "references/rebuild/529-6245.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "653b62f097dcc65ddcec51c5ca38fdb0c8b50b54d83da7125f8eccb551887973",
+              "bounds": [
+                0,
+                9510,
+                390,
+                777
+              ]
+            }
+          }
+        },
+        {
+          "id": "footer",
+          "selector": "[data-audit-section=\"footer\"]",
+          "references": {
+            "1440": {
+              "node": "481:5149",
+              "file": "references/rebuild/481-4943.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "f91233c5fdd43a4fccb728e4c5ef9f397d88bc54f151528f3db9622ebcfa4d41",
+              "bounds": [
+                0,
+                13132,
+                1440,
+                1143
+              ]
+            },
+            "390": {
+              "node": "534:7505",
+              "file": "references/rebuild/529-6245.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "653b62f097dcc65ddcec51c5ca38fdb0c8b50b54d83da7125f8eccb551887973",
+              "bounds": [
+                0,
+                10287,
+                390,
+                1260
+              ]
+            }
+          }
+        }
+      ],
+      "references": {
+        "390": {
+          "node": "529:6245",
+          "file": "references/rebuild/529-6245.png",
+          "revision": "Figma native export 2026-12-28",
+          "sha256": "653b62f097dcc65ddcec51c5ca38fdb0c8b50b54d83da7125f8eccb551887973"
+        },
+        "1440": {
+          "node": "481:4943",
+          "file": "references/rebuild/481-4943.png",
+          "revision": "Figma native export 2026-12-28",
+          "sha256": "f91233c5fdd43a4fccb728e4c5ef9f397d88bc54f151528f3db9622ebcfa4d41"
+        }
+      },
+      "requiredReferenceWidths": [
+        1440,
+        390
+      ]
+    },
+    {
+      "id": "amani-lamai-luxury-camp",
+      "route": "/properties/amani-lamai-luxury-camp",
+      "figmaNode": "482:5203",
+      "detail": true,
+      "sections": [
+        {
+          "id": "hero",
+          "selector": "[data-audit-section=\"hero\"]",
+          "references": {
+            "1440": {
+              "node": "482:5204",
+              "file": "references/rebuild/482-5203.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "deb5621bf91e96f370de04b6b12137a280976e6ff5772760351cf8c6d7fbfbf4",
+              "bounds": [
+                0,
+                0,
+                1440,
+                1040
+              ]
+            },
+            "390": {
+              "node": "529:6357",
+              "file": "references/rebuild/529-6356.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "6b15d0f51cd7df75e6f9ed676ed6b8769a55df62ed4170b6235bcf26fb8b01ae",
+              "bounds": [
+                0,
+                0,
+                390,
+                760
+              ]
+            }
+          }
+        },
+        {
+          "id": "on-this-page",
+          "selector": ".section-tabs",
+          "references": {
+            "1440": {
+              "node": "482:5231",
+              "file": "references/rebuild/482-5203.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "deb5621bf91e96f370de04b6b12137a280976e6ff5772760351cf8c6d7fbfbf4",
+              "bounds": [
+                0,
+                1040,
+                1440,
+                66
+              ]
+            },
+            "390": {
+              "node": "529:6389",
+              "file": "references/rebuild/529-6356.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "6b15d0f51cd7df75e6f9ed676ed6b8769a55df62ed4170b6235bcf26fb8b01ae",
+              "bounds": [
+                0,
+                760,
+                390,
+                56
+              ]
+            }
+          }
+        },
+        {
+          "id": "overview",
+          "selector": "[data-audit-section=\"overview\"]",
+          "references": {
+            "1440": {
+              "node": "482:5242",
+              "file": "references/rebuild/482-5203.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "deb5621bf91e96f370de04b6b12137a280976e6ff5772760351cf8c6d7fbfbf4",
+              "bounds": [
+                0,
+                1106,
+                1440,
+                1497
+              ]
+            },
+            "390": {
+              "node": "529:6396",
+              "file": "references/rebuild/529-6356.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "6b15d0f51cd7df75e6f9ed676ed6b8769a55df62ed4170b6235bcf26fb8b01ae",
+              "bounds": [
+                0,
+                816,
+                390,
+                1314
+              ]
+            }
+          }
+        },
+        {
+          "id": "the-tents",
+          "selector": "[data-audit-section=\"the-tents\"]",
+          "references": {
+            "1440": {
+              "node": "483:5446",
+              "file": "references/rebuild/482-5203.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "deb5621bf91e96f370de04b6b12137a280976e6ff5772760351cf8c6d7fbfbf4",
+              "bounds": [
+                0,
+                2603,
+                1440,
+                977
+              ]
+            }
+          }
+        },
+        {
+          "id": "whats-included",
+          "selector": "[data-audit-section=\"whats-included\"]",
+          "references": {
+            "1440": {
+              "node": "552:8441",
+              "file": "references/rebuild/482-5203.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "deb5621bf91e96f370de04b6b12137a280976e6ff5772760351cf8c6d7fbfbf4",
+              "bounds": [
+                0,
+                3580,
+                1440,
+                957
+              ]
+            },
+            "390": {
+              "node": "554:8865",
+              "file": "references/rebuild/529-6356.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "6b15d0f51cd7df75e6f9ed676ed6b8769a55df62ed4170b6235bcf26fb8b01ae",
+              "bounds": [
+                0,
+                3025,
+                390,
+                698
+              ]
+            }
+          }
+        },
+        {
+          "id": "things-to-do",
+          "selector": "[data-audit-section=\"things-to-do\"]",
+          "references": {
+            "1440": {
+              "node": "552:8496",
+              "file": "references/rebuild/482-5203.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "deb5621bf91e96f370de04b6b12137a280976e6ff5772760351cf8c6d7fbfbf4",
+              "bounds": [
+                0,
+                4537,
+                1440,
+                883
+              ]
+            },
+            "390": {
+              "node": "554:8889",
+              "file": "references/rebuild/529-6356.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "6b15d0f51cd7df75e6f9ed676ed6b8769a55df62ed4170b6235bcf26fb8b01ae",
+              "bounds": [
+                0,
+                3723,
+                390,
+                715
+              ]
+            }
+          }
+        },
+        {
+          "id": "the-crossing",
+          "selector": "[data-audit-section=\"the-crossing\"]",
+          "references": {
+            "1440": {
+              "node": "483:5504",
+              "file": "references/rebuild/482-5203.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "deb5621bf91e96f370de04b6b12137a280976e6ff5772760351cf8c6d7fbfbf4",
+              "bounds": [
+                0,
+                5420,
+                1440,
+                1006
+              ]
+            },
+            "390": {
+              "node": "531:6580",
+              "file": "references/rebuild/529-6356.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "6b15d0f51cd7df75e6f9ed676ed6b8769a55df62ed4170b6235bcf26fb8b01ae",
+              "bounds": [
+                0,
+                4438,
+                390,
+                821
+              ]
+            }
+          }
+        },
+        {
+          "id": "sundowners",
+          "selector": "[data-audit-section=\"sundowners\"]",
+          "references": {
+            "1440": {
+              "node": "483:5497",
+              "file": "references/rebuild/482-5203.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "deb5621bf91e96f370de04b6b12137a280976e6ff5772760351cf8c6d7fbfbf4",
+              "bounds": [
+                0,
+                6426,
+                1440,
+                1140
+              ]
+            },
+            "390": {
+              "node": "531:6616",
+              "file": "references/rebuild/529-6356.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "6b15d0f51cd7df75e6f9ed676ed6b8769a55df62ed4170b6235bcf26fb8b01ae",
+              "bounds": [
+                0,
+                5259,
+                390,
+                749
+              ]
+            }
+          }
+        },
+        {
+          "id": "lunch-with-a-view",
+          "selector": "[data-audit-section=\"lunch-with-a-view\"]",
+          "references": {
+            "1440": {
+              "node": "552:8680",
+              "file": "references/rebuild/482-5203.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "deb5621bf91e96f370de04b6b12137a280976e6ff5772760351cf8c6d7fbfbf4",
+              "bounds": [
+                0,
+                7566,
+                1440,
+                1472
+              ]
+            },
+            "390": {
+              "node": "554:8921",
+              "file": "references/rebuild/529-6356.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "6b15d0f51cd7df75e6f9ed676ed6b8769a55df62ed4170b6235bcf26fb8b01ae",
+              "bounds": [
+                0,
+                6008,
+                390,
+                1031
+              ]
+            }
+          }
+        },
+        {
+          "id": "by-the-fire-call-to-action",
+          "selector": "[data-audit-section=\"by-the-fire-call-to-action\"]",
+          "references": {
+            "1440": {
+              "node": "483:5537",
+              "file": "references/rebuild/482-5203.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "deb5621bf91e96f370de04b6b12137a280976e6ff5772760351cf8c6d7fbfbf4",
+              "bounds": [
+                0,
+                9038,
+                1440,
+                1040
+              ]
+            },
+            "390": {
+              "node": "531:6628",
+              "file": "references/rebuild/529-6356.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "6b15d0f51cd7df75e6f9ed676ed6b8769a55df62ed4170b6235bcf26fb8b01ae",
+              "bounds": [
+                0,
+                8557,
+                390,
+                635
+              ]
+            }
+          }
+        },
+        {
+          "id": "reviews",
+          "selector": "[data-audit-section=\"reviews\"]",
+          "references": {
+            "1440": {
+              "node": "516:6166",
+              "file": "references/rebuild/482-5203.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "deb5621bf91e96f370de04b6b12137a280976e6ff5772760351cf8c6d7fbfbf4",
+              "bounds": [
+                0,
+                10078,
+                1440,
+                637
+              ]
+            },
+            "390": {
+              "node": "533:7174",
+              "file": "references/rebuild/529-6356.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "6b15d0f51cd7df75e6f9ed676ed6b8769a55df62ed4170b6235bcf26fb8b01ae",
+              "bounds": [
+                0,
+                7039,
+                390,
+                608
+              ]
+            }
+          }
+        },
+        {
+          "id": "getting-here",
+          "selector": "[data-audit-section=\"getting-here\"]",
+          "references": {
+            "1440": {
+              "node": "552:8736",
+              "file": "references/rebuild/482-5203.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "deb5621bf91e96f370de04b6b12137a280976e6ff5772760351cf8c6d7fbfbf4",
+              "bounds": [
+                0,
+                10715,
+                1440,
+                1266
+              ]
+            },
+            "390": {
+              "node": "554:8953",
+              "file": "references/rebuild/529-6356.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "6b15d0f51cd7df75e6f9ed676ed6b8769a55df62ed4170b6235bcf26fb8b01ae",
+              "bounds": [
+                0,
+                7647,
+                390,
+                910
+              ]
+            }
+          }
+        },
+        {
+          "id": "other-stays",
+          "selector": "[data-audit-section=\"other-stays\"]",
+          "references": {
+            "1440": {
+              "node": "482:5364",
+              "file": "references/rebuild/482-5203.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "deb5621bf91e96f370de04b6b12137a280976e6ff5772760351cf8c6d7fbfbf4",
+              "bounds": [
+                0,
+                11981,
+                1440,
+                996
+              ]
+            },
+            "390": {
+              "node": "534:7595",
+              "file": "references/rebuild/529-6356.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "6b15d0f51cd7df75e6f9ed676ed6b8769a55df62ed4170b6235bcf26fb8b01ae",
+              "bounds": [
+                0,
+                9192,
+                390,
+                805
+              ]
+            }
+          }
+        },
+        {
+          "id": "footer",
+          "selector": "[data-audit-section=\"footer\"]",
+          "references": {
+            "1440": {
+              "node": "482:5371",
+              "file": "references/rebuild/482-5203.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "deb5621bf91e96f370de04b6b12137a280976e6ff5772760351cf8c6d7fbfbf4",
+              "bounds": [
+                0,
+                12977,
+                1440,
+                1143
+              ]
+            },
+            "390": {
+              "node": "534:7632",
+              "file": "references/rebuild/529-6356.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "6b15d0f51cd7df75e6f9ed676ed6b8769a55df62ed4170b6235bcf26fb8b01ae",
+              "bounds": [
+                0,
+                9997,
+                390,
+                1260
+              ]
+            }
+          }
+        }
+      ],
+      "references": {
+        "390": {
+          "node": "529:6356",
+          "file": "references/rebuild/529-6356.png",
+          "revision": "Figma native export 2026-12-28",
+          "sha256": "6b15d0f51cd7df75e6f9ed676ed6b8769a55df62ed4170b6235bcf26fb8b01ae"
+        },
+        "1440": {
+          "node": "482:5203",
+          "file": "references/rebuild/482-5203.png",
+          "revision": "Figma native export 2026-12-28",
+          "sha256": "deb5621bf91e96f370de04b6b12137a280976e6ff5772760351cf8c6d7fbfbf4"
+        }
+      },
+      "requiredReferenceWidths": [
+        1440,
+        390
+      ]
+    },
+    {
+      "id": "amani-farmhouse",
+      "route": "/properties/amani-farmhouse",
+      "figmaNode": "494:5653",
+      "detail": true,
+      "sections": [
+        {
+          "id": "hero",
+          "selector": "[data-audit-section=\"hero\"]",
+          "references": {
+            "1440": {
+              "node": "494:5654",
+              "file": "references/rebuild/494-5653.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "028abca43962d471805b403193c88d457d68c9d03aa4445a709c28126db225ab",
+              "bounds": [
+                0,
+                0,
+                1440,
+                1000
+              ]
+            },
+            "390": {
+              "node": "529:6467",
+              "file": "references/rebuild/529-6466.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "43386cab3330a87bff7708feda595a5252d604247ef4d8c5578676a4a5e24637",
+              "bounds": [
+                0,
+                0,
+                390,
+                760
+              ]
+            }
+          }
+        },
+        {
+          "id": "on-this-page",
+          "selector": ".section-tabs",
+          "references": {
+            "1440": {
+              "node": "494:5681",
+              "file": "references/rebuild/494-5653.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "028abca43962d471805b403193c88d457d68c9d03aa4445a709c28126db225ab",
+              "bounds": [
+                0,
+                1000,
+                1440,
+                66
+              ]
+            },
+            "390": {
+              "node": "529:6499",
+              "file": "references/rebuild/529-6466.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "43386cab3330a87bff7708feda595a5252d604247ef4d8c5578676a4a5e24637",
+              "bounds": [
+                0,
+                760,
+                390,
+                56
+              ]
+            }
+          }
+        },
+        {
+          "id": "overview",
+          "selector": "[data-audit-section=\"overview\"]",
+          "references": {
+            "1440": {
+              "node": "494:5691",
+              "file": "references/rebuild/494-5653.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "028abca43962d471805b403193c88d457d68c9d03aa4445a709c28126db225ab",
+              "bounds": [
+                0,
+                1066,
+                1440,
+                1495
+              ]
+            },
+            "390": {
+              "node": "529:6508",
+              "file": "references/rebuild/529-6466.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "43386cab3330a87bff7708feda595a5252d604247ef4d8c5578676a4a5e24637",
+              "bounds": [
+                0,
+                816,
+                390,
+                1312
+              ]
+            }
+          }
+        },
+        {
+          "id": "rooms",
+          "selector": "[data-audit-section=\"rooms\"]",
+          "references": {
+            "1440": {
+              "node": "494:5899",
+              "file": "references/rebuild/494-5653.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "028abca43962d471805b403193c88d457d68c9d03aa4445a709c28126db225ab",
+              "bounds": [
+                0,
+                2561,
+                1440,
+                977
+              ]
+            },
+            "390": {
+              "node": "530:6886",
+              "file": "references/rebuild/529-6466.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "43386cab3330a87bff7708feda595a5252d604247ef4d8c5578676a4a5e24637",
+              "bounds": [
+                0,
+                2128,
+                390,
+                895
+              ]
+            }
+          }
+        },
+        {
+          "id": "whats-included",
+          "selector": "[data-audit-section=\"whats-included\"]",
+          "references": {
+            "1440": {
+              "node": "552:8018",
+              "file": "references/rebuild/494-5653.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "028abca43962d471805b403193c88d457d68c9d03aa4445a709c28126db225ab",
+              "bounds": [
+                0,
+                3538,
+                1440,
+                957
+              ]
+            },
+            "390": {
+              "node": "554:8686",
+              "file": "references/rebuild/529-6466.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "43386cab3330a87bff7708feda595a5252d604247ef4d8c5578676a4a5e24637",
+              "bounds": [
+                0,
+                3023,
+                390,
+                676
+              ]
+            }
+          }
+        },
+        {
+          "id": "things-to-do",
+          "selector": "[data-audit-section=\"things-to-do\"]",
+          "references": {
+            "1440": {
+              "node": "552:8073",
+              "file": "references/rebuild/494-5653.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "028abca43962d471805b403193c88d457d68c9d03aa4445a709c28126db225ab",
+              "bounds": [
+                0,
+                4495,
+                1440,
+                883
+              ]
+            },
+            "390": {
+              "node": "554:8708",
+              "file": "references/rebuild/529-6466.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "43386cab3330a87bff7708feda595a5252d604247ef4d8c5578676a4a5e24637",
+              "bounds": [
+                0,
+                4651,
+                390,
+                715
+              ]
+            }
+          }
+        },
+        {
+          "id": "stay-for-dinner",
+          "selector": "[data-audit-section=\"stay-for-dinner\"]",
+          "references": {
+            "1440": {
+              "node": "552:8257",
+              "file": "references/rebuild/494-5653.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "028abca43962d471805b403193c88d457d68c9d03aa4445a709c28126db225ab",
+              "bounds": [
+                0,
+                5378,
+                1440,
+                1408
+              ]
+            },
+            "390": {
+              "node": "554:8740",
+              "file": "references/rebuild/529-6466.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "43386cab3330a87bff7708feda595a5252d604247ef4d8c5578676a4a5e24637",
+              "bounds": [
+                0,
+                5366,
+                390,
+                1031
+              ]
+            }
+          }
+        },
+        {
+          "id": "closing-picture-call-to-action",
+          "selector": "[data-audit-section=\"closing-picture-call-to-action\"]",
+          "references": {
+            "1440": {
+              "node": "552:8313",
+              "file": "references/rebuild/494-5653.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "028abca43962d471805b403193c88d457d68c9d03aa4445a709c28126db225ab",
+              "bounds": [
+                0,
+                6786,
+                1440,
+                970
+              ]
+            },
+            "390": {
+              "node": "554:8768",
+              "file": "references/rebuild/529-6466.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "43386cab3330a87bff7708feda595a5252d604247ef4d8c5578676a4a5e24637",
+              "bounds": [
+                0,
+                8901,
+                390,
+                635
+              ]
+            }
+          }
+        },
+        {
+          "id": "prices",
+          "selector": "[data-audit-section=\"prices\"]",
+          "references": {
+            "1440": {
+              "node": "494:5802",
+              "file": "references/rebuild/494-5653.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "028abca43962d471805b403193c88d457d68c9d03aa4445a709c28126db225ab",
+              "bounds": [
+                0,
+                7756,
+                1440,
+                860
+              ]
+            },
+            "390": {
+              "node": "532:9210",
+              "file": "references/rebuild/529-6466.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "43386cab3330a87bff7708feda595a5252d604247ef4d8c5578676a4a5e24637",
+              "bounds": [
+                0,
+                3699,
+                390,
+                952
+              ]
+            }
+          }
+        },
+        {
+          "id": "reviews",
+          "selector": "[data-audit-section=\"reviews\"]",
+          "references": {
+            "1440": {
+              "node": "511:6175",
+              "file": "references/rebuild/494-5653.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "028abca43962d471805b403193c88d457d68c9d03aa4445a709c28126db225ab",
+              "bounds": [
+                0,
+                8616,
+                1440,
+                1189
+              ]
+            },
+            "390": {
+              "node": "533:7117",
+              "file": "references/rebuild/529-6466.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "43386cab3330a87bff7708feda595a5252d604247ef4d8c5578676a4a5e24637",
+              "bounds": [
+                0,
+                6397,
+                390,
+                947
+              ]
+            }
+          }
+        },
+        {
+          "id": "getting-here",
+          "selector": "[data-audit-section=\"getting-here\"]",
+          "references": {
+            "1440": {
+              "node": "552:8325",
+              "file": "references/rebuild/494-5653.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "028abca43962d471805b403193c88d457d68c9d03aa4445a709c28126db225ab",
+              "bounds": [
+                0,
+                9805,
+                1440,
+                1126
+              ]
+            },
+            "390": {
+              "node": "554:8780",
+              "file": "references/rebuild/529-6466.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "43386cab3330a87bff7708feda595a5252d604247ef4d8c5578676a4a5e24637",
+              "bounds": [
+                0,
+                7344,
+                390,
+                740
+              ]
+            }
+          }
+        },
+        {
+          "id": "questions",
+          "selector": "[data-audit-section=\"questions\"]",
+          "references": {
+            "1440": {
+              "node": "494:5804",
+              "file": "references/rebuild/494-5653.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "028abca43962d471805b403193c88d457d68c9d03aa4445a709c28126db225ab",
+              "bounds": [
+                0,
+                10931,
+                1440,
+                1205
+              ]
+            },
+            "390": {
+              "node": "533:7697",
+              "file": "references/rebuild/529-6466.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "43386cab3330a87bff7708feda595a5252d604247ef4d8c5578676a4a5e24637",
+              "bounds": [
+                0,
+                8084,
+                390,
+                817
+              ]
+            }
+          }
+        },
+        {
+          "id": "other-stays",
+          "selector": "[data-audit-section=\"other-stays\"]",
+          "references": {
+            "1440": {
+              "node": "494:5813",
+              "file": "references/rebuild/494-5653.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "028abca43962d471805b403193c88d457d68c9d03aa4445a709c28126db225ab",
+              "bounds": [
+                0,
+                12136,
+                1440,
+                1016
+              ]
+            },
+            "390": {
+              "node": "534:7720",
+              "file": "references/rebuild/529-6466.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "43386cab3330a87bff7708feda595a5252d604247ef4d8c5578676a4a5e24637",
+              "bounds": [
+                0,
+                9536,
+                390,
+                805
+              ]
+            }
+          }
+        },
+        {
+          "id": "footer",
+          "selector": "[data-audit-section=\"footer\"]",
+          "references": {
+            "1440": {
+              "node": "494:5820",
+              "file": "references/rebuild/494-5653.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "028abca43962d471805b403193c88d457d68c9d03aa4445a709c28126db225ab",
+              "bounds": [
+                0,
+                13152,
+                1440,
+                1143
+              ]
+            },
+            "390": {
+              "node": "534:7757",
+              "file": "references/rebuild/529-6466.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "43386cab3330a87bff7708feda595a5252d604247ef4d8c5578676a4a5e24637",
+              "bounds": [
+                0,
+                10341,
+                390,
+                1260
+              ]
+            }
+          }
+        }
+      ],
+      "references": {
+        "390": {
+          "node": "529:6466",
+          "file": "references/rebuild/529-6466.png",
+          "revision": "Figma native export 2026-12-28",
+          "sha256": "43386cab3330a87bff7708feda595a5252d604247ef4d8c5578676a4a5e24637"
+        },
+        "1440": {
+          "node": "494:5653",
+          "file": "references/rebuild/494-5653.png",
+          "revision": "Figma native export 2026-12-28",
+          "sha256": "028abca43962d471805b403193c88d457d68c9d03aa4445a709c28126db225ab"
+        }
+      },
+      "requiredReferenceWidths": [
+        1440,
+        390
+      ]
+    },
+    {
+      "id": "lobo-luxury-lodge",
+      "route": "/properties/lobo-luxury-lodge",
+      "figmaNode": "495:5866",
+      "detail": true,
+      "sections": [
+        {
+          "id": "hero",
+          "selector": "[data-audit-section=\"hero\"]",
+          "references": {
+            "1440": {
+              "node": "495:5867",
+              "file": "references/rebuild/495-5866.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "4d4928283a938374f6f86620324d9fd255ad50c00e1a06fb4fba9235393d5a8d",
+              "bounds": [
+                0,
+                0,
+                1440,
+                1040
+              ]
+            },
+            "390": {
+              "node": "529:6579",
+              "file": "references/rebuild/529-6578.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "244dd269cd72c5d8e07f6cc228d5b2e2a14f71be3a9e45c4c483cc6e868b258a",
+              "bounds": [
+                0,
+                0,
+                390,
+                760
+              ]
+            }
+          }
+        },
+        {
+          "id": "on-this-page",
+          "selector": ".section-tabs",
+          "references": {
+            "1440": {
+              "node": "495:5895",
+              "file": "references/rebuild/495-5866.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "4d4928283a938374f6f86620324d9fd255ad50c00e1a06fb4fba9235393d5a8d",
+              "bounds": [
+                0,
+                1040,
+                1440,
+                66
+              ]
+            },
+            "390": {
+              "node": "529:6612",
+              "file": "references/rebuild/529-6578.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "244dd269cd72c5d8e07f6cc228d5b2e2a14f71be3a9e45c4c483cc6e868b258a",
+              "bounds": [
+                0,
+                760,
+                390,
+                56
+              ]
+            }
+          }
+        },
+        {
+          "id": "overview",
+          "selector": "[data-audit-section=\"overview\"]",
+          "references": {
+            "1440": {
+              "node": "495:5905",
+              "file": "references/rebuild/495-5866.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "4d4928283a938374f6f86620324d9fd255ad50c00e1a06fb4fba9235393d5a8d",
+              "bounds": [
+                0,
+                1106,
+                1440,
+                1503
+              ]
+            },
+            "390": {
+              "node": "529:6619",
+              "file": "references/rebuild/529-6578.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "244dd269cd72c5d8e07f6cc228d5b2e2a14f71be3a9e45c4c483cc6e868b258a",
+              "bounds": [
+                0,
+                816,
+                390,
+                1330
+              ]
+            }
+          }
+        },
+        {
+          "id": "the-villas",
+          "selector": "[data-audit-section=\"the-villas\"]",
+          "references": {
+            "1440": {
+              "node": "495:6143",
+              "file": "references/rebuild/495-5866.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "4d4928283a938374f6f86620324d9fd255ad50c00e1a06fb4fba9235393d5a8d",
+              "bounds": [
+                0,
+                2609,
+                1440,
+                977
+              ]
+            }
+          }
+        },
+        {
+          "id": "whats-included",
+          "selector": "[data-audit-section=\"whats-included\"]",
+          "references": {
+            "1440": {
+              "node": "552:8848",
+              "file": "references/rebuild/495-5866.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "4d4928283a938374f6f86620324d9fd255ad50c00e1a06fb4fba9235393d5a8d",
+              "bounds": [
+                0,
+                3586,
+                1440,
+                957
+              ]
+            },
+            "390": {
+              "node": "554:9039",
+              "file": "references/rebuild/529-6578.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "244dd269cd72c5d8e07f6cc228d5b2e2a14f71be3a9e45c4c483cc6e868b258a",
+              "bounds": [
+                0,
+                3041,
+                390,
+                676
+              ]
+            }
+          }
+        },
+        {
+          "id": "things-to-do",
+          "selector": "[data-audit-section=\"things-to-do\"]",
+          "references": {
+            "1440": {
+              "node": "552:8903",
+              "file": "references/rebuild/495-5866.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "4d4928283a938374f6f86620324d9fd255ad50c00e1a06fb4fba9235393d5a8d",
+              "bounds": [
+                0,
+                4543,
+                1440,
+                883
+              ]
+            },
+            "390": {
+              "node": "554:9064",
+              "file": "references/rebuild/529-6578.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "244dd269cd72c5d8e07f6cc228d5b2e2a14f71be3a9e45c4c483cc6e868b258a",
+              "bounds": [
+                0,
+                4669,
+                390,
+                715
+              ]
+            }
+          }
+        },
+        {
+          "id": "who-lives-here",
+          "selector": "[data-audit-section=\"who-lives-here\"]",
+          "references": {
+            "1440": {
+              "node": "495:6312",
+              "file": "references/rebuild/495-5866.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "4d4928283a938374f6f86620324d9fd255ad50c00e1a06fb4fba9235393d5a8d",
+              "bounds": [
+                0,
+                5426,
+                1440,
+                935
+              ]
+            },
+            "390": {
+              "node": "531:6688",
+              "file": "references/rebuild/529-6578.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "244dd269cd72c5d8e07f6cc228d5b2e2a14f71be3a9e45c4c483cc6e868b258a",
+              "bounds": [
+                0,
+                5384,
+                390,
+                676
+              ]
+            }
+          }
+        },
+        {
+          "id": "dinner-on-the-plains",
+          "selector": "[data-audit-section=\"dinner-on-the-plains\"]",
+          "references": {
+            "1440": {
+              "node": "552:9087",
+              "file": "references/rebuild/495-5866.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "4d4928283a938374f6f86620324d9fd255ad50c00e1a06fb4fba9235393d5a8d",
+              "bounds": [
+                0,
+                6361,
+                1440,
+                1472
+              ]
+            },
+            "390": {
+              "node": "554:9096",
+              "file": "references/rebuild/529-6578.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "244dd269cd72c5d8e07f6cc228d5b2e2a14f71be3a9e45c4c483cc6e868b258a",
+              "bounds": [
+                0,
+                6060,
+                390,
+                1031
+              ]
+            }
+          }
+        },
+        {
+          "id": "the-view-is-ready",
+          "selector": "[data-audit-section=\"the-view-is-ready\"]",
+          "references": {
+            "1440": {
+              "node": "495:6295",
+              "file": "references/rebuild/495-5866.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "4d4928283a938374f6f86620324d9fd255ad50c00e1a06fb4fba9235393d5a8d",
+              "bounds": [
+                0,
+                7833,
+                1440,
+                966
+              ]
+            },
+            "390": {
+              "node": "531:6706",
+              "file": "references/rebuild/529-6578.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "244dd269cd72c5d8e07f6cc228d5b2e2a14f71be3a9e45c4c483cc6e868b258a",
+              "bounds": [
+                0,
+                7971,
+                390,
+                787
+              ]
+            }
+          }
+        },
+        {
+          "id": "prices",
+          "selector": "[data-audit-section=\"prices\"]",
+          "references": {
+            "1440": {
+              "node": "495:6011",
+              "file": "references/rebuild/495-5866.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "4d4928283a938374f6f86620324d9fd255ad50c00e1a06fb4fba9235393d5a8d",
+              "bounds": [
+                0,
+                8799,
+                1440,
+                860
+              ]
+            },
+            "390": {
+              "node": "532:9911",
+              "file": "references/rebuild/529-6578.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "244dd269cd72c5d8e07f6cc228d5b2e2a14f71be3a9e45c4c483cc6e868b258a",
+              "bounds": [
+                0,
+                3717,
+                390,
+                952
+              ]
+            }
+          }
+        },
+        {
+          "id": "getting-here",
+          "selector": "[data-audit-section=\"getting-here\"]",
+          "references": {
+            "1440": {
+              "node": "552:9144",
+              "file": "references/rebuild/495-5866.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "4d4928283a938374f6f86620324d9fd255ad50c00e1a06fb4fba9235393d5a8d",
+              "bounds": [
+                0,
+                9659,
+                1440,
+                1266
+              ]
+            },
+            "390": {
+              "node": "554:9129",
+              "file": "references/rebuild/529-6578.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "244dd269cd72c5d8e07f6cc228d5b2e2a14f71be3a9e45c4c483cc6e868b258a",
+              "bounds": [
+                0,
+                7091,
+                390,
+                880
+              ]
+            }
+          }
+        },
+        {
+          "id": "other-stays",
+          "selector": "[data-audit-section=\"other-stays\"]",
+          "references": {
+            "1440": {
+              "node": "495:6022",
+              "file": "references/rebuild/495-5866.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "4d4928283a938374f6f86620324d9fd255ad50c00e1a06fb4fba9235393d5a8d",
+              "bounds": [
+                0,
+                10925,
+                1440,
+                983
+              ]
+            },
+            "390": {
+              "node": "534:7847",
+              "file": "references/rebuild/529-6578.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "244dd269cd72c5d8e07f6cc228d5b2e2a14f71be3a9e45c4c483cc6e868b258a",
+              "bounds": [
+                0,
+                8758,
+                390,
+                762
+              ]
+            }
+          }
+        },
+        {
+          "id": "footer",
+          "selector": "[data-audit-section=\"footer\"]",
+          "references": {
+            "1440": {
+              "node": "495:6029",
+              "file": "references/rebuild/495-5866.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "4d4928283a938374f6f86620324d9fd255ad50c00e1a06fb4fba9235393d5a8d",
+              "bounds": [
+                0,
+                11908,
+                1440,
+                1143
+              ]
+            },
+            "390": {
+              "node": "534:7884",
+              "file": "references/rebuild/529-6578.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "244dd269cd72c5d8e07f6cc228d5b2e2a14f71be3a9e45c4c483cc6e868b258a",
+              "bounds": [
+                0,
+                9520,
+                390,
+                1260
+              ]
+            }
+          }
+        }
+      ],
+      "references": {
+        "390": {
+          "node": "529:6578",
+          "file": "references/rebuild/529-6578.png",
+          "revision": "Figma native export 2026-12-28",
+          "sha256": "244dd269cd72c5d8e07f6cc228d5b2e2a14f71be3a9e45c4c483cc6e868b258a"
+        },
+        "1440": {
+          "node": "495:5866",
+          "file": "references/rebuild/495-5866.png",
+          "revision": "Figma native export 2026-12-28",
+          "sha256": "4d4928283a938374f6f86620324d9fd255ad50c00e1a06fb4fba9235393d5a8d"
+        }
+      },
+      "requiredReferenceWidths": [
+        1440,
+        390
+      ]
+    },
+    {
+      "id": "lobo-luxury-camp",
+      "route": "/properties/lobo-camp",
+      "figmaNode": "496:6012",
+      "detail": true,
+      "sections": [
+        {
+          "id": "hero",
+          "selector": "[data-audit-section=\"hero\"]",
+          "references": {
+            "1440": {
+              "node": "496:6013",
+              "file": "references/rebuild/496-6012.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "0d93f8ea8c20e4eefaaaa4ba428d52f44662e6bc45db23a64fefe2a150e98883",
+              "bounds": [
+                0,
+                0,
+                1440,
+                860
+              ]
+            },
+            "390": {
+              "node": "529:6692",
+              "file": "references/rebuild/529-6691.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "4fb7b901a244603359b2e61de96cd2615341a54fbbdeaada3788c054f623fcf4",
+              "bounds": [
+                0,
+                0,
+                390,
+                760
+              ]
+            }
+          }
+        },
+        {
+          "id": "on-this-page",
+          "selector": ".section-tabs",
+          "references": {
+            "1440": {
+              "node": "496:6042",
+              "file": "references/rebuild/496-6012.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "0d93f8ea8c20e4eefaaaa4ba428d52f44662e6bc45db23a64fefe2a150e98883",
+              "bounds": [
+                0,
+                860,
+                1440,
+                66
+              ]
+            },
+            "390": {
+              "node": "529:6724",
+              "file": "references/rebuild/529-6691.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "4fb7b901a244603359b2e61de96cd2615341a54fbbdeaada3788c054f623fcf4",
+              "bounds": [
+                0,
+                760,
+                390,
+                56
+              ]
+            }
+          }
+        },
+        {
+          "id": "overview",
+          "selector": "[data-audit-section=\"overview\"]",
+          "references": {
+            "1440": {
+              "node": "496:6052",
+              "file": "references/rebuild/496-6012.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "0d93f8ea8c20e4eefaaaa4ba428d52f44662e6bc45db23a64fefe2a150e98883",
+              "bounds": [
+                0,
+                926,
+                1440,
+                1474
+              ]
+            },
+            "390": {
+              "node": "529:6730",
+              "file": "references/rebuild/529-6691.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "4fb7b901a244603359b2e61de96cd2615341a54fbbdeaada3788c054f623fcf4",
+              "bounds": [
+                0,
+                816,
+                390,
+                1335
+              ]
+            }
+          }
+        },
+        {
+          "id": "whats-included",
+          "selector": "[data-audit-section=\"whats-included\"]",
+          "references": {
+            "1440": {
+              "node": "552:9256",
+              "file": "references/rebuild/496-6012.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "0d93f8ea8c20e4eefaaaa4ba428d52f44662e6bc45db23a64fefe2a150e98883",
+              "bounds": [
+                0,
+                2400,
+                1440,
+                957
+              ]
+            },
+            "390": {
+              "node": "554:9215",
+              "file": "references/rebuild/529-6691.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "4fb7b901a244603359b2e61de96cd2615341a54fbbdeaada3788c054f623fcf4",
+              "bounds": [
+                0,
+                2151,
+                390,
+                676
+              ]
+            }
+          }
+        },
+        {
+          "id": "things-to-do",
+          "selector": "[data-audit-section=\"things-to-do\"]",
+          "references": {
+            "1440": {
+              "node": "552:9310",
+              "file": "references/rebuild/496-6012.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "0d93f8ea8c20e4eefaaaa4ba428d52f44662e6bc45db23a64fefe2a150e98883",
+              "bounds": [
+                0,
+                3357,
+                1440,
+                883
+              ]
+            },
+            "390": {
+              "node": "554:9239",
+              "file": "references/rebuild/529-6691.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "4fb7b901a244603359b2e61de96cd2615341a54fbbdeaada3788c054f623fcf4",
+              "bounds": [
+                0,
+                4455,
+                390,
+                715
+              ]
+            }
+          }
+        },
+        {
+          "id": "lions-for-neighbours",
+          "selector": "[data-audit-section=\"lions-for-neighbours\"]",
+          "references": {
+            "1440": {
+              "node": "496:6371",
+              "file": "references/rebuild/496-6012.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "0d93f8ea8c20e4eefaaaa4ba428d52f44662e6bc45db23a64fefe2a150e98883",
+              "bounds": [
+                0,
+                4240,
+                1440,
+                940
+              ]
+            },
+            "390": {
+              "node": "531:6732",
+              "file": "references/rebuild/529-6691.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "4fb7b901a244603359b2e61de96cd2615341a54fbbdeaada3788c054f623fcf4",
+              "bounds": [
+                0,
+                3779,
+                390,
+                676
+              ]
+            }
+          }
+        },
+        {
+          "id": "dinner-in-the-bush",
+          "selector": "[data-audit-section=\"dinner-in-the-bush\"]",
+          "references": {
+            "1440": {
+              "node": "552:9494",
+              "file": "references/rebuild/496-6012.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "0d93f8ea8c20e4eefaaaa4ba428d52f44662e6bc45db23a64fefe2a150e98883",
+              "bounds": [
+                0,
+                5180,
+                1440,
+                1472
+              ]
+            },
+            "390": {
+              "node": "554:9271",
+              "file": "references/rebuild/529-6691.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "4fb7b901a244603359b2e61de96cd2615341a54fbbdeaada3788c054f623fcf4",
+              "bounds": [
+                0,
+                5170,
+                390,
+                998
+              ]
+            }
+          }
+        },
+        {
+          "id": "be-one-of-the-first",
+          "selector": "[data-audit-section=\"be-one-of-the-first\"]",
+          "references": {
+            "1440": {
+              "node": "496:6380",
+              "file": "references/rebuild/496-6012.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "0d93f8ea8c20e4eefaaaa4ba428d52f44662e6bc45db23a64fefe2a150e98883",
+              "bounds": [
+                0,
+                6652,
+                1440,
+                1080
+              ]
+            },
+            "390": {
+              "node": "531:6749",
+              "file": "references/rebuild/529-6691.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "4fb7b901a244603359b2e61de96cd2615341a54fbbdeaada3788c054f623fcf4",
+              "bounds": [
+                0,
+                7048,
+                390,
+                635
+              ]
+            }
+          }
+        },
+        {
+          "id": "prices",
+          "selector": "[data-audit-section=\"prices\"]",
+          "references": {
+            "1440": {
+              "node": "496:6152",
+              "file": "references/rebuild/496-6012.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "0d93f8ea8c20e4eefaaaa4ba428d52f44662e6bc45db23a64fefe2a150e98883",
+              "bounds": [
+                0,
+                7732,
+                1440,
+                860
+              ]
+            },
+            "390": {
+              "node": "532:10610",
+              "file": "references/rebuild/529-6691.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "4fb7b901a244603359b2e61de96cd2615341a54fbbdeaada3788c054f623fcf4",
+              "bounds": [
+                0,
+                2827,
+                390,
+                952
+              ]
+            }
+          }
+        },
+        {
+          "id": "getting-here",
+          "selector": "[data-audit-section=\"getting-here\"]",
+          "references": {
+            "1440": {
+              "node": "552:9550",
+              "file": "references/rebuild/496-6012.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "0d93f8ea8c20e4eefaaaa4ba428d52f44662e6bc45db23a64fefe2a150e98883",
+              "bounds": [
+                0,
+                8592,
+                1440,
+                1266
+              ]
+            },
+            "390": {
+              "node": "554:9303",
+              "file": "references/rebuild/529-6691.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "4fb7b901a244603359b2e61de96cd2615341a54fbbdeaada3788c054f623fcf4",
+              "bounds": [
+                0,
+                6168,
+                390,
+                880
+              ]
+            }
+          }
+        },
+        {
+          "id": "other-stays",
+          "selector": "[data-audit-section=\"other-stays\"]",
+          "references": {
+            "1440": {
+              "node": "496:6154",
+              "file": "references/rebuild/496-6012.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "0d93f8ea8c20e4eefaaaa4ba428d52f44662e6bc45db23a64fefe2a150e98883",
+              "bounds": [
+                0,
+                9858,
+                1440,
+                994
+              ]
+            },
+            "390": {
+              "node": "534:7972",
+              "file": "references/rebuild/529-6691.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "4fb7b901a244603359b2e61de96cd2615341a54fbbdeaada3788c054f623fcf4",
+              "bounds": [
+                0,
+                7683,
+                390,
+                769
+              ]
+            }
+          }
+        },
+        {
+          "id": "footer",
+          "selector": "[data-audit-section=\"footer\"]",
+          "references": {
+            "1440": {
+              "node": "496:6161",
+              "file": "references/rebuild/496-6012.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "0d93f8ea8c20e4eefaaaa4ba428d52f44662e6bc45db23a64fefe2a150e98883",
+              "bounds": [
+                0,
+                10852,
+                1440,
+                1143
+              ]
+            },
+            "390": {
+              "node": "534:8009",
+              "file": "references/rebuild/529-6691.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "4fb7b901a244603359b2e61de96cd2615341a54fbbdeaada3788c054f623fcf4",
+              "bounds": [
+                0,
+                8452,
+                390,
+                1260
+              ]
+            }
+          }
+        }
+      ],
+      "references": {
+        "390": {
+          "node": "529:6691",
+          "file": "references/rebuild/529-6691.png",
+          "revision": "Figma native export 2026-12-28",
+          "sha256": "4fb7b901a244603359b2e61de96cd2615341a54fbbdeaada3788c054f623fcf4"
+        },
+        "1440": {
+          "node": "496:6012",
+          "file": "references/rebuild/496-6012.png",
+          "revision": "Figma native export 2026-12-28",
+          "sha256": "0d93f8ea8c20e4eefaaaa4ba428d52f44662e6bc45db23a64fefe2a150e98883"
+        }
+      },
+      "requiredReferenceWidths": [
+        1440,
+        390
+      ]
+    },
+    {
+      "id": "activities",
+      "route": "/activities",
+      "figmaNode": "299:2829",
+      "detail": true,
+      "sections": [
+        {
+          "id": "activities",
+          "selector": "[data-audit-section=\"activities\"]",
+          "references": {
+            "1440": {
+              "node": "324:3362",
+              "file": "references/rebuild/299-2829.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "0f9a1c99b46e725240b3093f2ba57458e6e814c3a41cb77425bd4cb07d5fddeb",
+              "bounds": [
+                0,
+                107,
+                1440,
+                2034
+              ]
+            },
+            "390": {
+              "node": "635:9653",
+              "file": "references/rebuild/635-9088.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "ad94fb37809d9032f3fa92447aa744cb0b4fd955593d63a79f0ce6d6f05c97ba",
+              "bounds": [
+                0,
+                72,
+                390,
+                2432
+              ]
+            }
+          }
+        },
+        {
+          "id": "itineraries",
+          "selector": "[data-audit-section=\"itineraries\"]",
+          "references": {
+            "1440": {
+              "node": "327:3236",
+              "file": "references/rebuild/299-2829.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "0f9a1c99b46e725240b3093f2ba57458e6e814c3a41cb77425bd4cb07d5fddeb",
+              "bounds": [
+                0,
+                2141,
+                1440,
+                1739
+              ]
+            }
+          }
+        },
+        {
+          "id": "footer",
+          "selector": "[data-audit-section=\"footer\"]",
+          "references": {
+            "1440": {
+              "node": "299:3032",
+              "file": "references/rebuild/299-2829.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "0f9a1c99b46e725240b3093f2ba57458e6e814c3a41cb77425bd4cb07d5fddeb",
+              "bounds": [
+                0,
+                3880,
+                1440,
+                1241
+              ]
+            },
+            "390": {
+              "node": "635:9091",
+              "file": "references/rebuild/635-9088.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "ad94fb37809d9032f3fa92447aa744cb0b4fd955593d63a79f0ce6d6f05c97ba",
+              "bounds": [
+                0,
+                4302,
+                390,
+                1260
+              ]
+            }
+          }
+        }
+      ],
+      "references": {
+        "390": {
+          "node": "635:9088",
+          "file": "references/rebuild/635-9088.png",
+          "revision": "Figma native export 2026-12-28",
+          "sha256": "ad94fb37809d9032f3fa92447aa744cb0b4fd955593d63a79f0ce6d6f05c97ba"
+        },
+        "1440": {
+          "node": "299:2829",
+          "file": "references/rebuild/299-2829.png",
+          "revision": "Figma native export 2026-12-28",
+          "sha256": "0f9a1c99b46e725240b3093f2ba57458e6e814c3a41cb77425bd4cb07d5fddeb"
+        }
+      },
+      "requiredReferenceWidths": [
+        1440,
+        390
+      ]
+    },
+    {
+      "id": "our-story",
+      "route": "/our-story",
+      "figmaNode": "369:4461",
+      "detail": true,
+      "sections": [
+        {
+          "id": "hero",
+          "selector": "[data-audit-section=\"hero\"]",
+          "references": {
+            "1440": {
+              "node": "378:4487",
+              "file": "references/rebuild/369-4461.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "7b6f037786a2341bd64d16a9d4d2c6ecd9c506f3d3dd3a70c8facdfc31b2cbdf",
+              "bounds": [
+                0,
+                0,
+                1440,
+                900
+              ]
+            },
+            "390": {
+              "node": "638:9467",
+              "file": "references/rebuild/635-9089.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "1e7f72d957c6e028c6a3c4e89419a9efe324db4ba18557c86ff2128794a90b5d",
+              "bounds": [
+                0,
+                0,
+                390,
+                600
+              ]
+            }
+          }
+        },
+        {
+          "id": "meaning",
+          "selector": "[data-audit-section=\"meaning\"]",
+          "references": {
+            "1440": {
+              "node": "598:8885",
+              "file": "references/rebuild/369-4461.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "7b6f037786a2341bd64d16a9d4d2c6ecd9c506f3d3dd3a70c8facdfc31b2cbdf",
+              "bounds": [
+                0,
+                900,
+                1440,
+                248
+              ]
+            },
+            "390": {
+              "node": "638:9479",
+              "file": "references/rebuild/635-9089.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "1e7f72d957c6e028c6a3c4e89419a9efe324db4ba18557c86ff2128794a90b5d",
+              "bounds": [
+                0,
+                600,
+                390,
+                423
+              ]
+            }
+          }
+        },
+        {
+          "id": "founders",
+          "selector": "[data-audit-section=\"founders\"]",
+          "references": {
+            "1440": {
+              "node": "378:4503",
+              "file": "references/rebuild/369-4461.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "7b6f037786a2341bd64d16a9d4d2c6ecd9c506f3d3dd3a70c8facdfc31b2cbdf",
+              "bounds": [
+                0,
+                1148,
+                1440,
+                970
+              ]
+            },
+            "390": {
+              "node": "638:9482",
+              "file": "references/rebuild/635-9089.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "1e7f72d957c6e028c6a3c4e89419a9efe324db4ba18557c86ff2128794a90b5d",
+              "bounds": [
+                0,
+                1023,
+                390,
+                560
+              ]
+            }
+          }
+        },
+        {
+          "id": "timeline",
+          "selector": "[data-audit-section=\"timeline\"]",
+          "references": {
+            "1440": {
+              "node": "378:4709",
+              "file": "references/rebuild/369-4461.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "7b6f037786a2341bd64d16a9d4d2c6ecd9c506f3d3dd3a70c8facdfc31b2cbdf",
+              "bounds": [
+                0,
+                2118,
+                1440,
+                870
+              ]
+            }
+          }
+        },
+        {
+          "id": "values",
+          "selector": "[data-audit-section=\"values\"]",
+          "references": {
+            "1440": {
+              "node": "397:4623",
+              "file": "references/rebuild/369-4461.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "7b6f037786a2341bd64d16a9d4d2c6ecd9c506f3d3dd3a70c8facdfc31b2cbdf",
+              "bounds": [
+                0,
+                2988,
+                1440,
+                1110
+              ]
+            },
+            "390": {
+              "node": "638:9704",
+              "file": "references/rebuild/635-9089.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "1e7f72d957c6e028c6a3c4e89419a9efe324db4ba18557c86ff2128794a90b5d",
+              "bounds": [
+                0,
+                2313,
+                390,
+                416
+              ]
+            }
+          }
+        },
+        {
+          "id": "footer",
+          "selector": "[data-audit-section=\"footer\"]",
+          "references": {
+            "1440": {
+              "node": "369:4539",
+              "file": "references/rebuild/369-4461.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "7b6f037786a2341bd64d16a9d4d2c6ecd9c506f3d3dd3a70c8facdfc31b2cbdf",
+              "bounds": [
+                0,
+                4098,
+                1440,
+                1143
+              ]
+            }
+          }
+        }
+      ],
+      "references": {
+        "390": {
+          "node": "635:9089",
+          "file": "references/rebuild/635-9089.png",
+          "revision": "Figma native export 2026-12-28",
+          "sha256": "1e7f72d957c6e028c6a3c4e89419a9efe324db4ba18557c86ff2128794a90b5d"
+        },
+        "1440": {
+          "node": "369:4461",
+          "file": "references/rebuild/369-4461.png",
+          "revision": "Figma native export 2026-12-28",
+          "sha256": "7b6f037786a2341bd64d16a9d4d2c6ecd9c506f3d3dd3a70c8facdfc31b2cbdf"
+        }
+      },
+      "requiredReferenceWidths": [
+        1440,
+        390
+      ]
+    },
+    {
+      "id": "dining",
+      "route": "/restaurants",
+      "figmaNode": "411:4555",
+      "detail": true,
+      "sections": [
+        {
+          "id": "restaurants",
+          "selector": "[data-audit-section=\"restaurants\"]",
+          "references": {
+            "1440": {
+              "node": "418:4897",
+              "file": "references/rebuild/411-4555.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "9a299da98fa8e0da1f07c09a78f4a932f1e44a2dbb8006a8bfb880079ad80615",
+              "bounds": [
+                0,
+                107,
+                1440,
+                1647
+              ]
+            },
+            "390": {
+              "node": "640:9749",
+              "file": "references/rebuild/635-9090.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "194c73c41149e14af431bd0c21b13ba5d17613fa6990eab7792d06687f7dce39",
+              "bounds": [
+                0,
+                72,
+                390,
+                2096
+              ]
+            }
+          }
+        },
+        {
+          "id": "dishes",
+          "selector": "[data-audit-section=\"dishes\"]",
+          "references": {
+            "1440": {
+              "node": "421:5017",
+              "file": "references/rebuild/411-4555.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "9a299da98fa8e0da1f07c09a78f4a932f1e44a2dbb8006a8bfb880079ad80615",
+              "bounds": [
+                0,
+                1754,
+                1440,
+                1010
+              ]
+            },
+            "390": {
+              "node": "640:10031",
+              "file": "references/rebuild/635-9090.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "194c73c41149e14af431bd0c21b13ba5d17613fa6990eab7792d06687f7dce39",
+              "bounds": [
+                0,
+                2168,
+                390,
+                910
+              ]
+            }
+          }
+        },
+        {
+          "id": "reservations",
+          "selector": "[data-audit-section=\"reservations\"]",
+          "references": {
+            "1440": {
+              "node": "413:5020",
+              "file": "references/rebuild/411-4555.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "9a299da98fa8e0da1f07c09a78f4a932f1e44a2dbb8006a8bfb880079ad80615",
+              "bounds": [
+                0,
+                2764,
+                1440,
+                960
+              ]
+            }
+          }
+        },
+        {
+          "id": "footer",
+          "selector": "[data-audit-section=\"footer\"]",
+          "references": {
+            "1440": {
+              "node": "413:5086",
+              "file": "references/rebuild/411-4555.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "9a299da98fa8e0da1f07c09a78f4a932f1e44a2dbb8006a8bfb880079ad80615",
+              "bounds": [
+                0,
+                3724,
+                1440,
+                1143
+              ]
+            }
+          }
+        }
+      ],
+      "references": {
+        "390": {
+          "node": "635:9090",
+          "file": "references/rebuild/635-9090.png",
+          "revision": "Figma native export 2026-12-28",
+          "sha256": "194c73c41149e14af431bd0c21b13ba5d17613fa6990eab7792d06687f7dce39"
+        },
+        "1440": {
+          "node": "411:4555",
+          "file": "references/rebuild/411-4555.png",
+          "revision": "Figma native export 2026-12-28",
+          "sha256": "9a299da98fa8e0da1f07c09a78f4a932f1e44a2dbb8006a8bfb880079ad80615"
+        }
+      },
+      "requiredReferenceWidths": [
+        1440,
+        390
+      ]
+    },
+    {
+      "id": "plan-your-trip",
+      "route": "/plan-your-trip",
+      "figmaNode": "562:8572",
+      "detail": true,
+      "sections": [
+        {
+          "id": "trip-builder",
+          "selector": "[data-audit-section=\"trip-builder\"]",
+          "references": {
+            "1440": {
+              "node": "583:8744",
+              "file": "references/rebuild/562-8572.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "b99b5b030b9765dada4664488fdc81b34a150c555c8f83923fef212f393cdeaa",
+              "bounds": [
+                0,
+                0,
+                1440,
+                960
+              ]
+            }
+          }
+        },
+        {
+          "id": "footer",
+          "selector": "[data-audit-section=\"footer\"]",
+          "references": {
+            "1440": {
+              "node": "569:8680",
+              "file": "references/rebuild/562-8572.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "b99b5b030b9765dada4664488fdc81b34a150c555c8f83923fef212f393cdeaa",
+              "bounds": [
+                0,
+                1370,
+                1440,
+                1241
+              ]
+            }
+          }
+        }
+      ],
+      "references": {
+        "390": {
+          "node": "572:8608",
+          "file": "references/rebuild/572-8608.png",
+          "revision": "Figma native export 2026-12-28",
+          "sha256": "45d84b410ce89a191f5fad125cbbd398bda6d3bdc2821299cef4f75b1618c031"
+        },
+        "1440": {
+          "node": "562:8572",
+          "file": "references/rebuild/562-8572.png",
+          "revision": "Figma native export 2026-12-28",
+          "sha256": "b99b5b030b9765dada4664488fdc81b34a150c555c8f83923fef212f393cdeaa"
+        }
+      },
+      "requiredReferenceWidths": [
+        1440,
+        390
+      ]
+    },
+    {
+      "id": "booking-panel",
+      "route": "/properties/eserian-ngorongoro",
+      "figmaNode": "280:2731",
+      "detail": true,
+      "sections": [
+        {
+          "id": "overlay",
+          "selector": "[data-audit-overlay=\"booking-panel\"]",
+          "figmaNode": "280:2731",
+          "references": {
+            "1440": {
+              "node": "280:2731",
+              "file": "references/rebuild/280-2731.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "8fd805159d338cd138f537d969311ef9e0c67f440cee8dce47c1c62c0209c8bb"
+            }
+          },
+          "requiredReferenceWidths": [
+            1440
+          ]
+        }
+      ],
+      "widths": [
+        1440
+      ],
+      "viewportHeights": {
+        "1440": 900
+      },
+      "steps": [
+        {
+          "action": "click",
+          "selector": ".stay-booking-row .cta:first-child",
+          "waitFor": "dialog[open]"
+        }
+      ],
+      "capturePage": false
+    },
+    {
+      "id": "request-sent",
+      "route": "/properties/eserian-ngorongoro",
+      "figmaNode": "280:3338",
+      "detail": true,
+      "sections": [
+        {
+          "id": "overlay",
+          "selector": "[data-audit-overlay=\"request-sent\"]",
+          "figmaNode": "280:3338",
+          "references": {
+            "1440": {
+              "node": "280:3338",
+              "file": "references/rebuild/280-3338.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "b383b2e5e299c119a3b9d14fb3e953ecc757793a972f903c2f0e3683b44ba323"
+            }
+          },
+          "requiredReferenceWidths": [
+            1440
+          ]
+        }
+      ],
+      "widths": [
+        1440
+      ],
+      "viewportHeights": {
+        "1440": 900
+      },
+      "steps": [
+        {
+          "action": "click",
+          "selector": ".stay-booking-row .cta:first-child",
+          "waitFor": "dialog[open]"
+        },
+        {
+          "action": "fill",
+          "selector": "dialog input[type=date]",
+          "value": "2027-02-10"
+        },
+        {
+          "action": "fill",
+          "selector": "dialog input[name=name]",
+          "value": "Preview Guest"
+        },
+        {
+          "action": "fill",
+          "selector": "dialog input[name=replyTo]",
+          "value": "qa@example.test"
+        },
+        {
+          "action": "click",
+          "selector": "dialog form button",
+          "waitFor": "[data-audit-overlay=\"request-sent\"]"
+        }
+      ],
+      "capturePage": false,
+      "mockWrites": [
+        {
+          "method": "POST",
+          "path": "/api/enquiry",
+          "status": 200,
+          "json": {
+            "fixture": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "photo-gallery",
+      "route": "/properties/eserian-ngorongoro",
+      "figmaNode": "280:4373",
+      "detail": true,
+      "sections": [
+        {
+          "id": "overlay",
+          "selector": "[data-audit-overlay=\"photo-gallery\"]",
+          "figmaNode": "280:4373",
+          "references": {
+            "1440": {
+              "node": "280:4373",
+              "file": "references/rebuild/280-4373.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "114c0d6c510a15fc51dd0034465402015167c77c60cc98a1b701750b2adcddde"
+            }
+          },
+          "requiredReferenceWidths": [
+            1440
+          ]
+        }
+      ],
+      "widths": [
+        1440
+      ],
+      "viewportHeights": {
+        "1440": 900
+      },
+      "steps": [
+        {
+          "action": "click",
+          "selector": ".overview-photos button:first-child",
+          "waitFor": "dialog[open]"
+        }
+      ],
+      "capturePage": false
+    },
+    {
+      "id": "activity-details",
+      "route": "/activities",
+      "figmaNode": "325:2921",
+      "detail": true,
+      "sections": [
+        {
+          "id": "overlay",
+          "selector": "[data-audit-overlay=\"activity-details\"]",
+          "figmaNode": "325:2921",
+          "references": {
+            "390": {
+              "node": "635:10131",
+              "file": "references/rebuild/635-10131.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "d01f2a0d2ac07c32b5a3f7632f7989260ec576a8f476707b6a43e9d94b202aa0"
+            },
+            "1440": {
+              "node": "325:2921",
+              "file": "references/rebuild/325-2921.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "8277ecf484b53c0d362da21b373ea333db4017e2ff85aed9bd818bdf1852c8f6"
+            }
+          },
+          "requiredReferenceWidths": [
+            1440,
+            390
+          ]
+        }
+      ],
+      "widths": [
+        1440,
+        390
+      ],
+      "viewportHeights": {
+        "390": 760,
+        "1440": 900
+      },
+      "steps": [
+        {
+          "action": "click",
+          "selector": ".activity-grid > button:first-child",
+          "waitFor": "dialog[open]"
+        }
+      ],
+      "capturePage": false
+    },
+    {
+      "id": "restaurant-details",
+      "route": "/restaurants",
+      "figmaNode": "419:4871",
+      "detail": true,
+      "sections": [
+        {
+          "id": "overlay",
+          "selector": "[data-audit-overlay=\"restaurant-details\"]",
+          "figmaNode": "419:4871",
+          "references": {
+            "390": {
+              "node": "640:9532",
+              "file": "references/rebuild/640-9532.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "0a5291c987e499f428c1b613f53f7b778b9d1b431e16b400f7c2f2cff929cf73"
+            },
+            "1440": {
+              "node": "419:4871",
+              "file": "references/rebuild/419-4871.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "9501d49c20114d6af9c6dae47653f86baa8b506de95b08a9bfccf0e6e6428a48"
+            }
+          },
+          "requiredReferenceWidths": [
+            1440,
+            390
+          ]
+        }
+      ],
+      "widths": [
+        1440,
+        390
+      ],
+      "viewportHeights": {
+        "390": 760,
+        "1440": 900
+      },
+      "steps": [
+        {
+          "action": "click",
+          "selector": ".restaurant-grid > button:first-child",
+          "waitFor": "dialog[open]"
+        }
+      ],
+      "capturePage": false
+    },
+    {
+      "id": "trip-sent",
+      "route": "/plan-your-trip",
+      "figmaNode": "569:8713",
+      "detail": true,
+      "sections": [
+        {
+          "id": "overlay",
+          "selector": "[data-audit-overlay=\"trip-sent\"]",
+          "figmaNode": "569:8713",
+          "references": {
+            "390": {
+              "node": "572:9553",
+              "file": "references/rebuild/572-9553.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "50090694da526f99c752c4675120c79c31d780800e2be1a61b6d31b6518ae45b"
+            },
+            "1440": {
+              "node": "569:8713",
+              "file": "references/rebuild/569-8713.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "d0b57dc58c5f4deba406142e627ac3697a7c9e300f9e36773721e96f40f4fd43"
+            }
+          },
+          "requiredReferenceWidths": [
+            1440,
+            390
+          ]
+        }
+      ],
+      "widths": [
+        1440,
+        390
+      ],
+      "viewportHeights": {
+        "390": 760,
+        "1440": 900
+      },
+      "steps": [
+        {
+          "action": "click",
+          "selector": "[data-step-next]"
+        },
+        {
+          "action": "click",
+          "selector": "[data-step-next]"
+        },
+        {
+          "action": "click",
+          "selector": "[data-step-next]"
+        },
+        {
+          "action": "click",
+          "selector": "[data-step-next]"
+        },
+        {
+          "action": "fill",
+          "selector": ".builder-main [name=name]",
+          "value": "Preview Guest"
+        },
+        {
+          "action": "fill",
+          "selector": ".builder-main [name=replyTo]",
+          "value": "qa@example.test"
+        },
+        {
+          "action": "click",
+          "selector": ".builder-main form button",
+          "waitFor": "[data-audit-overlay=\"trip-sent\"]"
+        }
+      ],
+      "capturePage": false,
+      "mockWrites": [
+        {
+          "method": "POST",
+          "path": "/api/enquiry",
+          "status": 200,
+          "json": {
+            "fixture": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "planner-step-2",
+      "route": "/plan-your-trip",
+      "figmaNode": "583:8970",
+      "detail": true,
+      "sections": [],
+      "widths": [
+        390
+      ],
+      "viewportHeights": {
+        "390": 844
+      },
+      "steps": [
+        {
+          "action": "click",
+          "selector": "[data-step-next]"
+        }
+      ],
+      "references": {
+        "390": {
+          "node": "583:8970",
+          "file": "references/rebuild/583-8970.png",
+          "revision": "Figma native export 2026-12-28",
+          "sha256": "fed35187a5434b0fc69d2cdeadb39f5423569c705bc270d77a742c370be07363"
+        }
+      },
+      "requiredReferenceWidths": [
+        390
+      ]
+    },
+    {
+      "id": "planner-step-3",
+      "route": "/plan-your-trip",
+      "figmaNode": "583:9069",
+      "detail": true,
+      "sections": [],
+      "widths": [
+        390
+      ],
+      "viewportHeights": {
+        "390": 844
+      },
+      "steps": [
+        {
+          "action": "click",
+          "selector": "[data-step-next]"
+        },
+        {
+          "action": "click",
+          "selector": "[data-step-next]"
+        }
+      ],
+      "references": {
+        "390": {
+          "node": "583:9069",
+          "file": "references/rebuild/583-9069.png",
+          "revision": "Figma native export 2026-12-28",
+          "sha256": "99e2793f1087d6405d3e62710504588bbc874ae192f625dea8db573cbc5db064"
+        }
+      },
+      "requiredReferenceWidths": [
+        390
+      ]
+    },
+    {
+      "id": "planner-step-4",
+      "route": "/plan-your-trip",
+      "figmaNode": "583:9111",
+      "detail": true,
+      "sections": [],
+      "widths": [
+        390
+      ],
+      "viewportHeights": {
+        "390": 1129
+      },
+      "steps": [
+        {
+          "action": "click",
+          "selector": "[data-step-next]"
+        },
+        {
+          "action": "click",
+          "selector": "[data-step-next]"
+        },
+        {
+          "action": "click",
+          "selector": "[data-step-next]"
+        }
+      ],
+      "references": {
+        "390": {
+          "node": "583:9111",
+          "file": "references/rebuild/583-9111.png",
+          "revision": "Figma native export 2026-12-28",
+          "sha256": "ae643f09db9986b85a0a2668d20b7238edb0be12b649a01485f036c3293820f1"
+        }
+      },
+      "requiredReferenceWidths": [
+        390
+      ]
+    },
+    {
+      "id": "planner-step-5",
+      "route": "/plan-your-trip",
+      "figmaNode": "583:9175",
+      "detail": true,
+      "sections": [],
+      "widths": [
+        390
+      ],
+      "viewportHeights": {
+        "390": 1165
+      },
+      "steps": [
+        {
+          "action": "click",
+          "selector": "[data-step-next]"
+        },
+        {
+          "action": "click",
+          "selector": "[data-step-next]"
+        },
+        {
+          "action": "click",
+          "selector": "[data-step-next]"
+        },
+        {
+          "action": "click",
+          "selector": "[data-step-next]"
+        }
+      ],
+      "references": {
+        "390": {
+          "node": "583:9175",
+          "file": "references/rebuild/583-9175.png",
+          "revision": "Figma native export 2026-12-28",
+          "sha256": "e3b231438f90524e4e62292ed5df13c9d86c9d0835ac7939ad542d16ec9fe41c"
+        }
+      },
+      "requiredReferenceWidths": [
+        390
+      ]
+    },
+    {
+      "id": "contact",
+      "route": "/contact",
+      "sections": [
+        {
+          "id": "cover",
+          "selector": "[data-audit-section=\"cover\"]"
+        },
+        {
+          "id": "write",
+          "selector": "[data-audit-section=\"write\"]"
+        },
+        {
+          "id": "questions",
+          "selector": "[data-audit-section=\"questions\"]"
+        },
+        {
+          "id": "footer",
+          "selector": "[data-audit-section=\"footer\"]"
+        }
+      ],
+      "widths": [
+        390,
+        1440
+      ],
+      "detail": true,
+      "expectedStatus": 200
+    },
+    {
+      "id": "privacy",
+      "route": "/privacy-policy",
+      "sections": [
+        {
+          "id": "policy",
+          "selector": "[data-audit-section=\"policy\"]"
+        },
+        {
+          "id": "footer",
+          "selector": "[data-audit-section=\"footer\"]"
+        }
+      ],
+      "widths": [
+        390,
+        1440
+      ],
+      "detail": true,
+      "expectedStatus": 200
+    },
+    {
+      "id": "itinerary",
+      "route": "/your-route",
+      "sections": [
+        {
+          "id": "cover",
+          "selector": "[data-audit-section=\"cover\"]"
+        },
+        {
+          "id": "map",
+          "selector": "[data-audit-section=\"map\"]"
+        },
+        {
+          "id": "itinerary",
+          "selector": "[data-audit-section=\"itinerary\"]"
+        },
+        {
+          "id": "send",
+          "selector": "[data-audit-section=\"send\"]"
+        },
+        {
+          "id": "footer",
+          "selector": "[data-audit-section=\"footer\"]"
+        }
+      ],
+      "widths": [
+        390,
+        1440
+      ],
+      "detail": true,
+      "expectedStatus": 200
+    },
+    {
+      "id": "confirmation",
+      "route": "/thank-you",
+      "sections": [
+        {
+          "id": "cover",
+          "selector": "[data-audit-section=\"cover\"]"
+        }
+      ],
+      "widths": [
+        390,
+        1440
+      ],
+      "detail": true,
+      "expectedStatus": 200
+    },
+    {
+      "id": "missing",
+      "route": "/rebuild-page-does-not-exist",
+      "sections": [
+        {
+          "id": "cover",
+          "selector": "[data-audit-section=\"cover\"]"
+        }
+      ],
+      "widths": [
+        390,
+        1440
+      ],
+      "detail": true,
+      "expectedStatus": 404
+    },
+    {
+      "id": "route-1",
+      "route": "/activities",
+      "widths": [
+        390,
+        1440
+      ],
+      "detail": true,
+      "figmaNode": "364:3439",
+      "capturePage": false,
+      "steps": [
+        {
+          "action": "click",
+          "selector": "[data-route-option=\"0\"]"
+        }
+      ],
+      "sections": [
+        {
+          "id": "route",
+          "selector": ".route-preview"
+        }
+      ]
+    },
+    {
+      "id": "route-2",
+      "route": "/activities",
+      "widths": [
+        390,
+        1440
+      ],
+      "detail": true,
+      "figmaNode": "364:3719",
+      "capturePage": false,
+      "steps": [
+        {
+          "action": "click",
+          "selector": "[data-route-option=\"1\"]"
+        }
+      ],
+      "sections": [
+        {
+          "id": "route",
+          "selector": ".route-preview"
+        }
+      ]
+    },
+    {
+      "id": "route-3",
+      "route": "/activities",
+      "widths": [
+        390,
+        1440
+      ],
+      "detail": true,
+      "figmaNode": "364:4062",
+      "capturePage": false,
+      "steps": [
+        {
+          "action": "click",
+          "selector": "[data-route-option=\"2\"]"
+        }
+      ],
+      "sections": [
+        {
+          "id": "route",
+          "selector": ".route-preview"
+        }
+      ]
+    },
+    {
+      "id": "route-4",
+      "route": "/activities",
+      "widths": [
+        390,
+        1440
+      ],
+      "detail": true,
+      "figmaNode": "364:4703",
+      "capturePage": false,
+      "steps": [
+        {
+          "action": "click",
+          "selector": "[data-route-option=\"3\"]"
+        }
+      ],
+      "sections": [
+        {
+          "id": "route",
+          "selector": ".route-preview"
+        }
+      ]
+    },
+    {
+      "id": "route-5",
+      "route": "/activities",
+      "widths": [
+        390,
+        1440
+      ],
+      "detail": true,
+      "figmaNode": "364:5255",
+      "capturePage": false,
+      "steps": [
+        {
+          "action": "click",
+          "selector": "[data-route-option=\"4\"]"
+        }
+      ],
+      "sections": [
+        {
+          "id": "route",
+          "selector": ".route-preview"
+        }
+      ]
+    },
+    {
+      "id": "route-6",
+      "route": "/activities",
+      "widths": [
+        390,
+        1440
+      ],
+      "detail": true,
+      "figmaNode": "364:6067",
+      "capturePage": false,
+      "steps": [
+        {
+          "action": "click",
+          "selector": "[data-route-option=\"5\"]"
+        }
+      ],
+      "sections": [
+        {
+          "id": "route",
+          "selector": ".route-preview"
+        }
+      ]
+    },
+    {
+      "id": "route-7",
+      "route": "/activities",
+      "widths": [
+        390,
+        1440
+      ],
+      "detail": true,
+      "figmaNode": "364:7145",
+      "capturePage": false,
+      "steps": [
+        {
+          "action": "click",
+          "selector": "[data-route-option=\"6\"]"
+        }
+      ],
+      "sections": [
+        {
+          "id": "route",
+          "selector": ".route-preview"
+        }
+      ]
+    },
+    {
+      "id": "route-8",
+      "route": "/activities",
+      "widths": [
+        390,
+        1440
+      ],
+      "detail": true,
+      "figmaNode": "364:8625",
+      "capturePage": false,
+      "steps": [
+        {
+          "action": "click",
+          "selector": "[data-route-option=\"7\"]"
+        }
+      ],
+      "sections": [
+        {
+          "id": "route",
+          "selector": ".route-preview"
+        }
+      ]
+    },
+    {
+      "id": "route-9",
+      "route": "/activities",
+      "widths": [
+        390,
+        1440
+      ],
+      "detail": true,
+      "figmaNode": "364:10562",
+      "capturePage": false,
+      "steps": [
+        {
+          "action": "click",
+          "selector": "[data-route-option=\"8\"]"
+        }
+      ],
+      "sections": [
+        {
+          "id": "route",
+          "selector": ".route-preview"
+        }
+      ]
+    }
+  ]
+}

@@ -4,6 +4,8 @@ import { canonical, indexable } from "./site";
 import "./globals.css";
 import "./phone.css";
 import "./detail.css";
+import "./collection.css";
+import "./stay-art.css";
 const sans = localFont({
   src: "./fonts/instrument-sans.woff2",
   weight: "400 700",

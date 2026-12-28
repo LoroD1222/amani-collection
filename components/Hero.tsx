@@ -39,6 +39,7 @@ export function Menu({
   detail?: boolean;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const staysMenu = useRef<HTMLDialogElement>(null);
   const path = usePathname();
   const hash = useSyncExternalStore(
     trackLocation,
@@ -51,6 +52,19 @@ export function Menu({
       const stay = id === "stays" && path.startsWith("/properties/");
       const current =
         href === path ? "page" : stay || href === hash ? "location" : undefined;
+      if (id === "stays")
+        return (
+          <button
+            key={id}
+            aria-haspopup="dialog"
+            onClick={() => {
+              dialog.current?.close();
+              staysMenu.current?.showModal();
+            }}
+          >
+            Stays ⌄
+          </button>
+        );
       return (
         <a href={href} key={id} aria-current={current}>
           {name}
@@ -60,6 +74,22 @@ export function Menu({
   }
   return (
     <header>
+      <dialog ref={staysMenu} className="stays-menu" aria-label="Stays">
+        <button
+          className="panel-close"
+          aria-label="Close stays menu"
+          onClick={() => staysMenu.current?.close()}
+        >
+          ×
+        </button>
+        <h2>Stays</h2>
+        {properties.map((p, i) => (
+          <a key={p.slug} href={stayUrl(i)}>
+            {p.name}
+            <small>{p.area}</small>
+          </a>
+        ))}
+      </dialog>
       <nav aria-label="Main">{links()}</nav>
       <button
         className="menu-toggle"
@@ -75,7 +105,7 @@ export function Menu({
       </a>
       {detail ? (
         <Action
-          href="/#plan-your-trip"
+          href="/plan-your-trip"
           current={path === "/your-route" ? "location" : undefined}
         >
           Plan your trip
@@ -149,7 +179,7 @@ export function Menu({
           </a>
           {detail ? (
             <Action
-              href="/#plan-your-trip"
+              href="/plan-your-trip"
               current={path === "/your-route" ? "location" : undefined}
             >
               Plan your trip
