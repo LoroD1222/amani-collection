@@ -227,7 +227,7 @@ export function Dining() {
                     priority={i === 0}
                   />
                   <small>{c.text[0]}</small>
-                  <div>
+                  <div className="restaurant-card-copy">
                     <p>{c.text[1]}</p>
                     <h2>{c.text[2]}</h2>
                     <p>{c.text[3]}</p>

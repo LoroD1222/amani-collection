@@ -744,7 +744,6 @@
   z-index: -2;
 }
 .activity-grid > button:after,
-.restaurant-grid > button:after,
 .route-cards > button:after {
   content: "";
   position: absolute;
@@ -770,9 +769,6 @@
   font-size: clamp(38px, 4.6vw, 78px);
 }
 .restaurant-grid > button > small {
-  position: absolute;
-  top: 16px;
-  left: 16px;
   background: var(--paper);
   color: var(--ink);
   padding: 5px 10px;

@@ -453,24 +453,42 @@
   }
 }
 .restaurant-grid > button {
+  --card-inset: clamp(16px, 1.94vw, 34px);
   text-align: left;
   align-content: stretch;
   grid-template-rows: auto 1fr;
-  padding: clamp(16px, 1.94vw, 34px);
+  row-gap: 56px;
+  padding: var(--card-inset);
 }
 .restaurant-grid > button > small {
   justify-self: start;
   align-self: start;
-  background: #faf8f4;
-  border-radius: 3px;
-  padding: 5px 9px;
+  z-index: 1;
 }
-.restaurant-grid > button > div {
+.restaurant-card-copy {
+  position: relative;
+  isolation: isolate;
   align-self: end;
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+  color: #fff;
+  line-height: 1.45;
 }
-.restaurant-grid > button > div > small,
-.restaurant-grid > button > div > b {
-  display: block;
+.restaurant-card-copy::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: -56px calc(-1 * var(--card-inset)) calc(-1 * var(--card-inset));
+  background: linear-gradient(to bottom, transparent, rgb(26 22 19 / 78%) 56px, rgb(26 22 19 / 92%));
+}
+.restaurant-card-copy h2 {
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+.restaurant-card-copy small {
+  font-size: 0.9375rem;
 }
 .restaurant-hours {
   padding: clamp(24px, 4vw, 64px) var(--g);
@@ -538,7 +556,8 @@
   }
   .restaurant-grid > button:nth-child(n) {
     min-height: clamp(360px, 110.26vw, 540px);
-    padding: 18px;
+    --card-inset: 18px;
+    padding: var(--card-inset);
     grid-column: 1/-1;
   }
   .restaurant-hours dl {
