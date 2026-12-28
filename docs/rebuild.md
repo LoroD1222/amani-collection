@@ -1,6 +1,6 @@
 # Amani Collection rebuild
 
-The production preview runs on [port 3124](http://127.0.0.1:3124). The [local audit viewer](http://127.0.0.1:3126) reads completed case files as the browsers finish. Reload it for the latest counts.
+The [local production preview](http://127.0.0.1:3124/restaurants) and [final verification report](http://127.0.0.1:3126/reports/rebuild/verification/index.html) use site revision `bb41e2e5021c69aa274d8a093910db8c5bc88ef5`. The [earlier delivery report](http://127.0.0.1:3126/reports/rebuild/index.html) retains the previous run.
 
 ## Pages and interactions
 
@@ -22,11 +22,27 @@ The existing contact, privacy, itinerary and confirmation URLs are covered. A mi
 
 ## Figma and motion
 
-[Page 1 in Figma](https://www.figma.com/design/kdqktcMqSfhAqtr56ZStRY/amani-collections?node-id=6-44) supplied the imagery, labels and component variants. The source map covers the 35 supplied frames and 11 more native gallery frames. The JSON beside the runner identifies section crops, variant nodes, visible controls, prototype triggers, destinations, durations and easing. Image hashes and native dimensions are checked before the full audit starts.
+Above 960 px, Stays opens a six-property list anchored under its trigger. On smaller screens the main menu opens as a left drawer, with Stays expanding inline. Escape collapses the list and then closes the drawer.
 
-The hero can be paused and stops advancing when it is offscreen or the document is hidden. Room and gallery changes replay their opacity transitions on selection. The CSS uses 300 ms ease-out for the gallery and the supported navigation dissolve. Card expansion, selected room changes and form transitions approximate Smart Animate. The local motion check records desktop and phone-sized playback, samples the actual gallery animation at the beginning, midpoint and end, and checks reduced motion. A 4× CPU slowdown simulates a slower phone. The zoom check measures all 11 primary pages using Chromium’s actual 200% browser zoom. The responsive suite also includes a 720 × 450 CSS-pixel viewport at DPR 2. Real handset playback and WebKit’s system-level browser zoom remain unverified.
+The rounded glass main navigation was added at the user's request after the Figma exports. Its shared highlight follows hover, keyboard focus and the selected route above 960 px. The glass bar is 58 px high at 1038 px, with 44 px link targets. Position moves over 580 ms, width over 480 ms and opacity over 200 ms. Main-menu links share the same pill between pages during a 300 ms page crossfade. Reduced motion makes these changes immediate. [Watch the menu in WebKit](http://127.0.0.1:3126/reports/rebuild/verification/drawer-final/glass-navigation/webkit/switching.webm).
+
+[Page 1 in Figma](https://www.figma.com/design/kdqktcMqSfhAqtr56ZStRY/amani-collections?node-id=6-44) supplied the imagery, labels and component variants. The source map covers the 35 supplied frames and 11 more native gallery frames. The JSON beside the runner identifies section crops, variant nodes, visible controls, prototype triggers, destinations, durations and easing. The preflight checks the SHA-256 digests and dimensions of all 46 native page and overlay exports. Nine current itinerary components add 1440 × 750 composed map references. Five December 24 desktop legacy pages and their December 23–24 section exports are compared separately. Those older frames are no longer present in the current Figma canvas.
+
+The [motion inventory and recordings](http://127.0.0.1:3126/reports/rebuild/verification/motion.html) pair prototype values with browser measurements. The desktop home hero dissolves for 700 ms on a seven-second timer. On phone it dissolves for 800 ms on a six-second timer. Selecting a phone slide manually uses the separate 350 ms ease-out variant. Autoplay pauses outside the viewport, when the tab is hidden, on manual selection and under reduced motion.
+
+The restaurant turning table has five independently positioned plate cutouts. Desktop interpolates their positions, scales and opacities over 700 ms ease-in-out. The phone variants dissolve over 350 ms ease-out. Tests cover direct selection, swipe reversal, keyboard selection, the last-to-first boundary, resize, focus after closing a restaurant and reduced motion. The native checks use ten individual component exports. A separate capture reproduces the 1146 × 1074 annotated viewport.
+
+Each itinerary has selectable map markers, selected-day roads and a corresponding card. Desktop uses the original coordinate system. The phone map pans to the selected stop and the day controls remain available underneath it.
+
+The mobile planner pushes the next and previous steps in opposite directions for 350 ms. The gallery uses 300 ms on desktop and 250 ms on phone. Playback footage and sampled browser frames are linked separately. Room changes, dates, rates, FAQs, galleries and itinerary selectors have functional evidence. Several Smart Animate families still need layer-by-layer visual sign-off.
+
+Chromium's 390 px gallery recording uses 4× CPU throttling. The zoom check uses actual 200% browser zoom on eleven primary pages in Chromium. Physical handset performance and WebKit system-level zoom remain open.
 
 ## Audit interpretation
+
+All 15 rounds finished in Chromium and WebKit on `bb41e2e`. The [numbered receipts](http://127.0.0.1:3126/reports/rebuild/verification/passes.html) cover 4,530 route, state, width and browser observations and 36,030 screenshots. Of 8,250 comparisons with a reference, 463 met the 1% tolerance and 7,787 differed. The other 27,780 screenshots have no paired reference. All required matrix captures completed. Counting the final round once, 6 of 92 current whole-frame comparisons met tolerance.
+
+The two Chromium journey profiles passed on repeat after initial timeouts, and the WebKit phone itinerary selection passed when the motion suite was repeated. The report retains both attempts. The open drawer and popover passed all six automated accessibility scans in addition to the 164 route and state scans.
 
 The configured native tolerance is 1% differing pixels with the same image size. The report counts discrepancies and blocked captures as findings. Cases without an original at that width only establish responsive coverage. The 15 numbered passes cover design checks and interactions. The final matrix opens fresh browser contexts for each configured route, state and width in each of 15 rounds. Identical captures share storage by content hash after the browser takes the screenshot.
 
@@ -58,4 +74,14 @@ node qa/image-budget.mjs
 node qa/serve-rebuild-report.mjs
 ```
 
-The local viewer reads the original delivery's `final-15`, `verified-journeys` and `motion-check` directories. The standalone HTML and the per-run JSON and Markdown files can also be opened directly.
+The final report builder uses the frozen references in `qa/references/rebuild`, the Figma metadata cache in `.design/rebuild`, and the final browser recordings and receipts in `reports/rebuild/verification/drawer-final`. Their paths are local to this checkout. From the repository root, run `python3 qa/verification-report.py motion elements` after the final browser run to generate the route pages, individual layer measurements, motion table and pass summary. View them through the local evidence server so that absolute links to images and reference crops resolve.
+
+Additional fixture and discrepancy checks can use fresh output directories.
+
+```sh
+QA_DIR=reports/rebuild/new-map-check node qa/rebuild-map-bounds.mjs
+QA_DIR=reports/rebuild/new-menu-check node qa/rebuild-glass-navigation.mjs
+QA_DIR=reports/rebuild/new-accessibility node qa/rebuild-accessibility.mjs
+QA_DIR=reports/rebuild/new-edges node qa/rebuild-interaction-edges.mjs
+DISH_REFERENCE_DIR=reports/rebuild/verification/dishes/references QA_DIR=reports/rebuild/new-dishes node qa/dish-comparisons.mjs
+```
