@@ -61,6 +61,19 @@ async function select(page, group, variant, index) {
     const button = page.locator(".route-preview .choice-row button").nth(index);
     await button.click();
     assert.equal(await button.getAttribute("aria-pressed"), "true");
+    assert.equal(
+      await page.locator(".route-preview").getAttribute("data-route-day"),
+      String(index + 1),
+    );
+    const overflow = await page.evaluate(
+      () =>
+        document.documentElement.scrollWidth -
+        document.documentElement.clientWidth,
+    );
+    assert.ok(
+      overflow <= 1,
+      "Selected itinerary day overflows by " + overflow + " px",
+    );
     return page.locator(".route-preview article");
   }
   if (group.control === ".trip-builder") {

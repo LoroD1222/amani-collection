@@ -1435,9 +1435,7 @@
 }
 .route-pin {
   position: absolute;
-  left: var(--map-x);
-  top: var(--map-y);
-  transform: translate(-50%, calc(-100% - 1.9vw));
+  justify-content: center;
   display: inline-flex;
   align-items: center;
   gap: 0.4em;
@@ -1453,19 +1451,20 @@
 .route-pin::before {
   content: "";
   position: absolute;
-  left: 50%;
-  top: 100%;
+  left: var(--dot-x);
   background: white;
 }
 .route-pin::before {
   width: 2px;
-  height: 1.9vw;
+  height: var(--stem-height);
+  top: var(--stem-top);
 }
 .route-pin::after {
   width: 0.8vw;
   height: 0.8vw;
   border-radius: 50%;
-  transform: translate(-45%, 1.5vw);
+  top: var(--dot-y);
+  transform: translate(-50%, -50%);
 }
 .route-pin small {
   color: #79421e;
@@ -1560,12 +1559,17 @@
   opacity: 0.45;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .day-leg,
+  .day-leg {
+    transition: opacity 450ms ease-in-out;
+  }
   .route-pin {
     transition:
-      opacity 450ms ease-in-out,
       background-color 450ms ease-in-out,
-      color 450ms ease-in-out;
+      color 450ms ease-in-out,
+      left 450ms ease-in-out,
+      top 450ms ease-in-out,
+      width 450ms ease-in-out,
+      height 450ms ease-in-out;
   }
   #itineraries .route-cards > button {
     transition: flex-grow 450ms ease-in-out;
@@ -1594,10 +1598,11 @@
     min-width: 760px;
   }
   .route-pin {
-    left: calc(var(--map-x) * 1);
-    top: var(--map-y);
     font-size: 11px;
-    transform: translate(-50%, calc(-100% - 10px));
+    min-width: 0;
+    min-height: 26px;
+    padding: 1px;
+    white-space: normal;
   }
   .route-map-canvas {
     position: relative;
@@ -1627,6 +1632,7 @@
 }
 @media (min-width: 761px) {
   .route-map-canvas {
+    overflow: clip;
     position: absolute;
     inset: 0;
   }

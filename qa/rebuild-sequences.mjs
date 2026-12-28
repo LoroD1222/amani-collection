@@ -238,10 +238,16 @@ export async function checkSequences(out) {
             const timing = await map
               .locator(".day-leg")
               .first()
-              .evaluate((el) => ({
-                duration: getComputedStyle(el).transitionDuration,
-                easing: getComputedStyle(el).transitionTimingFunction,
-              }));
+              .evaluate((el) => {
+                const css = getComputedStyle(el);
+                const index = css.transitionProperty
+                  .split(", ")
+                  .indexOf("opacity");
+                return {
+                  duration: css.transitionDuration.split(", ")[index],
+                  easing: css.transitionTimingFunction.split(", ")[index],
+                };
+              });
             assert.deepEqual(timing, {
               duration: "0.45s",
               easing: "ease-in-out",

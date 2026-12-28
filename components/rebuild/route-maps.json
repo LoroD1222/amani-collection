@@ -113,28 +113,70 @@
           "y": 235,
           "label": "Ngorongoro",
           "hint": "Day 2",
-          "day": 2
+          "day": 2,
+          "box": [
+            400,
+            169,
+            163,
+            34
+          ],
+          "selectedBox": [
+            370,
+            153,
+            222,
+            40
+          ]
         },
         "Lake Manyara": {
           "x": 812,
           "y": 263,
           "label": "Lake Manyara",
           "hint": "Day 3",
-          "day": 3
+          "day": 3,
+          "box": [
+            725,
+            197,
+            175,
+            34
+          ],
+          "selectedBox": [
+            721,
+            181,
+            183,
+            40
+          ]
         },
         "Kilimanjaro airport": {
           "x": 1332,
           "y": 178,
           "label": "Kilimanjaro airport",
           "hint": "",
-          "day": null
+          "day": null,
+          "box": [
+            1235,
+            112,
+            165,
+            34
+          ]
         },
         "Tarangire": {
           "x": 1166,
           "y": 385,
           "label": "Tarangire",
           "hint": "Day 1",
-          "day": 1
+          "day": 1,
+          "selectedBox": [
+            1092,
+            303,
+            148,
+            40
+          ],
+          "box": [
+            1096,
+            319,
+            140,
+            34
+          ]
         }
       },
       "days": [
@@ -188,28 +230,76 @@
           "y": 151,
           "label": "Lake Natron",
           "hint": "Day 2",
-          "day": 2
+          "day": 2,
+          "box": [
+            569,
+            85,
+            162,
+            34
+          ],
+          "selectedBox": [
+            565,
+            69,
+            170,
+            40
+          ]
         },
         "Ngorongoro": {
           "x": 481,
           "y": 235,
           "label": "Ngorongoro",
           "hint": "Day 3",
-          "day": 3
+          "day": 3,
+          "box": [
+            400,
+            169,
+            163,
+            34
+          ],
+          "selectedBox": [
+            370,
+            153,
+            222,
+            40
+          ]
         },
         "Kilimanjaro airport": {
           "x": 1332,
           "y": 178,
           "label": "Kilimanjaro airport",
           "hint": "Day 4",
-          "day": 4
+          "day": 4,
+          "box": [
+            1188,
+            112,
+            212,
+            34
+          ],
+          "selectedBox": [
+            1180,
+            96,
+            220,
+            40
+          ]
         },
         "Tarangire": {
           "x": 1166,
           "y": 385,
           "label": "Tarangire",
           "hint": "Day 1",
-          "day": 1
+          "day": 1,
+          "selectedBox": [
+            1092,
+            303,
+            148,
+            40
+          ],
+          "box": [
+            1096,
+            319,
+            140,
+            34
+          ]
         }
       },
       "days": [
@@ -271,28 +361,70 @@
           "y": 385,
           "label": "Tarangire",
           "hint": "Day 2",
-          "day": 2
+          "day": 2,
+          "box": [
+            1095,
+            319,
+            143,
+            34
+          ],
+          "selectedBox": [
+            1091,
+            303,
+            151,
+            40
+          ]
         },
         "Ngorongoro": {
           "x": 481,
           "y": 235,
           "label": "Ngorongoro",
           "hint": "Days 3 and 4",
-          "day": 3
+          "day": 3,
+          "box": [
+            375,
+            169,
+            212,
+            34
+          ],
+          "selectedBox": [
+            370,
+            153,
+            222,
+            40
+          ]
         },
         "Kilimanjaro airport": {
           "x": 1332,
           "y": 178,
           "label": "Kilimanjaro airport",
           "hint": "",
-          "day": null
+          "day": null,
+          "box": [
+            1235,
+            112,
+            165,
+            34
+          ]
         },
         "Arusha": {
           "x": 1158,
           "y": 195,
           "label": "Arusha",
           "hint": "Days 1 and 5",
-          "day": 1
+          "day": 1,
+          "selectedBox": [
+            1069,
+            113,
+            133,
+            40
+          ],
+          "box": [
+            1032,
+            129,
+            170,
+            34
+          ]
         }
       },
       "days": [
@@ -360,49 +492,127 @@
           "y": 263,
           "label": "Lake Manyara",
           "hint": "Day 2",
-          "day": 2
+          "day": 2,
+          "box": [
+            725,
+            197,
+            175,
+            34
+          ],
+          "selectedBox": [
+            721,
+            181,
+            183,
+            40
+          ]
         },
         "Ngorongoro": {
           "x": 481,
           "y": 235,
           "label": "Ngorongoro",
           "hint": "Days 3 and 4",
-          "day": 3
+          "day": 3,
+          "box": [
+            375,
+            169,
+            212,
+            34
+          ],
+          "selectedBox": [
+            388,
+            153,
+            187,
+            40
+          ]
         },
         "Lobo": {
           "x": 285,
           "y": 112,
           "label": "Lobo",
           "hint": "Day 5",
-          "day": 5
+          "day": 5,
+          "box": [
+            267,
+            46,
+            109,
+            34
+          ],
+          "selectedBox": [
+            267,
+            30,
+            117,
+            40
+          ]
         },
         "Lamai": {
           "x": 151,
           "y": 89,
           "label": "Lamai",
           "hint": "Day 6",
-          "day": 6
+          "day": 6,
+          "box": [
+            93,
+            23,
+            117,
+            34
+          ],
+          "selectedBox": [
+            89,
+            7,
+            125,
+            40
+          ]
         },
         "Arusha": {
           "x": 1158,
           "y": 195,
           "label": "Arusha",
           "hint": "Day 7",
-          "day": 7
+          "day": 7,
+          "box": [
+            1077,
+            129,
+            125,
+            34
+          ],
+          "selectedBox": [
+            1069,
+            113,
+            133,
+            40
+          ]
         },
         "Kilimanjaro airport": {
           "x": 1332,
           "y": 178,
           "label": "Kilimanjaro airport",
           "hint": "",
-          "day": null
+          "day": null,
+          "box": [
+            1235,
+            112,
+            165,
+            34
+          ]
         },
         "Farmhouse": {
           "x": 1249,
           "y": 185,
           "label": "Farmhouse",
           "hint": "Day 1",
-          "day": 1
+          "day": 1,
+          "selectedBox": [
+            1168,
+            227,
+            162,
+            40
+          ],
+          "box": [
+            1172,
+            217,
+            154,
+            34
+          ]
         }
       },
       "days": [
@@ -484,35 +694,89 @@
           "y": 385,
           "label": "Tarangire",
           "hint": "Day 2",
-          "day": 2
+          "day": 2,
+          "box": [
+            1095,
+            319,
+            143,
+            34
+          ],
+          "selectedBox": [
+            1091,
+            303,
+            151,
+            40
+          ]
         },
         "Ngorongoro": {
           "x": 481,
           "y": 235,
           "label": "Ngorongoro",
           "hint": "Days 3 and 4",
-          "day": 3
+          "day": 3,
+          "box": [
+            375,
+            169,
+            212,
+            34
+          ],
+          "selectedBox": [
+            370,
+            153,
+            222,
+            40
+          ]
         },
         "Zanzibar": {
           "x": 1396,
           "y": 190,
           "label": "Zanzibar",
           "hint": "Days 5 to 7",
-          "day": 5
+          "day": 5,
+          "box": [
+            1227,
+            222,
+            173,
+            34
+          ],
+          "selectedBox": [
+            1255,
+            232,
+            145,
+            40
+          ]
         },
         "Kilimanjaro airport": {
           "x": 1332,
           "y": 178,
           "label": "Kilimanjaro airport",
           "hint": "",
-          "day": null
+          "day": null,
+          "box": [
+            1235,
+            112,
+            165,
+            34
+          ]
         },
         "Arusha": {
           "x": 1158,
           "y": 195,
           "label": "Arusha",
           "hint": "Day 1",
-          "day": 1
+          "day": 1,
+          "selectedBox": [
+            1072,
+            113,
+            130,
+            40
+          ],
+          "box": [
+            1080,
+            129,
+            122,
+            34
+          ]
         }
       },
       "days": [
@@ -598,42 +862,108 @@
           "y": 385,
           "label": "Tarangire",
           "hint": "Days 2 and 3",
-          "day": 2
+          "day": 2,
+          "box": [
+            1071,
+            319,
+            191,
+            34
+          ],
+          "selectedBox": [
+            1091,
+            303,
+            151,
+            40
+          ]
         },
         "Lake Manyara": {
           "x": 812,
           "y": 263,
           "label": "Lake Manyara",
           "hint": "Day 4",
-          "day": 4
+          "day": 4,
+          "box": [
+            725,
+            197,
+            175,
+            34
+          ],
+          "selectedBox": [
+            721,
+            181,
+            183,
+            40
+          ]
         },
         "Ngorongoro": {
           "x": 481,
           "y": 235,
           "label": "Ngorongoro",
           "hint": "Days 5 to 7",
-          "day": 5
+          "day": 5,
+          "box": [
+            382,
+            169,
+            199,
+            34
+          ],
+          "selectedBox": [
+            388,
+            153,
+            187,
+            40
+          ]
         },
         "Lamai": {
           "x": 151,
           "y": 89,
           "label": "Lamai",
           "hint": "Day 8",
-          "day": 8
+          "day": 8,
+          "box": [
+            93,
+            23,
+            117,
+            34
+          ],
+          "selectedBox": [
+            89,
+            7,
+            125,
+            40
+          ]
         },
         "Kilimanjaro airport": {
           "x": 1332,
           "y": 178,
           "label": "Kilimanjaro airport",
           "hint": "",
-          "day": null
+          "day": null,
+          "box": [
+            1235,
+            112,
+            165,
+            34
+          ]
         },
         "Arusha": {
           "x": 1158,
           "y": 195,
           "label": "Arusha",
           "hint": "Days 1 and 9",
-          "day": 1
+          "day": 1,
+          "selectedBox": [
+            1068,
+            113,
+            134,
+            40
+          ],
+          "box": [
+            1031,
+            129,
+            171,
+            34
+          ]
         }
       },
       "days": [
@@ -736,56 +1066,146 @@
           "y": 385,
           "label": "Tarangire",
           "hint": "Day 2",
-          "day": 2
+          "day": 2,
+          "box": [
+            1095,
+            319,
+            143,
+            34
+          ],
+          "selectedBox": [
+            1091,
+            303,
+            151,
+            40
+          ]
         },
         "Lake Natron": {
           "x": 650,
           "y": 151,
           "label": "Lake Natron",
           "hint": "Day 3",
-          "day": 3
+          "day": 3,
+          "box": [
+            569,
+            85,
+            162,
+            34
+          ],
+          "selectedBox": [
+            565,
+            69,
+            170,
+            40
+          ]
         },
         "Lamai": {
           "x": 151,
           "y": 89,
           "label": "Lamai",
           "hint": "Days 4 and 5",
-          "day": 4
+          "day": 4,
+          "box": [
+            68,
+            23,
+            166,
+            34
+          ],
+          "selectedBox": [
+            89,
+            7,
+            125,
+            40
+          ]
         },
         "Ngorongoro": {
           "x": 481,
           "y": 235,
           "label": "Ngorongoro",
           "hint": "Days 6 and 7",
-          "day": 6
+          "day": 6,
+          "box": [
+            376,
+            169,
+            211,
+            34
+          ],
+          "selectedBox": [
+            370,
+            153,
+            222,
+            40
+          ]
         },
         "Lake Eyasi": {
           "x": 562,
           "y": 346,
           "label": "Lake Eyasi",
           "hint": "Day 8",
-          "day": 8
+          "day": 8,
+          "box": [
+            488,
+            280,
+            149,
+            34
+          ],
+          "selectedBox": [
+            484,
+            264,
+            157,
+            40
+          ]
         },
         "Zanzibar": {
           "x": 1396,
           "y": 190,
           "label": "Zanzibar",
           "hint": "Days 9 and 10",
-          "day": 9
+          "day": 9,
+          "box": [
+            1207,
+            222,
+            193,
+            34
+          ],
+          "selectedBox": [
+            1248,
+            232,
+            152,
+            40
+          ]
         },
         "Kilimanjaro airport": {
           "x": 1332,
           "y": 178,
           "label": "Kilimanjaro airport",
           "hint": "",
-          "day": null
+          "day": null,
+          "box": [
+            1235,
+            112,
+            165,
+            34
+          ]
         },
         "Arusha": {
           "x": 1158,
           "y": 195,
           "label": "Arusha",
           "hint": "Day 1",
-          "day": 1
+          "day": 1,
+          "selectedBox": [
+            1072,
+            113,
+            130,
+            40
+          ],
+          "box": [
+            1080,
+            129,
+            122,
+            34
+          ]
         }
       },
       "days": [
@@ -896,70 +1316,184 @@
           "y": 385,
           "label": "Tarangire",
           "hint": "Days 2, 4 and 5",
-          "day": 2
+          "day": 2,
+          "box": [
+            1063,
+            319,
+            207,
+            34
+          ],
+          "selectedBox": [
+            1091,
+            303,
+            151,
+            40
+          ]
         },
         "Farmhouse": {
           "x": 1249,
           "y": 185,
           "label": "Farmhouse",
           "hint": "Day 3",
-          "day": 3
+          "day": 3,
+          "box": [
+            1171,
+            217,
+            157,
+            34
+          ],
+          "selectedBox": [
+            1167,
+            227,
+            165,
+            40
+          ]
         },
         "Lake Natron": {
           "x": 650,
           "y": 151,
           "label": "Lake Natron",
           "hint": "Day 6",
-          "day": 6
+          "day": 6,
+          "box": [
+            569,
+            85,
+            162,
+            34
+          ],
+          "selectedBox": [
+            565,
+            69,
+            170,
+            40
+          ]
         },
         "Central Serengeti": {
           "x": 134,
           "y": 183,
           "label": "Central Serengeti",
           "hint": "Day 7",
-          "day": 7
+          "day": 7,
+          "box": [
+            40,
+            215,
+            204,
+            34
+          ],
+          "selectedBox": [
+            40,
+            225,
+            212,
+            40
+          ]
         },
         "Lobo": {
           "x": 285,
           "y": 112,
           "label": "Lobo",
           "hint": "Day 8",
-          "day": 8
+          "day": 8,
+          "box": [
+            267,
+            46,
+            109,
+            34
+          ],
+          "selectedBox": [
+            267,
+            30,
+            117,
+            40
+          ]
         },
         "Lamai": {
           "x": 151,
           "y": 89,
           "label": "Lamai",
           "hint": "Day 9",
-          "day": 9
+          "day": 9,
+          "box": [
+            92,
+            23,
+            118,
+            34
+          ],
+          "selectedBox": [
+            88,
+            7,
+            126,
+            40
+          ]
         },
         "Ngorongoro": {
           "x": 481,
           "y": 235,
           "label": "Ngorongoro",
           "hint": "Days 10 and 11",
-          "day": 10
+          "day": 10,
+          "box": [
+            371,
+            169,
+            221,
+            34
+          ],
+          "selectedBox": [
+            369,
+            153,
+            225,
+            40
+          ]
         },
         "Lake Eyasi": {
           "x": 562,
           "y": 346,
           "label": "Lake Eyasi",
           "hint": "Day 12",
-          "day": 12
+          "day": 12,
+          "box": [
+            485,
+            280,
+            154,
+            34
+          ],
+          "selectedBox": [
+            481,
+            264,
+            162,
+            40
+          ]
         },
         "Kilimanjaro airport": {
           "x": 1332,
           "y": 178,
           "label": "Kilimanjaro airport",
           "hint": "",
-          "day": null
+          "day": null,
+          "box": [
+            1235,
+            112,
+            165,
+            34
+          ]
         },
         "Arusha": {
           "x": 1158,
           "y": 195,
           "label": "Arusha",
           "hint": "Day 1",
-          "day": 1
+          "day": 1,
+          "selectedBox": [
+            1072,
+            113,
+            130,
+            40
+          ],
+          "box": [
+            1080,
+            129,
+            122,
+            34
+          ]
         }
       },
       "days": [
@@ -1093,70 +1627,184 @@
           "y": 385,
           "label": "Tarangire",
           "hint": "Days 2 and 3",
-          "day": 2
+          "day": 2,
+          "box": [
+            1071,
+            319,
+            191,
+            34
+          ],
+          "selectedBox": [
+            1091,
+            303,
+            151,
+            40
+          ]
         },
         "Lake Natron": {
           "x": 650,
           "y": 151,
           "label": "Lake Natron",
           "hint": "Day 4",
-          "day": 4
+          "day": 4,
+          "box": [
+            569,
+            85,
+            162,
+            34
+          ],
+          "selectedBox": [
+            565,
+            69,
+            170,
+            40
+          ]
         },
         "Central Serengeti": {
           "x": 134,
           "y": 183,
           "label": "Central Serengeti",
           "hint": "Days 5 and 6",
-          "day": 5
+          "day": 5,
+          "box": [
+            40,
+            215,
+            253,
+            34
+          ],
+          "selectedBox": [
+            40,
+            225,
+            212,
+            40
+          ]
         },
         "Lobo": {
           "x": 285,
           "y": 112,
           "label": "Lobo",
           "hint": "Day 7",
-          "day": 7
+          "day": 7,
+          "box": [
+            267,
+            46,
+            109,
+            34
+          ],
+          "selectedBox": [
+            267,
+            30,
+            117,
+            40
+          ]
         },
         "Lamai": {
           "x": 151,
           "y": 89,
           "label": "Lamai",
           "hint": "Days 8 and 9",
-          "day": 8
+          "day": 8,
+          "box": [
+            68,
+            23,
+            166,
+            34
+          ],
+          "selectedBox": [
+            88,
+            7,
+            126,
+            40
+          ]
         },
         "Ngorongoro": {
           "x": 481,
           "y": 235,
           "label": "Ngorongoro",
           "hint": "Days 10 and 11",
-          "day": 10
+          "day": 10,
+          "box": [
+            371,
+            169,
+            221,
+            34
+          ],
+          "selectedBox": [
+            369,
+            153,
+            225,
+            40
+          ]
         },
         "Lake Eyasi": {
           "x": 562,
           "y": 346,
           "label": "Lake Eyasi",
           "hint": "Day 12",
-          "day": 12
+          "day": 12,
+          "box": [
+            485,
+            280,
+            154,
+            34
+          ],
+          "selectedBox": [
+            481,
+            264,
+            162,
+            40
+          ]
         },
         "Zanzibar": {
           "x": 1396,
           "y": 190,
           "label": "Zanzibar",
           "hint": "Days 14 and 15",
-          "day": 14
+          "day": 14,
+          "box": [
+            1203,
+            222,
+            197,
+            34
+          ],
+          "selectedBox": [
+            1249,
+            232,
+            151,
+            40
+          ]
         },
         "Kilimanjaro airport": {
           "x": 1332,
           "y": 178,
           "label": "Kilimanjaro airport",
           "hint": "",
-          "day": null
+          "day": null,
+          "box": [
+            1235,
+            112,
+            165,
+            34
+          ]
         },
         "Arusha": {
           "x": 1158,
           "y": 195,
           "label": "Arusha",
           "hint": "Days 1 and 13",
-          "day": 1
+          "day": 1,
+          "selectedBox": [
+            1063,
+            113,
+            139,
+            40
+          ],
+          "box": [
+            1026,
+            129,
+            176,
+            34
+          ]
         }
       },
       "days": [

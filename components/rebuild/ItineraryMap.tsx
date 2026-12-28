@@ -9,6 +9,8 @@ type Pin = {
   y: number;
   label: string;
   hint: string;
+  box: number[];
+  selectedBox?: number[];
   day: number | null;
 };
 type MapState = {
@@ -83,9 +85,19 @@ export function ItineraryMap({
           </svg>
           {Object.entries(map.stops).map(([place, pin]) => {
             const active = selected.active === place;
+            const [left, top, width, height] =
+              active && pin.selectedBox ? pin.selectedBox : pin.box;
+            const dotY = (pin.y - top) / height;
             const coords = {
-              "--map-x": (pin.x / 1440) * 100 + "%",
-              "--map-y": (pin.y / 450) * 100 + "%",
+              left: (left / 1440) * 100 + "%",
+              top: (top / 450) * 100 + "%",
+              width: (width / 1440) * 100 + "%",
+              height: (height / 450) * 100 + "%",
+              "--dot-x": ((pin.x - left) / width) * 100 + "%",
+              "--dot-y": dotY * 100 + "%",
+              "--stem-top": Math.min(1, dotY) * 100 + "%",
+              "--stem-height":
+                Math.max(0, dotY > 1 ? dotY - 1 : -dotY) * 100 + "%",
             } as CSSProperties;
             const label = (
               <>
