@@ -46,6 +46,8 @@ let direct = 0,
   passed = 0;
 const examples = [];
 const sectionRows = [];
+let nativeRuns = 0;
+let nativeMatches = 0;
 const groups = new Map();
 let individualCases = 0;
 let errors = 0;
@@ -84,6 +86,10 @@ for (const engine of engines) {
         if (typeof c.ratio === "number") {
           direct++;
           if (c.status === "match") passed++;
+          if (["page", "overlay", "gallery"].includes(c.name)) {
+            nativeRuns++;
+            if (c.status === "match") nativeMatches++;
+          }
         }
         if (c.gitRevision) revisions.add(c.gitRevision);
         const k = [engine, r.id, r.width, c.name].join("/");
@@ -200,6 +206,12 @@ html +=
   escape([...revisions].join(", ")) +
   "</code></p>";
 html +=
+  "<p>" +
+  nativeMatches +
+  " of " +
+  nativeRuns +
+  " native whole-frame observations met the 1% tolerance, across both engines and recorded rounds. The remaining direct comparisons use section crops.</p>";
+html +=
   "<h2>Build and image budget</h2><p>" +
   escape(
     build.includes("✓ Compiled successfully")
@@ -312,7 +324,12 @@ html +=
   table(["Engine", "Round", "Cases recorded", "Cases with findings"], repeats);
 if (varying.length)
   html +=
-    "<h2>Unstable captures</h2>" +
+    "<h2>Unstable captures</h2><p>" +
+    href(
+      "stability-samples.json",
+      "Measured pixel changes in eight repeat pairs",
+    ) +
+    "</p>" +
     table(["Engine, case, width and capture", "Distinct images"], varying);
 if (flaws.size)
   html +=
@@ -344,6 +361,8 @@ html +=
     "verified-journeys/report.json",
     "Journey details and accessibility findings",
   ) +
+  " · " +
+  href("seo.json", "Headings, metadata, links, robots and sitemap") +
   "</p>";
 const phoneRetry = await optional("phone-journey-recheck/report.json");
 if (phoneRetry?.results?.length) {
@@ -415,6 +434,8 @@ console.log(
     total,
     direct,
     passed,
+    nativeRuns,
+    nativeMatches,
     errors,
     unstable: varying.length,
     journeys: journeys.length,
