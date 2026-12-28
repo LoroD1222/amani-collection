@@ -1,0 +1,643 @@
+[
+  {
+    "node": "1:3",
+    "name": "Amani 1",
+    "type": "RECTANGLE",
+    "childCount": 0,
+    "classification": "superseded design or study"
+  },
+  {
+    "node": "1:6",
+    "name": "Desktop - 3",
+    "type": "FRAME",
+    "childCount": 99,
+    "classification": "superseded design or study"
+  },
+  {
+    "node": "4:27",
+    "name": "Amani components",
+    "type": "FRAME",
+    "childCount": 5,
+    "classification": "superseded design or study"
+  },
+  {
+    "node": "5:2",
+    "name": "Amani home, version 1",
+    "type": "FRAME",
+    "childCount": 12,
+    "classification": "superseded design or study"
+  },
+  {
+    "node": "6:44",
+    "name": "Amani home, version 2",
+    "type": "FRAME",
+    "childCount": 13,
+    "classification": "page",
+    "auditCase": "home"
+  },
+  {
+    "node": "7:40",
+    "name": "Amani components, version 2",
+    "type": "FRAME",
+    "childCount": 68,
+    "classification": "component and interaction reference"
+  },
+  {
+    "node": "29:394",
+    "name": "Hero",
+    "type": "COMPONENT_SET",
+    "childCount": 8,
+    "classification": "component and interaction reference"
+  },
+  {
+    "node": "29:750",
+    "name": "Previous hero and numbers strip (kept for reference)",
+    "type": "FRAME",
+    "childCount": 10,
+    "classification": "superseded design or study"
+  },
+  {
+    "node": "31:638",
+    "name": "Find your room",
+    "type": "COMPONENT_SET",
+    "childCount": 4,
+    "classification": "component and interaction reference"
+  },
+  {
+    "node": "36:966",
+    "name": "One day on safari",
+    "type": "COMPONENT_SET",
+    "childCount": 5,
+    "classification": "component and interaction reference"
+  },
+  {
+    "node": "62:1331",
+    "name": "Find your way",
+    "type": "COMPONENT_SET",
+    "childCount": 6,
+    "classification": "component and interaction reference"
+  },
+  {
+    "node": "63:1743",
+    "name": "How long have you got",
+    "type": "COMPONENT_SET",
+    "childCount": 9,
+    "classification": "component and interaction reference"
+  },
+  {
+    "node": "100:1588",
+    "name": "Tripadvisor logo jpg",
+    "type": "RECTANGLE",
+    "childCount": 0,
+    "classification": "source media"
+  },
+  {
+    "node": "100:1591",
+    "name": "image 34",
+    "type": "RECTANGLE",
+    "childCount": 0,
+    "classification": "source media"
+  },
+  {
+    "node": "100:1594",
+    "name": "image 35",
+    "type": "RECTANGLE",
+    "childCount": 0,
+    "classification": "source media"
+  },
+  {
+    "node": "100:1597",
+    "name": "image 36",
+    "type": "RECTANGLE",
+    "childCount": 0,
+    "classification": "source media"
+  },
+  {
+    "node": "100:1600",
+    "name": "image 37",
+    "type": "RECTANGLE",
+    "childCount": 0,
+    "classification": "source media"
+  },
+  {
+    "node": "100:1603",
+    "name": "image 38",
+    "type": "RECTANGLE",
+    "childCount": 0,
+    "classification": "source media"
+  },
+  {
+    "node": "100:1606",
+    "name": "image 39",
+    "type": "RECTANGLE",
+    "childCount": 0,
+    "classification": "source media"
+  },
+  {
+    "node": "100:1610",
+    "name": "image 40",
+    "type": "RECTANGLE",
+    "childCount": 0,
+    "classification": "source media"
+  },
+  {
+    "node": "100:1613",
+    "name": "image 41",
+    "type": "RECTANGLE",
+    "childCount": 0,
+    "classification": "source media"
+  },
+  {
+    "node": "118:1080",
+    "name": "Amani home, mobile",
+    "type": "FRAME",
+    "childCount": 14,
+    "classification": "page",
+    "auditCase": "home"
+  },
+  {
+    "node": "118:1081",
+    "name": "Amani components, mobile",
+    "type": "FRAME",
+    "childCount": 12,
+    "classification": "component and interaction reference"
+  },
+  {
+    "node": "129:1628",
+    "name": "Amani home, mobile, first version (kept for reference)",
+    "type": "FRAME",
+    "childCount": 12,
+    "classification": "superseded design or study"
+  },
+  {
+    "node": "151:2101",
+    "name": "Photos for the subpages",
+    "type": "FRAME",
+    "childCount": 51,
+    "classification": "source media"
+  },
+  {
+    "node": "206:2159",
+    "name": "Stay page, Eserian Ngorongoro",
+    "type": "FRAME",
+    "childCount": 15,
+    "classification": "page",
+    "auditCase": "eserian-ngorongoro"
+  },
+  {
+    "node": "280:2731",
+    "name": "Booking panel, opens on top of the page",
+    "type": "FRAME",
+    "childCount": 1,
+    "classification": "overlay",
+    "auditCase": "booking-panel"
+  },
+  {
+    "node": "280:3338",
+    "name": "Request sent, opens on top of the page",
+    "type": "FRAME",
+    "childCount": 1,
+    "classification": "overlay",
+    "auditCase": "request-sent"
+  },
+  {
+    "node": "280:4373",
+    "name": "Photo gallery, opens on top of the page",
+    "type": "FRAME",
+    "childCount": 1,
+    "classification": "overlay",
+    "auditCase": "photo-gallery"
+  },
+  {
+    "node": "299:2829",
+    "name": "Activities page",
+    "type": "FRAME",
+    "childCount": 5,
+    "classification": "page",
+    "auditCase": "activities"
+  },
+  {
+    "node": "325:2921",
+    "name": "Activity details, opens on top of the page",
+    "type": "FRAME",
+    "childCount": 2,
+    "classification": "overlay",
+    "auditCase": "activity-details"
+  },
+  {
+    "node": "364:3238",
+    "name": "Amani components, trip routes",
+    "type": "FRAME",
+    "childCount": 9,
+    "classification": "component and interaction reference"
+  },
+  {
+    "node": "369:4461",
+    "name": "Our story page",
+    "type": "FRAME",
+    "childCount": 7,
+    "classification": "page",
+    "auditCase": "our-story"
+  },
+  {
+    "node": "411:4555",
+    "name": "Dining page",
+    "type": "FRAME",
+    "childCount": 6,
+    "classification": "page",
+    "auditCase": "dining"
+  },
+  {
+    "node": "419:4871",
+    "name": "Restaurant details, opens on top of the page",
+    "type": "FRAME",
+    "childCount": 2,
+    "classification": "overlay",
+    "auditCase": "restaurant-details"
+  },
+  {
+    "node": "432:5022",
+    "name": "AmaniCollectionPhotos-20 1",
+    "type": "RECTANGLE",
+    "childCount": 0,
+    "classification": "source media"
+  },
+  {
+    "node": "432:5023",
+    "name": "AmaniCollectionPhotos-21 1",
+    "type": "RECTANGLE",
+    "childCount": 0,
+    "classification": "source media"
+  },
+  {
+    "node": "432:5024",
+    "name": "AmaniCollectionPhotos-26 1",
+    "type": "RECTANGLE",
+    "childCount": 0,
+    "classification": "source media"
+  },
+  {
+    "node": "432:5025",
+    "name": "AmaniCollectionPhotos-27 1",
+    "type": "RECTANGLE",
+    "childCount": 0,
+    "classification": "source media"
+  },
+  {
+    "node": "432:5026",
+    "name": "AmaniCollectionPhotos-29 1",
+    "type": "RECTANGLE",
+    "childCount": 0,
+    "classification": "source media"
+  },
+  {
+    "node": "436:5165",
+    "name": "amani safari lodge hq",
+    "type": "FRAME",
+    "childCount": 100,
+    "classification": "source media"
+  },
+  {
+    "node": "436:5166",
+    "name": "Safari lodge",
+    "type": "FRAME",
+    "childCount": 33,
+    "classification": "source media"
+  },
+  {
+    "node": "436:5167",
+    "name": "eserian",
+    "type": "FRAME",
+    "childCount": 25,
+    "classification": "source media"
+  },
+  {
+    "node": "436:5168",
+    "name": "Lobo",
+    "type": "FRAME",
+    "childCount": 22,
+    "classification": "source media"
+  },
+  {
+    "node": "436:5169",
+    "name": "Lamai luxury camp",
+    "type": "FRAME",
+    "childCount": 53,
+    "classification": "source media"
+  },
+  {
+    "node": "436:5189",
+    "name": "Farmhouse",
+    "type": "FRAME",
+    "childCount": 19,
+    "classification": "source media"
+  },
+  {
+    "node": "481:4943",
+    "name": "Stay page, Amani Safari Lodge",
+    "type": "FRAME",
+    "childCount": 15,
+    "classification": "page",
+    "auditCase": "amani-safari-lodge"
+  },
+  {
+    "node": "482:5203",
+    "name": "Stay page, Amani Lamai Luxury Camp",
+    "type": "FRAME",
+    "childCount": 15,
+    "classification": "page",
+    "auditCase": "amani-lamai-luxury-camp"
+  },
+  {
+    "node": "494:5653",
+    "name": "Stay page, Amani Farmhouse",
+    "type": "FRAME",
+    "childCount": 15,
+    "classification": "page",
+    "auditCase": "amani-farmhouse"
+  },
+  {
+    "node": "495:5866",
+    "name": "Stay page, Lobo Luxury Lodge",
+    "type": "FRAME",
+    "childCount": 14,
+    "classification": "page",
+    "auditCase": "lobo-luxury-lodge"
+  },
+  {
+    "node": "496:6012",
+    "name": "Stay page, Lobo Luxury Camp",
+    "type": "FRAME",
+    "childCount": 13,
+    "classification": "page",
+    "auditCase": "lobo-luxury-camp"
+  },
+  {
+    "node": "529:6139",
+    "name": "Stay page, Eserian Ngorongoro, mobile",
+    "type": "FRAME",
+    "childCount": 16,
+    "classification": "page",
+    "auditCase": "eserian-ngorongoro"
+  },
+  {
+    "node": "529:6245",
+    "name": "Stay page, Amani Safari Lodge, mobile",
+    "type": "FRAME",
+    "childCount": 16,
+    "classification": "page",
+    "auditCase": "amani-safari-lodge"
+  },
+  {
+    "node": "529:6356",
+    "name": "Stay page, Amani Lamai Luxury Camp, mobile",
+    "type": "FRAME",
+    "childCount": 16,
+    "classification": "page",
+    "auditCase": "amani-lamai-luxury-camp"
+  },
+  {
+    "node": "529:6466",
+    "name": "Stay page, Amani Farmhouse, mobile",
+    "type": "FRAME",
+    "childCount": 16,
+    "classification": "page",
+    "auditCase": "amani-farmhouse"
+  },
+  {
+    "node": "529:6578",
+    "name": "Stay page, Lobo Luxury Lodge, mobile",
+    "type": "FRAME",
+    "childCount": 15,
+    "classification": "page",
+    "auditCase": "lobo-luxury-lodge"
+  },
+  {
+    "node": "529:6691",
+    "name": "Stay page, Lobo Luxury Camp, mobile",
+    "type": "FRAME",
+    "childCount": 14,
+    "classification": "page",
+    "auditCase": "lobo-luxury-camp"
+  },
+  {
+    "node": "530:6199",
+    "name": "Amani components, mobile stay pages",
+    "type": "FRAME",
+    "childCount": 38,
+    "classification": "component and interaction reference"
+  },
+  {
+    "node": "562:8572",
+    "name": "Plan your trip page",
+    "type": "FRAME",
+    "childCount": 4,
+    "classification": "page",
+    "auditCase": "plan-your-trip"
+  },
+  {
+    "node": "569:8713",
+    "name": "Trip sent, opens on top of the page",
+    "type": "FRAME",
+    "childCount": 1,
+    "classification": "overlay",
+    "auditCase": "trip-sent"
+  },
+  {
+    "node": "572:8608",
+    "name": "Plan your trip page, mobile",
+    "type": "FRAME",
+    "childCount": 6,
+    "classification": "page",
+    "auditCase": "plan-your-trip"
+  },
+  {
+    "node": "572:9553",
+    "name": "Trip sent, mobile, opens on top of the page",
+    "type": "FRAME",
+    "childCount": 7,
+    "classification": "overlay",
+    "auditCase": "trip-sent"
+  },
+  {
+    "node": "583:8970",
+    "name": "Plan your trip, step 2, mobile",
+    "type": "FRAME",
+    "childCount": 23,
+    "classification": "step",
+    "auditCase": "planner-step-2"
+  },
+  {
+    "node": "583:9069",
+    "name": "Plan your trip, step 3, mobile",
+    "type": "FRAME",
+    "childCount": 11,
+    "classification": "step",
+    "auditCase": "planner-step-3"
+  },
+  {
+    "node": "583:9111",
+    "name": "Plan your trip, step 4, mobile",
+    "type": "FRAME",
+    "childCount": 15,
+    "classification": "step",
+    "auditCase": "planner-step-4"
+  },
+  {
+    "node": "583:9175",
+    "name": "Plan your trip, step 5, mobile",
+    "type": "FRAME",
+    "childCount": 9,
+    "classification": "step",
+    "auditCase": "planner-step-5"
+  },
+  {
+    "node": "580:9089",
+    "name": "owners",
+    "type": "RECTANGLE",
+    "childCount": 0,
+    "classification": "source media"
+  },
+  {
+    "node": "592:9093",
+    "name": "amani farmhouse 2",
+    "type": "FRAME",
+    "childCount": 36,
+    "classification": "source media"
+  },
+  {
+    "node": "592:9133",
+    "name": "amani safari lodge 2",
+    "type": "FRAME",
+    "childCount": 98,
+    "classification": "source media"
+  },
+  {
+    "node": "635:9088",
+    "name": "Activities page, mobile",
+    "type": "FRAME",
+    "childCount": 6,
+    "classification": "page",
+    "auditCase": "activities"
+  },
+  {
+    "node": "635:9089",
+    "name": "Our story page, mobile",
+    "type": "FRAME",
+    "childCount": 9,
+    "classification": "page",
+    "auditCase": "our-story"
+  },
+  {
+    "node": "635:9090",
+    "name": "Dining page, mobile",
+    "type": "FRAME",
+    "childCount": 8,
+    "classification": "page",
+    "auditCase": "dining"
+  },
+  {
+    "node": "635:10131",
+    "name": "Activity details, mobile, opens on top of the page",
+    "type": "FRAME",
+    "childCount": 1,
+    "classification": "overlay",
+    "auditCase": "activity-details"
+  },
+  {
+    "node": "640:9532",
+    "name": "Restaurant details, mobile, opens on top of the page",
+    "type": "FRAME",
+    "childCount": 1,
+    "classification": "overlay",
+    "auditCase": "restaurant-details"
+  },
+  {
+    "node": "643:10566",
+    "name": "Safari Lodge photo gallery, opens on top of the page",
+    "type": "FRAME",
+    "childCount": 1,
+    "classification": "property gallery",
+    "auditConfig": "audit.galleries.config.json"
+  },
+  {
+    "node": "643:11454",
+    "name": "Lamai photo gallery, opens on top of the page",
+    "type": "FRAME",
+    "childCount": 1,
+    "classification": "property gallery",
+    "auditConfig": "audit.galleries.config.json"
+  },
+  {
+    "node": "643:12466",
+    "name": "Farmhouse photo gallery, opens on top of the page",
+    "type": "FRAME",
+    "childCount": 1,
+    "classification": "property gallery",
+    "auditConfig": "audit.galleries.config.json"
+  },
+  {
+    "node": "643:13235",
+    "name": "Lobo Lodge photo gallery, opens on top of the page",
+    "type": "FRAME",
+    "childCount": 1,
+    "classification": "property gallery",
+    "auditConfig": "audit.galleries.config.json"
+  },
+  {
+    "node": "643:13689",
+    "name": "Lobo Camp photo gallery, opens on top of the page",
+    "type": "FRAME",
+    "childCount": 1,
+    "classification": "property gallery",
+    "auditConfig": "audit.galleries.config.json"
+  },
+  {
+    "node": "644:10372",
+    "name": "Eserian photo gallery, mobile, opens on top of the page",
+    "type": "FRAME",
+    "childCount": 1,
+    "classification": "property gallery",
+    "auditConfig": "audit.galleries.config.json"
+  },
+  {
+    "node": "644:10900",
+    "name": "Safari Lodge photo gallery, mobile, opens on top of the page",
+    "type": "FRAME",
+    "childCount": 1,
+    "classification": "property gallery",
+    "auditConfig": "audit.galleries.config.json"
+  },
+  {
+    "node": "644:11353",
+    "name": "Lamai photo gallery, mobile, opens on top of the page",
+    "type": "FRAME",
+    "childCount": 1,
+    "classification": "property gallery",
+    "auditConfig": "audit.galleries.config.json"
+  },
+  {
+    "node": "644:11879",
+    "name": "Farmhouse photo gallery, mobile, opens on top of the page",
+    "type": "FRAME",
+    "childCount": 1,
+    "classification": "property gallery",
+    "auditConfig": "audit.galleries.config.json"
+  },
+  {
+    "node": "644:12263",
+    "name": "Lobo Lodge photo gallery, mobile, opens on top of the page",
+    "type": "FRAME",
+    "childCount": 1,
+    "classification": "property gallery",
+    "auditConfig": "audit.galleries.config.json"
+  },
+  {
+    "node": "644:12472",
+    "name": "Lobo Camp photo gallery, mobile, opens on top of the page",
+    "type": "FRAME",
+    "childCount": 1,
+    "classification": "property gallery",
+    "auditConfig": "audit.galleries.config.json"
+  }
+]

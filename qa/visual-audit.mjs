@@ -462,7 +462,8 @@ async function auditCase(
     if (response?.status() !== (spec.expectedStatus ?? 200))
       throw new Error(`Page returned HTTP ${result.http ?? "unknown"}`);
     await page.evaluate(() => document.fonts.ready);
-    await page.waitForLoadState("networkidle");
+    await page.waitForLoadState("load");
+    await page.evaluate(() => new Promise(requestAnimationFrame));
     for (const step of spec.steps ?? []) await perform(page, step);
     if (spec.expectedPath)
       await page.waitForURL(localRoute(base, spec.expectedPath).href);

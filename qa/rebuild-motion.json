@@ -2840,6 +2840,493 @@
   ],
   "keyframes": []
  },
+ "643:12466": {
+  "transitions": [
+   {
+    "node": "643:12512",
+    "layer": "Farmhouse photo gallery",
+    "trigger": "ON_KEY_DOWN",
+    "action": "CHANGE_TO",
+    "destination": "643:11633",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "643:12512",
+    "layer": "Farmhouse photo gallery",
+    "trigger": "ON_KEY_DOWN",
+    "action": "CHANGE_TO",
+    "destination": "643:12257",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:12512;643:11560",
+    "layer": "Previous photo",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "643:12257",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:12512;643:11563",
+    "layer": "Next photo",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "643:11633",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:12512;643:11606",
+    "layer": "Go to: The house",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "643:11633",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:12512;643:11609",
+    "layer": "Go to: The pool",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "643:11711",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:12512;643:11612",
+    "layer": "Go to: The veranda",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "643:11789",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:12512;643:11615",
+    "layer": "Go to: The living room",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "643:11867",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:12512;643:11618",
+    "layer": "Go to: The lounge",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "643:11945",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:12512;643:11621",
+    "layer": "Go to: Attic twin",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "643:12023",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:12512;643:11624",
+    "layer": "Go to: Attic master",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "643:12101",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:12512;643:11627",
+    "layer": "Go to: The restaurant",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "643:12179",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:12512;643:11630",
+    "layer": "Go to: Dinner by candlelight",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "643:12257",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:12512;643:11597",
+    "layer": "Close",
+    "trigger": "ON_CLICK",
+    "action": "CLOSE_OVERLAY",
+    "destination": null,
+    "transition": null
+   }
+  ],
+  "keyframes": []
+ },
+ "644:11353": {
+  "transitions": [
+   {
+    "node": "I644:11354;644:10948",
+    "layer": "Photo",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:10981",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:11354;644:10951",
+    "layer": "Previous photo",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:11219",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:11354;644:10954",
+    "layer": "Next photo",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:10981",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:11354;644:10957",
+    "layer": "Close",
+    "trigger": "ON_CLICK",
+    "action": "CLOSE_OVERLAY",
+    "destination": null,
+    "transition": null
+   },
+   {
+    "node": "I644:11354;644:10965",
+    "layer": "Go to: The main tent",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:10981",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:11354;644:10967",
+    "layer": "Go to: Lunch over the plains",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:11015",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:11354;644:10969",
+    "layer": "Go to: The lounge",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:11049",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:11354;644:10971",
+    "layer": "Go to: Your suite",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:11083",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:11354;644:10973",
+    "layer": "Go to: Your bed",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:11117",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:11354;644:10975",
+    "layer": "Go to: Your veranda",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:11151",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:11354;644:10977",
+    "layer": "Go to: Drinks at sunset",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:11185",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:11354;644:10979",
+    "layer": "Go to: The campfire",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:11219",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   }
+  ],
+  "keyframes": []
+ },
+ "643:13689": {
+  "transitions": [
+   {
+    "node": "643:13735",
+    "layer": "Lobo Camp photo gallery",
+    "trigger": "ON_KEY_DOWN",
+    "action": "CHANGE_TO",
+    "destination": "643:13396",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "643:13735",
+    "layer": "Lobo Camp photo gallery",
+    "trigger": "ON_KEY_DOWN",
+    "action": "CHANGE_TO",
+    "destination": "643:13585",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:13735;643:13338",
+    "layer": "Previous photo",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "643:13585",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:13735;643:13341",
+    "layer": "Next photo",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "643:13396",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:13735;643:13384",
+    "layer": "Go to: A stone house above the valley",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "643:13396",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:13735;643:13387",
+    "layer": "Go to: The hills at Lobo",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "643:13459",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:13735;643:13390",
+    "layer": "Go to: Elephants",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "643:13522",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:13735;643:13393",
+    "layer": "Go to: A game drive at dusk",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "643:13585",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:13735;643:13375",
+    "layer": "Close",
+    "trigger": "ON_CLICK",
+    "action": "CLOSE_OVERLAY",
+    "destination": null,
+    "transition": null
+   }
+  ],
+  "keyframes": []
+ },
  "529:6356": {
   "transitions": [
    {
@@ -3563,6 +4050,187 @@
     "action": "SET_VARIABLE",
     "destination": null,
     "transition": null
+   }
+  ],
+  "keyframes": []
+ },
+ "644:10372": {
+  "transitions": [
+   {
+    "node": "I644:10373;644:9892",
+    "layer": "Photo",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:9927",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:10373;644:9895",
+    "layer": "Previous photo",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:10215",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:10373;644:9898",
+    "layer": "Next photo",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:9927",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:10373;644:9901",
+    "layer": "Close",
+    "trigger": "ON_CLICK",
+    "action": "CLOSE_OVERLAY",
+    "destination": null,
+    "transition": null
+   },
+   {
+    "node": "I644:10373;644:9909",
+    "layer": "Go to: The balcony",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:9927",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:10373;644:9911",
+    "layer": "Go to: King suite",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:9963",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:10373;644:9913",
+    "layer": "Go to: The lounge in the suite",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:9999",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:10373;644:9915",
+    "layer": "Go to: Twin with a view",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:10035",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:10373;644:9917",
+    "layer": "Go to: King room",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:10071",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:10373;644:9919",
+    "layer": "Go to: Twin room",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:10107",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:10373;644:9921",
+    "layer": "Go to: The bathroom",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:10143",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:10373;644:9923",
+    "layer": "Go to: The bar",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:10179",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:10373;644:9925",
+    "layer": "Go to: Dinner by lantern",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:10215",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
    }
   ],
   "keyframes": []
@@ -42192,6 +42860,159 @@
   ],
   "keyframes": []
  },
+ "644:12263": {
+  "transitions": [
+   {
+    "node": "I644:12264;644:11927",
+    "layer": "Photo",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:11958",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:12264;644:11930",
+    "layer": "Previous photo",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:12150",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:12264;644:11933",
+    "layer": "Next photo",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:11958",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:12264;644:11936",
+    "layer": "Close",
+    "trigger": "ON_CLICK",
+    "action": "CLOSE_OVERLAY",
+    "destination": null,
+    "transition": null
+   },
+   {
+    "node": "I644:12264;644:11944",
+    "layer": "Go to: Your villa",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:11958",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:12264;644:11946",
+    "layer": "Go to: Your pool",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:11990",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:12264;644:11948",
+    "layer": "Go to: Your bedroom",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:12022",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:12264;644:11950",
+    "layer": "Go to: Your bathroom",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:12054",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:12264;644:11952",
+    "layer": "Go to: Your lounge",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:12086",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:12264;644:11954",
+    "layer": "Go to: A window on the plains",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:12118",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:12264;644:11956",
+    "layer": "Go to: The hills at Lobo",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:12150",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   }
+  ],
+  "keyframes": []
+ },
  "529:6578": {
   "transitions": [
    {
@@ -43164,6 +43985,187 @@
     "action": "CLOSE_OVERLAY",
     "destination": null,
     "transition": null
+   }
+  ],
+  "keyframes": []
+ },
+ "644:11879": {
+  "transitions": [
+   {
+    "node": "I644:11880;644:11399",
+    "layer": "Photo",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:11434",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:11880;644:11402",
+    "layer": "Previous photo",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:11722",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:11880;644:11405",
+    "layer": "Next photo",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:11434",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:11880;644:11408",
+    "layer": "Close",
+    "trigger": "ON_CLICK",
+    "action": "CLOSE_OVERLAY",
+    "destination": null,
+    "transition": null
+   },
+   {
+    "node": "I644:11880;644:11416",
+    "layer": "Go to: The house",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:11434",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:11880;644:11418",
+    "layer": "Go to: The pool",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:11470",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:11880;644:11420",
+    "layer": "Go to: The veranda",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:11506",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:11880;644:11422",
+    "layer": "Go to: The living room",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:11542",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:11880;644:11424",
+    "layer": "Go to: The lounge",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:11578",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:11880;644:11426",
+    "layer": "Go to: Attic twin",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:11614",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:11880;644:11428",
+    "layer": "Go to: Attic master",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:11650",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:11880;644:11430",
+    "layer": "Go to: The restaurant",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:11686",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:11880;644:11432",
+    "layer": "Go to: Dinner by candlelight",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:11722",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
    }
   ],
   "keyframes": []
@@ -48817,6 +49819,117 @@
     "action": "SET_VARIABLE",
     "destination": null,
     "transition": null
+   }
+  ],
+  "keyframes": []
+ },
+ "644:12472": {
+  "transitions": [
+   {
+    "node": "I644:12473;644:12307",
+    "layer": "Photo",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:12332",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:12473;644:12310",
+    "layer": "Previous photo",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:12410",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:12473;644:12313",
+    "layer": "Next photo",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:12332",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:12473;644:12316",
+    "layer": "Close",
+    "trigger": "ON_CLICK",
+    "action": "CLOSE_OVERLAY",
+    "destination": null,
+    "transition": null
+   },
+   {
+    "node": "I644:12473;644:12324",
+    "layer": "Go to: A stone house above the valley",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:12332",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:12473;644:12326",
+    "layer": "Go to: The hills at Lobo",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:12358",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:12473;644:12328",
+    "layer": "Go to: Elephants",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:12384",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:12473;644:12330",
+    "layer": "Go to: A game drive at dusk",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:12410",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
    }
   ],
   "keyframes": []
@@ -71432,6 +72545,187 @@
      },
      "duration": 0.3499999940395355
     }
+   }
+  ],
+  "keyframes": []
+ },
+ "643:11454": {
+  "transitions": [
+   {
+    "node": "643:11500",
+    "layer": "Lamai photo gallery",
+    "trigger": "ON_KEY_DOWN",
+    "action": "CHANGE_TO",
+    "destination": "643:10745",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "643:11500",
+    "layer": "Lamai photo gallery",
+    "trigger": "ON_KEY_DOWN",
+    "action": "CHANGE_TO",
+    "destination": "643:11270",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:11500;643:10675",
+    "layer": "Previous photo",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "643:11270",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:11500;643:10678",
+    "layer": "Next photo",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "643:10745",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:11500;643:10721",
+    "layer": "Go to: The main tent",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "643:10745",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:11500;643:10724",
+    "layer": "Go to: Lunch over the plains",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "643:10820",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:11500;643:10727",
+    "layer": "Go to: The lounge",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "643:10895",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:11500;643:10730",
+    "layer": "Go to: Your suite",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "643:10970",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:11500;643:10733",
+    "layer": "Go to: Your bed",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "643:11045",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:11500;643:10736",
+    "layer": "Go to: Your veranda",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "643:11120",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:11500;643:10739",
+    "layer": "Go to: Drinks at sunset",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "643:11195",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:11500;643:10742",
+    "layer": "Go to: The campfire",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "643:11270",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:11500;643:10712",
+    "layer": "Close",
+    "trigger": "ON_CLICK",
+    "action": "CLOSE_OVERLAY",
+    "destination": null,
+    "transition": null
    }
   ],
   "keyframes": []
@@ -95489,6 +96783,201 @@
   ],
   "keyframes": []
  },
+ "643:10566": {
+  "transitions": [
+   {
+    "node": "643:10612",
+    "layer": "Safari Lodge photo gallery",
+    "trigger": "ON_KEY_DOWN",
+    "action": "CHANGE_TO",
+    "destination": "643:9733",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "643:10612",
+    "layer": "Safari Lodge photo gallery",
+    "trigger": "ON_KEY_DOWN",
+    "action": "CHANGE_TO",
+    "destination": "643:10357",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:10612;643:9660",
+    "layer": "Previous photo",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "643:10357",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:10612;643:9663",
+    "layer": "Next photo",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "643:9733",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:10612;643:9706",
+    "layer": "Go to: The lodge from above",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "643:9733",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:10612;643:9709",
+    "layer": "Go to: The courtyard",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "643:9811",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:10612;643:9712",
+    "layer": "Go to: The lounge",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "643:9889",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:10612;643:9715",
+    "layer": "Go to: Junior suite",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "643:9967",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:10612;643:9718",
+    "layer": "Go to: Double room",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "643:10045",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:10612;643:9721",
+    "layer": "Go to: Twin room",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "643:10123",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:10612;643:9724",
+    "layer": "Go to: The dining room",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "643:10201",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:10612;643:9727",
+    "layer": "Go to: Lunch in the garden",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "643:10279",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:10612;643:9730",
+    "layer": "Go to: The coffee tour",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "643:10357",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:10612;643:9697",
+    "layer": "Close",
+    "trigger": "ON_CLICK",
+    "action": "CLOSE_OVERLAY",
+    "destination": null,
+    "transition": null
+   }
+  ],
+  "keyframes": []
+ },
  "569:8713": {
   "transitions": [
    {
@@ -95542,6 +97031,187 @@
     "action": "OPEN_URL",
     "destination": "https://wa.me/255742136679",
     "transition": null
+   }
+  ],
+  "keyframes": []
+ },
+ "644:10900": {
+  "transitions": [
+   {
+    "node": "I644:10901;644:10420",
+    "layer": "Photo",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:10455",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:10901;644:10423",
+    "layer": "Previous photo",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:10743",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:10901;644:10426",
+    "layer": "Next photo",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:10455",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:10901;644:10429",
+    "layer": "Close",
+    "trigger": "ON_CLICK",
+    "action": "CLOSE_OVERLAY",
+    "destination": null,
+    "transition": null
+   },
+   {
+    "node": "I644:10901;644:10437",
+    "layer": "Go to: The lodge from above",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:10455",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:10901;644:10439",
+    "layer": "Go to: The courtyard",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:10491",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:10901;644:10441",
+    "layer": "Go to: The lounge",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:10527",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:10901;644:10443",
+    "layer": "Go to: Junior suite",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:10563",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:10901;644:10445",
+    "layer": "Go to: Double room",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:10599",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:10901;644:10447",
+    "layer": "Go to: Twin room",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:10635",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:10901;644:10449",
+    "layer": "Go to: The dining room",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:10671",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:10901;644:10451",
+    "layer": "Go to: Lunch in the garden",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:10707",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
+   },
+   {
+    "node": "I644:10901;644:10453",
+    "layer": "Go to: The coffee tour",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "644:10743",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.25
+    }
    }
   ],
   "keyframes": []
@@ -99513,6 +101183,173 @@
     "layer": "Stays menu, opens from the link",
     "trigger": "MOUSE_LEAVE",
     "action": "SET_VARIABLE",
+    "destination": null,
+    "transition": null
+   }
+  ],
+  "keyframes": []
+ },
+ "643:13235": {
+  "transitions": [
+   {
+    "node": "643:13281",
+    "layer": "Lobo Lodge photo gallery",
+    "trigger": "ON_KEY_DOWN",
+    "action": "CHANGE_TO",
+    "destination": "643:12642",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "643:13281",
+    "layer": "Lobo Lodge photo gallery",
+    "trigger": "ON_KEY_DOWN",
+    "action": "CHANGE_TO",
+    "destination": "643:13074",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:13281;643:12575",
+    "layer": "Previous photo",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "643:13074",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:13281;643:12578",
+    "layer": "Next photo",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "643:12642",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:13281;643:12621",
+    "layer": "Go to: Your villa",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "643:12642",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:13281;643:12624",
+    "layer": "Go to: Your pool",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "643:12714",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:13281;643:12627",
+    "layer": "Go to: Your bedroom",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "643:12786",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:13281;643:12630",
+    "layer": "Go to: Your bathroom",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "643:12858",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:13281;643:12633",
+    "layer": "Go to: Your lounge",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "643:12930",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:13281;643:12636",
+    "layer": "Go to: A window on the plains",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "643:13002",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:13281;643:12639",
+    "layer": "Go to: The hills at Lobo",
+    "trigger": "ON_CLICK",
+    "action": "CHANGE_TO",
+    "destination": "643:13074",
+    "transition": {
+     "type": "DISSOLVE",
+     "easing": {
+      "type": "EASE_OUT"
+     },
+     "duration": 0.30000001192092896
+    }
+   },
+   {
+    "node": "I643:13281;643:12612",
+    "layer": "Close",
+    "trigger": "ON_CLICK",
+    "action": "CLOSE_OVERLAY",
     "destination": null,
     "transition": null
    }

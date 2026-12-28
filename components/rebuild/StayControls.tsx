@@ -43,6 +43,78 @@ function rateFor(rates: Option[], month: number, group: string) {
       r.name.endsWith("=" + group),
   );
 }
+function ArrivalCalendar({
+  value,
+  onChange,
+}: {
+  value: string;
+  onChange: (day: string) => void;
+}) {
+  const today = new Date();
+  const [shown, setShown] = useState(() =>
+    value
+      ? new Date(value + "T12:00:00")
+      : new Date(today.getFullYear(), today.getMonth(), 1),
+  );
+  const year = shown.getFullYear(),
+    month = shown.getMonth();
+  const format = (day: number) =>
+    [
+      year,
+      String(month + 1).padStart(2, "0"),
+      String(day).padStart(2, "0"),
+    ].join("-");
+  const offset = (new Date(year, month, 1).getDay() + 6) % 7;
+  const days = new Date(year, month + 1, 0).getDate();
+  const heading = months[month] + " " + year;
+  return (
+    <div className="arrival-calendar" aria-label="Arrival date">
+      <div className="calendar-nav">
+        <strong aria-live="polite">{heading}</strong>
+        {[-1, 1].map((delta) => (
+          <button
+            type="button"
+            key={delta}
+            aria-label={delta < 0 ? "Previous month" : "Next month"}
+            onClick={() => setShown(new Date(year, month + delta, 1))}
+          >
+            {delta < 0 ? "‹" : "›"}
+          </button>
+        ))}
+      </div>
+      <div className="calendar-days">
+        {["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"].map((day) => (
+          <small key={day}>{day}</small>
+        ))}
+        {Array.from({ length: days }, (_, i) => (
+          <button
+            type="button"
+            key={i}
+            style={i === 0 ? { gridColumnStart: offset + 1 } : undefined}
+            aria-label={months[month] + " " + (i + 1) + ", " + year}
+            aria-pressed={value === format(i + 1)}
+            onClick={() => onChange(format(i + 1))}
+          >
+            {i + 1}
+          </button>
+        ))}
+      </div>
+      <label>
+        Arrival
+        <input
+          type="date"
+          value={value}
+          onChange={(event) => {
+            const next = event.target.value;
+            onChange(next);
+            if (next) setShown(new Date(next + "T12:00:00"));
+          }}
+          required
+        />
+      </label>
+    </div>
+  );
+}
 export function StayControls({
   name,
   rooms,
@@ -105,19 +177,13 @@ export function StayControls({
             <div className="panel-copy">
               <h2>When are you coming?</h2>
               <div className="collection-form">
-                <label>
-                  Arrival
-                  <input
-                    type="date"
-                    value={date}
-                    onChange={(e) => {
-                      setDate(e.target.value);
-                      if (e.target.value)
-                        setMonth(Number(e.target.value.slice(5, 7)) - 1);
-                    }}
-                    required
-                  />
-                </label>
+                <ArrivalCalendar
+                  value={date}
+                  onChange={(next) => {
+                    setDate(next);
+                    if (next) setMonth(Number(next.slice(5, 7)) - 1);
+                  }}
+                />
                 <label>
                   How many of you?
                   <select
@@ -153,22 +219,22 @@ export function StayControls({
                     rateFor(rates, selectedMonth, people)?.text.at(-4)
                   : "Price on request"}
               </p>
-              {date &&
-              nights >= 1 &&
-              nights <= 60 &&
-              Number.isInteger(nights) ? (
-                <Enquiry
-                  label="Send request"
-                  summary={details.join(" · ")}
-                  done={() => {
-                    setSummary(details);
-                    setView("sent");
-                  }}
-                />
-              ) : (
-                <small>
-                  Choose an arrival date and 1–60 nights to send a request.
-                </small>
+              <Enquiry
+                disabled={
+                  !date ||
+                  nights < 1 ||
+                  nights > 60 ||
+                  !Number.isInteger(nights)
+                }
+                label="Send request"
+                summary={details.join(" · ")}
+                done={() => {
+                  setSummary(details);
+                  setView("sent");
+                }}
+              />
+              {!date && (
+                <small>Choose an arrival date to send a request.</small>
               )}
             </div>
           </div>

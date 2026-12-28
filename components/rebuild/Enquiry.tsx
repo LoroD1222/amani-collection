@@ -3,10 +3,14 @@ import { useRef, useState, type FormEvent } from "react";
 export function Enquiry({
   label,
   summary,
+  disabled = false,
+  formId,
   done,
 }: {
   label: string;
   summary: string;
+  formId?: string;
+  disabled?: boolean;
   done: () => void;
 }) {
   const [error, setError] = useState(""),
@@ -14,7 +18,7 @@ export function Enquiry({
     busy = useRef(false);
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (busy.current) return;
+    if (busy.current || disabled) return;
     busy.current = true;
     setPending(true);
     setError("");
@@ -51,7 +55,12 @@ export function Enquiry({
     }
   }
   return (
-    <form className="collection-form" aria-label={label} onSubmit={submit}>
+    <form
+      id={formId}
+      className="collection-form"
+      aria-label={label}
+      onSubmit={submit}
+    >
       <label>
         Your name
         <input name="name" required maxLength={100} autoComplete="name" />
@@ -75,7 +84,7 @@ export function Enquiry({
       </label>
       <small>Preview only. Use test details.</small>
       {error && <p role="alert">{error}</p>}
-      <button className="solid-action" disabled={pending}>
+      <button className="solid-action" disabled={disabled || pending}>
         {pending ? "Checking…" : label}
       </button>
     </form>

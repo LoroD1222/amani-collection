@@ -1611,3 +1611,382 @@
     font-size: 12px;
   }
 }
+
+.collection-dialog[data-audit-overlay="photo-gallery"] {
+  padding: 0;
+  background: var(--ink);
+}
+[data-audit-overlay="photo-gallery"] .collection-panel {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  background: var(--ink);
+  border-radius: 0;
+  color: white;
+}
+.gallery-stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: end;
+  align-items: end;
+  min-height: 100%;
+  padding: clamp(18px, 3vw, 52px);
+  gap: 16px;
+}
+.gallery-stage > .collection-photo,
+.gallery-stage::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.gallery-stage > .collection-photo {
+  object-fit: cover;
+  z-index: -2;
+}
+.gallery-stage::before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(to top, #272421ed, transparent 50%);
+}
+.gallery-caption {
+  margin: 0;
+  font-size: clamp(28px, 3.8vw, 64px);
+}
+.gallery-stage .gallery-control {
+  padding: 0;
+  gap: 6px;
+}
+.gallery-stage .gallery-control span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.gallery-stage .gallery-control button,
+[data-audit-overlay="photo-gallery"] .panel-close {
+  background: white;
+  color: var(--ink);
+  border-radius: 4px;
+}
+.gallery-stage .gallery-thumbs {
+  grid-column: 1 / -1;
+  padding: 0;
+  gap: 6px;
+}
+.gallery-stage .gallery-thumbs button {
+  flex: 1 0 70px;
+  opacity: 0.74;
+  min-width: 0;
+}
+.gallery-stage .gallery-thumbs img {
+  width: 100%;
+  height: clamp(50px, 7vw, 108px);
+  object-fit: cover;
+}
+.gallery-stage .gallery-thumbs [aria-pressed="true"] {
+  border-color: white;
+  opacity: 1;
+}
+[data-audit-overlay="activity-details"] .collection-panel,
+[data-audit-overlay="restaurant-details"] .collection-panel {
+  width: min(600px, 100%);
+  max-height: 100dvh;
+  border-radius: 0;
+}
+[data-audit-overlay="activity-details"],
+[data-audit-overlay="restaurant-details"] {
+  padding: 0;
+}
+[data-audit-overlay="activity-details"] .collection-panel > .collection-photo,
+[data-audit-overlay="restaurant-details"]
+  .collection-panel
+  > .collection-photo {
+  width: 100%;
+  height: clamp(260px, 45dvh, 560px);
+  max-height: none;
+  object-fit: cover;
+}
+.season-description {
+  position: absolute;
+  inset: auto 0 0;
+  padding: clamp(20px, 3vw, 48px);
+  background: linear-gradient(transparent, #272421 65%);
+  padding-top: 120px;
+  color: white;
+}
+.season-description h2 {
+  font-size: clamp(32px, 3.5vw, 58px);
+  margin-bottom: 12px;
+}
+.planner-submit {
+  display: none;
+}
+@media (max-width: 700px) {
+  main:has(.trip-builder:not(.trip-step-1)) + footer {
+    display: none;
+  }
+  .trip-builder:not(.trip-step-1) {
+    position: relative;
+    padding-bottom: 88px;
+    min-height: 100svh;
+  }
+  .trip-builder:not(.trip-step-1) header {
+    height: 68px;
+  }
+  .trip-builder .step-progress {
+    height: 28px;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 8px 20px 0;
+  }
+  .trip-builder .step-progress button {
+    position: relative;
+    padding: 0;
+    height: 20px;
+    font-size: 0;
+    border: 0;
+    background: transparent;
+  }
+  .trip-builder .step-progress button::before {
+    content: "";
+    display: block;
+    height: 3px;
+    position: absolute;
+    inset: 0 0 auto;
+    background: #cfc8bd;
+  }
+  .trip-builder .step-progress button[data-complete="true"]::before {
+    background: var(--clay);
+  }
+  .trip-builder:not(.trip-step-1) .builder-grid {
+    display: flex;
+    flex-direction: column;
+    min-height: auto;
+  }
+  .trip-builder:not(.trip-step-1) .builder-main {
+    display: contents;
+  }
+  .trip-builder:not(.trip-step-1) .builder-main h1 {
+    font-size: clamp(42px, 12.64vw, 70px);
+    margin: 0;
+    padding: 6px 20px 12px;
+    line-height: 1;
+    text-wrap: balance;
+  }
+  .trip-step-2 .month-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 5px;
+    padding: 6px 20px;
+    margin: 0;
+    position: relative;
+    z-index: 1;
+  }
+  .trip-step-2 .month-grid button {
+    padding: 0;
+    min-width: 0;
+    height: 46px;
+    font-size: 15px;
+  }
+  .trip-step-2 .trip-visual {
+    flex: 1;
+    min-height: max(378px, calc(100svh - 407px));
+  }
+  .trip-step-2 .trip-visual > img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+  }
+  .trip-step-3 .builder-grid {
+    position: relative;
+    isolation: isolate;
+    justify-content: space-between;
+    padding-bottom: 16px;
+    min-height: calc(100svh - 184px) !important;
+  }
+  .trip-step-3 .trip-visual {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    overflow: hidden;
+  }
+  .trip-step-3 .trip-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 55%;
+  }
+  .trip-step-3 .trip-visual::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(#27242166, transparent 63%);
+  }
+  .trip-step-3 .builder-main h1 {
+    color: white;
+    padding-top: 24px !important;
+    font-size: clamp(68px, 21.65vw, 108px) !important;
+  }
+  .trip-step-3 .people-picks {
+    background: white;
+    padding: 4px 18px;
+    margin: 0 20px;
+    border-radius: 4px;
+  }
+  .trip-step-3 .people-picks h2 {
+    font-size: 25px;
+    margin: 0;
+  }
+  .trip-step-3 .people-picks > div {
+    height: 80px;
+  }
+  .trip-step-3 .people-picks > div:first-child {
+    border: 0;
+  }
+  .trip-step-3 .step-counter {
+    background: var(--paper);
+    padding: 6px;
+  }
+  .trip-step-3 .step-counter button {
+    background: white;
+    height: 48px;
+  }
+  .trip-step-4 .builder-main > p,
+  .trip-step-5 .builder-main > p {
+    margin: 0 20px 14px;
+  }
+  .trip-step-4 .wish-grid {
+    gap: 10px;
+    padding: 0 20px 16px;
+    margin: 10px 0;
+  }
+  .trip-step-4 .wish-grid button {
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .trip-step-5 .trip-map {
+    order: 1;
+    min-height: 350px;
+    aspect-ratio: 390/410;
+    background-image: url("/media/planner-map-phone.webp");
+  }
+  .trip-step-5 .trip-map > strong {
+    display: none;
+  }
+  .trip-step-5 .builder-main > h2,
+  .trip-step-5 .builder-main > h2 ~ * {
+    order: 2;
+  }
+  .trip-step-5 .builder-main > h2 {
+    font-size: 28px;
+    margin: 20px 20px 8px;
+  }
+  .trip-step-5 .collection-form {
+    padding: 0 20px;
+    margin: 0;
+    gap: 10px;
+  }
+  .trip-step-5 .collection-form .solid-action {
+    display: none;
+  }
+  .trip-step-5 .planner-submit {
+    display: block;
+  }
+  .trip-builder:not(.trip-step-1) .builder-actions {
+    height: 88px;
+    background: white;
+    border: 0;
+    padding: 16px 20px;
+    gap: 8px;
+  }
+  .trip-builder:not(.trip-step-1) .builder-actions > button {
+    height: 56px;
+  }
+  .trip-builder:not(.trip-step-1) .builder-actions > button:first-child {
+    flex: 0 0 30%;
+  }
+  .gallery-stage {
+    gap: 10px;
+    padding: 16px;
+  }
+  .gallery-stage .gallery-control button {
+    padding: 10px;
+  }
+}
+.calendar-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.calendar-nav strong {
+  margin-right: auto;
+}
+.calendar-nav button {
+  width: 34px;
+  height: 34px;
+  border-radius: 4px;
+  background: var(--paper);
+}
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+  text-align: center;
+  margin: 8px 0;
+}
+.calendar-days small,
+.calendar-days button {
+  padding: 5px 0;
+}
+.calendar-days button[aria-pressed="true"] {
+  color: white;
+  background: var(--ink);
+  border-radius: 3px;
+}
+.booking-grid .panel-copy {
+  background: white;
+}
+.booking-grid .panel-copy > .collection-form {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: start;
+}
+.booking-grid .arrival-calendar {
+  grid-row: span 3;
+}
+.booking-grid .panel-copy form {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.booking-grid .collection-form input,
+.booking-grid .collection-form select,
+.booking-grid .collection-form textarea {
+  background: var(--paper);
+}
+.booking-grid .panel-copy h2 {
+  font-size: clamp(26px, 3.3vw, 52px);
+  line-height: 1;
+}
+.collection-form button:disabled {
+  opacity: 0.65;
+}
+@media (min-width: 761px) {
+  [data-audit-overlay="booking-panel"] .collection-panel {
+    width: min(90vw, 1240px);
+  }
+  .booking-grid {
+    grid-template-columns: 37% 1fr;
+  }
+  .booking-grid .panel-copy form {
+    grid-template-columns: 1fr 1fr;
+  }
+  .booking-grid .panel-copy form label:last-of-type,
+  .booking-grid .panel-copy form [role="alert"] {
+    grid-column: 1 / -1;
+  }
+}

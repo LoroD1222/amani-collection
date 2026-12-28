@@ -3958,7 +3958,7 @@
         },
         {
           "action": "click",
-          "selector": ".builder-main form button",
+          "selector": "#planner-enquiry button:visible, .planner-submit:visible",
           "waitFor": "[data-audit-overlay=\"trip-sent\"]"
         }
       ],
@@ -4434,6 +4434,267 @@
         {
           "id": "route",
           "selector": ".route-preview"
+        }
+      ]
+    },
+    {
+      "id": "amani-farmhouse-gallery",
+      "route": "/properties/amani-farmhouse",
+      "detail": true,
+      "capturePage": false,
+      "widths": [
+        1440,
+        390
+      ],
+      "viewportHeights": {
+        "1440": 900,
+        "390": 760
+      },
+      "steps": [
+        {
+          "action": "click",
+          "selector": ".overview-photos button:first-child",
+          "waitFor": "dialog[open]"
+        }
+      ],
+      "sections": [
+        {
+          "id": "gallery",
+          "selector": "[data-audit-overlay=\"photo-gallery\"]",
+          "references": {
+            "1440": {
+              "node": "643:12466",
+              "file": "references/rebuild/643-12466.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "54ea1e6e44aacfa95942d63f8259fd8dbf2383790fabd647fff55d4d9ce5d4e2"
+            },
+            "390": {
+              "node": "644:11879",
+              "file": "references/rebuild/644-11879.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "3832d21c4f914272fc0b7cf815139d8ebb5a2a42b6523e3d1259276d06befcbd"
+            }
+          },
+          "requiredReferenceWidths": [
+            1440,
+            390
+          ]
+        }
+      ]
+    },
+    {
+      "id": "amani-safari-lodge-gallery",
+      "route": "/properties/amani-safari-lodge",
+      "detail": true,
+      "capturePage": false,
+      "widths": [
+        1440,
+        390
+      ],
+      "viewportHeights": {
+        "1440": 900,
+        "390": 760
+      },
+      "steps": [
+        {
+          "action": "click",
+          "selector": ".overview-photos button:first-child",
+          "waitFor": "dialog[open]"
+        }
+      ],
+      "sections": [
+        {
+          "id": "gallery",
+          "selector": "[data-audit-overlay=\"photo-gallery\"]",
+          "references": {
+            "1440": {
+              "node": "643:10566",
+              "file": "references/rebuild/643-10566.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "0ea55235e274196cbc800a3cf964370e5c657175a1c29afaac7f89f10213f677"
+            },
+            "390": {
+              "node": "644:10900",
+              "file": "references/rebuild/644-10900.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "99fea92d4b548a185ee1cf1190f1145c6dc58ad7878f72fb897893698ec76a62"
+            }
+          },
+          "requiredReferenceWidths": [
+            1440,
+            390
+          ]
+        }
+      ]
+    },
+    {
+      "id": "amani-lamai-luxury-camp-gallery",
+      "route": "/properties/amani-lamai-luxury-camp",
+      "detail": true,
+      "capturePage": false,
+      "widths": [
+        1440,
+        390
+      ],
+      "viewportHeights": {
+        "1440": 900,
+        "390": 760
+      },
+      "steps": [
+        {
+          "action": "click",
+          "selector": ".overview-photos button:first-child",
+          "waitFor": "dialog[open]"
+        }
+      ],
+      "sections": [
+        {
+          "id": "gallery",
+          "selector": "[data-audit-overlay=\"photo-gallery\"]",
+          "references": {
+            "1440": {
+              "node": "643:11454",
+              "file": "references/rebuild/643-11454.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "f40062a030ab130945fddd58c94810a0aef238567595c9a260d95f0467b5ee7a"
+            },
+            "390": {
+              "node": "644:11353",
+              "file": "references/rebuild/644-11353.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "2c46a6ba0ea64c43a2dfa52d330bcd68389ed69e6c7a10cae66c609df2ad9aab"
+            }
+          },
+          "requiredReferenceWidths": [
+            1440,
+            390
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eserian-ngorongoro-gallery",
+      "route": "/properties/eserian-ngorongoro",
+      "detail": true,
+      "capturePage": false,
+      "widths": [
+        390
+      ],
+      "viewportHeights": {
+        "390": 760
+      },
+      "steps": [
+        {
+          "action": "click",
+          "selector": ".overview-photos button:first-child",
+          "waitFor": "dialog[open]"
+        }
+      ],
+      "sections": [
+        {
+          "id": "gallery",
+          "selector": "[data-audit-overlay=\"photo-gallery\"]",
+          "references": {
+            "390": {
+              "node": "644:10372",
+              "file": "references/rebuild/644-10372.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "491857ca0936a6b40750bd2082ef9b00fa2c9f3a699203427b929e8c72d1f058"
+            }
+          },
+          "requiredReferenceWidths": [
+            390
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lobo-luxury-lodge-gallery",
+      "route": "/properties/lobo-luxury-lodge",
+      "detail": true,
+      "capturePage": false,
+      "widths": [
+        1440,
+        390
+      ],
+      "viewportHeights": {
+        "1440": 900,
+        "390": 760
+      },
+      "steps": [
+        {
+          "action": "click",
+          "selector": ".overview-photos button:first-child",
+          "waitFor": "dialog[open]"
+        }
+      ],
+      "sections": [
+        {
+          "id": "gallery",
+          "selector": "[data-audit-overlay=\"photo-gallery\"]",
+          "references": {
+            "1440": {
+              "node": "643:13235",
+              "file": "references/rebuild/643-13235.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "b6967474f2cf2b967b788ef6c7e28258eb54446a830d679e7045759ea9f20ddb"
+            },
+            "390": {
+              "node": "644:12263",
+              "file": "references/rebuild/644-12263.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "2b2ab5cad2a88efdebae377ce2e40cc02ae986d71c7282122cf92d888ef2eb11"
+            }
+          },
+          "requiredReferenceWidths": [
+            1440,
+            390
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lobo-camp-gallery",
+      "route": "/properties/lobo-camp",
+      "detail": true,
+      "capturePage": false,
+      "widths": [
+        1440,
+        390
+      ],
+      "viewportHeights": {
+        "1440": 900,
+        "390": 760
+      },
+      "steps": [
+        {
+          "action": "click",
+          "selector": ".overview-photos button:first-child",
+          "waitFor": "dialog[open]"
+        }
+      ],
+      "sections": [
+        {
+          "id": "gallery",
+          "selector": "[data-audit-overlay=\"photo-gallery\"]",
+          "references": {
+            "1440": {
+              "node": "643:13689",
+              "file": "references/rebuild/643-13689.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "ebc6a1b377d76288f38b1dd95a74c478b0989d5dea7e5ba42d3b2db4612798a2"
+            },
+            "390": {
+              "node": "644:12472",
+              "file": "references/rebuild/644-12472.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "fb751bd86fe95e714577c0523aa8529acd089fb2344d9de2690b928ba561d905"
+            }
+          },
+          "requiredReferenceWidths": [
+            1440,
+            390
+          ]
         }
       ]
     }

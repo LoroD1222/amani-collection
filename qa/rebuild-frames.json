@@ -2,7 +2,7 @@
   "fileKey": "kdqktcMqSfhAqtr56ZStRY",
   "page": "0:1",
   "verifiedDate": "2026-12-28",
-  "routeStatus": "Seed paths. Preserve verified existing public paths and confirm new slugs and overlay launch actions against the prototype.",
+  "routeStatus": "Current local routes. Six additional property gallery cases cover the 11 native overlays discovered beyond the handoff.",
   "cases": [
     {
       "id": "home",
@@ -121,7 +121,7 @@
     },
     {
       "id": "lobo-luxury-camp",
-      "route": "/properties/lobo-luxury-camp",
+      "route": "/properties/lobo-camp",
       "kind": "page",
       "frames": [
         {
@@ -362,6 +362,114 @@
           "title": "Plan your trip, step 5, mobile",
           "width": 390,
           "height": 1165
+        }
+      ]
+    },
+    {
+      "id": "amani-farmhouse-gallery",
+      "route": "/properties/amani-farmhouse",
+      "kind": "overlay",
+      "frames": [
+        {
+          "node": "643:12466",
+          "title": "Farmhouse photo gallery, opens on top of the page",
+          "width": 1440,
+          "height": 900
+        },
+        {
+          "node": "644:11879",
+          "title": "Farmhouse photo gallery, mobile, opens on top of the page",
+          "width": 390,
+          "height": 760
+        }
+      ]
+    },
+    {
+      "id": "amani-safari-lodge-gallery",
+      "route": "/properties/amani-safari-lodge",
+      "kind": "overlay",
+      "frames": [
+        {
+          "node": "643:10566",
+          "title": "Safari Lodge photo gallery, opens on top of the page",
+          "width": 1440,
+          "height": 900
+        },
+        {
+          "node": "644:10900",
+          "title": "Safari Lodge photo gallery, mobile, opens on top of the page",
+          "width": 390,
+          "height": 760
+        }
+      ]
+    },
+    {
+      "id": "amani-lamai-luxury-camp-gallery",
+      "route": "/properties/amani-lamai-luxury-camp",
+      "kind": "overlay",
+      "frames": [
+        {
+          "node": "643:11454",
+          "title": "Lamai photo gallery, opens on top of the page",
+          "width": 1440,
+          "height": 900
+        },
+        {
+          "node": "644:11353",
+          "title": "Lamai photo gallery, mobile, opens on top of the page",
+          "width": 390,
+          "height": 760
+        }
+      ]
+    },
+    {
+      "id": "eserian-ngorongoro-gallery",
+      "route": "/properties/eserian-ngorongoro",
+      "kind": "overlay",
+      "frames": [
+        {
+          "node": "644:10372",
+          "title": "Eserian photo gallery, mobile, opens on top of the page",
+          "width": 390,
+          "height": 760
+        }
+      ]
+    },
+    {
+      "id": "lobo-luxury-lodge-gallery",
+      "route": "/properties/lobo-luxury-lodge",
+      "kind": "overlay",
+      "frames": [
+        {
+          "node": "643:13235",
+          "title": "Lobo Lodge photo gallery, opens on top of the page",
+          "width": 1440,
+          "height": 900
+        },
+        {
+          "node": "644:12263",
+          "title": "Lobo Lodge photo gallery, mobile, opens on top of the page",
+          "width": 390,
+          "height": 760
+        }
+      ]
+    },
+    {
+      "id": "lobo-camp-gallery",
+      "route": "/properties/lobo-camp",
+      "kind": "overlay",
+      "frames": [
+        {
+          "node": "643:13689",
+          "title": "Lobo Camp photo gallery, opens on top of the page",
+          "width": 1440,
+          "height": 900
+        },
+        {
+          "node": "644:12472",
+          "title": "Lobo Camp photo gallery, mobile, opens on top of the page",
+          "width": 390,
+          "height": 760
         }
       ]
     }
