@@ -1,4 +1,6 @@
 import { notFound } from "next/navigation";
+import { socialMetadata } from "@/components/routes";
+import { getArt } from "@/components/rebuild/StayArt";
 import { properties } from "@/components/content";
 import { StayPage } from "@/components/rebuild/StayPage";
 import { canonical, indexable } from "@/app/site";
@@ -16,10 +18,17 @@ export async function generateMetadata({
   const { slug } = await params;
   const p = properties.find((p) => p.slug === slug);
   if (!p) notFound();
+  const title = p.name + " | Amani Collection";
+  const description = p.intro + " " + p.features;
+  const url = canonical + "properties/" + slug;
+  const images = [
+    "/media/collection/" + getArt(slug).desktop.photo + "-1440.webp",
+  ];
   return {
-    title: p.name + " | Amani Collection",
-    description: p.intro + " " + p.features,
-    alternates: { canonical: canonical + "properties/" + slug },
+    title,
+    description,
+    alternates: { canonical: url },
+    ...socialMetadata(title, description, url, images),
     robots: { index: indexable, follow: indexable },
   };
 }

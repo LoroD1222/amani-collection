@@ -54,6 +54,25 @@ export function searchable(id: string) {
     id,
   );
 }
+export function socialMetadata(
+  title: string,
+  description: string,
+  url: string,
+  images: string[],
+): Pick<Metadata, "openGraph" | "twitter"> {
+  return {
+    openGraph: {
+      title,
+      description,
+      url,
+      images,
+      type: "website",
+      siteName: "Amani Collection",
+    },
+    twitter: { card: "summary_large_image", title, description, images },
+  };
+}
+
 export function details(id: PageName): Metadata {
   const [name, description, photo] = pages[id],
     title = name + " | Amani Collection",
@@ -67,14 +86,6 @@ export function details(id: PageName): Metadata {
     description,
     alternates: { canonical: id === "not-found" ? null : url },
     robots: { index: allow, follow: allow },
-    openGraph: {
-      title,
-      description,
-      url,
-      images,
-      type: "website",
-      siteName: "Amani Collection",
-    },
-    twitter: { card: "summary_large_image", title, description, images },
+    ...socialMetadata(title, description, url, images),
   };
 }

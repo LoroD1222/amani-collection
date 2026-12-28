@@ -1,11 +1,16 @@
 import { Footer } from "@/components/Footer";
 import { TripBuilder } from "@/components/rebuild/TripBuilder";
+import { socialMetadata } from "@/components/routes";
 import { canonical } from "../site";
+const title = "Plan your trip | Amani Collection";
+const description =
+  "Choose your lodges, travel month and activities for a Tanzania safari.";
+const url = canonical + "plan-your-trip";
 export const metadata = {
-  title: "Plan your trip | Amani Collection",
-  description:
-    "Choose your lodges, travel month and activities for a Tanzania safari.",
-  alternates: { canonical: canonical + "plan-your-trip" },
+  title,
+  description,
+  alternates: { canonical: url },
+  ...socialMetadata(title, description, url, ["/media/river-1200.webp"]),
 };
 export default async function Page({
   searchParams,

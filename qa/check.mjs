@@ -299,8 +299,10 @@ async function flow(b, m, engine, touch) {
     assert.equal(await loc(".menu[open]").count(), 1);
     await escape();
     await press(".menu-toggle");
-    await press('.menu a[href="#stays"]');
-    await page.waitForURL("**/#stays");
+    await press(".menu button[aria-haspopup=dialog]");
+    assert.equal(await loc(".stays-menu[open] a").count(), 6);
+    await follow(".stays-menu a[href='/properties/amani-safari-lodge']");
+    if (await loc(".stays-menu[open]").count()) await escape();
     assert.equal(await loc("dialog[open]").count(), 0);
   } else {
     await page.setViewportSize({ width: 844, height: 390 });
