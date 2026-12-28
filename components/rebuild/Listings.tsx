@@ -188,6 +188,7 @@ export function Dining() {
                 c.text[1].includes(location)) && (
                 <button
                   key={c.hash}
+                  id={["olduvai", "safari-lodge", "farmhouse", "eserian"][i]}
                   onClick={() => setOpen(i)}
                   aria-label={"View " + c.text[2] + " details"}
                 >

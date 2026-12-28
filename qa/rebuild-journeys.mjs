@@ -1,0 +1,252 @@
+import assert from "node:assert/strict";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
+import axe from "axe-core";
+import { launch, base } from "./browser.mjs";
+const out = process.env.QA_DIR || "reports/rebuild/journeys";
+await mkdir(out, { recursive: true });
+const report = {
+  testedAt: new Date().toISOString(),
+  revision: execFileSync("git", ["rev-parse", "HEAD"], {
+    encoding: "utf8",
+  }).trim(),
+  results: [],
+};
+const specs = JSON.parse(
+  await readFile("qa/audit.rebuild.config.json", "utf8"),
+);
+for (const engine of ["chromium", "webkit"]) {
+  const browser = await launch(engine);
+  try {
+    for (const width of [390, 1440]) {
+      const ctx = await browser.newContext({
+        viewport: { width, height: width === 390 ? 844 : 900 },
+        recordVideo: {
+          dir: out + "/motion",
+          size: { width, height: width === 390 ? 844 : 900 },
+        },
+        reducedMotion: "no-preference",
+      });
+      const page = await ctx.newPage();
+      page.setDefaultTimeout(6000);
+      const item = {
+        engine,
+        width,
+        failures: [],
+        checks: [],
+        accessibility: [],
+        performance: [],
+      };
+      async function check(label, fn) {
+        try {
+          await fn();
+          item.checks.push(label);
+        } catch (e) {
+          item.failures.push({ label, error: e.message });
+        }
+      }
+      await check(
+        "All six stay routes, all room and price controls",
+        async () => {
+          for (const spec of specs.cases.slice(1, 7)) {
+            await page.goto(base + spec.route);
+            const rooms = page.locator(".room-tabs button");
+            for (const btn of await rooms.all()) {
+              await btn.click();
+              assert.equal(await btn.getAttribute("aria-pressed"), "true");
+            }
+            const prices = page.locator(".price-card .choice-row");
+            if (await prices.count()) {
+              for (const group of await prices
+                .first()
+                .locator("button")
+                .all()) {
+                await group.click();
+                for (const month of [1, 3, 7]) {
+                  await prices.last().locator("button").nth(month).click();
+                  assert.match(
+                    await page.locator(".rate-picture h2").innerText(),
+                    /\$/,
+                  );
+                }
+              }
+            }
+          }
+        },
+      );
+      await check(
+        "Room selection, gallery, focus return, validation, retry and fixture confirmation",
+        async () => {
+          await page.goto(base + "/properties/eserian-ngorongoro");
+          await page.locator(".room-tabs button").nth(1).click();
+          const trigger = page.locator(".overview-photos button").first();
+          await trigger.click();
+          await page
+            .getByRole("button", { name: "Next photo", exact: true })
+            .click();
+          await page.keyboard.press("Escape");
+          assert.equal(
+            await trigger.evaluate((el) => el === document.activeElement),
+            true,
+          );
+          await page.locator(".stay-booking-row button").first().click();
+          const dialog = page.locator("dialog[open]");
+          assert.match(await dialog.innerText(), /Twin with a view/);
+          await dialog.locator("input[type=date]").fill("2027-02-10");
+          await dialog.locator("[name=name]").fill("Preview Guest");
+          await dialog.locator("[name=replyTo]").fill("invalid");
+          await dialog.locator("form button").click();
+          await dialog.getByRole("alert").waitFor();
+          await dialog.locator("[name=replyTo]").fill("qa@example.test");
+          const sent = page.waitForRequest(
+            (r) => r.url().endsWith("/api/enquiry") && r.method() === "POST",
+          );
+          await dialog.locator("form button").click();
+          assert.match((await sent).postData(), /2027-02-10/);
+          await page.locator("[data-audit-overlay=request-sent]").waitFor();
+          await page.keyboard.press("Escape");
+        },
+      );
+      await check(
+        "Planner selections survive back and next; preview receives the itinerary",
+        async () => {
+          await page.goto(base + "/plan-your-trip");
+          await page
+            .getByRole("button", {
+              name: "More nights at Farmhouse",
+              exact: true,
+            })
+            .click();
+          const next = page.locator("[data-step-next]");
+          await next.click();
+          await page.getByRole("button", { name: "Mar", exact: true }).click();
+          await next.click();
+          await page
+            .getByRole("button", { name: "More adults", exact: true })
+            .click();
+          await next.click();
+          await page
+            .getByRole("button", { name: "Coffee tour", exact: true })
+            .click();
+          await page
+            .getByRole("button", { name: "← Back", exact: true })
+            .click();
+          assert.equal(
+            await page.locator("output[aria-label=adults]").innerText(),
+            "3",
+          );
+          await next.click();
+          await next.click();
+          await page.locator("[name=name]").fill("Preview Guest");
+          await page.locator("[name=replyTo]").fill("qa@example.test");
+          await page.getByRole("button", { name: "Send my trip" }).click();
+          await page.locator("[data-audit-overlay=trip-sent]").waitFor();
+          assert.match(await page.locator("dialog[open]").innerText(), /March/);
+          await page.keyboard.press("Escape");
+        },
+      );
+      await check(
+        "Nine itineraries with every day and all gallery categories",
+        async () => {
+          await page.goto(base + "/activities");
+          for (const b of await page
+            .locator(".catalog-wall .choice-row button")
+            .all()) {
+            await b.click();
+            assert.ok(await page.locator(".activity-grid>button").count());
+          }
+          for (const r of await page.locator("[data-route-option]").all()) {
+            await r.click();
+            for (const d of await page
+              .locator(".route-preview .choice-row button")
+              .all()) {
+              await d.click();
+              assert.ok(
+                (
+                  await page.locator(".route-preview article h3").innerText()
+                ).trim(),
+              );
+            }
+          }
+          await page.goto(base + "/restaurants");
+          for (const d of await page
+            .locator(".dish-show .choice-row button")
+            .all()) {
+            await d.click();
+            assert.equal(
+              await page.locator(".dish-show>h2").innerText(),
+              await d.innerText(),
+            );
+          }
+        },
+      );
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await check(
+        "Route status, preview indexing, labels, accessibility and timing",
+        async () => {
+          for (const route of [
+            "/",
+            "/properties/amani-safari-lodge",
+            "/activities",
+            "/restaurants",
+            "/plan-your-trip",
+            "/contact",
+            "/privacy-policy",
+            "/rebuild-missing",
+          ]) {
+            const response = await page.goto(base + route);
+            assert.equal(
+              response.status(),
+              route === "/rebuild-missing" ? 404 : 200,
+            );
+            assert.match(response.headers()["x-robots-tag"], /noindex/);
+            await page.addScriptTag({ content: axe.source });
+            const metrics = await page.evaluate(() => ({
+              h1: document.querySelectorAll("h1").length,
+              overflow: document.documentElement.scrollWidth - innerWidth,
+              ttfb: performance.getEntriesByType("navigation")[0].responseStart,
+              domReady:
+                performance.getEntriesByType("navigation")[0]
+                  .domContentLoadedEventEnd,
+            }));
+            item.performance.push({ route, ...metrics });
+            const violations = await page.evaluate(async () =>
+              (
+                await window.axe.run(document, {
+                  runOnly: {
+                    type: "tag",
+                    values: ["wcag2a", "wcag2aa", "wcag21aa"],
+                  },
+                })
+              ).violations.map((v) => ({
+                id: v.id,
+                impact: v.impact,
+                targets: v.nodes.map((n) => n.target),
+              })),
+            );
+            if (violations.length)
+              item.accessibility.push({ route, violations });
+            assert.equal(metrics.overflow, 0);
+          }
+        },
+      );
+      await ctx.close();
+      report.results.push(item);
+      await writeFile(out + "/report.json", JSON.stringify(report, null, 2));
+      console.log(
+        engine,
+        width,
+        item.checks.length,
+        "completed,",
+        item.failures.length,
+        "failed,",
+        item.accessibility.length,
+        "pages with axe findings",
+      );
+    }
+  } finally {
+    await browser.close();
+  }
+}
+if (report.results.some((r) => r.failures.length || r.accessibility.length))
+  process.exitCode = 1;

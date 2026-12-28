@@ -1,6 +1,7 @@
 "use client";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { Book } from "./rebuild/StayControls";
 import { Action, Logo, Photo, Icon } from "./Media";
 import {
   navigation,
@@ -193,10 +194,10 @@ export function Menu({
   );
 }
 
-export function QuickActions() {
+export function QuickActions({ booking = false }: { booking?: boolean } = {}) {
   return (
     <nav aria-label="Quick actions" className="bottom-bar phone-only">
-      <PlanLink />
+      {booking ? <Book /> : <PlanLink />}
       <a href={whatsApp} aria-label="Chat on WhatsApp">
         <Icon name="chat" />
       </a>
@@ -218,6 +219,17 @@ export default function Hero() {
   const [play, setPlay] = useState(false);
   const [manual, setManual] = useState(false);
   const { choose } = useSelection();
+  const heroRef = useRef<HTMLElement>(null);
+  const [visible, setVisible] = useState(true);
+  useEffect(() => {
+    const el = heroRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver((entries) =>
+      setVisible(entries[0].isIntersecting),
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
   const scene = scenes[active];
   const property = properties[scene.property].name;
   useEffect(() => {
@@ -232,13 +244,13 @@ export default function Hero() {
     };
   }, []);
   useEffect(() => {
-    if (!play || manual) return;
+    if (!play || manual || !visible) return;
     const timer = setTimeout(
       () => setActive((i) => (i + 1) % scenes.length),
       matchMedia("(max-width: 700px)").matches ? 6000 : 7000,
     );
     return () => clearTimeout(timer);
-  }, [play, manual, active]);
+  }, [play, manual, active, visible]);
   function select(i: number) {
     setActive(i);
     setManual(true);
@@ -246,6 +258,7 @@ export default function Hero() {
   }
   return (
     <section
+      ref={heroRef}
       id="home"
       aria-label="Amani Collection"
       data-audit-section="hero"

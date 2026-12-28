@@ -1,3 +1,4 @@
+import { Picture as CollectionPhoto } from "@/components/rebuild/Picture";
 import { Footer } from "@/components/Footer";
 import Hero, { QuickActions } from "@/components/Hero";
 import {
@@ -48,52 +49,62 @@ function Dining() {
   return (
     <section className="dining" id="dining" data-audit-section="dining">
       <div className="feature ink">
-        <Photo
-          name="salad"
-          alt="Sliced avocado salad at Olduvai Museum Restaurant"
+        <CollectionPhoto
+          className="garden-back"
+          photo={{
+            hash: "ffb05a47072b984fd39130a71a3d7ca976da8378",
+            image: "Lunch laid out on a garden table at Safari Lodge",
+          }}
         />
         <h2>Come hungry</h2>
-        <div className="salad">
-          <Photo name="salad" />
-        </div>
+        <CollectionPhoto
+          className="garden-flowers"
+          photo={{
+            hash: "55ad6da4136690f827781aa1f4e5db95642856a7",
+            image: "",
+          }}
+        />
         <div className="row">
           <div>
-            <h3 className="subtitle">
-              A hot lunch at Olduvai Museum Restaurant
-            </h3>
-            <p>Open every day, on the road from Ngorongoro to the Serengeti</p>
+            <h3 className="subtitle">Lunch in the garden at Safari Lodge</h3>
+            <p>In Arusha, on a coffee estate, for guests and visitors</p>
           </div>
           <PlanLink light label="Plan your stay" />
         </div>
       </div>
       <div className="restaurants">
-        {(["buffet", "table"] as const).map((photo, i) => (
+        {(
+          [
+            "964604f767d89f0bc5363d9d3f52c4be339e8325",
+            "bfb2a9583a3f149e75b38f455c23e7d7dc737bf7",
+          ] as const
+        ).map((photo, i) => (
           <a
             key={photo}
-            href={i ? "/restaurants#safari-lodge" : "/restaurants#farmhouse"}
+            href={i ? "/restaurants#farmhouse" : "/restaurants#olduvai"}
           >
             <div>
-              <Photo
-                name={photo}
-                sizes="(max-width:700px) 100vw, 30vw"
-                alt={
-                  i
-                    ? "Dining table set for lunch"
-                    : "Garden buffet at the Farmhouse"
-                }
+              <CollectionPhoto
+                photo={{
+                  hash: photo,
+                  image: i
+                    ? "A garden lunch at Amani Farmhouse"
+                    : "Fresh dishes at Olduvai Restaurant",
+                }}
+                sizes="(max-width:700px) 42vw,25vw"
               />
               <Icon name="open" size={52} />
             </div>
             <div>
-              <b>Arusha</b>
+              <b>{i ? "Arusha" : "Ngorongoro"}</b>
               <h3>
-                {i ? "Safari Lodge" : "Farmhouse"} <br />
+                {i ? "Farmhouse" : "Olduvai"} <br />
                 Restaurant
               </h3>
               <p>
                 {i
-                  ? "A quiet lunch among the coffee trees before the parks."
-                  : "High tea, buffets and picnics in the garden."}
+                  ? "High tea, buffets and picnics in the garden."
+                  : "A hot lunch every day, on the road to the Serengeti."}
               </p>
             </div>
           </a>

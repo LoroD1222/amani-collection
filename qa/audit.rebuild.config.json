@@ -51,28 +51,30 @@
           "id": "hero",
           "selector": "[data-audit-section=\"hero\"]",
           "references": {
-            "1440": {
-              "node": "29:751",
-              "file": "references/rebuild/6-44.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "ea123aed2d4e5117836f6b45fbb61a3188b211b75488d593cdf8dbcbfd0b4533",
-              "bounds": [
-                0,
-                0,
-                1440,
-                1097
-              ]
-            },
             "390": {
               "node": "120:1788",
-              "file": "references/rebuild/118-1080.png",
+              "file": "references/rebuild/sections/120-1788.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "838f90494441807958d7d2e40889e5b848bcc000e880658a9bd6f0d1eb5bd21f",
-              "bounds": [
+              "sha256": "67a73e672bd5e0cda466c4ef3a18e430269df97a126341cbf3c3c7124d1ce0ca",
+              "sourceFrame": "references/rebuild/118-1080.png",
+              "sourceBounds": [
                 0,
                 0,
                 390,
                 760
+              ]
+            },
+            "1440": {
+              "node": "29:751",
+              "file": "references/rebuild/sections/29-751.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "ce4c52803c742afdb108cd1582b34388b6fec9b5814fbb5d82117a31bd29d0d5",
+              "sourceFrame": "references/rebuild/6-44.png",
+              "sourceBounds": [
+                0,
+                0,
+                1440,
+                1097
               ]
             }
           }
@@ -81,28 +83,30 @@
           "id": "stays",
           "selector": "[data-audit-section=\"stays\"]",
           "references": {
-            "1440": {
-              "node": "7:192",
-              "file": "references/rebuild/6-44.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "ea123aed2d4e5117836f6b45fbb61a3188b211b75488d593cdf8dbcbfd0b4533",
-              "bounds": [
-                0,
-                1097,
-                1440,
-                2342
-              ]
-            },
             "390": {
               "node": "120:1858",
-              "file": "references/rebuild/118-1080.png",
+              "file": "references/rebuild/sections/120-1858.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "838f90494441807958d7d2e40889e5b848bcc000e880658a9bd6f0d1eb5bd21f",
-              "bounds": [
+              "sha256": "3e4af05badefbde3f99eb8f0c20f1c0397acd4d5d33594f9c4c407cd2643b02a",
+              "sourceFrame": "references/rebuild/118-1080.png",
+              "sourceBounds": [
                 0,
                 760,
                 390,
                 818
+              ]
+            },
+            "1440": {
+              "node": "7:192",
+              "file": "references/rebuild/sections/7-192.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "3a05eaa492ef78f5619a5c926c3fe9a9c2f79a439f7c6ddc59e99665f7d80b4a",
+              "sourceFrame": "references/rebuild/6-44.png",
+              "sourceBounds": [
+                0,
+                1097,
+                1440,
+                2342
               ]
             }
           }
@@ -111,28 +115,30 @@
           "id": "activities",
           "selector": "[data-audit-section=\"activities\"]",
           "references": {
-            "1440": {
-              "node": "7:223",
-              "file": "references/rebuild/6-44.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "ea123aed2d4e5117836f6b45fbb61a3188b211b75488d593cdf8dbcbfd0b4533",
-              "bounds": [
-                0,
-                3439,
-                1440,
-                1026
-              ]
-            },
             "390": {
               "node": "121:1535",
-              "file": "references/rebuild/118-1080.png",
+              "file": "references/rebuild/sections/121-1535.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "838f90494441807958d7d2e40889e5b848bcc000e880658a9bd6f0d1eb5bd21f",
-              "bounds": [
+              "sha256": "d6aeaf24f1e7805010f34a4c443296cff613f8ad1b307698e6158e36ce014c49",
+              "sourceFrame": "references/rebuild/118-1080.png",
+              "sourceBounds": [
                 0,
                 1578,
                 390,
                 1380
+              ]
+            },
+            "1440": {
+              "node": "7:223",
+              "file": "references/rebuild/sections/7-223.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "621dba3e3f1654dd1ad3359ff3992da26770765b164a951e4788231216a58e29",
+              "sourceFrame": "references/rebuild/6-44.png",
+              "sourceBounds": [
+                0,
+                3439,
+                1440,
+                1026
               ]
             }
           }
@@ -141,28 +147,30 @@
           "id": "our-story",
           "selector": "[data-audit-section=\"our-story\"]",
           "references": {
-            "1440": {
-              "node": "8:101",
-              "file": "references/rebuild/6-44.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "ea123aed2d4e5117836f6b45fbb61a3188b211b75488d593cdf8dbcbfd0b4533",
-              "bounds": [
-                0,
-                4465,
-                1440,
-                1061
-              ]
-            },
             "390": {
               "node": "122:1375",
-              "file": "references/rebuild/118-1080.png",
+              "file": "references/rebuild/sections/122-1375.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "838f90494441807958d7d2e40889e5b848bcc000e880658a9bd6f0d1eb5bd21f",
-              "bounds": [
+              "sha256": "bc3e0752a26ca713a335ba22d0b000fdd17ee71239a72dce625672689bc8e958",
+              "sourceFrame": "references/rebuild/118-1080.png",
+              "sourceBounds": [
                 0,
                 2958,
                 390,
                 964
+              ]
+            },
+            "1440": {
+              "node": "8:101",
+              "file": "references/rebuild/sections/8-101.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "c9544c19e18291184f9f5a9f81c60ff5c7e2a139f5a34dd99f222d2d1d43ddaa",
+              "sourceFrame": "references/rebuild/6-44.png",
+              "sourceBounds": [
+                0,
+                4465,
+                1440,
+                1061
               ]
             }
           }
@@ -171,28 +179,30 @@
           "id": "locations",
           "selector": "[data-audit-section=\"locations\"]",
           "references": {
-            "1440": {
-              "node": "62:1386",
-              "file": "references/rebuild/6-44.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "ea123aed2d4e5117836f6b45fbb61a3188b211b75488d593cdf8dbcbfd0b4533",
-              "bounds": [
-                0,
-                5526,
-                1440,
-                924
-              ]
-            },
             "390": {
               "node": "122:1975",
-              "file": "references/rebuild/118-1080.png",
+              "file": "references/rebuild/sections/122-1975.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "838f90494441807958d7d2e40889e5b848bcc000e880658a9bd6f0d1eb5bd21f",
-              "bounds": [
+              "sha256": "e3b18da92c7af02affbc79272c9aecdaed415a2c2cd557e8826a494906541fbf",
+              "sourceFrame": "references/rebuild/118-1080.png",
+              "sourceBounds": [
                 0,
                 3922,
                 390,
                 941
+              ]
+            },
+            "1440": {
+              "node": "62:1386",
+              "file": "references/rebuild/sections/62-1386.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "5270bfdbcf9c8b68f18cbe801afd74a3c90c363c53c19ca45a8673a8491e9c11",
+              "sourceFrame": "references/rebuild/6-44.png",
+              "sourceBounds": [
+                0,
+                5526,
+                1440,
+                924
               ]
             }
           }
@@ -201,28 +211,30 @@
           "id": "ready-made-safaris",
           "selector": "[data-audit-section=\"ready-made-safaris\"]",
           "references": {
-            "1440": {
-              "node": "65:1162",
-              "file": "references/rebuild/6-44.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "ea123aed2d4e5117836f6b45fbb61a3188b211b75488d593cdf8dbcbfd0b4533",
-              "bounds": [
-                0,
-                6450,
-                1440,
-                1668
-              ]
-            },
             "390": {
               "node": "123:1480",
-              "file": "references/rebuild/118-1080.png",
+              "file": "references/rebuild/sections/123-1480.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "838f90494441807958d7d2e40889e5b848bcc000e880658a9bd6f0d1eb5bd21f",
-              "bounds": [
+              "sha256": "8c243478854ad90da4a791ff6b39202d6f96aabb4940ee941caff8dc34ed4eba",
+              "sourceFrame": "references/rebuild/118-1080.png",
+              "sourceBounds": [
                 0,
                 4863,
                 390,
                 831
+              ]
+            },
+            "1440": {
+              "node": "65:1162",
+              "file": "references/rebuild/sections/65-1162.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "0b1de4d7644a123ad7a7a5217a35961167ce7f5aa34a4af0ed20f27047f80fb7",
+              "sourceFrame": "references/rebuild/6-44.png",
+              "sourceBounds": [
+                0,
+                6450,
+                1440,
+                1668
               ]
             }
           }
@@ -231,28 +243,30 @@
           "id": "dining",
           "selector": "[data-audit-section=\"dining\"]",
           "references": {
-            "1440": {
-              "node": "59:712",
-              "file": "references/rebuild/6-44.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "ea123aed2d4e5117836f6b45fbb61a3188b211b75488d593cdf8dbcbfd0b4533",
-              "bounds": [
-                0,
-                8118,
-                1440,
-                1366
-              ]
-            },
             "390": {
               "node": "123:1548",
-              "file": "references/rebuild/118-1080.png",
+              "file": "references/rebuild/sections/123-1548.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "838f90494441807958d7d2e40889e5b848bcc000e880658a9bd6f0d1eb5bd21f",
-              "bounds": [
+              "sha256": "4c34156d5701e51dcd9dba85e36c4e443a1dff2de7613f99d3c0cd436f4f5eb2",
+              "sourceFrame": "references/rebuild/118-1080.png",
+              "sourceBounds": [
                 0,
                 5694,
                 390,
                 1280
+              ]
+            },
+            "1440": {
+              "node": "59:712",
+              "file": "references/rebuild/sections/59-712.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "612dfa49abf5d8513e1da53a41f48a8958e3c1dc19cf73bf497353b0500acf26",
+              "sourceFrame": "references/rebuild/6-44.png",
+              "sourceBounds": [
+                0,
+                8118,
+                1440,
+                1366
               ]
             }
           }
@@ -261,28 +275,30 @@
           "id": "find-your-room",
           "selector": "[data-audit-section=\"find-your-room\"]",
           "references": {
-            "1440": {
-              "node": "31:643",
-              "file": "references/rebuild/6-44.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "ea123aed2d4e5117836f6b45fbb61a3188b211b75488d593cdf8dbcbfd0b4533",
-              "bounds": [
-                0,
-                9484,
-                1440,
-                800
-              ]
-            },
             "390": {
               "node": "124:1661",
-              "file": "references/rebuild/118-1080.png",
+              "file": "references/rebuild/sections/124-1661.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "838f90494441807958d7d2e40889e5b848bcc000e880658a9bd6f0d1eb5bd21f",
-              "bounds": [
+              "sha256": "8920a82aa6e86d27c97fa3db9eabb1d25db37eae2f0cdd4aa6d465b0a94b4426",
+              "sourceFrame": "references/rebuild/118-1080.png",
+              "sourceBounds": [
                 0,
                 6974,
                 390,
                 895
+              ]
+            },
+            "1440": {
+              "node": "31:643",
+              "file": "references/rebuild/sections/31-643.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "d482483d87e074b085d7d3cad8771e73d7d84d1498f7a3f06340d3d6420a9898",
+              "sourceFrame": "references/rebuild/6-44.png",
+              "sourceBounds": [
+                0,
+                9484,
+                1440,
+                800
               ]
             }
           }
@@ -291,28 +307,30 @@
           "id": "reviews",
           "selector": "[data-audit-section=\"reviews\"]",
           "references": {
-            "1440": {
-              "node": "27:203",
-              "file": "references/rebuild/6-44.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "ea123aed2d4e5117836f6b45fbb61a3188b211b75488d593cdf8dbcbfd0b4533",
-              "bounds": [
-                0,
-                10284,
-                1440,
-                1054
-              ]
-            },
             "390": {
               "node": "124:1691",
-              "file": "references/rebuild/118-1080.png",
+              "file": "references/rebuild/sections/124-1691.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "838f90494441807958d7d2e40889e5b848bcc000e880658a9bd6f0d1eb5bd21f",
-              "bounds": [
+              "sha256": "8a3199e04a5eea14289f6654b941faf2ad8955cfbd6f06cd2eb85e6ec9d880d9",
+              "sourceFrame": "references/rebuild/118-1080.png",
+              "sourceBounds": [
                 0,
                 7869,
                 390,
                 1000
+              ]
+            },
+            "1440": {
+              "node": "27:203",
+              "file": "references/rebuild/sections/27-203.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "6d56dc1a52a2cf9ae2d75f15336840e9cd428d9e475f37f9e44df19000be2fd0",
+              "sourceFrame": "references/rebuild/6-44.png",
+              "sourceBounds": [
+                0,
+                10284,
+                1440,
+                1054
               ]
             }
           }
@@ -321,28 +339,30 @@
           "id": "questions",
           "selector": "[data-audit-section=\"questions\"]",
           "references": {
-            "1440": {
-              "node": "8:238",
-              "file": "references/rebuild/6-44.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "ea123aed2d4e5117836f6b45fbb61a3188b211b75488d593cdf8dbcbfd0b4533",
-              "bounds": [
-                0,
-                11338,
-                1440,
-                711
-              ]
-            },
             "390": {
               "node": "125:1582",
-              "file": "references/rebuild/118-1080.png",
+              "file": "references/rebuild/sections/125-1582.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "838f90494441807958d7d2e40889e5b848bcc000e880658a9bd6f0d1eb5bd21f",
-              "bounds": [
+              "sha256": "5f3ade8bc19dc683e1f286e831427ac68d291544e66367e0a2eadf0a0ed4a330",
+              "sourceFrame": "references/rebuild/118-1080.png",
+              "sourceBounds": [
                 0,
                 8869,
                 390,
                 1147
+              ]
+            },
+            "1440": {
+              "node": "8:238",
+              "file": "references/rebuild/sections/8-238.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "f63e048fb1fc497eb6bc5bb5927496e8be68d0a0d22fdc728a80fba4dcb22d79",
+              "sourceFrame": "references/rebuild/6-44.png",
+              "sourceBounds": [
+                0,
+                11338,
+                1440,
+                711
               ]
             }
           }
@@ -351,28 +371,30 @@
           "id": "plan-your-trip",
           "selector": "[data-audit-section=\"plan-your-trip\"]",
           "references": {
-            "1440": {
-              "node": "8:271",
-              "file": "references/rebuild/6-44.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "ea123aed2d4e5117836f6b45fbb61a3188b211b75488d593cdf8dbcbfd0b4533",
-              "bounds": [
-                0,
-                12049,
-                1440,
-                909
-              ]
-            },
             "390": {
               "node": "125:1620",
-              "file": "references/rebuild/118-1080.png",
+              "file": "references/rebuild/sections/125-1620.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "838f90494441807958d7d2e40889e5b848bcc000e880658a9bd6f0d1eb5bd21f",
-              "bounds": [
+              "sha256": "6e88443f137d050d3752b694e2bd83d1713f743e6692cc57459ad5430553a9e9",
+              "sourceFrame": "references/rebuild/118-1080.png",
+              "sourceBounds": [
                 0,
                 10016,
                 390,
                 1485
+              ]
+            },
+            "1440": {
+              "node": "8:271",
+              "file": "references/rebuild/sections/8-271.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "26e40f05670a445d271bd36b2b752ba7669c950ab0c428f308d0766556c0fee1",
+              "sourceFrame": "references/rebuild/6-44.png",
+              "sourceBounds": [
+                0,
+                12049,
+                1440,
+                909
               ]
             }
           }
@@ -383,10 +405,11 @@
           "references": {
             "1440": {
               "node": "66:1104",
-              "file": "references/rebuild/6-44.png",
+              "file": "references/rebuild/sections/66-1104.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "ea123aed2d4e5117836f6b45fbb61a3188b211b75488d593cdf8dbcbfd0b4533",
-              "bounds": [
+              "sha256": "eba49e4bd7973dd8124056a3120dc4cae7c773cef39d707c79c0dc4fa3fb239e",
+              "sourceFrame": "references/rebuild/6-44.png",
+              "sourceBounds": [
                 0,
                 12958,
                 1440,
@@ -425,28 +448,30 @@
           "id": "hero",
           "selector": "[data-audit-section=\"hero\"]",
           "references": {
-            "1440": {
-              "node": "206:2160",
-              "file": "references/rebuild/206-2159.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "0b999d26b5955cd6e68dc57656419ed4f1e8f46b9a4ccb711845dde9588861cb",
-              "bounds": [
-                0,
-                0,
-                1440,
-                920
-              ]
-            },
             "390": {
               "node": "529:6140",
-              "file": "references/rebuild/529-6139.png",
+              "file": "references/rebuild/sections/529-6140.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "d1a4313956fc20fa673729a1c2289b998c92831888aadc1170573bf9d8e962ba",
-              "bounds": [
+              "sha256": "d2ba5a73acd4f3c04df19e9c7a683cfec538de0e1fe5c59e5eb98118b7b043f9",
+              "sourceFrame": "references/rebuild/529-6139.png",
+              "sourceBounds": [
                 0,
                 0,
                 390,
                 760
+              ]
+            },
+            "1440": {
+              "node": "206:2160",
+              "file": "references/rebuild/sections/206-2160.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "31951eb4a04b903451627ffa3bcc224aebdb9bd9ba01853fc7d60d95eb3370b1",
+              "sourceFrame": "references/rebuild/206-2159.png",
+              "sourceBounds": [
+                0,
+                0,
+                1440,
+                920
               ]
             }
           }
@@ -455,28 +480,30 @@
           "id": "on-this-page",
           "selector": ".section-tabs",
           "references": {
-            "1440": {
-              "node": "207:2177",
-              "file": "references/rebuild/206-2159.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "0b999d26b5955cd6e68dc57656419ed4f1e8f46b9a4ccb711845dde9588861cb",
-              "bounds": [
-                0,
-                920,
-                1440,
-                66
-              ]
-            },
             "390": {
               "node": "529:6171",
-              "file": "references/rebuild/529-6139.png",
+              "file": "references/rebuild/sections/529-6171.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "d1a4313956fc20fa673729a1c2289b998c92831888aadc1170573bf9d8e962ba",
-              "bounds": [
+              "sha256": "ddf1ae03581d4039c2470c0f6dbfc600c63759a132d66bb1364d7407cef60b5e",
+              "sourceFrame": "references/rebuild/529-6139.png",
+              "sourceBounds": [
                 0,
                 760,
                 390,
                 56
+              ]
+            },
+            "1440": {
+              "node": "207:2177",
+              "file": "references/rebuild/sections/207-2177.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "422d0862bb64a152e78c0b853e102cdd638a24621ae5f076fbd8013d9cdc55b3",
+              "sourceFrame": "references/rebuild/206-2159.png",
+              "sourceBounds": [
+                0,
+                920,
+                1440,
+                66
               ]
             }
           }
@@ -485,28 +512,30 @@
           "id": "overview",
           "selector": "[data-audit-section=\"overview\"]",
           "references": {
-            "1440": {
-              "node": "207:2187",
-              "file": "references/rebuild/206-2159.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "0b999d26b5955cd6e68dc57656419ed4f1e8f46b9a4ccb711845dde9588861cb",
-              "bounds": [
-                0,
-                986,
-                1440,
-                1463
-              ]
-            },
             "390": {
               "node": "529:6181",
-              "file": "references/rebuild/529-6139.png",
+              "file": "references/rebuild/sections/529-6181.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "d1a4313956fc20fa673729a1c2289b998c92831888aadc1170573bf9d8e962ba",
-              "bounds": [
+              "sha256": "0bfba5b8db96f781a8c055a15a7431c730ce67a3307a58d5b0a5c68a4dafceac",
+              "sourceFrame": "references/rebuild/529-6139.png",
+              "sourceBounds": [
                 0,
                 816,
                 390,
                 1354
+              ]
+            },
+            "1440": {
+              "node": "207:2187",
+              "file": "references/rebuild/sections/207-2187.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "f6683ba5f597b673a65ee8bdf6ba035074fac2aadabda2429c808659a18a2d17",
+              "sourceFrame": "references/rebuild/206-2159.png",
+              "sourceBounds": [
+                0,
+                986,
+                1440,
+                1463
               ]
             }
           }
@@ -515,28 +544,30 @@
           "id": "rooms",
           "selector": "[data-audit-section=\"rooms\"]",
           "references": {
-            "1440": {
-              "node": "257:2610",
-              "file": "references/rebuild/206-2159.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "0b999d26b5955cd6e68dc57656419ed4f1e8f46b9a4ccb711845dde9588861cb",
-              "bounds": [
-                0,
-                2449,
-                1440,
-                977
-              ]
-            },
             "390": {
               "node": "530:6349",
-              "file": "references/rebuild/529-6139.png",
+              "file": "references/rebuild/sections/530-6349.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "d1a4313956fc20fa673729a1c2289b998c92831888aadc1170573bf9d8e962ba",
-              "bounds": [
+              "sha256": "54c97705803009d6aa1b05eb1cb2cf98962b2ae10706e10893131b00107aadad",
+              "sourceFrame": "references/rebuild/529-6139.png",
+              "sourceBounds": [
                 0,
                 2170,
                 390,
                 895
+              ]
+            },
+            "1440": {
+              "node": "257:2610",
+              "file": "references/rebuild/sections/257-2610.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "e373ee69910bc1a7d362986e6afabdd5d10aa78f14ff5e103a5564247fca78d7",
+              "sourceFrame": "references/rebuild/206-2159.png",
+              "sourceBounds": [
+                0,
+                2449,
+                1440,
+                977
               ]
             }
           }
@@ -545,28 +576,30 @@
           "id": "whats-included",
           "selector": "[data-audit-section=\"whats-included\"]",
           "references": {
-            "1440": {
-              "node": "207:2450",
-              "file": "references/rebuild/206-2159.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "0b999d26b5955cd6e68dc57656419ed4f1e8f46b9a4ccb711845dde9588861cb",
-              "bounds": [
-                0,
-                3426,
-                1440,
-                957
-              ]
-            },
             "390": {
               "node": "531:6444",
-              "file": "references/rebuild/529-6139.png",
+              "file": "references/rebuild/sections/531-6444.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "d1a4313956fc20fa673729a1c2289b998c92831888aadc1170573bf9d8e962ba",
-              "bounds": [
+              "sha256": "dc60e53e32cb9c16b64762516c6f6a7e5146c559ee73cd0ed541f6e26266b9cf",
+              "sourceFrame": "references/rebuild/529-6139.png",
+              "sourceBounds": [
                 0,
                 3065,
                 390,
                 676
+              ]
+            },
+            "1440": {
+              "node": "207:2450",
+              "file": "references/rebuild/sections/207-2450.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "7c27db684e140c7b3b2b8c0977d4a91c0032636f12fded4810a0cae8a5cd6810",
+              "sourceFrame": "references/rebuild/206-2159.png",
+              "sourceBounds": [
+                0,
+                3426,
+                1440,
+                957
               ]
             }
           }
@@ -575,28 +608,30 @@
           "id": "things-to-do",
           "selector": "[data-audit-section=\"things-to-do\"]",
           "references": {
-            "1440": {
-              "node": "208:2451",
-              "file": "references/rebuild/206-2159.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "0b999d26b5955cd6e68dc57656419ed4f1e8f46b9a4ccb711845dde9588861cb",
-              "bounds": [
-                0,
-                4383,
-                1440,
-                883
-              ]
-            },
             "390": {
               "node": "531:6464",
-              "file": "references/rebuild/529-6139.png",
+              "file": "references/rebuild/sections/531-6464.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "d1a4313956fc20fa673729a1c2289b998c92831888aadc1170573bf9d8e962ba",
-              "bounds": [
+              "sha256": "02cb3baaf3e1b6d78056ef3a16055ca3a675888a4be03add4a8ea7230a420563",
+              "sourceFrame": "references/rebuild/529-6139.png",
+              "sourceBounds": [
                 0,
                 4693,
                 390,
                 715
+              ]
+            },
+            "1440": {
+              "node": "208:2451",
+              "file": "references/rebuild/sections/208-2451.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "350b1eb0bd349f011246e570640b43e84e07d2512c0be3a037e0227923727160",
+              "sourceFrame": "references/rebuild/206-2159.png",
+              "sourceBounds": [
+                0,
+                4383,
+                1440,
+                883
               ]
             }
           }
@@ -605,28 +640,30 @@
           "id": "lunch-at-olduvai",
           "selector": "[data-audit-section=\"lunch-at-olduvai\"]",
           "references": {
-            "1440": {
-              "node": "215:3373",
-              "file": "references/rebuild/206-2159.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "0b999d26b5955cd6e68dc57656419ed4f1e8f46b9a4ccb711845dde9588861cb",
-              "bounds": [
-                0,
-                5266,
-                1440,
-                1408
-              ]
-            },
             "390": {
               "node": "531:6496",
-              "file": "references/rebuild/529-6139.png",
+              "file": "references/rebuild/sections/531-6496.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "d1a4313956fc20fa673729a1c2289b998c92831888aadc1170573bf9d8e962ba",
-              "bounds": [
+              "sha256": "1c383a689d565d8bc7862b885990d5d4e4dcc528dbd5b8a6c36f6da2e3923c93",
+              "sourceFrame": "references/rebuild/529-6139.png",
+              "sourceBounds": [
                 0,
                 5408,
                 390,
                 1052
+              ]
+            },
+            "1440": {
+              "node": "215:3373",
+              "file": "references/rebuild/sections/215-3373.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "96ccb87fd27d1e6f4f5cd68376b51481f9997281a3db7f3d4572b2c37bb8da35",
+              "sourceFrame": "references/rebuild/206-2159.png",
+              "sourceBounds": [
+                0,
+                5266,
+                1440,
+                1408
               ]
             }
           }
@@ -635,28 +672,30 @@
           "id": "ready-when-you-are-call-to-action",
           "selector": "[data-audit-section=\"ready-when-you-are-call-to-action\"]",
           "references": {
-            "1440": {
-              "node": "261:2614",
-              "file": "references/rebuild/206-2159.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "0b999d26b5955cd6e68dc57656419ed4f1e8f46b9a4ccb711845dde9588861cb",
-              "bounds": [
-                0,
-                6674,
-                1440,
-                970
-              ]
-            },
             "390": {
               "node": "531:6520",
-              "file": "references/rebuild/529-6139.png",
+              "file": "references/rebuild/sections/531-6520.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "d1a4313956fc20fa673729a1c2289b998c92831888aadc1170573bf9d8e962ba",
-              "bounds": [
+              "sha256": "921e930bdec74b3819557f4dd66c1877f7a01f80449e68c1ba4fe599453d89ae",
+              "sourceFrame": "references/rebuild/529-6139.png",
+              "sourceBounds": [
                 0,
                 8965,
                 390,
                 635
+              ]
+            },
+            "1440": {
+              "node": "261:2614",
+              "file": "references/rebuild/sections/261-2614.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "8519d2ebaccda637a9507deb84e56d0445099743fdeda681eb936c3cced855d5",
+              "sourceFrame": "references/rebuild/206-2159.png",
+              "sourceBounds": [
+                0,
+                6674,
+                1440,
+                970
               ]
             }
           }
@@ -665,28 +704,30 @@
           "id": "prices",
           "selector": "[data-audit-section=\"prices\"]",
           "references": {
-            "1440": {
-              "node": "208:3319",
-              "file": "references/rebuild/206-2159.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "0b999d26b5955cd6e68dc57656419ed4f1e8f46b9a4ccb711845dde9588861cb",
-              "bounds": [
-                0,
-                7644,
-                1440,
-                860
-              ]
-            },
             "390": {
               "node": "532:7342",
-              "file": "references/rebuild/529-6139.png",
+              "file": "references/rebuild/sections/532-7342.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "d1a4313956fc20fa673729a1c2289b998c92831888aadc1170573bf9d8e962ba",
-              "bounds": [
+              "sha256": "6e4a27b5ea84254ecddbd420abb22bedaa8438e443dfe5102b4f700fdfd4ba55",
+              "sourceFrame": "references/rebuild/529-6139.png",
+              "sourceBounds": [
                 0,
                 3741,
                 390,
                 952
+              ]
+            },
+            "1440": {
+              "node": "208:3319",
+              "file": "references/rebuild/sections/208-3319.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "7032233c53906b86f00a58775067c24bfe98d3a15ab5010f65915f69d406f086",
+              "sourceFrame": "references/rebuild/206-2159.png",
+              "sourceBounds": [
+                0,
+                7644,
+                1440,
+                860
               ]
             }
           }
@@ -695,28 +736,30 @@
           "id": "reviews",
           "selector": "[data-audit-section=\"reviews\"]",
           "references": {
-            "1440": {
-              "node": "279:2686",
-              "file": "references/rebuild/206-2159.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "0b999d26b5955cd6e68dc57656419ed4f1e8f46b9a4ccb711845dde9588861cb",
-              "bounds": [
-                0,
-                8504,
-                1440,
-                1247
-              ]
-            },
             "390": {
               "node": "533:7005",
-              "file": "references/rebuild/529-6139.png",
+              "file": "references/rebuild/sections/533-7005.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "d1a4313956fc20fa673729a1c2289b998c92831888aadc1170573bf9d8e962ba",
-              "bounds": [
+              "sha256": "2a537f09355132586bec6e4ea1e0e9b6e65f8199c8d8ea8412806dca854694ce",
+              "sourceFrame": "references/rebuild/529-6139.png",
+              "sourceBounds": [
                 0,
                 6460,
                 390,
                 923
+              ]
+            },
+            "1440": {
+              "node": "279:2686",
+              "file": "references/rebuild/sections/279-2686.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "cdc9d1aa6f65ae368efd4b2dae97943cfa8b4ad1d15df1f1f25c44fc5f45132f",
+              "sourceFrame": "references/rebuild/206-2159.png",
+              "sourceBounds": [
+                0,
+                8504,
+                1440,
+                1247
               ]
             }
           }
@@ -725,28 +768,30 @@
           "id": "getting-here",
           "selector": "[data-audit-section=\"getting-here\"]",
           "references": {
-            "1440": {
-              "node": "208:3378",
-              "file": "references/rebuild/206-2159.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "0b999d26b5955cd6e68dc57656419ed4f1e8f46b9a4ccb711845dde9588861cb",
-              "bounds": [
-                0,
-                9751,
-                1440,
-                1126
-              ]
-            },
             "390": {
               "node": "533:7205",
-              "file": "references/rebuild/529-6139.png",
+              "file": "references/rebuild/sections/533-7205.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "d1a4313956fc20fa673729a1c2289b998c92831888aadc1170573bf9d8e962ba",
-              "bounds": [
+              "sha256": "c0be867a0fb8cda4afc76d5aa91fdb269cf6fef3836b51cf2c1d0b66de985566",
+              "sourceFrame": "references/rebuild/529-6139.png",
+              "sourceBounds": [
                 0,
                 7383,
                 390,
                 740
+              ]
+            },
+            "1440": {
+              "node": "208:3378",
+              "file": "references/rebuild/sections/208-3378.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "841bb49e664f1a76be17fbbcc7a951b155e3a417d7f3284c148973a84e5577a2",
+              "sourceFrame": "references/rebuild/206-2159.png",
+              "sourceBounds": [
+                0,
+                9751,
+                1440,
+                1126
               ]
             }
           }
@@ -755,28 +800,30 @@
           "id": "questions",
           "selector": "[data-audit-section=\"questions\"]",
           "references": {
-            "1440": {
-              "node": "208:3453",
-              "file": "references/rebuild/206-2159.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "0b999d26b5955cd6e68dc57656419ed4f1e8f46b9a4ccb711845dde9588861cb",
-              "bounds": [
-                0,
-                10877,
-                1440,
-                1205
-              ]
-            },
             "390": {
               "node": "533:7367",
-              "file": "references/rebuild/529-6139.png",
+              "file": "references/rebuild/sections/533-7367.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "d1a4313956fc20fa673729a1c2289b998c92831888aadc1170573bf9d8e962ba",
-              "bounds": [
+              "sha256": "af9679bcbfb0ed19496dd1049cdcec27ee779a116bf48b06e1b2ce7986e8f869",
+              "sourceFrame": "references/rebuild/529-6139.png",
+              "sourceBounds": [
                 0,
                 8123,
                 390,
                 842
+              ]
+            },
+            "1440": {
+              "node": "208:3453",
+              "file": "references/rebuild/sections/208-3453.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "df359a280308377e47af746dd86e21f326768d72e2cdfc9535274e236a3ed7f0",
+              "sourceFrame": "references/rebuild/206-2159.png",
+              "sourceBounds": [
+                0,
+                10877,
+                1440,
+                1205
               ]
             }
           }
@@ -785,28 +832,30 @@
           "id": "other-stays",
           "selector": "[data-audit-section=\"other-stays\"]",
           "references": {
-            "1440": {
-              "node": "208:3498",
-              "file": "references/rebuild/206-2159.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "0b999d26b5955cd6e68dc57656419ed4f1e8f46b9a4ccb711845dde9588861cb",
-              "bounds": [
-                0,
-                12082,
-                1440,
-                967
-              ]
-            },
             "390": {
               "node": "534:7340",
-              "file": "references/rebuild/529-6139.png",
+              "file": "references/rebuild/sections/534-7340.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "d1a4313956fc20fa673729a1c2289b998c92831888aadc1170573bf9d8e962ba",
-              "bounds": [
+              "sha256": "2c7016432ad94d5b0d0db16ac2149ea702d225c3c89c0a6dcb5db40649caf069",
+              "sourceFrame": "references/rebuild/529-6139.png",
+              "sourceBounds": [
                 0,
                 9600,
                 390,
                 812
+              ]
+            },
+            "1440": {
+              "node": "208:3498",
+              "file": "references/rebuild/sections/208-3498.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "7e1a26de3af9e3527f2794f849bb86eb722012b47259588e982094e7067ce3e4",
+              "sourceFrame": "references/rebuild/206-2159.png",
+              "sourceBounds": [
+                0,
+                12082,
+                1440,
+                967
               ]
             }
           }
@@ -815,28 +864,30 @@
           "id": "footer",
           "selector": "[data-audit-section=\"footer\"]",
           "references": {
-            "1440": {
-              "node": "208:3531",
-              "file": "references/rebuild/206-2159.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "0b999d26b5955cd6e68dc57656419ed4f1e8f46b9a4ccb711845dde9588861cb",
-              "bounds": [
-                0,
-                13049,
-                1440,
-                1143
-              ]
-            },
             "390": {
               "node": "534:7377",
-              "file": "references/rebuild/529-6139.png",
+              "file": "references/rebuild/sections/534-7377.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "d1a4313956fc20fa673729a1c2289b998c92831888aadc1170573bf9d8e962ba",
-              "bounds": [
+              "sha256": "450cf0645d74131d3fb78d95d9a5c5016a8c773c212fbdf97ef9187b6cd6afae",
+              "sourceFrame": "references/rebuild/529-6139.png",
+              "sourceBounds": [
                 0,
                 10412,
                 390,
                 1260
+              ]
+            },
+            "1440": {
+              "node": "208:3531",
+              "file": "references/rebuild/sections/208-3531.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "9fa7044afc4dea9df4f49aeba88859151feb1c0c1036f0259fa47e502a233330",
+              "sourceFrame": "references/rebuild/206-2159.png",
+              "sourceBounds": [
+                0,
+                13049,
+                1440,
+                1143
               ]
             }
           }
@@ -871,28 +922,30 @@
           "id": "hero",
           "selector": "[data-audit-section=\"hero\"]",
           "references": {
-            "1440": {
-              "node": "481:4944",
-              "file": "references/rebuild/481-4943.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "f91233c5fdd43a4fccb728e4c5ef9f397d88bc54f151528f3db9622ebcfa4d41",
-              "bounds": [
-                0,
-                0,
-                1440,
-                960
-              ]
-            },
             "390": {
               "node": "529:6246",
-              "file": "references/rebuild/529-6245.png",
+              "file": "references/rebuild/sections/529-6246.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "653b62f097dcc65ddcec51c5ca38fdb0c8b50b54d83da7125f8eccb551887973",
-              "bounds": [
+              "sha256": "f780c7e33f9897657bf2e83dd9467bbda5bd89948508d7738970ea8b260e12c3",
+              "sourceFrame": "references/rebuild/529-6245.png",
+              "sourceBounds": [
                 0,
                 0,
                 390,
                 760
+              ]
+            },
+            "1440": {
+              "node": "481:4944",
+              "file": "references/rebuild/sections/481-4944.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "d9286b3cfe1bff85b6d9690ca3b87c62201dbd5de60b6f343b4e6192744b1bb9",
+              "sourceFrame": "references/rebuild/481-4943.png",
+              "sourceBounds": [
+                0,
+                0,
+                1440,
+                960
               ]
             }
           }
@@ -901,28 +954,30 @@
           "id": "on-this-page",
           "selector": ".section-tabs",
           "references": {
-            "1440": {
-              "node": "481:4972",
-              "file": "references/rebuild/481-4943.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "f91233c5fdd43a4fccb728e4c5ef9f397d88bc54f151528f3db9622ebcfa4d41",
-              "bounds": [
-                0,
-                960,
-                1440,
-                66
-              ]
-            },
             "390": {
               "node": "529:6277",
-              "file": "references/rebuild/529-6245.png",
+              "file": "references/rebuild/sections/529-6277.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "653b62f097dcc65ddcec51c5ca38fdb0c8b50b54d83da7125f8eccb551887973",
-              "bounds": [
+              "sha256": "495ac9808144af139981ff0459f1a400c6a3623f3649ec510aec7567cc8cf6de",
+              "sourceFrame": "references/rebuild/529-6245.png",
+              "sourceBounds": [
                 0,
                 760,
                 390,
                 56
+              ]
+            },
+            "1440": {
+              "node": "481:4972",
+              "file": "references/rebuild/sections/481-4972.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "3a345b90a4c16e8d9f86c7248dfbc11f48116fa535cdceb7cdf42fb062a81cc9",
+              "sourceFrame": "references/rebuild/481-4943.png",
+              "sourceBounds": [
+                0,
+                960,
+                1440,
+                66
               ]
             }
           }
@@ -931,28 +986,30 @@
           "id": "overview",
           "selector": "[data-audit-section=\"overview\"]",
           "references": {
-            "1440": {
-              "node": "481:4983",
-              "file": "references/rebuild/481-4943.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "f91233c5fdd43a4fccb728e4c5ef9f397d88bc54f151528f3db9622ebcfa4d41",
-              "bounds": [
-                0,
-                1026,
-                1440,
-                1496
-              ]
-            },
             "390": {
               "node": "529:6286",
-              "file": "references/rebuild/529-6245.png",
+              "file": "references/rebuild/sections/529-6286.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "653b62f097dcc65ddcec51c5ca38fdb0c8b50b54d83da7125f8eccb551887973",
-              "bounds": [
+              "sha256": "8b5ea9c38c8f5f7f9bb8991b17189299783c2b83714dbd09ebe08e9ece1724cd",
+              "sourceFrame": "references/rebuild/529-6245.png",
+              "sourceBounds": [
                 0,
                 816,
                 390,
                 1289
+              ]
+            },
+            "1440": {
+              "node": "481:4983",
+              "file": "references/rebuild/sections/481-4983.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "b2b92fe160ee35d144dc357101b59c0a31aec0df0adeda598b5f74d66609cea0",
+              "sourceFrame": "references/rebuild/481-4943.png",
+              "sourceBounds": [
+                0,
+                1026,
+                1440,
+                1496
               ]
             }
           }
@@ -961,28 +1018,30 @@
           "id": "rooms",
           "selector": "[data-audit-section=\"rooms\"]",
           "references": {
-            "1440": {
-              "node": "481:5234",
-              "file": "references/rebuild/481-4943.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "f91233c5fdd43a4fccb728e4c5ef9f397d88bc54f151528f3db9622ebcfa4d41",
-              "bounds": [
-                0,
-                2522,
-                1440,
-                977
-              ]
-            },
             "390": {
               "node": "530:6528",
-              "file": "references/rebuild/529-6245.png",
+              "file": "references/rebuild/sections/530-6528.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "653b62f097dcc65ddcec51c5ca38fdb0c8b50b54d83da7125f8eccb551887973",
-              "bounds": [
+              "sha256": "20ffe2efc8440c9db7f55b13f478c30d941a75a72fb4719cffb46897b84509a5",
+              "sourceFrame": "references/rebuild/529-6245.png",
+              "sourceBounds": [
                 0,
                 2105,
                 390,
                 895
+              ]
+            },
+            "1440": {
+              "node": "481:5234",
+              "file": "references/rebuild/sections/481-5234.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "646312cc74fa171e3ca3641540130d33bacc0dd17b264cf8fe284de4cdb6562d",
+              "sourceFrame": "references/rebuild/481-4943.png",
+              "sourceBounds": [
+                0,
+                2522,
+                1440,
+                977
               ]
             }
           }
@@ -991,28 +1050,30 @@
           "id": "whats-included",
           "selector": "[data-audit-section=\"whats-included\"]",
           "references": {
-            "1440": {
-              "node": "552:7598",
-              "file": "references/rebuild/481-4943.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "f91233c5fdd43a4fccb728e4c5ef9f397d88bc54f151528f3db9622ebcfa4d41",
-              "bounds": [
-                0,
-                3499,
-                1440,
-                957
-              ]
-            },
             "390": {
               "node": "554:8507",
-              "file": "references/rebuild/529-6245.png",
+              "file": "references/rebuild/sections/554-8507.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "653b62f097dcc65ddcec51c5ca38fdb0c8b50b54d83da7125f8eccb551887973",
-              "bounds": [
+              "sha256": "0d5bbddadfe6f74b7428b1885c795d4937e88bc71d5732d59e15e211b223d57b",
+              "sourceFrame": "references/rebuild/529-6245.png",
+              "sourceBounds": [
                 0,
                 3000,
                 390,
                 676
+              ]
+            },
+            "1440": {
+              "node": "552:7598",
+              "file": "references/rebuild/sections/552-7598.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "b12645bf73ecad26db06bd0f6de4e63f32aa1538cb024f43224193af50a7b01e",
+              "sourceFrame": "references/rebuild/481-4943.png",
+              "sourceBounds": [
+                0,
+                3499,
+                1440,
+                957
               ]
             }
           }
@@ -1021,28 +1082,30 @@
           "id": "things-to-do",
           "selector": "[data-audit-section=\"things-to-do\"]",
           "references": {
-            "1440": {
-              "node": "552:7653",
-              "file": "references/rebuild/481-4943.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "f91233c5fdd43a4fccb728e4c5ef9f397d88bc54f151528f3db9622ebcfa4d41",
-              "bounds": [
-                0,
-                4456,
-                1440,
-                883
-              ]
-            },
             "390": {
               "node": "554:8529",
-              "file": "references/rebuild/529-6245.png",
+              "file": "references/rebuild/sections/554-8529.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "653b62f097dcc65ddcec51c5ca38fdb0c8b50b54d83da7125f8eccb551887973",
-              "bounds": [
+              "sha256": "3624dc1a6f8dcbee393dcec4aea2f55d0da7417d8d538b554583096187701e4f",
+              "sourceFrame": "references/rebuild/529-6245.png",
+              "sourceBounds": [
                 0,
                 4628,
                 390,
                 742
+              ]
+            },
+            "1440": {
+              "node": "552:7653",
+              "file": "references/rebuild/sections/552-7653.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "b15b969fadb7e758d05293d2356e1228da58e03cce5fe27774f4890823741086",
+              "sourceFrame": "references/rebuild/481-4943.png",
+              "sourceBounds": [
+                0,
+                4456,
+                1440,
+                883
               ]
             }
           }
@@ -1051,28 +1114,30 @@
           "id": "lunch-in-the-garden",
           "selector": "[data-audit-section=\"lunch-in-the-garden\"]",
           "references": {
-            "1440": {
-              "node": "552:7837",
-              "file": "references/rebuild/481-4943.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "f91233c5fdd43a4fccb728e4c5ef9f397d88bc54f151528f3db9622ebcfa4d41",
-              "bounds": [
-                0,
-                5339,
-                1440,
-                1408
-              ]
-            },
             "390": {
               "node": "554:8561",
-              "file": "references/rebuild/529-6245.png",
+              "file": "references/rebuild/sections/554-8561.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "653b62f097dcc65ddcec51c5ca38fdb0c8b50b54d83da7125f8eccb551887973",
-              "bounds": [
+              "sha256": "312fd03288aa5d4f74576c7fc5c4cda97ed50b14377517faa05e30b9117bd9ec",
+              "sourceFrame": "references/rebuild/529-6245.png",
+              "sourceBounds": [
                 0,
                 5370,
                 390,
                 998
+              ]
+            },
+            "1440": {
+              "node": "552:7837",
+              "file": "references/rebuild/sections/552-7837.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "e80a7f06801f5f7e36833d8f92f83144fd5b2adc03096984b84a770e4618a14e",
+              "sourceFrame": "references/rebuild/481-4943.png",
+              "sourceBounds": [
+                0,
+                5339,
+                1440,
+                1408
               ]
             }
           }
@@ -1081,28 +1146,30 @@
           "id": "closing-picture-call-to-action",
           "selector": "[data-audit-section=\"closing-picture-call-to-action\"]",
           "references": {
-            "1440": {
-              "node": "552:7894",
-              "file": "references/rebuild/481-4943.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "f91233c5fdd43a4fccb728e4c5ef9f397d88bc54f151528f3db9622ebcfa4d41",
-              "bounds": [
-                0,
-                6747,
-                1440,
-                970
-              ]
-            },
             "390": {
               "node": "554:8589",
-              "file": "references/rebuild/529-6245.png",
+              "file": "references/rebuild/sections/554-8589.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "653b62f097dcc65ddcec51c5ca38fdb0c8b50b54d83da7125f8eccb551887973",
-              "bounds": [
+              "sha256": "1b98bd15f76cd01288e35eea2c9c7a7aaefa3541d73ae5021ae00527684be406",
+              "sourceFrame": "references/rebuild/529-6245.png",
+              "sourceBounds": [
                 0,
                 8875,
                 390,
                 635
+              ]
+            },
+            "1440": {
+              "node": "552:7894",
+              "file": "references/rebuild/sections/552-7894.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "bbc21cbcb165bc4aa85eacd030e08566bcef0e23805d01343b9c2a533d755e01",
+              "sourceFrame": "references/rebuild/481-4943.png",
+              "sourceBounds": [
+                0,
+                6747,
+                1440,
+                970
               ]
             }
           }
@@ -1111,28 +1178,30 @@
           "id": "prices",
           "selector": "[data-audit-section=\"prices\"]",
           "references": {
-            "1440": {
-              "node": "481:5089",
-              "file": "references/rebuild/481-4943.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "f91233c5fdd43a4fccb728e4c5ef9f397d88bc54f151528f3db9622ebcfa4d41",
-              "bounds": [
-                0,
-                7717,
-                1440,
-                860
-              ]
-            },
             "390": {
               "node": "532:8276",
-              "file": "references/rebuild/529-6245.png",
+              "file": "references/rebuild/sections/532-8276.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "653b62f097dcc65ddcec51c5ca38fdb0c8b50b54d83da7125f8eccb551887973",
-              "bounds": [
+              "sha256": "ee14eb4e37402213ca153d61271e678259bfcabd60f38f5b1938a51f54cef732",
+              "sourceFrame": "references/rebuild/529-6245.png",
+              "sourceBounds": [
                 0,
                 3676,
                 390,
                 952
+              ]
+            },
+            "1440": {
+              "node": "481:5089",
+              "file": "references/rebuild/sections/481-5089.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "6bd0b04a3577d9b1a65cd16cf48eae164d301ea80a7f5868cc938b467ffd3952",
+              "sourceFrame": "references/rebuild/481-4943.png",
+              "sourceBounds": [
+                0,
+                7717,
+                1440,
+                860
               ]
             }
           }
@@ -1141,28 +1210,30 @@
           "id": "reviews",
           "selector": "[data-audit-section=\"reviews\"]",
           "references": {
-            "1440": {
-              "node": "511:6123",
-              "file": "references/rebuild/481-4943.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "f91233c5fdd43a4fccb728e4c5ef9f397d88bc54f151528f3db9622ebcfa4d41",
-              "bounds": [
-                0,
-                8577,
-                1440,
-                1281
-              ]
-            },
             "390": {
               "node": "533:7065",
-              "file": "references/rebuild/529-6245.png",
+              "file": "references/rebuild/sections/533-7065.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "653b62f097dcc65ddcec51c5ca38fdb0c8b50b54d83da7125f8eccb551887973",
-              "bounds": [
+              "sha256": "296925cd9e00a55fd06b18d1c30aed376edfa56524152b720664a8fbbaad9d89",
+              "sourceFrame": "references/rebuild/529-6245.png",
+              "sourceBounds": [
                 0,
                 6368,
                 390,
                 947
+              ]
+            },
+            "1440": {
+              "node": "511:6123",
+              "file": "references/rebuild/sections/511-6123.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "608097e00f12128abb81b76923059c78c6a032b6bdc6224f701a2be91acbf33d",
+              "sourceFrame": "references/rebuild/481-4943.png",
+              "sourceBounds": [
+                0,
+                8577,
+                1440,
+                1281
               ]
             }
           }
@@ -1171,28 +1242,30 @@
           "id": "getting-here",
           "selector": "[data-audit-section=\"getting-here\"]",
           "references": {
-            "1440": {
-              "node": "552:7906",
-              "file": "references/rebuild/481-4943.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "f91233c5fdd43a4fccb728e4c5ef9f397d88bc54f151528f3db9622ebcfa4d41",
-              "bounds": [
-                0,
-                9858,
-                1440,
-                1126
-              ]
-            },
             "390": {
               "node": "554:8601",
-              "file": "references/rebuild/529-6245.png",
+              "file": "references/rebuild/sections/554-8601.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "653b62f097dcc65ddcec51c5ca38fdb0c8b50b54d83da7125f8eccb551887973",
-              "bounds": [
+              "sha256": "5527dbf4209a93a12ad097f436e112a6712a5611c825a72415f3c95a944bf531",
+              "sourceFrame": "references/rebuild/529-6245.png",
+              "sourceBounds": [
                 0,
                 7315,
                 390,
                 740
+              ]
+            },
+            "1440": {
+              "node": "552:7906",
+              "file": "references/rebuild/sections/552-7906.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "7ed5e7e0d84f1c2f4a379783751e910e664da6a0670d18a3c589db3b50448c64",
+              "sourceFrame": "references/rebuild/481-4943.png",
+              "sourceBounds": [
+                0,
+                9858,
+                1440,
+                1126
               ]
             }
           }
@@ -1201,28 +1274,30 @@
           "id": "questions",
           "selector": "[data-audit-section=\"questions\"]",
           "references": {
-            "1440": {
-              "node": "481:5133",
-              "file": "references/rebuild/481-4943.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "f91233c5fdd43a4fccb728e4c5ef9f397d88bc54f151528f3db9622ebcfa4d41",
-              "bounds": [
-                0,
-                10984,
-                1440,
-                1179
-              ]
-            },
             "390": {
               "node": "533:7532",
-              "file": "references/rebuild/529-6245.png",
+              "file": "references/rebuild/sections/533-7532.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "653b62f097dcc65ddcec51c5ca38fdb0c8b50b54d83da7125f8eccb551887973",
-              "bounds": [
+              "sha256": "8649935948e6bf69d5fdf5c49b1b1372676d0a86f8a96cde7ad238c865e87537",
+              "sourceFrame": "references/rebuild/529-6245.png",
+              "sourceBounds": [
                 0,
                 8055,
                 390,
                 820
+              ]
+            },
+            "1440": {
+              "node": "481:5133",
+              "file": "references/rebuild/sections/481-5133.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "89b2161d9caafbcebb823f1bd576d619ba7350c9dc5e653cb3a79de299563e88",
+              "sourceFrame": "references/rebuild/481-4943.png",
+              "sourceBounds": [
+                0,
+                10984,
+                1440,
+                1179
               ]
             }
           }
@@ -1231,28 +1306,30 @@
           "id": "other-stays",
           "selector": "[data-audit-section=\"other-stays\"]",
           "references": {
-            "1440": {
-              "node": "481:5142",
-              "file": "references/rebuild/481-4943.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "f91233c5fdd43a4fccb728e4c5ef9f397d88bc54f151528f3db9622ebcfa4d41",
-              "bounds": [
-                0,
-                12163,
-                1440,
-                969
-              ]
-            },
             "390": {
               "node": "534:7468",
-              "file": "references/rebuild/529-6245.png",
+              "file": "references/rebuild/sections/534-7468.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "653b62f097dcc65ddcec51c5ca38fdb0c8b50b54d83da7125f8eccb551887973",
-              "bounds": [
+              "sha256": "08c299a446b7c16429efbaf1925651a7e9c2b393610ec07c3e5f0c8c3057cac6",
+              "sourceFrame": "references/rebuild/529-6245.png",
+              "sourceBounds": [
                 0,
                 9510,
                 390,
                 777
+              ]
+            },
+            "1440": {
+              "node": "481:5142",
+              "file": "references/rebuild/sections/481-5142.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "a5e5a73a48f4325ffbe8469577c3c4f46c37f8712aa671bfcf2d5caccc1a615a",
+              "sourceFrame": "references/rebuild/481-4943.png",
+              "sourceBounds": [
+                0,
+                12163,
+                1440,
+                969
               ]
             }
           }
@@ -1261,28 +1338,30 @@
           "id": "footer",
           "selector": "[data-audit-section=\"footer\"]",
           "references": {
-            "1440": {
-              "node": "481:5149",
-              "file": "references/rebuild/481-4943.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "f91233c5fdd43a4fccb728e4c5ef9f397d88bc54f151528f3db9622ebcfa4d41",
-              "bounds": [
-                0,
-                13132,
-                1440,
-                1143
-              ]
-            },
             "390": {
               "node": "534:7505",
-              "file": "references/rebuild/529-6245.png",
+              "file": "references/rebuild/sections/534-7505.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "653b62f097dcc65ddcec51c5ca38fdb0c8b50b54d83da7125f8eccb551887973",
-              "bounds": [
+              "sha256": "4525e8f0f199f8589a4efb43c7aab7ad939122287c7d28d4407cdbe61975687f",
+              "sourceFrame": "references/rebuild/529-6245.png",
+              "sourceBounds": [
                 0,
                 10287,
                 390,
                 1260
+              ]
+            },
+            "1440": {
+              "node": "481:5149",
+              "file": "references/rebuild/sections/481-5149.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "a1039f1fce4405657042f1e56b759b4a59f6a9e436efc009c431d770c090c1c0",
+              "sourceFrame": "references/rebuild/481-4943.png",
+              "sourceBounds": [
+                0,
+                13132,
+                1440,
+                1143
               ]
             }
           }
@@ -1317,28 +1396,30 @@
           "id": "hero",
           "selector": "[data-audit-section=\"hero\"]",
           "references": {
-            "1440": {
-              "node": "482:5204",
-              "file": "references/rebuild/482-5203.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "deb5621bf91e96f370de04b6b12137a280976e6ff5772760351cf8c6d7fbfbf4",
-              "bounds": [
-                0,
-                0,
-                1440,
-                1040
-              ]
-            },
             "390": {
               "node": "529:6357",
-              "file": "references/rebuild/529-6356.png",
+              "file": "references/rebuild/sections/529-6357.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "6b15d0f51cd7df75e6f9ed676ed6b8769a55df62ed4170b6235bcf26fb8b01ae",
-              "bounds": [
+              "sha256": "0c6b41cdc461c45b310098a6a9ceb7bcde6ce2cba6fdae955415dbce7e530cc5",
+              "sourceFrame": "references/rebuild/529-6356.png",
+              "sourceBounds": [
                 0,
                 0,
                 390,
                 760
+              ]
+            },
+            "1440": {
+              "node": "482:5204",
+              "file": "references/rebuild/sections/482-5204.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "f27cbe54593cbdf685ddb99e8d644b4050136effcd1f583410c6cce6beea9b6d",
+              "sourceFrame": "references/rebuild/482-5203.png",
+              "sourceBounds": [
+                0,
+                0,
+                1440,
+                1040
               ]
             }
           }
@@ -1347,28 +1428,30 @@
           "id": "on-this-page",
           "selector": ".section-tabs",
           "references": {
-            "1440": {
-              "node": "482:5231",
-              "file": "references/rebuild/482-5203.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "deb5621bf91e96f370de04b6b12137a280976e6ff5772760351cf8c6d7fbfbf4",
-              "bounds": [
-                0,
-                1040,
-                1440,
-                66
-              ]
-            },
             "390": {
               "node": "529:6389",
-              "file": "references/rebuild/529-6356.png",
+              "file": "references/rebuild/sections/529-6389.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "6b15d0f51cd7df75e6f9ed676ed6b8769a55df62ed4170b6235bcf26fb8b01ae",
-              "bounds": [
+              "sha256": "45bebf9752999274a28214a8dd1651cbcf6f2ca2ed21b714e167ca2d878b217a",
+              "sourceFrame": "references/rebuild/529-6356.png",
+              "sourceBounds": [
                 0,
                 760,
                 390,
                 56
+              ]
+            },
+            "1440": {
+              "node": "482:5231",
+              "file": "references/rebuild/sections/482-5231.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "6df7deade61f0fbbaecdf3a1fcc728c85fe793381a8e5898649e5e802b38a218",
+              "sourceFrame": "references/rebuild/482-5203.png",
+              "sourceBounds": [
+                0,
+                1040,
+                1440,
+                66
               ]
             }
           }
@@ -1377,28 +1460,30 @@
           "id": "overview",
           "selector": "[data-audit-section=\"overview\"]",
           "references": {
-            "1440": {
-              "node": "482:5242",
-              "file": "references/rebuild/482-5203.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "deb5621bf91e96f370de04b6b12137a280976e6ff5772760351cf8c6d7fbfbf4",
-              "bounds": [
-                0,
-                1106,
-                1440,
-                1497
-              ]
-            },
             "390": {
               "node": "529:6396",
-              "file": "references/rebuild/529-6356.png",
+              "file": "references/rebuild/sections/529-6396.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "6b15d0f51cd7df75e6f9ed676ed6b8769a55df62ed4170b6235bcf26fb8b01ae",
-              "bounds": [
+              "sha256": "b673785700f47755df335de47a2f52a21e8105a9d041f8cf6b3212b8a4ea6ffd",
+              "sourceFrame": "references/rebuild/529-6356.png",
+              "sourceBounds": [
                 0,
                 816,
                 390,
                 1314
+              ]
+            },
+            "1440": {
+              "node": "482:5242",
+              "file": "references/rebuild/sections/482-5242.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "4489b16f4c9b5ffa894e711b6782d8f252ebaa6ad27e2ddb9d37374e8e25f73a",
+              "sourceFrame": "references/rebuild/482-5203.png",
+              "sourceBounds": [
+                0,
+                1106,
+                1440,
+                1497
               ]
             }
           }
@@ -1409,10 +1494,11 @@
           "references": {
             "1440": {
               "node": "483:5446",
-              "file": "references/rebuild/482-5203.png",
+              "file": "references/rebuild/sections/483-5446.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "deb5621bf91e96f370de04b6b12137a280976e6ff5772760351cf8c6d7fbfbf4",
-              "bounds": [
+              "sha256": "53d3371b252c4b0dcc69fbcc11c71a43f3a17351f434c9a777f2a0264df99934",
+              "sourceFrame": "references/rebuild/482-5203.png",
+              "sourceBounds": [
                 0,
                 2603,
                 1440,
@@ -1425,28 +1511,30 @@
           "id": "whats-included",
           "selector": "[data-audit-section=\"whats-included\"]",
           "references": {
-            "1440": {
-              "node": "552:8441",
-              "file": "references/rebuild/482-5203.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "deb5621bf91e96f370de04b6b12137a280976e6ff5772760351cf8c6d7fbfbf4",
-              "bounds": [
-                0,
-                3580,
-                1440,
-                957
-              ]
-            },
             "390": {
               "node": "554:8865",
-              "file": "references/rebuild/529-6356.png",
+              "file": "references/rebuild/sections/554-8865.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "6b15d0f51cd7df75e6f9ed676ed6b8769a55df62ed4170b6235bcf26fb8b01ae",
-              "bounds": [
+              "sha256": "bc911949e7d12cd2c35e2815de10da06173ef8de04e086db50db6e7c7da82f44",
+              "sourceFrame": "references/rebuild/529-6356.png",
+              "sourceBounds": [
                 0,
                 3025,
                 390,
                 698
+              ]
+            },
+            "1440": {
+              "node": "552:8441",
+              "file": "references/rebuild/sections/552-8441.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "7b0ee2c81272edf45c456acd8cb81fb21099a001fb4cc1602ca65e5f70789ef0",
+              "sourceFrame": "references/rebuild/482-5203.png",
+              "sourceBounds": [
+                0,
+                3580,
+                1440,
+                957
               ]
             }
           }
@@ -1455,28 +1543,30 @@
           "id": "things-to-do",
           "selector": "[data-audit-section=\"things-to-do\"]",
           "references": {
-            "1440": {
-              "node": "552:8496",
-              "file": "references/rebuild/482-5203.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "deb5621bf91e96f370de04b6b12137a280976e6ff5772760351cf8c6d7fbfbf4",
-              "bounds": [
-                0,
-                4537,
-                1440,
-                883
-              ]
-            },
             "390": {
               "node": "554:8889",
-              "file": "references/rebuild/529-6356.png",
+              "file": "references/rebuild/sections/554-8889.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "6b15d0f51cd7df75e6f9ed676ed6b8769a55df62ed4170b6235bcf26fb8b01ae",
-              "bounds": [
+              "sha256": "79503c028bd537cd966bce9952b8a7ae7cff2742f722b711d31b99fde61ea288",
+              "sourceFrame": "references/rebuild/529-6356.png",
+              "sourceBounds": [
                 0,
                 3723,
                 390,
                 715
+              ]
+            },
+            "1440": {
+              "node": "552:8496",
+              "file": "references/rebuild/sections/552-8496.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "f769157850bdcd3aac2cece77686d0f8d2a299b12df2fe5999eda3d686e16a92",
+              "sourceFrame": "references/rebuild/482-5203.png",
+              "sourceBounds": [
+                0,
+                4537,
+                1440,
+                883
               ]
             }
           }
@@ -1485,28 +1575,30 @@
           "id": "the-crossing",
           "selector": "[data-audit-section=\"the-crossing\"]",
           "references": {
-            "1440": {
-              "node": "483:5504",
-              "file": "references/rebuild/482-5203.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "deb5621bf91e96f370de04b6b12137a280976e6ff5772760351cf8c6d7fbfbf4",
-              "bounds": [
-                0,
-                5420,
-                1440,
-                1006
-              ]
-            },
             "390": {
               "node": "531:6580",
-              "file": "references/rebuild/529-6356.png",
+              "file": "references/rebuild/sections/531-6580.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "6b15d0f51cd7df75e6f9ed676ed6b8769a55df62ed4170b6235bcf26fb8b01ae",
-              "bounds": [
+              "sha256": "f638b4e7d066422bf568417bf0dbc69db6639c47123b6d11620b2deebe946762",
+              "sourceFrame": "references/rebuild/529-6356.png",
+              "sourceBounds": [
                 0,
                 4438,
                 390,
                 821
+              ]
+            },
+            "1440": {
+              "node": "483:5504",
+              "file": "references/rebuild/sections/483-5504.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "c464358799bab9592630c62352b6b144fac49a2c331c2571c8c9950238bf6e8c",
+              "sourceFrame": "references/rebuild/482-5203.png",
+              "sourceBounds": [
+                0,
+                5420,
+                1440,
+                1006
               ]
             }
           }
@@ -1515,28 +1607,30 @@
           "id": "sundowners",
           "selector": "[data-audit-section=\"sundowners\"]",
           "references": {
-            "1440": {
-              "node": "483:5497",
-              "file": "references/rebuild/482-5203.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "deb5621bf91e96f370de04b6b12137a280976e6ff5772760351cf8c6d7fbfbf4",
-              "bounds": [
-                0,
-                6426,
-                1440,
-                1140
-              ]
-            },
             "390": {
               "node": "531:6616",
-              "file": "references/rebuild/529-6356.png",
+              "file": "references/rebuild/sections/531-6616.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "6b15d0f51cd7df75e6f9ed676ed6b8769a55df62ed4170b6235bcf26fb8b01ae",
-              "bounds": [
+              "sha256": "065154adba18a9adfe011e07039aa2b945f18b014604c48944a38d1864277a30",
+              "sourceFrame": "references/rebuild/529-6356.png",
+              "sourceBounds": [
                 0,
                 5259,
                 390,
                 749
+              ]
+            },
+            "1440": {
+              "node": "483:5497",
+              "file": "references/rebuild/sections/483-5497.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "9f6fa43f8ff585343845e2ee416289c20ad6144ba9e3d95bef41d5c5480967cd",
+              "sourceFrame": "references/rebuild/482-5203.png",
+              "sourceBounds": [
+                0,
+                6426,
+                1440,
+                1140
               ]
             }
           }
@@ -1545,28 +1639,30 @@
           "id": "lunch-with-a-view",
           "selector": "[data-audit-section=\"lunch-with-a-view\"]",
           "references": {
-            "1440": {
-              "node": "552:8680",
-              "file": "references/rebuild/482-5203.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "deb5621bf91e96f370de04b6b12137a280976e6ff5772760351cf8c6d7fbfbf4",
-              "bounds": [
-                0,
-                7566,
-                1440,
-                1472
-              ]
-            },
             "390": {
               "node": "554:8921",
-              "file": "references/rebuild/529-6356.png",
+              "file": "references/rebuild/sections/554-8921.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "6b15d0f51cd7df75e6f9ed676ed6b8769a55df62ed4170b6235bcf26fb8b01ae",
-              "bounds": [
+              "sha256": "a9d5a560e0e76e4ac49b52f5afccc747e9efd54c17d463bb76b129782c2c7261",
+              "sourceFrame": "references/rebuild/529-6356.png",
+              "sourceBounds": [
                 0,
                 6008,
                 390,
                 1031
+              ]
+            },
+            "1440": {
+              "node": "552:8680",
+              "file": "references/rebuild/sections/552-8680.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "3d7172f5ab2c4fdbb3d870560b5369f08a17449bfbe08b6a21c85b7385d235a1",
+              "sourceFrame": "references/rebuild/482-5203.png",
+              "sourceBounds": [
+                0,
+                7566,
+                1440,
+                1472
               ]
             }
           }
@@ -1575,28 +1671,30 @@
           "id": "by-the-fire-call-to-action",
           "selector": "[data-audit-section=\"by-the-fire-call-to-action\"]",
           "references": {
-            "1440": {
-              "node": "483:5537",
-              "file": "references/rebuild/482-5203.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "deb5621bf91e96f370de04b6b12137a280976e6ff5772760351cf8c6d7fbfbf4",
-              "bounds": [
-                0,
-                9038,
-                1440,
-                1040
-              ]
-            },
             "390": {
               "node": "531:6628",
-              "file": "references/rebuild/529-6356.png",
+              "file": "references/rebuild/sections/531-6628.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "6b15d0f51cd7df75e6f9ed676ed6b8769a55df62ed4170b6235bcf26fb8b01ae",
-              "bounds": [
+              "sha256": "caa673de4f84dacd16437c5fc894747e2a67e1008379f2f6863790d1889378a2",
+              "sourceFrame": "references/rebuild/529-6356.png",
+              "sourceBounds": [
                 0,
                 8557,
                 390,
                 635
+              ]
+            },
+            "1440": {
+              "node": "483:5537",
+              "file": "references/rebuild/sections/483-5537.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "a8ab5b14d7c6f71730714af2e92e1c626a691c6ca864d395f3bb01638ca12bd2",
+              "sourceFrame": "references/rebuild/482-5203.png",
+              "sourceBounds": [
+                0,
+                9038,
+                1440,
+                1040
               ]
             }
           }
@@ -1605,28 +1703,30 @@
           "id": "reviews",
           "selector": "[data-audit-section=\"reviews\"]",
           "references": {
-            "1440": {
-              "node": "516:6166",
-              "file": "references/rebuild/482-5203.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "deb5621bf91e96f370de04b6b12137a280976e6ff5772760351cf8c6d7fbfbf4",
-              "bounds": [
-                0,
-                10078,
-                1440,
-                637
-              ]
-            },
             "390": {
               "node": "533:7174",
-              "file": "references/rebuild/529-6356.png",
+              "file": "references/rebuild/sections/533-7174.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "6b15d0f51cd7df75e6f9ed676ed6b8769a55df62ed4170b6235bcf26fb8b01ae",
-              "bounds": [
+              "sha256": "f0b86d20963083f54b2bacdb7fa7fcc6f15f8868bc7173ef5a1b29a1b8e1b342",
+              "sourceFrame": "references/rebuild/529-6356.png",
+              "sourceBounds": [
                 0,
                 7039,
                 390,
                 608
+              ]
+            },
+            "1440": {
+              "node": "516:6166",
+              "file": "references/rebuild/sections/516-6166.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "1b5bee886ec58d3d8544a7cf905f2d39844a4b66ac90c07c5b7499e7a042ec66",
+              "sourceFrame": "references/rebuild/482-5203.png",
+              "sourceBounds": [
+                0,
+                10078,
+                1440,
+                637
               ]
             }
           }
@@ -1635,28 +1735,30 @@
           "id": "getting-here",
           "selector": "[data-audit-section=\"getting-here\"]",
           "references": {
-            "1440": {
-              "node": "552:8736",
-              "file": "references/rebuild/482-5203.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "deb5621bf91e96f370de04b6b12137a280976e6ff5772760351cf8c6d7fbfbf4",
-              "bounds": [
-                0,
-                10715,
-                1440,
-                1266
-              ]
-            },
             "390": {
               "node": "554:8953",
-              "file": "references/rebuild/529-6356.png",
+              "file": "references/rebuild/sections/554-8953.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "6b15d0f51cd7df75e6f9ed676ed6b8769a55df62ed4170b6235bcf26fb8b01ae",
-              "bounds": [
+              "sha256": "4bafadb5ce8f53144e7d11e35a2e2b597cfd226bb4342cd8460b2ad7f28e95c9",
+              "sourceFrame": "references/rebuild/529-6356.png",
+              "sourceBounds": [
                 0,
                 7647,
                 390,
                 910
+              ]
+            },
+            "1440": {
+              "node": "552:8736",
+              "file": "references/rebuild/sections/552-8736.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "d28abfa749dc5986944499ed3589dbe414450f78fed3849fa64af52b182a3f5f",
+              "sourceFrame": "references/rebuild/482-5203.png",
+              "sourceBounds": [
+                0,
+                10715,
+                1440,
+                1266
               ]
             }
           }
@@ -1665,28 +1767,30 @@
           "id": "other-stays",
           "selector": "[data-audit-section=\"other-stays\"]",
           "references": {
-            "1440": {
-              "node": "482:5364",
-              "file": "references/rebuild/482-5203.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "deb5621bf91e96f370de04b6b12137a280976e6ff5772760351cf8c6d7fbfbf4",
-              "bounds": [
-                0,
-                11981,
-                1440,
-                996
-              ]
-            },
             "390": {
               "node": "534:7595",
-              "file": "references/rebuild/529-6356.png",
+              "file": "references/rebuild/sections/534-7595.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "6b15d0f51cd7df75e6f9ed676ed6b8769a55df62ed4170b6235bcf26fb8b01ae",
-              "bounds": [
+              "sha256": "8ffac0ba851bc2436bf394a071f7d635c63295309fff885ab338b3d35e8550ca",
+              "sourceFrame": "references/rebuild/529-6356.png",
+              "sourceBounds": [
                 0,
                 9192,
                 390,
                 805
+              ]
+            },
+            "1440": {
+              "node": "482:5364",
+              "file": "references/rebuild/sections/482-5364.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "00a894d0c8efcc2f87e7dc84a32e6cbd6f8fc47991c01f3b88eddd665e98c577",
+              "sourceFrame": "references/rebuild/482-5203.png",
+              "sourceBounds": [
+                0,
+                11981,
+                1440,
+                996
               ]
             }
           }
@@ -1695,28 +1799,30 @@
           "id": "footer",
           "selector": "[data-audit-section=\"footer\"]",
           "references": {
-            "1440": {
-              "node": "482:5371",
-              "file": "references/rebuild/482-5203.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "deb5621bf91e96f370de04b6b12137a280976e6ff5772760351cf8c6d7fbfbf4",
-              "bounds": [
-                0,
-                12977,
-                1440,
-                1143
-              ]
-            },
             "390": {
               "node": "534:7632",
-              "file": "references/rebuild/529-6356.png",
+              "file": "references/rebuild/sections/534-7632.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "6b15d0f51cd7df75e6f9ed676ed6b8769a55df62ed4170b6235bcf26fb8b01ae",
-              "bounds": [
+              "sha256": "5e6506fb1e0d836706541c2f607730ecd4f73889f81e19753c0fd1ca6e76e9c8",
+              "sourceFrame": "references/rebuild/529-6356.png",
+              "sourceBounds": [
                 0,
                 9997,
                 390,
                 1260
+              ]
+            },
+            "1440": {
+              "node": "482:5371",
+              "file": "references/rebuild/sections/482-5371.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "01c0c9fbafc728a02cf2083ee669fcfae3bcf3efabfd70f2df78f02e7fed5914",
+              "sourceFrame": "references/rebuild/482-5203.png",
+              "sourceBounds": [
+                0,
+                12977,
+                1440,
+                1143
               ]
             }
           }
@@ -1751,28 +1857,30 @@
           "id": "hero",
           "selector": "[data-audit-section=\"hero\"]",
           "references": {
-            "1440": {
-              "node": "494:5654",
-              "file": "references/rebuild/494-5653.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "028abca43962d471805b403193c88d457d68c9d03aa4445a709c28126db225ab",
-              "bounds": [
-                0,
-                0,
-                1440,
-                1000
-              ]
-            },
             "390": {
               "node": "529:6467",
-              "file": "references/rebuild/529-6466.png",
+              "file": "references/rebuild/sections/529-6467.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "43386cab3330a87bff7708feda595a5252d604247ef4d8c5578676a4a5e24637",
-              "bounds": [
+              "sha256": "61dae1637dd45460cf8c447a317de7a67eceba8258cc7b1182e5bd0218873705",
+              "sourceFrame": "references/rebuild/529-6466.png",
+              "sourceBounds": [
                 0,
                 0,
                 390,
                 760
+              ]
+            },
+            "1440": {
+              "node": "494:5654",
+              "file": "references/rebuild/sections/494-5654.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "ae66c0455f432b833df7874ef6d5c15ec29013686182a9c1926e59472ff35159",
+              "sourceFrame": "references/rebuild/494-5653.png",
+              "sourceBounds": [
+                0,
+                0,
+                1440,
+                1000
               ]
             }
           }
@@ -1781,28 +1889,30 @@
           "id": "on-this-page",
           "selector": ".section-tabs",
           "references": {
-            "1440": {
-              "node": "494:5681",
-              "file": "references/rebuild/494-5653.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "028abca43962d471805b403193c88d457d68c9d03aa4445a709c28126db225ab",
-              "bounds": [
-                0,
-                1000,
-                1440,
-                66
-              ]
-            },
             "390": {
               "node": "529:6499",
-              "file": "references/rebuild/529-6466.png",
+              "file": "references/rebuild/sections/529-6499.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "43386cab3330a87bff7708feda595a5252d604247ef4d8c5578676a4a5e24637",
-              "bounds": [
+              "sha256": "495ac9808144af139981ff0459f1a400c6a3623f3649ec510aec7567cc8cf6de",
+              "sourceFrame": "references/rebuild/529-6466.png",
+              "sourceBounds": [
                 0,
                 760,
                 390,
                 56
+              ]
+            },
+            "1440": {
+              "node": "494:5681",
+              "file": "references/rebuild/sections/494-5681.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "c195fcf80ba542f6b9e8a03a7ec40451e52d8b5c5ef026514f9de5ee734bfc60",
+              "sourceFrame": "references/rebuild/494-5653.png",
+              "sourceBounds": [
+                0,
+                1000,
+                1440,
+                66
               ]
             }
           }
@@ -1811,28 +1921,30 @@
           "id": "overview",
           "selector": "[data-audit-section=\"overview\"]",
           "references": {
-            "1440": {
-              "node": "494:5691",
-              "file": "references/rebuild/494-5653.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "028abca43962d471805b403193c88d457d68c9d03aa4445a709c28126db225ab",
-              "bounds": [
-                0,
-                1066,
-                1440,
-                1495
-              ]
-            },
             "390": {
               "node": "529:6508",
-              "file": "references/rebuild/529-6466.png",
+              "file": "references/rebuild/sections/529-6508.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "43386cab3330a87bff7708feda595a5252d604247ef4d8c5578676a4a5e24637",
-              "bounds": [
+              "sha256": "66b7af40191fef64fe9370dcdef00a07e00043fe66d1f5e17d3f40c70dab391d",
+              "sourceFrame": "references/rebuild/529-6466.png",
+              "sourceBounds": [
                 0,
                 816,
                 390,
                 1312
+              ]
+            },
+            "1440": {
+              "node": "494:5691",
+              "file": "references/rebuild/sections/494-5691.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "683e2f64ca188f3bf3cedfe042aadc412834691b31207278bb3b31ea71aa1869",
+              "sourceFrame": "references/rebuild/494-5653.png",
+              "sourceBounds": [
+                0,
+                1066,
+                1440,
+                1495
               ]
             }
           }
@@ -1841,28 +1953,30 @@
           "id": "rooms",
           "selector": "[data-audit-section=\"rooms\"]",
           "references": {
-            "1440": {
-              "node": "494:5899",
-              "file": "references/rebuild/494-5653.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "028abca43962d471805b403193c88d457d68c9d03aa4445a709c28126db225ab",
-              "bounds": [
-                0,
-                2561,
-                1440,
-                977
-              ]
-            },
             "390": {
               "node": "530:6886",
-              "file": "references/rebuild/529-6466.png",
+              "file": "references/rebuild/sections/530-6886.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "43386cab3330a87bff7708feda595a5252d604247ef4d8c5578676a4a5e24637",
-              "bounds": [
+              "sha256": "b3db117034f65e15e21b25915f8b397ac0eab74e14dfeafe6892bcbd705cc708",
+              "sourceFrame": "references/rebuild/529-6466.png",
+              "sourceBounds": [
                 0,
                 2128,
                 390,
                 895
+              ]
+            },
+            "1440": {
+              "node": "494:5899",
+              "file": "references/rebuild/sections/494-5899.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "fd6cdb6d1e11c443b5a0a97ac1640c1fe872c4ff59e5fb55c106e71afca0d6b3",
+              "sourceFrame": "references/rebuild/494-5653.png",
+              "sourceBounds": [
+                0,
+                2561,
+                1440,
+                977
               ]
             }
           }
@@ -1871,28 +1985,30 @@
           "id": "whats-included",
           "selector": "[data-audit-section=\"whats-included\"]",
           "references": {
-            "1440": {
-              "node": "552:8018",
-              "file": "references/rebuild/494-5653.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "028abca43962d471805b403193c88d457d68c9d03aa4445a709c28126db225ab",
-              "bounds": [
-                0,
-                3538,
-                1440,
-                957
-              ]
-            },
             "390": {
               "node": "554:8686",
-              "file": "references/rebuild/529-6466.png",
+              "file": "references/rebuild/sections/554-8686.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "43386cab3330a87bff7708feda595a5252d604247ef4d8c5578676a4a5e24637",
-              "bounds": [
+              "sha256": "6822f2b6960d1daa846875f319d4ef80fa4b3853520e3f27a65ac6d5c9f6e1a5",
+              "sourceFrame": "references/rebuild/529-6466.png",
+              "sourceBounds": [
                 0,
                 3023,
                 390,
                 676
+              ]
+            },
+            "1440": {
+              "node": "552:8018",
+              "file": "references/rebuild/sections/552-8018.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "3d6b1abcdfc3278fe3bc3d1b6c9ca2ac9e7befe538427f07b18f44e0e36bc14b",
+              "sourceFrame": "references/rebuild/494-5653.png",
+              "sourceBounds": [
+                0,
+                3538,
+                1440,
+                957
               ]
             }
           }
@@ -1901,28 +2017,30 @@
           "id": "things-to-do",
           "selector": "[data-audit-section=\"things-to-do\"]",
           "references": {
-            "1440": {
-              "node": "552:8073",
-              "file": "references/rebuild/494-5653.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "028abca43962d471805b403193c88d457d68c9d03aa4445a709c28126db225ab",
-              "bounds": [
-                0,
-                4495,
-                1440,
-                883
-              ]
-            },
             "390": {
               "node": "554:8708",
-              "file": "references/rebuild/529-6466.png",
+              "file": "references/rebuild/sections/554-8708.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "43386cab3330a87bff7708feda595a5252d604247ef4d8c5578676a4a5e24637",
-              "bounds": [
+              "sha256": "eafd136d096111fb87ffc53aced0d752cb640a39a217cee936728e68dc2673ca",
+              "sourceFrame": "references/rebuild/529-6466.png",
+              "sourceBounds": [
                 0,
                 4651,
                 390,
                 715
+              ]
+            },
+            "1440": {
+              "node": "552:8073",
+              "file": "references/rebuild/sections/552-8073.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "6c33b6c172f484436c3e6f42d179f84eb5acd6404d6ee793bb62285c003b2885",
+              "sourceFrame": "references/rebuild/494-5653.png",
+              "sourceBounds": [
+                0,
+                4495,
+                1440,
+                883
               ]
             }
           }
@@ -1931,28 +2049,30 @@
           "id": "stay-for-dinner",
           "selector": "[data-audit-section=\"stay-for-dinner\"]",
           "references": {
-            "1440": {
-              "node": "552:8257",
-              "file": "references/rebuild/494-5653.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "028abca43962d471805b403193c88d457d68c9d03aa4445a709c28126db225ab",
-              "bounds": [
-                0,
-                5378,
-                1440,
-                1408
-              ]
-            },
             "390": {
               "node": "554:8740",
-              "file": "references/rebuild/529-6466.png",
+              "file": "references/rebuild/sections/554-8740.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "43386cab3330a87bff7708feda595a5252d604247ef4d8c5578676a4a5e24637",
-              "bounds": [
+              "sha256": "20884567e6b828bfe55a7cea8844a7996a0efb132ebe4f07fa01b7795830cbda",
+              "sourceFrame": "references/rebuild/529-6466.png",
+              "sourceBounds": [
                 0,
                 5366,
                 390,
                 1031
+              ]
+            },
+            "1440": {
+              "node": "552:8257",
+              "file": "references/rebuild/sections/552-8257.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "e7071dc1102df99e3fb3919fdcd643335d8eb1d3b114111e0435a5925d3275a9",
+              "sourceFrame": "references/rebuild/494-5653.png",
+              "sourceBounds": [
+                0,
+                5378,
+                1440,
+                1408
               ]
             }
           }
@@ -1961,28 +2081,30 @@
           "id": "closing-picture-call-to-action",
           "selector": "[data-audit-section=\"closing-picture-call-to-action\"]",
           "references": {
-            "1440": {
-              "node": "552:8313",
-              "file": "references/rebuild/494-5653.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "028abca43962d471805b403193c88d457d68c9d03aa4445a709c28126db225ab",
-              "bounds": [
-                0,
-                6786,
-                1440,
-                970
-              ]
-            },
             "390": {
               "node": "554:8768",
-              "file": "references/rebuild/529-6466.png",
+              "file": "references/rebuild/sections/554-8768.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "43386cab3330a87bff7708feda595a5252d604247ef4d8c5578676a4a5e24637",
-              "bounds": [
+              "sha256": "e905e694bfa1fd26a55f897063c719df0afbce46b01b951dd340c1202a2e1fa9",
+              "sourceFrame": "references/rebuild/529-6466.png",
+              "sourceBounds": [
                 0,
                 8901,
                 390,
                 635
+              ]
+            },
+            "1440": {
+              "node": "552:8313",
+              "file": "references/rebuild/sections/552-8313.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "fe8f2febf2cd8d9f4858db694decacc70d59e3671dd9d8eb59563db7508180a4",
+              "sourceFrame": "references/rebuild/494-5653.png",
+              "sourceBounds": [
+                0,
+                6786,
+                1440,
+                970
               ]
             }
           }
@@ -1991,28 +2113,30 @@
           "id": "prices",
           "selector": "[data-audit-section=\"prices\"]",
           "references": {
-            "1440": {
-              "node": "494:5802",
-              "file": "references/rebuild/494-5653.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "028abca43962d471805b403193c88d457d68c9d03aa4445a709c28126db225ab",
-              "bounds": [
-                0,
-                7756,
-                1440,
-                860
-              ]
-            },
             "390": {
               "node": "532:9210",
-              "file": "references/rebuild/529-6466.png",
+              "file": "references/rebuild/sections/532-9210.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "43386cab3330a87bff7708feda595a5252d604247ef4d8c5578676a4a5e24637",
-              "bounds": [
+              "sha256": "d823b2cc28dac06f46c29c67c387fbed7c57699be019e6b376efc394120aae53",
+              "sourceFrame": "references/rebuild/529-6466.png",
+              "sourceBounds": [
                 0,
                 3699,
                 390,
                 952
+              ]
+            },
+            "1440": {
+              "node": "494:5802",
+              "file": "references/rebuild/sections/494-5802.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "a40de8bebe6ebecb05cffb4c74b510529e33c58cc5e8a6ea03fa011095dce271",
+              "sourceFrame": "references/rebuild/494-5653.png",
+              "sourceBounds": [
+                0,
+                7756,
+                1440,
+                860
               ]
             }
           }
@@ -2021,28 +2145,30 @@
           "id": "reviews",
           "selector": "[data-audit-section=\"reviews\"]",
           "references": {
-            "1440": {
-              "node": "511:6175",
-              "file": "references/rebuild/494-5653.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "028abca43962d471805b403193c88d457d68c9d03aa4445a709c28126db225ab",
-              "bounds": [
-                0,
-                8616,
-                1440,
-                1189
-              ]
-            },
             "390": {
               "node": "533:7117",
-              "file": "references/rebuild/529-6466.png",
+              "file": "references/rebuild/sections/533-7117.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "43386cab3330a87bff7708feda595a5252d604247ef4d8c5578676a4a5e24637",
-              "bounds": [
+              "sha256": "08cd67ce77aba384ad5bc0f9ea4658d61dbd34e413b6388570c84408739bdc82",
+              "sourceFrame": "references/rebuild/529-6466.png",
+              "sourceBounds": [
                 0,
                 6397,
                 390,
                 947
+              ]
+            },
+            "1440": {
+              "node": "511:6175",
+              "file": "references/rebuild/sections/511-6175.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "518232a3c2d9fa1ba4ad1898f9b02548f6abeb6ab0eb3cf0b1189aa5ebad5c86",
+              "sourceFrame": "references/rebuild/494-5653.png",
+              "sourceBounds": [
+                0,
+                8616,
+                1440,
+                1189
               ]
             }
           }
@@ -2051,28 +2177,30 @@
           "id": "getting-here",
           "selector": "[data-audit-section=\"getting-here\"]",
           "references": {
-            "1440": {
-              "node": "552:8325",
-              "file": "references/rebuild/494-5653.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "028abca43962d471805b403193c88d457d68c9d03aa4445a709c28126db225ab",
-              "bounds": [
-                0,
-                9805,
-                1440,
-                1126
-              ]
-            },
             "390": {
               "node": "554:8780",
-              "file": "references/rebuild/529-6466.png",
+              "file": "references/rebuild/sections/554-8780.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "43386cab3330a87bff7708feda595a5252d604247ef4d8c5578676a4a5e24637",
-              "bounds": [
+              "sha256": "b6bf7587ff4882cf4859736ad179d14caad83e2c81a51f1481a488486b4c87ad",
+              "sourceFrame": "references/rebuild/529-6466.png",
+              "sourceBounds": [
                 0,
                 7344,
                 390,
                 740
+              ]
+            },
+            "1440": {
+              "node": "552:8325",
+              "file": "references/rebuild/sections/552-8325.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "03ce365220d36fb7514a9bc22c3bc346e15dc328f8bc331e51eb12ad0a2b732e",
+              "sourceFrame": "references/rebuild/494-5653.png",
+              "sourceBounds": [
+                0,
+                9805,
+                1440,
+                1126
               ]
             }
           }
@@ -2081,28 +2209,30 @@
           "id": "questions",
           "selector": "[data-audit-section=\"questions\"]",
           "references": {
-            "1440": {
-              "node": "494:5804",
-              "file": "references/rebuild/494-5653.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "028abca43962d471805b403193c88d457d68c9d03aa4445a709c28126db225ab",
-              "bounds": [
-                0,
-                10931,
-                1440,
-                1205
-              ]
-            },
             "390": {
               "node": "533:7697",
-              "file": "references/rebuild/529-6466.png",
+              "file": "references/rebuild/sections/533-7697.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "43386cab3330a87bff7708feda595a5252d604247ef4d8c5578676a4a5e24637",
-              "bounds": [
+              "sha256": "b779aa94c8dd8601447c2c43b5d656a9e2bbbe4f847ce7f157be5abe3faf1b57",
+              "sourceFrame": "references/rebuild/529-6466.png",
+              "sourceBounds": [
                 0,
                 8084,
                 390,
                 817
+              ]
+            },
+            "1440": {
+              "node": "494:5804",
+              "file": "references/rebuild/sections/494-5804.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "632e188d204eb4f8531d3c9cf51cc4bff5f74b60fcb3989fabe7ff21d7827ff8",
+              "sourceFrame": "references/rebuild/494-5653.png",
+              "sourceBounds": [
+                0,
+                10931,
+                1440,
+                1205
               ]
             }
           }
@@ -2111,28 +2241,30 @@
           "id": "other-stays",
           "selector": "[data-audit-section=\"other-stays\"]",
           "references": {
-            "1440": {
-              "node": "494:5813",
-              "file": "references/rebuild/494-5653.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "028abca43962d471805b403193c88d457d68c9d03aa4445a709c28126db225ab",
-              "bounds": [
-                0,
-                12136,
-                1440,
-                1016
-              ]
-            },
             "390": {
               "node": "534:7720",
-              "file": "references/rebuild/529-6466.png",
+              "file": "references/rebuild/sections/534-7720.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "43386cab3330a87bff7708feda595a5252d604247ef4d8c5578676a4a5e24637",
-              "bounds": [
+              "sha256": "418b4edc9ec36ac8640936bbcb26c817f51bc425d9d26ac83aef4fd5b76483d5",
+              "sourceFrame": "references/rebuild/529-6466.png",
+              "sourceBounds": [
                 0,
                 9536,
                 390,
                 805
+              ]
+            },
+            "1440": {
+              "node": "494:5813",
+              "file": "references/rebuild/sections/494-5813.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "e3b74f1f2b7e3467945f38c42ab79ed2eabc4188ca8c552a02485df52e877155",
+              "sourceFrame": "references/rebuild/494-5653.png",
+              "sourceBounds": [
+                0,
+                12136,
+                1440,
+                1016
               ]
             }
           }
@@ -2141,28 +2273,30 @@
           "id": "footer",
           "selector": "[data-audit-section=\"footer\"]",
           "references": {
-            "1440": {
-              "node": "494:5820",
-              "file": "references/rebuild/494-5653.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "028abca43962d471805b403193c88d457d68c9d03aa4445a709c28126db225ab",
-              "bounds": [
-                0,
-                13152,
-                1440,
-                1143
-              ]
-            },
             "390": {
               "node": "534:7757",
-              "file": "references/rebuild/529-6466.png",
+              "file": "references/rebuild/sections/534-7757.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "43386cab3330a87bff7708feda595a5252d604247ef4d8c5578676a4a5e24637",
-              "bounds": [
+              "sha256": "2b896a957f4380d5bb9ba9368f5dd7f4529749e877a702c8e48295c59900ee5f",
+              "sourceFrame": "references/rebuild/529-6466.png",
+              "sourceBounds": [
                 0,
                 10341,
                 390,
                 1260
+              ]
+            },
+            "1440": {
+              "node": "494:5820",
+              "file": "references/rebuild/sections/494-5820.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "37e25fd20586bf407a89f10eb96be3ff626e5c04ff8c253c0fd5c9ce13a7040c",
+              "sourceFrame": "references/rebuild/494-5653.png",
+              "sourceBounds": [
+                0,
+                13152,
+                1440,
+                1143
               ]
             }
           }
@@ -2197,28 +2331,30 @@
           "id": "hero",
           "selector": "[data-audit-section=\"hero\"]",
           "references": {
-            "1440": {
-              "node": "495:5867",
-              "file": "references/rebuild/495-5866.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "4d4928283a938374f6f86620324d9fd255ad50c00e1a06fb4fba9235393d5a8d",
-              "bounds": [
-                0,
-                0,
-                1440,
-                1040
-              ]
-            },
             "390": {
               "node": "529:6579",
-              "file": "references/rebuild/529-6578.png",
+              "file": "references/rebuild/sections/529-6579.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "244dd269cd72c5d8e07f6cc228d5b2e2a14f71be3a9e45c4c483cc6e868b258a",
-              "bounds": [
+              "sha256": "384d6b99896e1d251f62d967e07129a054cfe05abbea66c64efc6e97493a5088",
+              "sourceFrame": "references/rebuild/529-6578.png",
+              "sourceBounds": [
                 0,
                 0,
                 390,
                 760
+              ]
+            },
+            "1440": {
+              "node": "495:5867",
+              "file": "references/rebuild/sections/495-5867.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "67eac84671caf444a83c95dc0bfe4f1cf8abfda41745e83158547c765c72a3cf",
+              "sourceFrame": "references/rebuild/495-5866.png",
+              "sourceBounds": [
+                0,
+                0,
+                1440,
+                1040
               ]
             }
           }
@@ -2227,28 +2363,30 @@
           "id": "on-this-page",
           "selector": ".section-tabs",
           "references": {
-            "1440": {
-              "node": "495:5895",
-              "file": "references/rebuild/495-5866.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "4d4928283a938374f6f86620324d9fd255ad50c00e1a06fb4fba9235393d5a8d",
-              "bounds": [
-                0,
-                1040,
-                1440,
-                66
-              ]
-            },
             "390": {
               "node": "529:6612",
-              "file": "references/rebuild/529-6578.png",
+              "file": "references/rebuild/sections/529-6612.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "244dd269cd72c5d8e07f6cc228d5b2e2a14f71be3a9e45c4c483cc6e868b258a",
-              "bounds": [
+              "sha256": "1591737c25206e74494d23b0d0ec0d4d7c866f7a0fe61d4e4427d4e0a55564e1",
+              "sourceFrame": "references/rebuild/529-6578.png",
+              "sourceBounds": [
                 0,
                 760,
                 390,
                 56
+              ]
+            },
+            "1440": {
+              "node": "495:5895",
+              "file": "references/rebuild/sections/495-5895.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "cf671d71727d4087f729b784050f47669438fe78b43179694db1be6cc4410fe5",
+              "sourceFrame": "references/rebuild/495-5866.png",
+              "sourceBounds": [
+                0,
+                1040,
+                1440,
+                66
               ]
             }
           }
@@ -2257,28 +2395,30 @@
           "id": "overview",
           "selector": "[data-audit-section=\"overview\"]",
           "references": {
-            "1440": {
-              "node": "495:5905",
-              "file": "references/rebuild/495-5866.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "4d4928283a938374f6f86620324d9fd255ad50c00e1a06fb4fba9235393d5a8d",
-              "bounds": [
-                0,
-                1106,
-                1440,
-                1503
-              ]
-            },
             "390": {
               "node": "529:6619",
-              "file": "references/rebuild/529-6578.png",
+              "file": "references/rebuild/sections/529-6619.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "244dd269cd72c5d8e07f6cc228d5b2e2a14f71be3a9e45c4c483cc6e868b258a",
-              "bounds": [
+              "sha256": "a41b7c969560be666f8717b902d3f52e382d9f46b4852966d23fc3d05d55b671",
+              "sourceFrame": "references/rebuild/529-6578.png",
+              "sourceBounds": [
                 0,
                 816,
                 390,
                 1330
+              ]
+            },
+            "1440": {
+              "node": "495:5905",
+              "file": "references/rebuild/sections/495-5905.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "92542eb1f4f8173911abb92a1d875ab753869027b0f7c440d5fa59b581f75d94",
+              "sourceFrame": "references/rebuild/495-5866.png",
+              "sourceBounds": [
+                0,
+                1106,
+                1440,
+                1503
               ]
             }
           }
@@ -2289,10 +2429,11 @@
           "references": {
             "1440": {
               "node": "495:6143",
-              "file": "references/rebuild/495-5866.png",
+              "file": "references/rebuild/sections/495-6143.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "4d4928283a938374f6f86620324d9fd255ad50c00e1a06fb4fba9235393d5a8d",
-              "bounds": [
+              "sha256": "7de9a299f90c04ade1707575f13556a7b6046b17493b1a7b5822578b1f3269e0",
+              "sourceFrame": "references/rebuild/495-5866.png",
+              "sourceBounds": [
                 0,
                 2609,
                 1440,
@@ -2305,28 +2446,30 @@
           "id": "whats-included",
           "selector": "[data-audit-section=\"whats-included\"]",
           "references": {
-            "1440": {
-              "node": "552:8848",
-              "file": "references/rebuild/495-5866.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "4d4928283a938374f6f86620324d9fd255ad50c00e1a06fb4fba9235393d5a8d",
-              "bounds": [
-                0,
-                3586,
-                1440,
-                957
-              ]
-            },
             "390": {
               "node": "554:9039",
-              "file": "references/rebuild/529-6578.png",
+              "file": "references/rebuild/sections/554-9039.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "244dd269cd72c5d8e07f6cc228d5b2e2a14f71be3a9e45c4c483cc6e868b258a",
-              "bounds": [
+              "sha256": "54463fdba8158a768c9ef23dff220d922dbf2519d0e64696ba2674ac7de72e5e",
+              "sourceFrame": "references/rebuild/529-6578.png",
+              "sourceBounds": [
                 0,
                 3041,
                 390,
                 676
+              ]
+            },
+            "1440": {
+              "node": "552:8848",
+              "file": "references/rebuild/sections/552-8848.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "3f25db76d79c920eacca550f2c503a1ebe2ed2f0066dd823c421bce237571310",
+              "sourceFrame": "references/rebuild/495-5866.png",
+              "sourceBounds": [
+                0,
+                3586,
+                1440,
+                957
               ]
             }
           }
@@ -2335,28 +2478,30 @@
           "id": "things-to-do",
           "selector": "[data-audit-section=\"things-to-do\"]",
           "references": {
-            "1440": {
-              "node": "552:8903",
-              "file": "references/rebuild/495-5866.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "4d4928283a938374f6f86620324d9fd255ad50c00e1a06fb4fba9235393d5a8d",
-              "bounds": [
-                0,
-                4543,
-                1440,
-                883
-              ]
-            },
             "390": {
               "node": "554:9064",
-              "file": "references/rebuild/529-6578.png",
+              "file": "references/rebuild/sections/554-9064.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "244dd269cd72c5d8e07f6cc228d5b2e2a14f71be3a9e45c4c483cc6e868b258a",
-              "bounds": [
+              "sha256": "5097431e18a03941fe2fb9590dcdf4f0b6f57eee9c1eb1f642288fa22b058b9b",
+              "sourceFrame": "references/rebuild/529-6578.png",
+              "sourceBounds": [
                 0,
                 4669,
                 390,
                 715
+              ]
+            },
+            "1440": {
+              "node": "552:8903",
+              "file": "references/rebuild/sections/552-8903.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "7dafb0f16e54beb41089911ac54e8acd7745a38149ce899125c4630ab168e4e9",
+              "sourceFrame": "references/rebuild/495-5866.png",
+              "sourceBounds": [
+                0,
+                4543,
+                1440,
+                883
               ]
             }
           }
@@ -2365,28 +2510,30 @@
           "id": "who-lives-here",
           "selector": "[data-audit-section=\"who-lives-here\"]",
           "references": {
-            "1440": {
-              "node": "495:6312",
-              "file": "references/rebuild/495-5866.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "4d4928283a938374f6f86620324d9fd255ad50c00e1a06fb4fba9235393d5a8d",
-              "bounds": [
-                0,
-                5426,
-                1440,
-                935
-              ]
-            },
             "390": {
               "node": "531:6688",
-              "file": "references/rebuild/529-6578.png",
+              "file": "references/rebuild/sections/531-6688.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "244dd269cd72c5d8e07f6cc228d5b2e2a14f71be3a9e45c4c483cc6e868b258a",
-              "bounds": [
+              "sha256": "9dfb81f1e5ca48f0f41c12f787b0926a153b938a56a56ff4cb165c1df831f18e",
+              "sourceFrame": "references/rebuild/529-6578.png",
+              "sourceBounds": [
                 0,
                 5384,
                 390,
                 676
+              ]
+            },
+            "1440": {
+              "node": "495:6312",
+              "file": "references/rebuild/sections/495-6312.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "58a25fa10c549815f6b32677ef02f8f40d36c42bdc93060214ae32e3081b8d61",
+              "sourceFrame": "references/rebuild/495-5866.png",
+              "sourceBounds": [
+                0,
+                5426,
+                1440,
+                935
               ]
             }
           }
@@ -2395,28 +2542,30 @@
           "id": "dinner-on-the-plains",
           "selector": "[data-audit-section=\"dinner-on-the-plains\"]",
           "references": {
-            "1440": {
-              "node": "552:9087",
-              "file": "references/rebuild/495-5866.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "4d4928283a938374f6f86620324d9fd255ad50c00e1a06fb4fba9235393d5a8d",
-              "bounds": [
-                0,
-                6361,
-                1440,
-                1472
-              ]
-            },
             "390": {
               "node": "554:9096",
-              "file": "references/rebuild/529-6578.png",
+              "file": "references/rebuild/sections/554-9096.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "244dd269cd72c5d8e07f6cc228d5b2e2a14f71be3a9e45c4c483cc6e868b258a",
-              "bounds": [
+              "sha256": "015c4837229b7b4468720624bc1254f8ad089c847ca90c2d836efbf246e54d33",
+              "sourceFrame": "references/rebuild/529-6578.png",
+              "sourceBounds": [
                 0,
                 6060,
                 390,
                 1031
+              ]
+            },
+            "1440": {
+              "node": "552:9087",
+              "file": "references/rebuild/sections/552-9087.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "3fd5d04bdec11d2f6e2cef176be969fed1a806636d27804b0075d613f8f06bce",
+              "sourceFrame": "references/rebuild/495-5866.png",
+              "sourceBounds": [
+                0,
+                6361,
+                1440,
+                1472
               ]
             }
           }
@@ -2425,28 +2574,30 @@
           "id": "the-view-is-ready",
           "selector": "[data-audit-section=\"the-view-is-ready\"]",
           "references": {
-            "1440": {
-              "node": "495:6295",
-              "file": "references/rebuild/495-5866.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "4d4928283a938374f6f86620324d9fd255ad50c00e1a06fb4fba9235393d5a8d",
-              "bounds": [
-                0,
-                7833,
-                1440,
-                966
-              ]
-            },
             "390": {
               "node": "531:6706",
-              "file": "references/rebuild/529-6578.png",
+              "file": "references/rebuild/sections/531-6706.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "244dd269cd72c5d8e07f6cc228d5b2e2a14f71be3a9e45c4c483cc6e868b258a",
-              "bounds": [
+              "sha256": "444d536764cb76135cfc149b6a0b0efddc80e90cb803f51819637c9a4fc7cd13",
+              "sourceFrame": "references/rebuild/529-6578.png",
+              "sourceBounds": [
                 0,
                 7971,
                 390,
                 787
+              ]
+            },
+            "1440": {
+              "node": "495:6295",
+              "file": "references/rebuild/sections/495-6295.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "902a03fb47726ec04ef445dd5f0b52a62b21c48f27ec01615d8d9a931520fdb6",
+              "sourceFrame": "references/rebuild/495-5866.png",
+              "sourceBounds": [
+                0,
+                7833,
+                1440,
+                966
               ]
             }
           }
@@ -2455,28 +2606,30 @@
           "id": "prices",
           "selector": "[data-audit-section=\"prices\"]",
           "references": {
-            "1440": {
-              "node": "495:6011",
-              "file": "references/rebuild/495-5866.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "4d4928283a938374f6f86620324d9fd255ad50c00e1a06fb4fba9235393d5a8d",
-              "bounds": [
-                0,
-                8799,
-                1440,
-                860
-              ]
-            },
             "390": {
               "node": "532:9911",
-              "file": "references/rebuild/529-6578.png",
+              "file": "references/rebuild/sections/532-9911.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "244dd269cd72c5d8e07f6cc228d5b2e2a14f71be3a9e45c4c483cc6e868b258a",
-              "bounds": [
+              "sha256": "8a0345f684016acb6812a96290160ba6b4d7fe770eb31ce2780602e2428c8fe0",
+              "sourceFrame": "references/rebuild/529-6578.png",
+              "sourceBounds": [
                 0,
                 3717,
                 390,
                 952
+              ]
+            },
+            "1440": {
+              "node": "495:6011",
+              "file": "references/rebuild/sections/495-6011.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "cf578b4dfca549b6a69f3a5a52c37aa483a8e0e4a918ffa23e894a8239b4d578",
+              "sourceFrame": "references/rebuild/495-5866.png",
+              "sourceBounds": [
+                0,
+                8799,
+                1440,
+                860
               ]
             }
           }
@@ -2485,28 +2638,30 @@
           "id": "getting-here",
           "selector": "[data-audit-section=\"getting-here\"]",
           "references": {
-            "1440": {
-              "node": "552:9144",
-              "file": "references/rebuild/495-5866.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "4d4928283a938374f6f86620324d9fd255ad50c00e1a06fb4fba9235393d5a8d",
-              "bounds": [
-                0,
-                9659,
-                1440,
-                1266
-              ]
-            },
             "390": {
               "node": "554:9129",
-              "file": "references/rebuild/529-6578.png",
+              "file": "references/rebuild/sections/554-9129.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "244dd269cd72c5d8e07f6cc228d5b2e2a14f71be3a9e45c4c483cc6e868b258a",
-              "bounds": [
+              "sha256": "44c457647914738ce321e28e4b4315bea280227dc91affd1fd76305650e8616f",
+              "sourceFrame": "references/rebuild/529-6578.png",
+              "sourceBounds": [
                 0,
                 7091,
                 390,
                 880
+              ]
+            },
+            "1440": {
+              "node": "552:9144",
+              "file": "references/rebuild/sections/552-9144.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "e3ea5a6aa794185afc2cdc6701451511b89be1ae280fca9e77c976344c355270",
+              "sourceFrame": "references/rebuild/495-5866.png",
+              "sourceBounds": [
+                0,
+                9659,
+                1440,
+                1266
               ]
             }
           }
@@ -2515,28 +2670,30 @@
           "id": "other-stays",
           "selector": "[data-audit-section=\"other-stays\"]",
           "references": {
-            "1440": {
-              "node": "495:6022",
-              "file": "references/rebuild/495-5866.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "4d4928283a938374f6f86620324d9fd255ad50c00e1a06fb4fba9235393d5a8d",
-              "bounds": [
-                0,
-                10925,
-                1440,
-                983
-              ]
-            },
             "390": {
               "node": "534:7847",
-              "file": "references/rebuild/529-6578.png",
+              "file": "references/rebuild/sections/534-7847.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "244dd269cd72c5d8e07f6cc228d5b2e2a14f71be3a9e45c4c483cc6e868b258a",
-              "bounds": [
+              "sha256": "243a8643908fb4a984869acd1da956b06eea2a1defe9debddc9af757242fb407",
+              "sourceFrame": "references/rebuild/529-6578.png",
+              "sourceBounds": [
                 0,
                 8758,
                 390,
                 762
+              ]
+            },
+            "1440": {
+              "node": "495:6022",
+              "file": "references/rebuild/sections/495-6022.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "489a7d860308f4c556d941f31a58f367c66c47696de816e7c76b712de2b648f1",
+              "sourceFrame": "references/rebuild/495-5866.png",
+              "sourceBounds": [
+                0,
+                10925,
+                1440,
+                983
               ]
             }
           }
@@ -2545,28 +2702,30 @@
           "id": "footer",
           "selector": "[data-audit-section=\"footer\"]",
           "references": {
-            "1440": {
-              "node": "495:6029",
-              "file": "references/rebuild/495-5866.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "4d4928283a938374f6f86620324d9fd255ad50c00e1a06fb4fba9235393d5a8d",
-              "bounds": [
-                0,
-                11908,
-                1440,
-                1143
-              ]
-            },
             "390": {
               "node": "534:7884",
-              "file": "references/rebuild/529-6578.png",
+              "file": "references/rebuild/sections/534-7884.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "244dd269cd72c5d8e07f6cc228d5b2e2a14f71be3a9e45c4c483cc6e868b258a",
-              "bounds": [
+              "sha256": "d24ac6e0bca9b4e51b7b589a5443445a4fbe12a1ae6ff6cb79ebfe7809bdbbb8",
+              "sourceFrame": "references/rebuild/529-6578.png",
+              "sourceBounds": [
                 0,
                 9520,
                 390,
                 1260
+              ]
+            },
+            "1440": {
+              "node": "495:6029",
+              "file": "references/rebuild/sections/495-6029.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "8ffac2c8b2a050874420be3ad2c30699fa14532cb939504490d71b0f2ab4e961",
+              "sourceFrame": "references/rebuild/495-5866.png",
+              "sourceBounds": [
+                0,
+                11908,
+                1440,
+                1143
               ]
             }
           }
@@ -2601,28 +2760,30 @@
           "id": "hero",
           "selector": "[data-audit-section=\"hero\"]",
           "references": {
-            "1440": {
-              "node": "496:6013",
-              "file": "references/rebuild/496-6012.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "0d93f8ea8c20e4eefaaaa4ba428d52f44662e6bc45db23a64fefe2a150e98883",
-              "bounds": [
-                0,
-                0,
-                1440,
-                860
-              ]
-            },
             "390": {
               "node": "529:6692",
-              "file": "references/rebuild/529-6691.png",
+              "file": "references/rebuild/sections/529-6692.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "4fb7b901a244603359b2e61de96cd2615341a54fbbdeaada3788c054f623fcf4",
-              "bounds": [
+              "sha256": "bb63dc05c7254f4895600ad60060e18b4c69fb635ba6808f0431cd005be97d0d",
+              "sourceFrame": "references/rebuild/529-6691.png",
+              "sourceBounds": [
                 0,
                 0,
                 390,
                 760
+              ]
+            },
+            "1440": {
+              "node": "496:6013",
+              "file": "references/rebuild/sections/496-6013.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "64a5b1bb736716b4c44defbfdf4b069720a5489da7c7e07c50058a9572301c91",
+              "sourceFrame": "references/rebuild/496-6012.png",
+              "sourceBounds": [
+                0,
+                0,
+                1440,
+                860
               ]
             }
           }
@@ -2631,28 +2792,30 @@
           "id": "on-this-page",
           "selector": ".section-tabs",
           "references": {
-            "1440": {
-              "node": "496:6042",
-              "file": "references/rebuild/496-6012.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "0d93f8ea8c20e4eefaaaa4ba428d52f44662e6bc45db23a64fefe2a150e98883",
-              "bounds": [
-                0,
-                860,
-                1440,
-                66
-              ]
-            },
             "390": {
               "node": "529:6724",
-              "file": "references/rebuild/529-6691.png",
+              "file": "references/rebuild/sections/529-6724.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "4fb7b901a244603359b2e61de96cd2615341a54fbbdeaada3788c054f623fcf4",
-              "bounds": [
+              "sha256": "2ef64ad94d63f4b28848e986528570c30c13309e14a1e4f1f6ce638ff1eff6f1",
+              "sourceFrame": "references/rebuild/529-6691.png",
+              "sourceBounds": [
                 0,
                 760,
                 390,
                 56
+              ]
+            },
+            "1440": {
+              "node": "496:6042",
+              "file": "references/rebuild/sections/496-6042.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "57e1f0d639a8562773ef2a68e086e108f41fc4871cc7befa6d00a09089a5a17d",
+              "sourceFrame": "references/rebuild/496-6012.png",
+              "sourceBounds": [
+                0,
+                860,
+                1440,
+                66
               ]
             }
           }
@@ -2661,28 +2824,30 @@
           "id": "overview",
           "selector": "[data-audit-section=\"overview\"]",
           "references": {
-            "1440": {
-              "node": "496:6052",
-              "file": "references/rebuild/496-6012.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "0d93f8ea8c20e4eefaaaa4ba428d52f44662e6bc45db23a64fefe2a150e98883",
-              "bounds": [
-                0,
-                926,
-                1440,
-                1474
-              ]
-            },
             "390": {
               "node": "529:6730",
-              "file": "references/rebuild/529-6691.png",
+              "file": "references/rebuild/sections/529-6730.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "4fb7b901a244603359b2e61de96cd2615341a54fbbdeaada3788c054f623fcf4",
-              "bounds": [
+              "sha256": "348c6c9d24132dba2ea72b43ab8a0bd25d968b57f4e212e45b1487f3efda4fdd",
+              "sourceFrame": "references/rebuild/529-6691.png",
+              "sourceBounds": [
                 0,
                 816,
                 390,
                 1335
+              ]
+            },
+            "1440": {
+              "node": "496:6052",
+              "file": "references/rebuild/sections/496-6052.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "78123b1633f2f267ccad170ddedc35d421b4da638bf1fa9e7d40f4ccd77f2e30",
+              "sourceFrame": "references/rebuild/496-6012.png",
+              "sourceBounds": [
+                0,
+                926,
+                1440,
+                1474
               ]
             }
           }
@@ -2691,28 +2856,30 @@
           "id": "whats-included",
           "selector": "[data-audit-section=\"whats-included\"]",
           "references": {
-            "1440": {
-              "node": "552:9256",
-              "file": "references/rebuild/496-6012.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "0d93f8ea8c20e4eefaaaa4ba428d52f44662e6bc45db23a64fefe2a150e98883",
-              "bounds": [
-                0,
-                2400,
-                1440,
-                957
-              ]
-            },
             "390": {
               "node": "554:9215",
-              "file": "references/rebuild/529-6691.png",
+              "file": "references/rebuild/sections/554-9215.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "4fb7b901a244603359b2e61de96cd2615341a54fbbdeaada3788c054f623fcf4",
-              "bounds": [
+              "sha256": "901ca0caa1823e400031c1b109723e7b618dd7eb57785c7710293821f0b72460",
+              "sourceFrame": "references/rebuild/529-6691.png",
+              "sourceBounds": [
                 0,
                 2151,
                 390,
                 676
+              ]
+            },
+            "1440": {
+              "node": "552:9256",
+              "file": "references/rebuild/sections/552-9256.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "84cb4130c710067aad74ab5755eb8274e8e799ca037e5a3b307bcfd819b328a7",
+              "sourceFrame": "references/rebuild/496-6012.png",
+              "sourceBounds": [
+                0,
+                2400,
+                1440,
+                957
               ]
             }
           }
@@ -2721,28 +2888,30 @@
           "id": "things-to-do",
           "selector": "[data-audit-section=\"things-to-do\"]",
           "references": {
-            "1440": {
-              "node": "552:9310",
-              "file": "references/rebuild/496-6012.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "0d93f8ea8c20e4eefaaaa4ba428d52f44662e6bc45db23a64fefe2a150e98883",
-              "bounds": [
-                0,
-                3357,
-                1440,
-                883
-              ]
-            },
             "390": {
               "node": "554:9239",
-              "file": "references/rebuild/529-6691.png",
+              "file": "references/rebuild/sections/554-9239.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "4fb7b901a244603359b2e61de96cd2615341a54fbbdeaada3788c054f623fcf4",
-              "bounds": [
+              "sha256": "96e4fe327c049ef1b4b2c144a2315086041aafb3989b459283f71cc8941212ce",
+              "sourceFrame": "references/rebuild/529-6691.png",
+              "sourceBounds": [
                 0,
                 4455,
                 390,
                 715
+              ]
+            },
+            "1440": {
+              "node": "552:9310",
+              "file": "references/rebuild/sections/552-9310.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "379d71e7c94afda77b48eceedcf9963b00d2dd80d1c51ce6a260a5d02d6b12f6",
+              "sourceFrame": "references/rebuild/496-6012.png",
+              "sourceBounds": [
+                0,
+                3357,
+                1440,
+                883
               ]
             }
           }
@@ -2751,28 +2920,30 @@
           "id": "lions-for-neighbours",
           "selector": "[data-audit-section=\"lions-for-neighbours\"]",
           "references": {
-            "1440": {
-              "node": "496:6371",
-              "file": "references/rebuild/496-6012.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "0d93f8ea8c20e4eefaaaa4ba428d52f44662e6bc45db23a64fefe2a150e98883",
-              "bounds": [
-                0,
-                4240,
-                1440,
-                940
-              ]
-            },
             "390": {
               "node": "531:6732",
-              "file": "references/rebuild/529-6691.png",
+              "file": "references/rebuild/sections/531-6732.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "4fb7b901a244603359b2e61de96cd2615341a54fbbdeaada3788c054f623fcf4",
-              "bounds": [
+              "sha256": "37d777e98128bb4821ad9fbac2deb35198ac5fe9ba1e00b65bda739c01bac9fd",
+              "sourceFrame": "references/rebuild/529-6691.png",
+              "sourceBounds": [
                 0,
                 3779,
                 390,
                 676
+              ]
+            },
+            "1440": {
+              "node": "496:6371",
+              "file": "references/rebuild/sections/496-6371.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "a701f51bf314d179d064c4f389f6e34b43af6130cb0b06aff0547d18125c073c",
+              "sourceFrame": "references/rebuild/496-6012.png",
+              "sourceBounds": [
+                0,
+                4240,
+                1440,
+                940
               ]
             }
           }
@@ -2781,28 +2952,30 @@
           "id": "dinner-in-the-bush",
           "selector": "[data-audit-section=\"dinner-in-the-bush\"]",
           "references": {
-            "1440": {
-              "node": "552:9494",
-              "file": "references/rebuild/496-6012.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "0d93f8ea8c20e4eefaaaa4ba428d52f44662e6bc45db23a64fefe2a150e98883",
-              "bounds": [
-                0,
-                5180,
-                1440,
-                1472
-              ]
-            },
             "390": {
               "node": "554:9271",
-              "file": "references/rebuild/529-6691.png",
+              "file": "references/rebuild/sections/554-9271.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "4fb7b901a244603359b2e61de96cd2615341a54fbbdeaada3788c054f623fcf4",
-              "bounds": [
+              "sha256": "32f3f0fa241513698b6f2c948f55d096c0260135ab44f2588b60410fbca0d780",
+              "sourceFrame": "references/rebuild/529-6691.png",
+              "sourceBounds": [
                 0,
                 5170,
                 390,
                 998
+              ]
+            },
+            "1440": {
+              "node": "552:9494",
+              "file": "references/rebuild/sections/552-9494.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "2514127fc645339960bcd28d54ac3b20ecec438bd494e796b2dba59990deb3a2",
+              "sourceFrame": "references/rebuild/496-6012.png",
+              "sourceBounds": [
+                0,
+                5180,
+                1440,
+                1472
               ]
             }
           }
@@ -2811,28 +2984,30 @@
           "id": "be-one-of-the-first",
           "selector": "[data-audit-section=\"be-one-of-the-first\"]",
           "references": {
-            "1440": {
-              "node": "496:6380",
-              "file": "references/rebuild/496-6012.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "0d93f8ea8c20e4eefaaaa4ba428d52f44662e6bc45db23a64fefe2a150e98883",
-              "bounds": [
-                0,
-                6652,
-                1440,
-                1080
-              ]
-            },
             "390": {
               "node": "531:6749",
-              "file": "references/rebuild/529-6691.png",
+              "file": "references/rebuild/sections/531-6749.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "4fb7b901a244603359b2e61de96cd2615341a54fbbdeaada3788c054f623fcf4",
-              "bounds": [
+              "sha256": "0ad988ca7833d1cddcb59951a0c6755c63f99b1196e58cd50e017caaaa423ca4",
+              "sourceFrame": "references/rebuild/529-6691.png",
+              "sourceBounds": [
                 0,
                 7048,
                 390,
                 635
+              ]
+            },
+            "1440": {
+              "node": "496:6380",
+              "file": "references/rebuild/sections/496-6380.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "5aa87abdd155103cdc4dcd8925809751de2eb924c79a6e3ae1bc14d165132a69",
+              "sourceFrame": "references/rebuild/496-6012.png",
+              "sourceBounds": [
+                0,
+                6652,
+                1440,
+                1080
               ]
             }
           }
@@ -2841,28 +3016,30 @@
           "id": "prices",
           "selector": "[data-audit-section=\"prices\"]",
           "references": {
-            "1440": {
-              "node": "496:6152",
-              "file": "references/rebuild/496-6012.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "0d93f8ea8c20e4eefaaaa4ba428d52f44662e6bc45db23a64fefe2a150e98883",
-              "bounds": [
-                0,
-                7732,
-                1440,
-                860
-              ]
-            },
             "390": {
               "node": "532:10610",
-              "file": "references/rebuild/529-6691.png",
+              "file": "references/rebuild/sections/532-10610.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "4fb7b901a244603359b2e61de96cd2615341a54fbbdeaada3788c054f623fcf4",
-              "bounds": [
+              "sha256": "05113ebd39b1653516412149c9cda167ae28f9ccbd5c29bb67a645e1e94ba7bf",
+              "sourceFrame": "references/rebuild/529-6691.png",
+              "sourceBounds": [
                 0,
                 2827,
                 390,
                 952
+              ]
+            },
+            "1440": {
+              "node": "496:6152",
+              "file": "references/rebuild/sections/496-6152.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "baf97c1705211abd94ac6a6fad0ff270fcaf37f0845e7dc1d713187db9487a81",
+              "sourceFrame": "references/rebuild/496-6012.png",
+              "sourceBounds": [
+                0,
+                7732,
+                1440,
+                860
               ]
             }
           }
@@ -2871,28 +3048,30 @@
           "id": "getting-here",
           "selector": "[data-audit-section=\"getting-here\"]",
           "references": {
-            "1440": {
-              "node": "552:9550",
-              "file": "references/rebuild/496-6012.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "0d93f8ea8c20e4eefaaaa4ba428d52f44662e6bc45db23a64fefe2a150e98883",
-              "bounds": [
-                0,
-                8592,
-                1440,
-                1266
-              ]
-            },
             "390": {
               "node": "554:9303",
-              "file": "references/rebuild/529-6691.png",
+              "file": "references/rebuild/sections/554-9303.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "4fb7b901a244603359b2e61de96cd2615341a54fbbdeaada3788c054f623fcf4",
-              "bounds": [
+              "sha256": "cf00967bac9b13d85350d47760f4c0288d526fb8ad72cd5c302d5c34498ae25f",
+              "sourceFrame": "references/rebuild/529-6691.png",
+              "sourceBounds": [
                 0,
                 6168,
                 390,
                 880
+              ]
+            },
+            "1440": {
+              "node": "552:9550",
+              "file": "references/rebuild/sections/552-9550.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "2efb5da75e51036e35801b6f7492dfdf6bcc2118c88be8185ba0abebe27a2280",
+              "sourceFrame": "references/rebuild/496-6012.png",
+              "sourceBounds": [
+                0,
+                8592,
+                1440,
+                1266
               ]
             }
           }
@@ -2901,28 +3080,30 @@
           "id": "other-stays",
           "selector": "[data-audit-section=\"other-stays\"]",
           "references": {
-            "1440": {
-              "node": "496:6154",
-              "file": "references/rebuild/496-6012.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "0d93f8ea8c20e4eefaaaa4ba428d52f44662e6bc45db23a64fefe2a150e98883",
-              "bounds": [
-                0,
-                9858,
-                1440,
-                994
-              ]
-            },
             "390": {
               "node": "534:7972",
-              "file": "references/rebuild/529-6691.png",
+              "file": "references/rebuild/sections/534-7972.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "4fb7b901a244603359b2e61de96cd2615341a54fbbdeaada3788c054f623fcf4",
-              "bounds": [
+              "sha256": "49e364785bc41f3f00a63b378b8a0216fa901392aad43a7571128c509ab69907",
+              "sourceFrame": "references/rebuild/529-6691.png",
+              "sourceBounds": [
                 0,
                 7683,
                 390,
                 769
+              ]
+            },
+            "1440": {
+              "node": "496:6154",
+              "file": "references/rebuild/sections/496-6154.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "274c8a4f265a1c735edc3ecb7074339708d505ca87b180193eaa56238b27a6e8",
+              "sourceFrame": "references/rebuild/496-6012.png",
+              "sourceBounds": [
+                0,
+                9858,
+                1440,
+                994
               ]
             }
           }
@@ -2931,28 +3112,30 @@
           "id": "footer",
           "selector": "[data-audit-section=\"footer\"]",
           "references": {
-            "1440": {
-              "node": "496:6161",
-              "file": "references/rebuild/496-6012.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "0d93f8ea8c20e4eefaaaa4ba428d52f44662e6bc45db23a64fefe2a150e98883",
-              "bounds": [
-                0,
-                10852,
-                1440,
-                1143
-              ]
-            },
             "390": {
               "node": "534:8009",
-              "file": "references/rebuild/529-6691.png",
+              "file": "references/rebuild/sections/534-8009.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "4fb7b901a244603359b2e61de96cd2615341a54fbbdeaada3788c054f623fcf4",
-              "bounds": [
+              "sha256": "0c83069701899124e7afef3461a735cdf36bcb8dac6161d0d569e96bc945345e",
+              "sourceFrame": "references/rebuild/529-6691.png",
+              "sourceBounds": [
                 0,
                 8452,
                 390,
                 1260
+              ]
+            },
+            "1440": {
+              "node": "496:6161",
+              "file": "references/rebuild/sections/496-6161.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "1d8f54945994fcb041a0406ec29aef6600fc0a8713561f3e945a8050e1cf3ca6",
+              "sourceFrame": "references/rebuild/496-6012.png",
+              "sourceBounds": [
+                0,
+                10852,
+                1440,
+                1143
               ]
             }
           }
@@ -2987,28 +3170,30 @@
           "id": "activities",
           "selector": "[data-audit-section=\"activities\"]",
           "references": {
-            "1440": {
-              "node": "324:3362",
-              "file": "references/rebuild/299-2829.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "0f9a1c99b46e725240b3093f2ba57458e6e814c3a41cb77425bd4cb07d5fddeb",
-              "bounds": [
-                0,
-                107,
-                1440,
-                2034
-              ]
-            },
             "390": {
               "node": "635:9653",
-              "file": "references/rebuild/635-9088.png",
+              "file": "references/rebuild/sections/635-9653.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "ad94fb37809d9032f3fa92447aa744cb0b4fd955593d63a79f0ce6d6f05c97ba",
-              "bounds": [
+              "sha256": "4ec460f531141c626c5014a32609423ebf5d563da0e1f7323797c6b91acf89df",
+              "sourceFrame": "references/rebuild/635-9088.png",
+              "sourceBounds": [
                 0,
                 72,
                 390,
                 2432
+              ]
+            },
+            "1440": {
+              "node": "324:3362",
+              "file": "references/rebuild/sections/324-3362.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "4275def1b525272b36feea83f5fe4adf54c9d49dccb8a439ed1a93dbd9b709e1",
+              "sourceFrame": "references/rebuild/299-2829.png",
+              "sourceBounds": [
+                0,
+                107,
+                1440,
+                2034
               ]
             }
           }
@@ -3019,10 +3204,11 @@
           "references": {
             "1440": {
               "node": "327:3236",
-              "file": "references/rebuild/299-2829.png",
+              "file": "references/rebuild/sections/327-3236.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "0f9a1c99b46e725240b3093f2ba57458e6e814c3a41cb77425bd4cb07d5fddeb",
-              "bounds": [
+              "sha256": "da1f5cb75ef0795b5202965bf8b9207dc900155a3fe4351ec894043ad92f7357",
+              "sourceFrame": "references/rebuild/299-2829.png",
+              "sourceBounds": [
                 0,
                 2141,
                 1440,
@@ -3035,28 +3221,30 @@
           "id": "footer",
           "selector": "[data-audit-section=\"footer\"]",
           "references": {
-            "1440": {
-              "node": "299:3032",
-              "file": "references/rebuild/299-2829.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "0f9a1c99b46e725240b3093f2ba57458e6e814c3a41cb77425bd4cb07d5fddeb",
-              "bounds": [
-                0,
-                3880,
-                1440,
-                1241
-              ]
-            },
             "390": {
               "node": "635:9091",
-              "file": "references/rebuild/635-9088.png",
+              "file": "references/rebuild/sections/635-9091.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "ad94fb37809d9032f3fa92447aa744cb0b4fd955593d63a79f0ce6d6f05c97ba",
-              "bounds": [
+              "sha256": "1f94f6e206a47ebd7a1bc954ddf663b5f43a974a3459a60b684d1ddaec438c70",
+              "sourceFrame": "references/rebuild/635-9088.png",
+              "sourceBounds": [
                 0,
                 4302,
                 390,
                 1260
+              ]
+            },
+            "1440": {
+              "node": "299:3032",
+              "file": "references/rebuild/sections/299-3032.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "a8e5ab8b1083f05c5b1344d30e76932564d3470d8696ac6adfbed347009cc5e4",
+              "sourceFrame": "references/rebuild/299-2829.png",
+              "sourceBounds": [
+                0,
+                3880,
+                1440,
+                1241
               ]
             }
           }
@@ -3091,28 +3279,30 @@
           "id": "hero",
           "selector": "[data-audit-section=\"hero\"]",
           "references": {
-            "1440": {
-              "node": "378:4487",
-              "file": "references/rebuild/369-4461.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "7b6f037786a2341bd64d16a9d4d2c6ecd9c506f3d3dd3a70c8facdfc31b2cbdf",
-              "bounds": [
-                0,
-                0,
-                1440,
-                900
-              ]
-            },
             "390": {
               "node": "638:9467",
-              "file": "references/rebuild/635-9089.png",
+              "file": "references/rebuild/sections/638-9467.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "1e7f72d957c6e028c6a3c4e89419a9efe324db4ba18557c86ff2128794a90b5d",
-              "bounds": [
+              "sha256": "ff6cd422a638c8adafea080ec9bfdb65bc332bf03be1f1a9699ee833c80cfb21",
+              "sourceFrame": "references/rebuild/635-9089.png",
+              "sourceBounds": [
                 0,
                 0,
                 390,
                 600
+              ]
+            },
+            "1440": {
+              "node": "378:4487",
+              "file": "references/rebuild/sections/378-4487.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "98878cbc8b11623e93eb014e271ef75b97183e975e3626461cac1bd37591abaa",
+              "sourceFrame": "references/rebuild/369-4461.png",
+              "sourceBounds": [
+                0,
+                0,
+                1440,
+                900
               ]
             }
           }
@@ -3121,28 +3311,30 @@
           "id": "meaning",
           "selector": "[data-audit-section=\"meaning\"]",
           "references": {
-            "1440": {
-              "node": "598:8885",
-              "file": "references/rebuild/369-4461.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "7b6f037786a2341bd64d16a9d4d2c6ecd9c506f3d3dd3a70c8facdfc31b2cbdf",
-              "bounds": [
-                0,
-                900,
-                1440,
-                248
-              ]
-            },
             "390": {
               "node": "638:9479",
-              "file": "references/rebuild/635-9089.png",
+              "file": "references/rebuild/sections/638-9479.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "1e7f72d957c6e028c6a3c4e89419a9efe324db4ba18557c86ff2128794a90b5d",
-              "bounds": [
+              "sha256": "63018d575cf101121e55fb0ee741386157e26bf120e62907a5bf4709c8e21baa",
+              "sourceFrame": "references/rebuild/635-9089.png",
+              "sourceBounds": [
                 0,
                 600,
                 390,
                 423
+              ]
+            },
+            "1440": {
+              "node": "598:8885",
+              "file": "references/rebuild/sections/598-8885.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "74ecfe5ea3a5a282e40ea215d2b7f4c6a696048c9c94ae878a3af5ef9e193252",
+              "sourceFrame": "references/rebuild/369-4461.png",
+              "sourceBounds": [
+                0,
+                900,
+                1440,
+                248
               ]
             }
           }
@@ -3151,28 +3343,30 @@
           "id": "founders",
           "selector": "[data-audit-section=\"founders\"]",
           "references": {
-            "1440": {
-              "node": "378:4503",
-              "file": "references/rebuild/369-4461.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "7b6f037786a2341bd64d16a9d4d2c6ecd9c506f3d3dd3a70c8facdfc31b2cbdf",
-              "bounds": [
-                0,
-                1148,
-                1440,
-                970
-              ]
-            },
             "390": {
               "node": "638:9482",
-              "file": "references/rebuild/635-9089.png",
+              "file": "references/rebuild/sections/638-9482.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "1e7f72d957c6e028c6a3c4e89419a9efe324db4ba18557c86ff2128794a90b5d",
-              "bounds": [
+              "sha256": "205e388a6eb068941057c65563acea3371ea25b61b83b1702ac8063f0555733b",
+              "sourceFrame": "references/rebuild/635-9089.png",
+              "sourceBounds": [
                 0,
                 1023,
                 390,
                 560
+              ]
+            },
+            "1440": {
+              "node": "378:4503",
+              "file": "references/rebuild/sections/378-4503.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "6332675772955de7bb3f1d9c1335dcbe166ef575a46a33a530e67d3df1802ba5",
+              "sourceFrame": "references/rebuild/369-4461.png",
+              "sourceBounds": [
+                0,
+                1148,
+                1440,
+                970
               ]
             }
           }
@@ -3183,10 +3377,11 @@
           "references": {
             "1440": {
               "node": "378:4709",
-              "file": "references/rebuild/369-4461.png",
+              "file": "references/rebuild/sections/378-4709.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "7b6f037786a2341bd64d16a9d4d2c6ecd9c506f3d3dd3a70c8facdfc31b2cbdf",
-              "bounds": [
+              "sha256": "a54234915c2f82be79b517b48ad247394d532f8434891c72ce9c976364ce14fc",
+              "sourceFrame": "references/rebuild/369-4461.png",
+              "sourceBounds": [
                 0,
                 2118,
                 1440,
@@ -3199,28 +3394,30 @@
           "id": "values",
           "selector": "[data-audit-section=\"values\"]",
           "references": {
-            "1440": {
-              "node": "397:4623",
-              "file": "references/rebuild/369-4461.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "7b6f037786a2341bd64d16a9d4d2c6ecd9c506f3d3dd3a70c8facdfc31b2cbdf",
-              "bounds": [
-                0,
-                2988,
-                1440,
-                1110
-              ]
-            },
             "390": {
               "node": "638:9704",
-              "file": "references/rebuild/635-9089.png",
+              "file": "references/rebuild/sections/638-9704.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "1e7f72d957c6e028c6a3c4e89419a9efe324db4ba18557c86ff2128794a90b5d",
-              "bounds": [
+              "sha256": "2bc960cfd13c9781110f5278eb013e37675bdc3d428756e4412534f1c09a5d45",
+              "sourceFrame": "references/rebuild/635-9089.png",
+              "sourceBounds": [
                 0,
                 2313,
                 390,
                 416
+              ]
+            },
+            "1440": {
+              "node": "397:4623",
+              "file": "references/rebuild/sections/397-4623.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "c52c2b171dd8b0789a589b19892575f6b2ff3f4fba7d1a87e31ca2dc2d24aa5b",
+              "sourceFrame": "references/rebuild/369-4461.png",
+              "sourceBounds": [
+                0,
+                2988,
+                1440,
+                1110
               ]
             }
           }
@@ -3231,10 +3428,11 @@
           "references": {
             "1440": {
               "node": "369:4539",
-              "file": "references/rebuild/369-4461.png",
+              "file": "references/rebuild/sections/369-4539.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "7b6f037786a2341bd64d16a9d4d2c6ecd9c506f3d3dd3a70c8facdfc31b2cbdf",
-              "bounds": [
+              "sha256": "5ca5f049348f0402e1b78955adfe6ec3de27affeb62f07f5986f031c4e31b10a",
+              "sourceFrame": "references/rebuild/369-4461.png",
+              "sourceBounds": [
                 0,
                 4098,
                 1440,
@@ -3273,28 +3471,30 @@
           "id": "restaurants",
           "selector": "[data-audit-section=\"restaurants\"]",
           "references": {
-            "1440": {
-              "node": "418:4897",
-              "file": "references/rebuild/411-4555.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "9a299da98fa8e0da1f07c09a78f4a932f1e44a2dbb8006a8bfb880079ad80615",
-              "bounds": [
-                0,
-                107,
-                1440,
-                1647
-              ]
-            },
             "390": {
               "node": "640:9749",
-              "file": "references/rebuild/635-9090.png",
+              "file": "references/rebuild/sections/640-9749.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "194c73c41149e14af431bd0c21b13ba5d17613fa6990eab7792d06687f7dce39",
-              "bounds": [
+              "sha256": "9cbf9bf2416e73aaaac02dca318dac95a18d6d715e85343e5c69626b67c4b963",
+              "sourceFrame": "references/rebuild/635-9090.png",
+              "sourceBounds": [
                 0,
                 72,
                 390,
                 2096
+              ]
+            },
+            "1440": {
+              "node": "418:4897",
+              "file": "references/rebuild/sections/418-4897.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "db0f34d532342455b2e69d22d1b56ed563bed9f08d898de01522f24030d6fa12",
+              "sourceFrame": "references/rebuild/411-4555.png",
+              "sourceBounds": [
+                0,
+                107,
+                1440,
+                1647
               ]
             }
           }
@@ -3303,28 +3503,30 @@
           "id": "dishes",
           "selector": "[data-audit-section=\"dishes\"]",
           "references": {
-            "1440": {
-              "node": "421:5017",
-              "file": "references/rebuild/411-4555.png",
-              "revision": "Figma native export 2026-12-28",
-              "sha256": "9a299da98fa8e0da1f07c09a78f4a932f1e44a2dbb8006a8bfb880079ad80615",
-              "bounds": [
-                0,
-                1754,
-                1440,
-                1010
-              ]
-            },
             "390": {
               "node": "640:10031",
-              "file": "references/rebuild/635-9090.png",
+              "file": "references/rebuild/sections/640-10031.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "194c73c41149e14af431bd0c21b13ba5d17613fa6990eab7792d06687f7dce39",
-              "bounds": [
+              "sha256": "c0cc7c2b09307a3db2ee7dd4e814c69bbc24e499c2842a41332151eb0db20d95",
+              "sourceFrame": "references/rebuild/635-9090.png",
+              "sourceBounds": [
                 0,
                 2168,
                 390,
                 910
+              ]
+            },
+            "1440": {
+              "node": "421:5017",
+              "file": "references/rebuild/sections/421-5017.png",
+              "revision": "Figma native export 2026-12-28",
+              "sha256": "bc9c7ef1887c5f4d45776d7f959d6002f294cd3513fcf867d3b7cf37481f104e",
+              "sourceFrame": "references/rebuild/411-4555.png",
+              "sourceBounds": [
+                0,
+                1754,
+                1440,
+                1010
               ]
             }
           }
@@ -3335,10 +3537,11 @@
           "references": {
             "1440": {
               "node": "413:5020",
-              "file": "references/rebuild/411-4555.png",
+              "file": "references/rebuild/sections/413-5020.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "9a299da98fa8e0da1f07c09a78f4a932f1e44a2dbb8006a8bfb880079ad80615",
-              "bounds": [
+              "sha256": "af15b5d0c477c1e759b06c6fccc36ae75927bf275307eba143f7259b71349d7a",
+              "sourceFrame": "references/rebuild/411-4555.png",
+              "sourceBounds": [
                 0,
                 2764,
                 1440,
@@ -3353,10 +3556,11 @@
           "references": {
             "1440": {
               "node": "413:5086",
-              "file": "references/rebuild/411-4555.png",
+              "file": "references/rebuild/sections/413-5086.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "9a299da98fa8e0da1f07c09a78f4a932f1e44a2dbb8006a8bfb880079ad80615",
-              "bounds": [
+              "sha256": "99aa90fdcb395f8386daa390693ed3a94efe097cb5b998874d35f775c9824542",
+              "sourceFrame": "references/rebuild/411-4555.png",
+              "sourceBounds": [
                 0,
                 3724,
                 1440,
@@ -3397,10 +3601,11 @@
           "references": {
             "1440": {
               "node": "583:8744",
-              "file": "references/rebuild/562-8572.png",
+              "file": "references/rebuild/sections/583-8744.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "b99b5b030b9765dada4664488fdc81b34a150c555c8f83923fef212f393cdeaa",
-              "bounds": [
+              "sha256": "ccd14a967e1ba709e33f23860f8ea9de6d6b53f55912c822d9ccd9f1c9615bfd",
+              "sourceFrame": "references/rebuild/562-8572.png",
+              "sourceBounds": [
                 0,
                 0,
                 1440,
@@ -3415,10 +3620,11 @@
           "references": {
             "1440": {
               "node": "569:8680",
-              "file": "references/rebuild/562-8572.png",
+              "file": "references/rebuild/sections/569-8680.png",
               "revision": "Figma native export 2026-12-28",
-              "sha256": "b99b5b030b9765dada4664488fdc81b34a150c555c8f83923fef212f393cdeaa",
-              "bounds": [
+              "sha256": "b8a280ab02352d8b0edda2a6802412733d4658e485290e153354378158915f66",
+              "sourceFrame": "references/rebuild/562-8572.png",
+              "sourceBounds": [
                 0,
                 1370,
                 1440,

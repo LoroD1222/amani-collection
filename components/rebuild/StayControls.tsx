@@ -1,5 +1,12 @@
 "use client";
-import { createContext, useContext, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useState,
+  useRef,
+  type ReactNode,
+} from "react";
+import { whatsApp } from "../content";
 import { months } from "../trip";
 import { Action } from "../Media";
 import { Overlay, Confirmation, Gallery } from "./Overlay";
@@ -333,45 +340,143 @@ export function Questions({ options }: { options: Option[] }) {
 export function FeatureOptions({
   options,
   section,
+  group,
 }: {
   options: Option[];
   section: Section;
+  group: string;
 }) {
-  const [selected, setSelected] = useState(0);
-  const active = options[selected];
+  const [selected, setSelected] = useState(0),
+    active = options[selected],
+    touch = useRef(0);
   const label = (o: Option) => o.name.split("=").at(-1) || o.name;
-  const title = section.text[0];
-  const lines = active?.text || section.text;
-  const description = lines.filter((t) => t.length > 55);
+  const step = (delta: number) =>
+    setSelected((i) => (i + delta + options.length) % options.length);
+  const swipe = {
+    onTouchStart: (e: React.TouchEvent) => {
+      touch.current = e.touches[0].clientX;
+    },
+    onTouchEnd: (e: React.TouchEvent) => {
+      const dx = e.changedTouches[0].clientX - touch.current;
+      if (Math.abs(dx) > 50) step(dx > 0 ? -1 : 1);
+    },
+  };
+  if (group === "days")
+    return (
+      <div className="days-wall ink">
+        <div className="catalog-intro">
+          <h2>{section.text[0]}</h2>
+          <p>{section.text[1]}</p>
+        </div>
+        <div className="excursions">
+          {options.map((v, i) => {
+            const name = label(v),
+              at = v.text.indexOf(name);
+            return (
+              <button
+                key={v.name}
+                aria-pressed={selected === i}
+                onClick={() => setSelected(i)}
+              >
+                <Picture photo={v.photos[i]} />
+                <small>{v.text[at - 1]}</small>
+                <div>
+                  <h3>{name}</h3>
+                  {selected === i && <p>{v.text[at + 1]}</p>}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+        <Action tone="light" href="/activities">
+          Explore activities
+        </Action>
+      </div>
+    );
+  if (group === "food")
+    return (
+      <div className="food-feature">
+        <div className="big-scene">
+          <Picture photo={section.photos[0]} />
+          <div>
+            <h2>{section.text[0]}</h2>
+          </div>
+        </div>
+        <div className="food-slider" {...swipe}>
+          <div>
+            <h3>{active.text[0]}</h3>
+            <p>{active.text[1]}</p>
+            <Action tone="light" href="/restaurants">
+              {active.text[2]}
+            </Action>
+            <div className="gallery-control">
+              <button aria-label="Previous dish" onClick={() => step(-1)}>
+                ←
+              </button>
+              <button aria-label="Next dish" onClick={() => step(1)}>
+                →
+              </button>
+            </div>
+            <h4>{active.text[3]}</h4>
+            <small>{active.text[4]}</small>
+          </div>
+          <Picture
+            key={selected}
+            photo={
+              active.photos.find(
+                (p) =>
+                  p.image.toLowerCase().includes(label(active).toLowerCase()) &&
+                  !p.image.includes("loop"),
+              ) || active.photos[selected]
+            }
+          />
+        </div>
+      </div>
+    );
+  const map = group === "map",
+    heading = map
+      ? active.text.find((t) =>
+          /the road to|getting to|how to get|getting here|way to/i.test(t),
+        ) || "Getting here"
+      : section.text[0];
+  const blocks = map
+    ? active.text.slice(active.text.findIndex((t) => t === heading) + 1)
+    : active.text.slice(1);
   return (
     <>
-      <div className="big-scene">
-        <Picture
-          key={selected}
-          photo={active?.photos[0] || section.photos[0]}
-        />
-        <div>
-          <h2>{title}</h2>
-        </div>
+      <div
+        className={"big-scene scene-feature " + (map ? "arrival-map" : "")}
+        {...swipe}
+      >
+        <Picture key={selected} photo={active.photos[0] || section.photos[0]} />
+        <h2>{heading}</h2>
+        {map && (
+          <div className="arrival-stops">
+            {active.text.slice(0, active.text.indexOf(heading)).map((s, i) => (
+              <span key={i}>{s}</span>
+            ))}
+          </div>
+        )}
       </div>
-      <div className="feature-options">
-        <div className="choice-row">
-          {options.map((o, i) => (
-            <button
-              key={o.name}
-              aria-pressed={selected === i}
-              onClick={() => setSelected(i)}
-            >
-              {label(o)}
-            </button>
-          ))}
-        </div>
-        <div className="copy-columns">
-          {description.map((s, i) => (
-            <p key={i}>{s}</p>
-          ))}
-        </div>
+      <div className="feature-strip">
+        {options.map((v, i) => (
+          <button
+            key={v.name}
+            aria-pressed={selected === i}
+            onClick={() => setSelected(i)}
+          >
+            <h3>{blocks[i * 2] || label(v)}</h3>
+            <p>{blocks[i * 2 + 1]}</p>
+          </button>
+        ))}
       </div>
+      {map && (
+        <div className="section-link">
+          <Action tone="dark" href={whatsApp}>
+            Ask about transfers
+          </Action>
+        </div>
+      )}
     </>
   );
 }

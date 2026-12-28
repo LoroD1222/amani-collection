@@ -830,6 +830,19 @@ async function main() {
             );
             delete result.snapshots;
           }
+          await writeFile(
+            resolve(folder, "result.json"),
+            JSON.stringify(
+              {
+                round,
+                engine: config.engine,
+                revision: values.commit,
+                ...result,
+              },
+              null,
+              2,
+            ),
+          );
           results.push({
             round,
             engine: config.engine,
@@ -845,6 +858,14 @@ async function main() {
         Array.from(
           { length: boundedNumber(Number(values.jobs), 1, 4, "jobs") },
           worker,
+        ),
+      );
+      await writeFile(
+        resolve(out, "round-" + round, "report.json"),
+        JSON.stringify(
+          results.filter((r) => r.round === round),
+          null,
+          2,
         ),
       );
     }

@@ -83,6 +83,7 @@ export function Gallery({
         }}
       >
         <Picture key={index} photo={photos[index]} priority />
+        <h3 className="gallery-caption">{photos[index].image}</h3>
         <div className="gallery-control">
           <button onClick={() => go(-1)} aria-label="Previous photo">
             ←
@@ -93,6 +94,18 @@ export function Gallery({
           <button onClick={() => go(1)} aria-label="Next photo">
             →
           </button>
+        </div>
+        <div className="gallery-thumbs">
+          {photos.map((p, i) => (
+            <button
+              key={i}
+              aria-label={"Go to " + p.image}
+              aria-pressed={index === i}
+              onClick={() => setIndex(i)}
+            >
+              <Picture photo={p} sizes="90px" />
+            </button>
+          ))}
         </div>
       </div>
     </Overlay>
@@ -118,8 +131,8 @@ export function Confirmation({
         <h2>Asante!</h2>
         <p>Preview request complete. Nothing was sent or booked.</p>
         <ul>
-          {summary.map((s) => (
-            <li key={s}>{s}</li>
+          {summary.map((s, i) => (
+            <li key={i}>{s}</li>
           ))}
         </ul>
         <Action onClick={close}>Back to the page</Action>{" "}

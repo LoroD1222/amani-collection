@@ -1,6 +1,6 @@
 import { getArt, StayArt } from "./StayArt";
 import { notFound } from "next/navigation";
-import { Menu } from "../Hero";
+import { Menu, QuickActions } from "../Hero";
 import { Footer } from "../Footer";
 import { Action } from "../Media";
 import { properties, stayUrl, whatsApp } from "../content";
@@ -124,21 +124,36 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
               ? "wildlife"
               : "";
   if (group && o[group]?.length)
+    return <FeatureOptions options={o[group]} section={s} group={group} />;
+  if (s.name === "Reviews") {
+    const quote = t.findIndex((v) => v.includes("“"));
     return (
       <>
-        <FeatureOptions options={o[group]} section={s} />
-        {group === "food" && (
-          <a className="section-link" href="/restaurants">
-            See our restaurants ↗
-          </a>
-        )}
-        {group === "days" && (
-          <a className="section-link" href="/activities">
-            Explore activities ↗
-          </a>
-        )}
+        <div className="big-scene scene-feature">
+          <Picture photo={s.photos[0]} />
+          <h2>{t[0]}</h2>
+        </div>
+        <div className="guest-reviews">
+          <p>
+            <strong>{t[1]}</strong> · {t[2]}
+          </p>
+          <div>
+            {t.slice(quote < 0 ? t.length : quote).map(
+              (line, i, array) =>
+                i % 3 === 0 && (
+                  <figure key={line}>
+                    <blockquote>{line}</blockquote>
+                    <figcaption>
+                      {array[i + 1]} · {array[i + 2]}
+                    </figcaption>
+                  </figure>
+                ),
+            )}
+          </div>
+        </div>
       </>
     );
+  }
   const title = t.find((v) => v.length > 3) || s.name;
   return (
     <>
@@ -211,13 +226,23 @@ export function StayPage({ slug }: { slug: string }) {
           </div>
         </section>
         <nav className="section-tabs" aria-label="On this page">
-          {sections
-            .filter((s) => !s.name.includes("call to action"))
-            .map((s) => (
-              <a key={s.id} href={"#" + anchor(s.name)}>
-                {s.name.split(",")[0]}
-              </a>
-            ))}
+          {stay.sections[1].text.slice(0, -1).map((label) => {
+            const target = sections.find(
+              (s) =>
+                s.name === label ||
+                (label === "Food" && /lunch|dinner/i.test(s.name)) ||
+                (label === "Wildlife" && s.name === "Who lives here") ||
+                (label === "Lions" && s.name === "Lions for neighbours"),
+            );
+            return (
+              target && (
+                <a key={label} href={"#" + anchor(target.name)}>
+                  {label}
+                </a>
+              )
+            );
+          })}
+          <span>{stay.sections[1].text.at(-1)}</span>
         </nav>
         {sections.map((s) => (
           <section
@@ -230,6 +255,7 @@ export function StayPage({ slug }: { slug: string }) {
         ))}
       </main>
       <Footer detail />
+      <QuickActions booking />
     </StayControls>
   );
 }
