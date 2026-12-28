@@ -1,0 +1,1691 @@
+[
+  {
+    "component": "193:2941",
+    "name": "Farmhouse tables",
+    "route": "/restaurants",
+    "control": null,
+    "variants": [
+      {
+        "node": "193:2857",
+        "name": "Table=High tea"
+      },
+      {
+        "node": "193:2885",
+        "name": "Table=Buffet"
+      },
+      {
+        "node": "193:2913",
+        "name": "Table=Picnic"
+      }
+    ],
+    "note": "Three Farmhouse table studies (High tea, Buffet and Picnic). The current dining frame lists Farmhouse and its offerings but does not show these three controls. No launch action or standalone approved frame was verified for this component set."
+  },
+  {
+    "component": "208:3186",
+    "name": "Eserian prices",
+    "route": "/properties/eserian-ngorongoro",
+    "control": ".price-card",
+    "variants": [
+      {
+        "node": "208:2490",
+        "name": "Season=Low season, People=One"
+      },
+      {
+        "node": "208:2548",
+        "name": "Season=Low season, People=Two"
+      },
+      {
+        "node": "208:2606",
+        "name": "Season=Low season, People=Three"
+      },
+      {
+        "node": "208:2664",
+        "name": "Season=Low season, People=Family"
+      },
+      {
+        "node": "208:2722",
+        "name": "Season=High season, People=One"
+      },
+      {
+        "node": "208:2780",
+        "name": "Season=High season, People=Two"
+      },
+      {
+        "node": "208:2838",
+        "name": "Season=High season, People=Three"
+      },
+      {
+        "node": "208:2896",
+        "name": "Season=High season, People=Family"
+      },
+      {
+        "node": "208:2954",
+        "name": "Season=Peak season, People=One"
+      },
+      {
+        "node": "208:3012",
+        "name": "Season=Peak season, People=Two"
+      },
+      {
+        "node": "208:3070",
+        "name": "Season=Peak season, People=Three"
+      },
+      {
+        "node": "208:3128",
+        "name": "Season=Peak season, People=Family"
+      }
+    ]
+  },
+  {
+    "component": "248:2606",
+    "name": "Eserian, already included",
+    "route": "/properties/eserian-ngorongoro",
+    "control": ".feature-strip",
+    "variants": [
+      {
+        "node": "248:2494",
+        "name": "Scene=Game drives"
+      },
+      {
+        "node": "248:2521",
+        "name": "Scene=Every meal"
+      },
+      {
+        "node": "248:2550",
+        "name": "Scene=Walks and visits"
+      },
+      {
+        "node": "248:2579",
+        "name": "Scene=Sundowners"
+      }
+    ]
+  },
+  {
+    "component": "249:2754",
+    "name": "Eserian, where to go",
+    "route": "/properties/eserian-ngorongoro",
+    "control": ".excursions",
+    "variants": [
+      {
+        "node": "249:2529",
+        "name": "Open=Ngorongoro Crater"
+      },
+      {
+        "node": "249:2574",
+        "name": "Open=Ndutu plains"
+      },
+      {
+        "node": "249:2619",
+        "name": "Open=Makarot Hill"
+      },
+      {
+        "node": "249:2664",
+        "name": "Open=Maasai villages"
+      },
+      {
+        "node": "249:2709",
+        "name": "Open=Further out"
+      }
+    ]
+  },
+  {
+    "component": "254:2748",
+    "name": "Eserian, the road here",
+    "route": "/properties/eserian-ngorongoro",
+    "control": ".arrival-map",
+    "variants": [
+      {
+        "node": "254:2608",
+        "name": "Coming from=Kilimanjaro airport"
+      },
+      {
+        "node": "254:2653",
+        "name": "Coming from=Arusha"
+      },
+      {
+        "node": "254:2704",
+        "name": "Coming from=Serengeti"
+      }
+    ]
+  },
+  {
+    "component": "256:2856",
+    "name": "Eserian rooms, full photo",
+    "route": "/properties/eserian-ngorongoro",
+    "control": ".room-tabs",
+    "variants": [
+      {
+        "node": "256:2680",
+        "name": "Room=King suite"
+      },
+      {
+        "node": "256:2724",
+        "name": "Room=Twin with a view"
+      },
+      {
+        "node": "256:2768",
+        "name": "Room=King room"
+      },
+      {
+        "node": "256:2812",
+        "name": "Room=Twin room"
+      }
+    ]
+  },
+  {
+    "component": "271:2813",
+    "name": "Lunch card with food slider",
+    "route": "/properties/eserian-ngorongoro",
+    "control": ".food-slider",
+    "variants": [
+      {
+        "node": "619:9277",
+        "name": "Dish=Eggs and toast"
+      },
+      {
+        "node": "271:2690",
+        "name": "Dish=Crispy cutlets"
+      },
+      {
+        "node": "271:2731",
+        "name": "Dish=Samosas for high tea"
+      },
+      {
+        "node": "271:2772",
+        "name": "Dish=A garden lunch"
+      }
+    ]
+  },
+  {
+    "component": "280:4242",
+    "name": "Eserian photo gallery",
+    "route": "/properties/eserian-ngorongoro",
+    "control": ".gallery-stage",
+    "variants": [
+      {
+        "node": "280:3782",
+        "name": "Photo=Chairs facing the plains"
+      },
+      {
+        "node": "280:3828",
+        "name": "Photo=The balcony"
+      },
+      {
+        "node": "280:3874",
+        "name": "Photo=King suite"
+      },
+      {
+        "node": "280:3920",
+        "name": "Photo=The lounge in the suite"
+      },
+      {
+        "node": "280:3966",
+        "name": "Photo=Twin with a view"
+      },
+      {
+        "node": "280:4012",
+        "name": "Photo=King room"
+      },
+      {
+        "node": "280:4058",
+        "name": "Photo=Twin room"
+      },
+      {
+        "node": "280:4104",
+        "name": "Photo=The bathroom"
+      },
+      {
+        "node": "280:4150",
+        "name": "Photo=The bar"
+      },
+      {
+        "node": "280:4196",
+        "name": "Photo=Dinner by lantern"
+      }
+    ]
+  },
+  {
+    "component": "280:4497",
+    "name": "Eserian questions",
+    "route": "/properties/eserian-ngorongoro",
+    "control": ".faq-split",
+    "variants": [
+      {
+        "node": "280:4419",
+        "name": "Topic=Price and booking"
+      },
+      {
+        "node": "280:4461",
+        "name": "Topic=At the lodge"
+      }
+    ]
+  },
+  {
+    "component": "364:10562",
+    "name": "Route, 15 days The grand tour",
+    "route": "/activities#itineraries",
+    "control": ".route-preview",
+    "variants": [
+      {
+        "node": "364:8626",
+        "name": "Day=1"
+      },
+      {
+        "node": "364:8757",
+        "name": "Day=2"
+      },
+      {
+        "node": "364:8886",
+        "name": "Day=3"
+      },
+      {
+        "node": "364:9013",
+        "name": "Day=4"
+      },
+      {
+        "node": "364:9144",
+        "name": "Day=5"
+      },
+      {
+        "node": "364:9275",
+        "name": "Day=6"
+      },
+      {
+        "node": "364:9402",
+        "name": "Day=7"
+      },
+      {
+        "node": "364:9531",
+        "name": "Day=8"
+      },
+      {
+        "node": "364:9660",
+        "name": "Day=9"
+      },
+      {
+        "node": "364:9787",
+        "name": "Day=10"
+      },
+      {
+        "node": "364:9920",
+        "name": "Day=11"
+      },
+      {
+        "node": "364:10049",
+        "name": "Day=12"
+      },
+      {
+        "node": "364:10178",
+        "name": "Day=13"
+      },
+      {
+        "node": "364:10307",
+        "name": "Day=14"
+      },
+      {
+        "node": "364:10436",
+        "name": "Day=15"
+      }
+    ]
+  },
+  {
+    "component": "364:3439",
+    "name": "Route, 3 days Lions and the crater",
+    "route": "/activities#itineraries",
+    "control": ".route-preview",
+    "variants": [
+      {
+        "node": "364:3239",
+        "name": "Day=1"
+      },
+      {
+        "node": "364:3306",
+        "name": "Day=2"
+      },
+      {
+        "node": "364:3373",
+        "name": "Day=3"
+      }
+    ]
+  },
+  {
+    "component": "364:3719",
+    "name": "Route, 4 days Safari by air",
+    "route": "/activities#itineraries",
+    "control": ".route-preview",
+    "variants": [
+      {
+        "node": "364:3440",
+        "name": "Day=1"
+      },
+      {
+        "node": "364:3507",
+        "name": "Day=2"
+      },
+      {
+        "node": "364:3574",
+        "name": "Day=3"
+      },
+      {
+        "node": "364:3645",
+        "name": "Day=4"
+      }
+    ]
+  },
+  {
+    "component": "364:4062",
+    "name": "Route, 5 days The classic north",
+    "route": "/activities#itineraries",
+    "control": ".route-preview",
+    "variants": [
+      {
+        "node": "364:3720",
+        "name": "Day=1"
+      },
+      {
+        "node": "364:3789",
+        "name": "Day=2"
+      },
+      {
+        "node": "364:3856",
+        "name": "Day=3"
+      },
+      {
+        "node": "364:3927",
+        "name": "Day=4"
+      },
+      {
+        "node": "364:3992",
+        "name": "Day=5"
+      }
+    ]
+  },
+  {
+    "component": "364:4703",
+    "name": "Route, 7 days Lakes to Lamai",
+    "route": "/activities#itineraries",
+    "control": ".route-preview",
+    "variants": [
+      {
+        "node": "364:4063",
+        "name": "Day=1"
+      },
+      {
+        "node": "364:4154",
+        "name": "Day=2"
+      },
+      {
+        "node": "364:4247",
+        "name": "Day=3"
+      },
+      {
+        "node": "364:4340",
+        "name": "Day=4"
+      },
+      {
+        "node": "364:4431",
+        "name": "Day=5"
+      },
+      {
+        "node": "364:4522",
+        "name": "Day=6"
+      },
+      {
+        "node": "364:4613",
+        "name": "Day=7"
+      }
+    ]
+  },
+  {
+    "component": "364:5255",
+    "name": "Route, 7 days Safari then sand",
+    "route": "/activities#itineraries",
+    "control": ".route-preview",
+    "variants": [
+      {
+        "node": "364:4704",
+        "name": "Day=1"
+      },
+      {
+        "node": "364:4784",
+        "name": "Day=2"
+      },
+      {
+        "node": "364:4862",
+        "name": "Day=3"
+      },
+      {
+        "node": "364:4944",
+        "name": "Day=4"
+      },
+      {
+        "node": "364:5026",
+        "name": "Day=5"
+      },
+      {
+        "node": "364:5104",
+        "name": "Day=6"
+      },
+      {
+        "node": "364:5180",
+        "name": "Day=7"
+      }
+    ]
+  },
+  {
+    "component": "364:6067",
+    "name": "Route, 9 days The long way round",
+    "route": "/activities#itineraries",
+    "control": ".route-preview",
+    "variants": [
+      {
+        "node": "364:5256",
+        "name": "Day=1"
+      },
+      {
+        "node": "364:5348",
+        "name": "Day=2"
+      },
+      {
+        "node": "364:5438",
+        "name": "Day=3"
+      },
+      {
+        "node": "364:5526",
+        "name": "Day=4"
+      },
+      {
+        "node": "364:5616",
+        "name": "Day=5"
+      },
+      {
+        "node": "364:5708",
+        "name": "Day=6"
+      },
+      {
+        "node": "364:5796",
+        "name": "Day=7"
+      },
+      {
+        "node": "364:5886",
+        "name": "Day=8"
+      },
+      {
+        "node": "364:5978",
+        "name": "Day=9"
+      }
+    ]
+  },
+  {
+    "component": "364:7145",
+    "name": "Route, 10 days Bush lake and beach",
+    "route": "/activities#itineraries",
+    "control": ".route-preview",
+    "variants": [
+      {
+        "node": "364:6068",
+        "name": "Day=1"
+      },
+      {
+        "node": "364:6177",
+        "name": "Day=2"
+      },
+      {
+        "node": "364:6284",
+        "name": "Day=3"
+      },
+      {
+        "node": "364:6393",
+        "name": "Day=4"
+      },
+      {
+        "node": "364:6502",
+        "name": "Day=5"
+      },
+      {
+        "node": "364:6607",
+        "name": "Day=6"
+      },
+      {
+        "node": "364:6718",
+        "name": "Day=7"
+      },
+      {
+        "node": "364:6827",
+        "name": "Day=8"
+      },
+      {
+        "node": "364:6934",
+        "name": "Day=9"
+      },
+      {
+        "node": "364:7041",
+        "name": "Day=10"
+      }
+    ]
+  },
+  {
+    "component": "364:8625",
+    "name": "Route, 12 days By road and by plane",
+    "route": "/activities#itineraries",
+    "control": ".route-preview",
+    "variants": [
+      {
+        "node": "364:7146",
+        "name": "Day=1"
+      },
+      {
+        "node": "364:7270",
+        "name": "Day=2"
+      },
+      {
+        "node": "364:7392",
+        "name": "Day=3"
+      },
+      {
+        "node": "364:7514",
+        "name": "Day=4"
+      },
+      {
+        "node": "364:7638",
+        "name": "Day=5"
+      },
+      {
+        "node": "364:7758",
+        "name": "Day=6"
+      },
+      {
+        "node": "364:7882",
+        "name": "Day=7"
+      },
+      {
+        "node": "364:8006",
+        "name": "Day=8"
+      },
+      {
+        "node": "364:8128",
+        "name": "Day=9"
+      },
+      {
+        "node": "364:8250",
+        "name": "Day=10"
+      },
+      {
+        "node": "364:8376",
+        "name": "Day=11"
+      },
+      {
+        "node": "364:8500",
+        "name": "Day=12"
+      }
+    ]
+  },
+  {
+    "component": "480:5008",
+    "name": "Safari Lodge rooms, full photo",
+    "route": "/properties/amani-safari-lodge",
+    "control": ".room-tabs",
+    "variants": [
+      {
+        "node": "480:5009",
+        "name": "Room=Junior suite"
+      },
+      {
+        "node": "480:5046",
+        "name": "Room=Double room"
+      },
+      {
+        "node": "480:5083",
+        "name": "Room=Twin room"
+      },
+      {
+        "node": "480:5120",
+        "name": "Room=Triple room"
+      }
+    ]
+  },
+  {
+    "component": "480:5185",
+    "name": "Safari Lodge prices",
+    "route": "/properties/amani-safari-lodge",
+    "control": ".price-card",
+    "variants": [
+      {
+        "node": "480:5186",
+        "name": "Season=Low season, People=One"
+      },
+      {
+        "node": "480:5235",
+        "name": "Season=Low season, People=Two"
+      },
+      {
+        "node": "480:5284",
+        "name": "Season=Low season, People=Three"
+      },
+      {
+        "node": "480:5333",
+        "name": "Season=Low season, People=Family"
+      },
+      {
+        "node": "480:5382",
+        "name": "Season=High season, People=One"
+      },
+      {
+        "node": "480:5431",
+        "name": "Season=High season, People=Two"
+      },
+      {
+        "node": "480:5480",
+        "name": "Season=High season, People=Three"
+      },
+      {
+        "node": "480:5529",
+        "name": "Season=High season, People=Family"
+      },
+      {
+        "node": "480:5578",
+        "name": "Season=Peak season, People=One"
+      },
+      {
+        "node": "480:5627",
+        "name": "Season=Peak season, People=Two"
+      },
+      {
+        "node": "480:5676",
+        "name": "Season=Peak season, People=Three"
+      },
+      {
+        "node": "480:5725",
+        "name": "Season=Peak season, People=Family"
+      }
+    ]
+  },
+  {
+    "component": "481:5545",
+    "name": "Safari Lodge questions",
+    "route": "/properties/amani-safari-lodge",
+    "control": ".faq-split",
+    "variants": [
+      {
+        "node": "481:5546",
+        "name": "Topic=Price and booking"
+      },
+      {
+        "node": "481:5558",
+        "name": "Topic=At the lodge"
+      }
+    ]
+  },
+  {
+    "component": "483:5297",
+    "name": "Lamai tents, full photo",
+    "route": "/properties/amani-lamai-luxury-camp",
+    "control": ".room-tabs",
+    "variants": [
+      {
+        "node": "483:5298",
+        "name": "Tent=Your suite"
+      },
+      {
+        "node": "483:5335",
+        "name": "Tent=Your bed"
+      },
+      {
+        "node": "483:5372",
+        "name": "Tent=Your lounge"
+      },
+      {
+        "node": "483:5409",
+        "name": "Tent=Your veranda"
+      }
+    ]
+  },
+  {
+    "component": "492:5332",
+    "name": "Farmhouse rooms, full photo",
+    "route": "/properties/amani-farmhouse",
+    "control": ".room-tabs",
+    "variants": [
+      {
+        "node": "492:5333",
+        "name": "Room=Attic master"
+      },
+      {
+        "node": "492:5370",
+        "name": "Room=Bright double"
+      },
+      {
+        "node": "492:5407",
+        "name": "Room=Attic twin"
+      },
+      {
+        "node": "492:5444",
+        "name": "Room=The lounge"
+      }
+    ]
+  },
+  {
+    "component": "492:5481",
+    "name": "Lobo Lodge villas, full picture",
+    "route": "/properties/lobo-luxury-lodge",
+    "control": ".room-tabs",
+    "variants": [
+      {
+        "node": "492:5482",
+        "name": "Part=Your bedroom"
+      },
+      {
+        "node": "492:5519",
+        "name": "Part=Your bathroom"
+      },
+      {
+        "node": "492:5556",
+        "name": "Part=Your lounge"
+      },
+      {
+        "node": "492:5593",
+        "name": "Part=Your pool"
+      }
+    ]
+  },
+  {
+    "component": "492:5662",
+    "name": "Farmhouse prices",
+    "route": "/properties/amani-farmhouse",
+    "control": ".price-card",
+    "variants": [
+      {
+        "node": "492:5663",
+        "name": "Season=Low season, People=One"
+      },
+      {
+        "node": "492:5711",
+        "name": "Season=Low season, People=Two"
+      },
+      {
+        "node": "492:5759",
+        "name": "Season=Low season, People=Three"
+      },
+      {
+        "node": "492:5807",
+        "name": "Season=Low season, People=Family"
+      },
+      {
+        "node": "492:5855",
+        "name": "Season=High season, People=One"
+      },
+      {
+        "node": "492:5903",
+        "name": "Season=High season, People=Two"
+      },
+      {
+        "node": "492:5951",
+        "name": "Season=High season, People=Three"
+      },
+      {
+        "node": "492:5999",
+        "name": "Season=High season, People=Family"
+      },
+      {
+        "node": "492:6047",
+        "name": "Season=Peak season, People=One"
+      },
+      {
+        "node": "492:6095",
+        "name": "Season=Peak season, People=Two"
+      },
+      {
+        "node": "492:6143",
+        "name": "Season=Peak season, People=Three"
+      },
+      {
+        "node": "492:6191",
+        "name": "Season=Peak season, People=Family"
+      }
+    ]
+  },
+  {
+    "component": "492:6323",
+    "name": "Lobo Lodge prices",
+    "route": "/properties/lobo-luxury-lodge",
+    "control": ".price-card",
+    "variants": [
+      {
+        "node": "492:6324",
+        "name": "Season=Low season, People=One"
+      },
+      {
+        "node": "492:6372",
+        "name": "Season=Low season, People=Two"
+      },
+      {
+        "node": "492:6468",
+        "name": "Season=Low season, People=Family"
+      },
+      {
+        "node": "492:6516",
+        "name": "Season=High season, People=One"
+      },
+      {
+        "node": "492:6564",
+        "name": "Season=High season, People=Two"
+      },
+      {
+        "node": "492:6660",
+        "name": "Season=High season, People=Family"
+      },
+      {
+        "node": "492:6708",
+        "name": "Season=Peak season, People=One"
+      },
+      {
+        "node": "492:6756",
+        "name": "Season=Peak season, People=Two"
+      },
+      {
+        "node": "492:6852",
+        "name": "Season=Peak season, People=Family"
+      }
+    ]
+  },
+  {
+    "component": "492:6963",
+    "name": "Lobo Camp prices",
+    "route": "/properties/lobo-camp",
+    "control": ".price-card",
+    "variants": [
+      {
+        "node": "492:6964",
+        "name": "Season=Low season, People=One"
+      },
+      {
+        "node": "492:7012",
+        "name": "Season=Low season, People=Two"
+      },
+      {
+        "node": "492:7108",
+        "name": "Season=Low season, People=Family"
+      },
+      {
+        "node": "492:7156",
+        "name": "Season=High season, People=One"
+      },
+      {
+        "node": "492:7204",
+        "name": "Season=High season, People=Two"
+      },
+      {
+        "node": "492:7300",
+        "name": "Season=High season, People=Family"
+      },
+      {
+        "node": "492:7348",
+        "name": "Season=Peak season, People=One"
+      },
+      {
+        "node": "492:7396",
+        "name": "Season=Peak season, People=Two"
+      },
+      {
+        "node": "492:7492",
+        "name": "Season=Peak season, People=Family"
+      }
+    ]
+  },
+  {
+    "component": "492:7603",
+    "name": "Farmhouse questions",
+    "route": "/properties/amani-farmhouse",
+    "control": ".faq-split",
+    "variants": [
+      {
+        "node": "492:7604",
+        "name": "Topic=Price and booking"
+      },
+      {
+        "node": "492:7616",
+        "name": "Topic=At the lodge"
+      }
+    ]
+  },
+  {
+    "component": "541:7598",
+    "name": "Safari Lodge, the road here",
+    "route": "/properties/amani-safari-lodge",
+    "control": ".arrival-map",
+    "variants": [
+      {
+        "node": "541:7599",
+        "name": "Coming from=From the airport"
+      },
+      {
+        "node": "541:7645",
+        "name": "Coming from=From the crater"
+      },
+      {
+        "node": "541:7697",
+        "name": "Coming from=From the Serengeti"
+      }
+    ]
+  },
+  {
+    "component": "541:7824",
+    "name": "Farmhouse, the road here",
+    "route": "/properties/amani-farmhouse",
+    "control": ".arrival-map",
+    "variants": [
+      {
+        "node": "541:7825",
+        "name": "Coming from=From the airport"
+      },
+      {
+        "node": "541:7871",
+        "name": "Coming from=From the crater"
+      },
+      {
+        "node": "541:7923",
+        "name": "Coming from=From the Serengeti"
+      }
+    ]
+  },
+  {
+    "component": "541:8059",
+    "name": "Lamai, the road here",
+    "route": "/properties/amani-lamai-luxury-camp",
+    "control": ".arrival-map",
+    "variants": [
+      {
+        "node": "541:8060",
+        "name": "Coming from=By plane"
+      },
+      {
+        "node": "541:8106",
+        "name": "Coming from=By road"
+      },
+      {
+        "node": "541:8158",
+        "name": "Coming from=From Eserian"
+      }
+    ]
+  },
+  {
+    "component": "541:8290",
+    "name": "Lobo Lodge, the road here",
+    "route": "/properties/lobo-luxury-lodge",
+    "control": ".arrival-map",
+    "variants": [
+      {
+        "node": "541:8291",
+        "name": "Coming from=By plane"
+      },
+      {
+        "node": "541:8337",
+        "name": "Coming from=By road"
+      },
+      {
+        "node": "541:8389",
+        "name": "Coming from=On to the Mara"
+      }
+    ]
+  },
+  {
+    "component": "541:8519",
+    "name": "Lobo Camp, the road here",
+    "route": "/properties/lobo-camp",
+    "control": ".arrival-map",
+    "variants": [
+      {
+        "node": "541:8520",
+        "name": "Coming from=By plane"
+      },
+      {
+        "node": "541:8566",
+        "name": "Coming from=By road"
+      },
+      {
+        "node": "541:8618",
+        "name": "Coming from=On to the Mara"
+      }
+    ]
+  },
+  {
+    "component": "548:10225",
+    "name": "Lobo Lodge, where to go",
+    "route": "/properties/lobo-luxury-lodge",
+    "control": ".excursions",
+    "variants": [
+      {
+        "node": "548:10226",
+        "name": "Open=Game drives"
+      },
+      {
+        "node": "548:10271",
+        "name": "Open=Walking safaris"
+      },
+      {
+        "node": "548:10316",
+        "name": "Open=The Mara River"
+      },
+      {
+        "node": "548:10361",
+        "name": "Open=Central Serengeti"
+      },
+      {
+        "node": "548:10406",
+        "name": "Open=Birdwatching"
+      }
+    ]
+  },
+  {
+    "component": "548:10451",
+    "name": "Lobo Camp, where to go",
+    "route": "/properties/lobo-camp",
+    "control": ".excursions",
+    "variants": [
+      {
+        "node": "548:10452",
+        "name": "Open=Game drives"
+      },
+      {
+        "node": "548:10497",
+        "name": "Open=Night drives"
+      },
+      {
+        "node": "548:10542",
+        "name": "Open=Walking safaris"
+      },
+      {
+        "node": "548:10587",
+        "name": "Open=The Mara River"
+      },
+      {
+        "node": "548:10632",
+        "name": "Open=Central Serengeti"
+      }
+    ]
+  },
+  {
+    "component": "548:7617",
+    "name": "Safari Lodge, already included",
+    "route": "/properties/amani-safari-lodge",
+    "control": ".feature-strip",
+    "variants": [
+      {
+        "node": "548:7618",
+        "name": "Scene=Coffee tour"
+      },
+      {
+        "node": "548:7645",
+        "name": "Scene=Breakfast"
+      },
+      {
+        "node": "548:7674",
+        "name": "Scene=The pool"
+      },
+      {
+        "node": "548:7704",
+        "name": "Scene=The garden"
+      }
+    ]
+  },
+  {
+    "component": "548:7737",
+    "name": "Farmhouse, already included",
+    "route": "/properties/amani-farmhouse",
+    "control": ".feature-strip",
+    "variants": [
+      {
+        "node": "548:7738",
+        "name": "Scene=The pool"
+      },
+      {
+        "node": "548:7765",
+        "name": "Scene=Breakfast"
+      },
+      {
+        "node": "548:7794",
+        "name": "Scene=Guided walks"
+      },
+      {
+        "node": "548:7824",
+        "name": "Scene=The house"
+      }
+    ]
+  },
+  {
+    "component": "548:7857",
+    "name": "Lamai, already included",
+    "route": "/properties/amani-lamai-luxury-camp",
+    "control": ".feature-strip",
+    "variants": [
+      {
+        "node": "548:7858",
+        "name": "Scene=Every meal"
+      },
+      {
+        "node": "548:7885",
+        "name": "Scene=Your guide"
+      },
+      {
+        "node": "548:7914",
+        "name": "Scene=Your own veranda"
+      },
+      {
+        "node": "548:7944",
+        "name": "Scene=The campfire"
+      }
+    ]
+  },
+  {
+    "component": "548:7977",
+    "name": "Lobo Lodge, already included",
+    "route": "/properties/lobo-luxury-lodge",
+    "control": ".feature-strip",
+    "variants": [
+      {
+        "node": "548:7978",
+        "name": "Scene=Your own pool"
+      },
+      {
+        "node": "548:8005",
+        "name": "Scene=Every meal"
+      },
+      {
+        "node": "548:8034",
+        "name": "Scene=Your own bar"
+      },
+      {
+        "node": "548:8064",
+        "name": "Scene=The hills"
+      }
+    ]
+  },
+  {
+    "component": "548:8098",
+    "name": "Lobo Camp, already included",
+    "route": "/properties/lobo-camp",
+    "control": ".feature-strip",
+    "variants": [
+      {
+        "node": "548:8099",
+        "name": "Scene=Every meal"
+      },
+      {
+        "node": "548:8126",
+        "name": "Scene=The campfire"
+      },
+      {
+        "node": "548:8155",
+        "name": "Scene=Sunset decks"
+      },
+      {
+        "node": "548:8185",
+        "name": "Scene=The valley"
+      }
+    ]
+  },
+  {
+    "component": "548:9547",
+    "name": "Safari Lodge, where to go",
+    "route": "/properties/amani-safari-lodge",
+    "control": ".excursions",
+    "variants": [
+      {
+        "node": "548:9548",
+        "name": "Open=Tarangire"
+      },
+      {
+        "node": "548:9593",
+        "name": "Open=Lake Manyara"
+      },
+      {
+        "node": "548:9638",
+        "name": "Open=The coffee fields"
+      },
+      {
+        "node": "548:9683",
+        "name": "Open=Ngorongoro Crater"
+      },
+      {
+        "node": "548:9728",
+        "name": "Open=The Serengeti"
+      }
+    ]
+  },
+  {
+    "component": "548:9773",
+    "name": "Farmhouse, where to go",
+    "route": "/properties/amani-farmhouse",
+    "control": ".excursions",
+    "variants": [
+      {
+        "node": "548:9774",
+        "name": "Open=Dolly Estate"
+      },
+      {
+        "node": "548:9819",
+        "name": "Open=Tarangire"
+      },
+      {
+        "node": "548:9864",
+        "name": "Open=Lake Manyara"
+      },
+      {
+        "node": "548:9909",
+        "name": "Open=Ngorongoro Crater"
+      },
+      {
+        "node": "548:9954",
+        "name": "Open=The Serengeti"
+      }
+    ]
+  },
+  {
+    "component": "548:9999",
+    "name": "Lamai, where to go",
+    "route": "/properties/amani-lamai-luxury-camp",
+    "control": ".excursions",
+    "variants": [
+      {
+        "node": "548:10000",
+        "name": "Open=The Mara River"
+      },
+      {
+        "node": "548:10045",
+        "name": "Open=Game drives"
+      },
+      {
+        "node": "548:10090",
+        "name": "Open=Walking safaris"
+      },
+      {
+        "node": "548:10135",
+        "name": "Open=The Lobo Hills"
+      },
+      {
+        "node": "548:10180",
+        "name": "Open=Ngorongoro Crater"
+      }
+    ]
+  },
+  {
+    "component": "552:7746",
+    "name": "Safari Lodge, food",
+    "route": "/properties/amani-safari-lodge",
+    "control": ".food-slider",
+    "variants": [
+      {
+        "node": "552:7747",
+        "name": "Dish=Crispy cutlets"
+      },
+      {
+        "node": "552:7777",
+        "name": "Dish=Curry with vegetables"
+      },
+      {
+        "node": "552:7807",
+        "name": "Dish=A picnic on the lawn"
+      }
+    ]
+  },
+  {
+    "component": "552:8166",
+    "name": "Farmhouse, food",
+    "route": "/properties/amani-farmhouse",
+    "control": ".food-slider",
+    "variants": [
+      {
+        "node": "552:8167",
+        "name": "Dish=Avocado salad"
+      },
+      {
+        "node": "552:8197",
+        "name": "Dish=Dinner by candlelight"
+      },
+      {
+        "node": "552:8227",
+        "name": "Dish=The buffet"
+      }
+    ]
+  },
+  {
+    "component": "552:8589",
+    "name": "Lamai, food",
+    "route": "/properties/amani-lamai-luxury-camp",
+    "control": ".food-slider",
+    "variants": [
+      {
+        "node": "552:8590",
+        "name": "Dish=Grilled chicken"
+      },
+      {
+        "node": "552:8620",
+        "name": "Dish=Avocado and pepper salad"
+      },
+      {
+        "node": "552:8650",
+        "name": "Dish=Drinks under the acacia"
+      }
+    ]
+  },
+  {
+    "component": "552:8996",
+    "name": "Lobo Lodge, food",
+    "route": "/properties/lobo-luxury-lodge",
+    "control": ".food-slider",
+    "variants": [
+      {
+        "node": "552:8997",
+        "name": "Dish=A garden lunch"
+      },
+      {
+        "node": "552:9027",
+        "name": "Dish=Avocado salad"
+      },
+      {
+        "node": "552:9057",
+        "name": "Dish=Grilled chicken"
+      }
+    ]
+  },
+  {
+    "component": "552:9403",
+    "name": "Lobo Camp, food",
+    "route": "/properties/lobo-camp",
+    "control": ".food-slider",
+    "variants": [
+      {
+        "node": "552:9404",
+        "name": "Dish=Curry with vegetables"
+      },
+      {
+        "node": "552:9434",
+        "name": "Dish=Avocado and pepper salad"
+      },
+      {
+        "node": "552:9464",
+        "name": "Dish=Crispy cutlets"
+      }
+    ]
+  },
+  {
+    "component": "582:9416",
+    "name": "Plan your trip, step by step",
+    "route": "/plan-your-trip",
+    "control": ".trip-builder",
+    "variants": [
+      {
+        "node": "582:8699",
+        "name": "Step=Where"
+      },
+      {
+        "node": "582:8757",
+        "name": "Step=When"
+      },
+      {
+        "node": "582:8817",
+        "name": "Step=Who"
+      },
+      {
+        "node": "582:8877",
+        "name": "Step=What"
+      },
+      {
+        "node": "582:8937",
+        "name": "Step=You"
+      }
+    ]
+  },
+  {
+    "component": "632:9169",
+    "name": "Lobo Lodge, who lives here",
+    "route": "/properties/lobo-luxury-lodge",
+    "control": ".feature-strip",
+    "variants": [
+      {
+        "node": "632:9066",
+        "name": "Who=Elephants"
+      },
+      {
+        "node": "632:9091",
+        "name": "Who=Lions"
+      },
+      {
+        "node": "632:9117",
+        "name": "Who=Birds"
+      },
+      {
+        "node": "632:9143",
+        "name": "Who=With a guide"
+      }
+    ]
+  },
+  {
+    "component": "637:9409",
+    "name": "Lobo Camp, lions for neighbours",
+    "route": "/properties/lobo-camp",
+    "control": ".feature-strip",
+    "variants": [
+      {
+        "node": "637:9327",
+        "name": "Who=Lions and leopards"
+      },
+      {
+        "node": "637:9355",
+        "name": "Who=By car or on foot"
+      },
+      {
+        "node": "637:9382",
+        "name": "Who=After dark"
+      }
+    ]
+  },
+  {
+    "component": "643:10435",
+    "name": "Safari Lodge photo gallery",
+    "route": "/properties/amani-safari-lodge",
+    "control": ".gallery-stage",
+    "variants": [
+      {
+        "node": "643:9655",
+        "name": "Photo=The lodge and the pool"
+      },
+      {
+        "node": "643:9733",
+        "name": "Photo=The lodge from above"
+      },
+      {
+        "node": "643:9811",
+        "name": "Photo=The courtyard"
+      },
+      {
+        "node": "643:9889",
+        "name": "Photo=The lounge"
+      },
+      {
+        "node": "643:9967",
+        "name": "Photo=Junior suite"
+      },
+      {
+        "node": "643:10045",
+        "name": "Photo=Double room"
+      },
+      {
+        "node": "643:10123",
+        "name": "Photo=Twin room"
+      },
+      {
+        "node": "643:10201",
+        "name": "Photo=The dining room"
+      },
+      {
+        "node": "643:10279",
+        "name": "Photo=Lunch in the garden"
+      },
+      {
+        "node": "643:10357",
+        "name": "Photo=The coffee tour"
+      }
+    ]
+  },
+  {
+    "component": "643:11345",
+    "name": "Lamai photo gallery",
+    "route": "/properties/amani-lamai-luxury-camp",
+    "control": ".gallery-stage",
+    "variants": [
+      {
+        "node": "643:10670",
+        "name": "Photo=A bar under the acacia"
+      },
+      {
+        "node": "643:10745",
+        "name": "Photo=The main tent"
+      },
+      {
+        "node": "643:10820",
+        "name": "Photo=Lunch over the plains"
+      },
+      {
+        "node": "643:10895",
+        "name": "Photo=The lounge"
+      },
+      {
+        "node": "643:10970",
+        "name": "Photo=Your suite"
+      },
+      {
+        "node": "643:11045",
+        "name": "Photo=Your bed"
+      },
+      {
+        "node": "643:11120",
+        "name": "Photo=Your veranda"
+      },
+      {
+        "node": "643:11195",
+        "name": "Photo=Drinks at sunset"
+      },
+      {
+        "node": "643:11270",
+        "name": "Photo=The campfire"
+      }
+    ]
+  },
+  {
+    "component": "643:12335",
+    "name": "Farmhouse photo gallery",
+    "route": "/properties/amani-farmhouse",
+    "control": ".gallery-stage",
+    "variants": [
+      {
+        "node": "643:11555",
+        "name": "Photo=By the pool"
+      },
+      {
+        "node": "643:11633",
+        "name": "Photo=The house"
+      },
+      {
+        "node": "643:11711",
+        "name": "Photo=The pool"
+      },
+      {
+        "node": "643:11789",
+        "name": "Photo=The veranda"
+      },
+      {
+        "node": "643:11867",
+        "name": "Photo=The living room"
+      },
+      {
+        "node": "643:11945",
+        "name": "Photo=The lounge"
+      },
+      {
+        "node": "643:12023",
+        "name": "Photo=Attic twin"
+      },
+      {
+        "node": "643:12101",
+        "name": "Photo=Attic master"
+      },
+      {
+        "node": "643:12179",
+        "name": "Photo=The restaurant"
+      },
+      {
+        "node": "643:12257",
+        "name": "Photo=Dinner by candlelight"
+      }
+    ]
+  },
+  {
+    "component": "643:13146",
+    "name": "Lobo Lodge photo gallery",
+    "route": "/properties/lobo-luxury-lodge",
+    "control": ".gallery-stage",
+    "variants": [
+      {
+        "node": "643:12570",
+        "name": "Photo=The restaurant"
+      },
+      {
+        "node": "643:12642",
+        "name": "Photo=Your villa"
+      },
+      {
+        "node": "643:12714",
+        "name": "Photo=Your pool"
+      },
+      {
+        "node": "643:12786",
+        "name": "Photo=Your bedroom"
+      },
+      {
+        "node": "643:12858",
+        "name": "Photo=Your bathroom"
+      },
+      {
+        "node": "643:12930",
+        "name": "Photo=Your lounge"
+      },
+      {
+        "node": "643:13002",
+        "name": "Photo=A window on the plains"
+      },
+      {
+        "node": "643:13074",
+        "name": "Photo=The hills at Lobo"
+      }
+    ]
+  },
+  {
+    "component": "643:13648",
+    "name": "Lobo Camp photo gallery",
+    "route": "/properties/lobo-camp",
+    "control": ".gallery-stage",
+    "variants": [
+      {
+        "node": "643:13333",
+        "name": "Photo=The Lobo Valley"
+      },
+      {
+        "node": "643:13396",
+        "name": "Photo=A stone house above the valley"
+      },
+      {
+        "node": "643:13459",
+        "name": "Photo=The hills at Lobo"
+      },
+      {
+        "node": "643:13522",
+        "name": "Photo=Elephants"
+      },
+      {
+        "node": "643:13585",
+        "name": "Photo=A game drive at dusk"
+      }
+    ]
+  }
+]

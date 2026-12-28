@@ -42,6 +42,8 @@ for (const folder of (await readdir(root + "/passes")).sort()) {
   passRows.push(row);
 }
 const repeats = [];
+let direct = 0,
+  passed = 0;
 const examples = [];
 const groups = new Map();
 let individualCases = 0;
@@ -78,6 +80,10 @@ for (const engine of engines) {
         if (!failure.endsWith(" · diff"))
           flaws.set(failure, (flaws.get(failure) || 0) + 1);
       for (const c of r.captures) {
+        if (typeof c.ratio === "number") {
+          direct++;
+          if (c.status === "match") passed++;
+        }
         if (c.gitRevision) revisions.add(c.gitRevision);
         const k = [engine, r.id, r.width, c.name].join("/");
         if (!groups.has(k)) groups.set(k, new Set());
@@ -86,7 +92,7 @@ for (const engine of engines) {
           engine === "chromium" &&
           round === "round-1" &&
           c.ratio !== undefined &&
-          (c.name === "page" || c.name === "overlay")
+          ["page", "overlay", "gallery"].includes(c.name)
         )
           examples.push([
             escape(r.id),
@@ -141,6 +147,12 @@ try {
 const varying = [...groups]
   .filter(([, hashes]) => hashes.size > 1)
   .map(([key, hashes]) => [escape(key), hashes.size]);
+const optional = (path) => load(root + "/" + path).catch(() => null);
+const [health, edges, motion] = await Promise.all([
+  optional("browser-health.json"),
+  optional("breakpoints.json"),
+  optional("motion-check/report.json"),
+]);
 let html =
   '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Amani Collection rebuild audit</title><style>body{margin:0;background:#faf8f4;color:#272421;font:16px/1.55 system-ui}main{max-width:1120px;margin:auto;padding:36px 5vw 96px}h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.12}h1{font-size:clamp(42px,7vw,80px)}h2{font-size:34px;margin-top:3rem}a{color:#804013}table{border-collapse:collapse;width:100%;background:white}th,td{text-align:left;padding:9px 13px;border-bottom:1px solid #ddd4c7}th{background:#eee8dd}.scroll{overflow:auto}.metric{font-size:24px}code{overflow-wrap:anywhere}</style><main><h1>Amani Collection rebuild audit</h1>';
 html +=
@@ -149,6 +161,8 @@ html +=
   " · Updated " +
   escape(new Date().toISOString()) +
   "</p><p>Compared with original 1× Figma PNGs at 390 and 1440 px. The configured tolerance is 1% differing pixels. Other widths test responsive behaviour.</p>";
+html +=
+  '<div style="display:flex;gap:12px;align-items:start"><img alt="Homepage at desktop width" style="width:76%;height:auto" src="final-15/chromium/round-1/home/1440/viewport.png"><img alt="Homepage at phone width" style="width:21%;height:auto" src="final-15/chromium/round-1/home/390/viewport.png"></div>';
 html +=
   '<p class="metric">' +
   passRows.length +
@@ -159,6 +173,10 @@ html +=
   " final repeat cases recorded.</p><p>" +
   errors +
   " repeat cases have findings. " +
+  passed +
+  " of " +
+  direct +
+  " direct image comparisons meet the size and pixel tolerances. " +
   varying.length +
   " captures have different hashes across recorded repeats.</p><p>Tested revisions <code>" +
   escape([...revisions].join(", ")) +
@@ -187,6 +205,67 @@ html +=
   " · " +
   href("browser-health.json", "Browser image responses, routes and overflow") +
   "</p>";
+if (health) {
+  const samples = health.flatMap((r) => Object.values(r.samples || {}));
+  const rejected = samples.filter(
+    (r) => r.status !== 200 || r.bytes <= 0 || r.bytes >= 250000,
+  );
+  html +=
+    "<p>" +
+    samples.length +
+    " browser image responses sampled. Largest " +
+    Math.max(...samples.map((r) => r.bytes)).toLocaleString("en-US") +
+    " bytes. " +
+    rejected.length +
+    " failed size or response checks.</p>";
+}
+if (edges)
+  html +=
+    "<p>" +
+    edges.results.length +
+    " breakpoint and landscape checks. " +
+    edges.results.filter((r) => r.overflow > 0).length +
+    " with horizontal overflow. " +
+    href("breakpoints.json", "Breakpoint evidence") +
+    "</p>";
+const zoom = await optional("zoom/report.json");
+if (zoom?.length)
+  html +=
+    "<p>Actual Chromium 200% zoom tested on " +
+    zoom.length +
+    " routes. " +
+    zoom.filter((z) => z.overflow).length +
+    " with horizontal overflow. " +
+    href("zoom/report.json", "Zoom evidence") +
+    "</p>";
+if (motion)
+  html +=
+    "<h2>Motion playback</h2><p>Chromium captured the gallery transition with motion enabled, then sampled the authored CSS animation at three times. The phone used 4× CPU throttling. The measurements are local browser observations.</p>" +
+    table(
+      [
+        "Viewport",
+        "Recording",
+        "Start",
+        "Midpoint",
+        "End",
+        "LCP",
+        "CLS",
+        "Reduced motion animations",
+      ],
+      motion.map((m) => [
+        m.width,
+        href("motion-check/" + m.width + "/gallery.webm", "Play"),
+        ...m.sequence.map((f) =>
+          href(
+            "motion-check/" + m.width + "/" + f.label + ".png",
+            f.milliseconds + " ms",
+          ),
+        ),
+        Math.round(m.metrics.lcpMs) + " ms",
+        m.metrics.cls,
+        m.reducedAnimations,
+      ]),
+    );
 html +=
   "<h2>Numbered passes</h2>" + table(["Pass", "Chromium", "WebKit"], passRows);
 html +=
@@ -233,6 +312,48 @@ html +=
     "Journey details and accessibility findings",
   ) +
   "</p>";
+const phoneRetry = await optional("phone-journey-recheck/report.json");
+if (phoneRetry?.results?.length) {
+  const r = phoneRetry.results[0];
+  html +=
+    "<p>WebKit phone recheck recorded " +
+    r.checks.length +
+    " completed journey groups and " +
+    r.failures.length +
+    " failures. " +
+    href("phone-journey-recheck/report.json", "Recheck evidence") +
+    " · " +
+    href("submit-diagnostic.log", "Isolated planner submissions") +
+    "</p>";
+}
+const variantRows = [];
+for (const engine of engines) {
+  for (const width of [390, 1440]) {
+    const path = "variants/" + engine + "/" + width;
+    const group = await optional(path + "/report.json");
+    if (group)
+      variantRows.push([
+        engine,
+        width,
+        group.results.filter((r) => r.file).length,
+        group.results.filter((r) => r.error).length,
+        href(path + "/report.json", "Variant results"),
+      ]);
+  }
+}
+if (variantRows.length)
+  html +=
+    "<h2>Component state captures</h2>" +
+    table(
+      [
+        "Engine",
+        "Width",
+        "Screenshots",
+        "Issues",
+        "Figma node and selected state",
+      ],
+      variantRows,
+    );
 html +=
   "<h2>Route and frame map</h2>" +
   table(["Case", "Launch route", "Original PNG"], routes) +
@@ -243,6 +364,15 @@ html +=
   ) +
   " · " +
   href("../../qa/rebuild-motion.json", "Prototype motion inventory") +
+  " · " +
+  href(
+    "../../qa/rebuild-variants.json",
+    "Component controls and variant nodes",
+  ) +
+  " · " +
+  href("../../qa/rebuild-inventory.json", "Page 1 canvas inventory") +
+  " · " +
+  href("../../docs/rebuild.md", "Scope, decisions and reproduction commands") +
   "</p></main></html>";
 await writeFile(root + "/index.html", html);
 console.log(
@@ -250,6 +380,8 @@ console.log(
     numberedPasses: passRows.length,
     individualCases,
     total,
+    direct,
+    passed,
     errors,
     unstable: varying.length,
     journeys: journeys.length,

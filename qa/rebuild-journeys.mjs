@@ -15,10 +15,18 @@ const report = {
 const specs = JSON.parse(
   await readFile("qa/audit.rebuild.config.json", "utf8"),
 );
-for (const engine of ["chromium", "webkit"]) {
+const engines = process.env.QA_ENGINE
+  ? [process.env.QA_ENGINE]
+  : ["chromium", "webkit"];
+const widths = process.env.QA_WIDTH
+  ? [Number(process.env.QA_WIDTH)]
+  : [390, 1440];
+assert.ok(engines.every((engine) => ["chromium", "webkit"].includes(engine)));
+assert.ok(widths.every((width) => [390, 1440].includes(width)));
+for (const engine of engines) {
   const browser = await launch(engine);
   try {
-    for (const width of [390, 1440]) {
+    for (const width of widths) {
       const ctx = await browser.newContext({
         viewport: { width, height: width === 390 ? 844 : 900 },
         recordVideo: {
@@ -55,6 +63,17 @@ for (const engine of ["chromium", "webkit"]) {
             label,
             error: e.message,
             alert: await page.locator("[role=alert]").allTextContents(),
+            focused: await page.evaluate(() =>
+              document.activeElement?.outerHTML.slice(0, 180),
+            ),
+            invalid: await page
+              .locator("input:invalid,textarea:invalid")
+              .evaluateAll((nodes) =>
+                nodes.map((n) => ({
+                  name: n.name,
+                  validation: n.validationMessage,
+                })),
+              ),
           });
         }
       }
