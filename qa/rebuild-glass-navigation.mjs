@@ -22,7 +22,7 @@ for (const engine of ["chromium", "webkit"]) {
     const receipt = { engine, checks: [] };
     const measure = () =>
       nav.evaluate((el) => {
-        const style = getComputedStyle(el, "::after");
+        const style = getComputedStyle(el.querySelector(".glass-indicator"));
         return {
           x: new DOMMatrixReadOnly(style.transform).m41,
           width: parseFloat(style.width),
@@ -41,8 +41,7 @@ for (const engine of ["chromium", "webkit"]) {
       await page.waitForFunction(
         ({ x, width }) => {
           const pill = getComputedStyle(
-            document.querySelector(".glass-navigation"),
-            "::after",
+            document.querySelector(".glass-indicator"),
           );
           return (
             Math.abs(new DOMMatrixReadOnly(pill.transform).m41 - x) < 1 &&
@@ -58,6 +57,15 @@ for (const engine of ["chromium", "webkit"]) {
     await page.evaluate(() => document.fonts.ready);
     await checkSelected(link("Dining"), "Current restaurant route");
     await nav.locator("..").screenshot({ path: folder + "/header-1038.png" });
+    const padding = await link("Dining").evaluate((el) => ({
+      inline: parseFloat(getComputedStyle(el).paddingInlineStart),
+      block: parseFloat(getComputedStyle(el).paddingBlockStart),
+      shell: el.parentElement.offsetHeight,
+    }));
+    assert.ok(
+      padding.inline >= 13 && padding.block >= 10 && padding.shell >= 58,
+    );
+    receipt.padding = padding;
     const start = await measure();
     assert.match(start.blur, /blur/);
     await nav.evaluate((el) => {
@@ -65,7 +73,9 @@ for (const engine of ["chromium", "webkit"]) {
       function sample(t) {
         window.glassFrames.push([
           t,
-          new DOMMatrixReadOnly(getComputedStyle(el, "::after").transform).m41,
+          new DOMMatrixReadOnly(
+            getComputedStyle(el.querySelector(".glass-indicator")).transform,
+          ).m41,
         ]);
         if (window.glassFrames.length < 120) requestAnimationFrame(sample);
       }
@@ -104,9 +114,54 @@ for (const engine of ["chromium", "webkit"]) {
     await checkSelected(link("Dining"), "Keyboard focus follows " + nextLink);
     await page.keyboard.press(nextLink);
     await checkSelected(link("Our story"), "Keyboard focus reaches Our story");
-    await page.keyboard.press("Enter");
-    await page.waitForURL("**/our-story");
-    await checkSelected(link("Our story"), "Selected route after navigation");
+    await page.evaluate(() => {
+      window.menuRouteSamples = [];
+      const start = performance.now();
+      function sample() {
+        const elapsed = performance.now() - start;
+        const animations = document
+          .getAnimations()
+          .map((animation) => ({
+            name: animation.animationName,
+            pseudo: animation.effect?.pseudoElement,
+            duration: animation.effect?.getTiming().duration,
+            phase: animation.effect?.getComputedTiming().progress,
+          }))
+          .filter(
+            (a) =>
+              a.name?.includes("view-transition") ||
+              a.pseudo?.includes("view-transition"),
+          );
+        window.menuRouteSamples.push({
+          elapsed,
+          route: location.pathname,
+          animations,
+        });
+        if (elapsed < 3000) requestAnimationFrame(sample);
+      }
+      sample();
+    });
+    await link("Activities").click();
+    await page.waitForURL("**/activities");
+    await checkSelected(link("Activities"), "Dining to Activities after click");
+    await page.waitForFunction(() =>
+      window.menuRouteSamples?.some((sample) =>
+        sample.animations.some(
+          (a) =>
+            a.pseudo?.includes("main-menu-pill") &&
+            a.duration === 580 &&
+            a.phase > 0 &&
+            a.phase < 1,
+        ),
+      ),
+    );
+    receipt.routeFrames = await page.evaluate(() =>
+      window.menuRouteSamples.filter((s) => s.animations.length),
+    );
+    receipt.checks.push("Client route transition rendered intermediate frames");
+    await page.waitForFunction(
+      () => !document.documentElement.matches(":active-view-transition"),
+    );
     await nav.getByRole("button", { name: /Stays/ }).focus();
     await page.keyboard.press("Enter");
     assert.ok(
@@ -133,7 +188,7 @@ for (const engine of ["chromium", "webkit"]) {
       .locator("header > .brand")
       .first()
       .boundingBox();
-    assert.ok(navBounds.x + navBounds.width + 15 <= logoBounds.x);
+    assert.ok(navBounds.x + navBounds.width + 6 <= logoBounds.x);
     receipt.checks.push("Navigation clears the centered logo at 961 px");
     await page.setViewportSize({ width: 390, height: 844 });
     assert.ok((await nav.count()) === 0 || !(await nav.isVisible()));

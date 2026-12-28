@@ -1,3 +1,4 @@
+import { ViewTransition } from "react";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { canonical, indexable } from "./site";
@@ -53,7 +54,15 @@ export const metadata: Metadata = {
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={sans.variable + " " + serif.variable}>
-      <body>{children}</body>
+      <body>
+        <ViewTransition
+          name="amani-page"
+          default="none"
+          update={{ "menu-switch": "menu-page-crossfade", default: "none" }}
+        >
+          <div>{children}</div>
+        </ViewTransition>
+      </body>
     </html>
   );
 }

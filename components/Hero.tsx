@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Book } from "./rebuild/StayControls";
@@ -68,6 +69,18 @@ export function Menu({
             Stays ⌄
           </button>
         );
+      if (!inMenu) {
+        return (
+          <Link
+            href={href}
+            key={id}
+            aria-current={current}
+            transitionTypes={["menu-switch"]}
+          >
+            {name}
+          </Link>
+        );
+      }
       return (
         <a href={href} key={id} aria-current={current}>
           {name}

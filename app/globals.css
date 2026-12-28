@@ -344,7 +344,10 @@ header nav {
   font-weight: 600;
   line-height: 24px;
 }
-.glass-navigation {
+header .glass-navigation {
+  gap: 2px;
+  padding: 7px 9px;
+  margin-inline-start: -12px;
   --glass-x: 0px;
   --glass-width: 0px;
   position: relative;
@@ -352,14 +355,14 @@ header nav {
   border-radius: 999px;
 }
 .glass-navigation::before,
-.glass-navigation::after {
+.glass-navigation > .glass-indicator {
   content: "";
   position: absolute;
   pointer-events: none;
   border-radius: inherit;
 }
 .glass-navigation::before {
-  inset: -5px -15px;
+  inset: 0;
   z-index: -2;
   background: linear-gradient(160deg, #ffffff30, #b3a59514 70%, #ffffff21);
   border: 1px solid color-mix(in srgb, currentColor 17%, transparent);
@@ -367,31 +370,30 @@ header nav {
   -webkit-backdrop-filter: blur(16px) saturate(125%);
   backdrop-filter: blur(16px) saturate(125%);
 }
-.glass-navigation::after {
+.glass-navigation > .glass-indicator {
   z-index: -1;
-  inset: 0 auto 0 0;
+  inset: 7px auto 7px 0;
   width: var(--glass-width);
   opacity: 0;
   transform: translateX(var(--glass-x));
-  background: linear-gradient(145deg, #ffffff61, #d9c8af55 55%, #fff4e35e);
+  background: linear-gradient(145deg, #fffdf7db, #deccb48f 58%, #faf1dfac);
   box-shadow: inset 0 1px 1px #fff9, inset 0 -1px 1px #4f341b25, 0 2px 5px #33211124;
-  transition: transform 360ms cubic-bezier(.22,.85,.24,1.06), width 320ms ease-out, opacity 160ms ease-out;
+  transition: transform 580ms cubic-bezier(.42,0,.22,1), width 480ms cubic-bezier(.42,0,.22,1), opacity 200ms ease-out;
 }
-.glass-navigation[data-selected]::after {
+.glass-navigation[data-selected] > .glass-indicator {
   opacity: 1;
 }
-.glass-navigation[data-initial]::after {
+.glass-navigation[data-initial] > .glass-indicator {
   transition: none;
 }
 :is(.hero, .stay-hero, .story-cover, .cover) .glass-navigation::before {
   background: linear-gradient(145deg, #25252157, #201e1b73);
 }
-:is(.hero, .stay-hero, .story-cover, .cover) .glass-navigation::after {
+:is(.hero, .stay-hero, .story-cover, .cover) .glass-navigation > .glass-indicator {
   background: linear-gradient(145deg, #fff8e83d, #ddcdb22b 60%, #ffffff45);
 }
 header .glass-navigation > :is(a, button) {
-  padding: 7px 9px;
-  margin-inline: -9px;
+  padding: 10px clamp(9px, calc(7vw - 59px), 18px);
   border-radius: 999px;
   white-space: nowrap;
   text-decoration: none;
@@ -400,9 +402,24 @@ header .glass-navigation > :is(a, button) {
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }
+::view-transition-group(.glass-travel) {
+  animation-duration: 580ms;
+  animation-timing-function: cubic-bezier(.42, 0, .22, 1);
+}
+::view-transition-old(.menu-page-crossfade),
+::view-transition-new(.menu-page-crossfade) {
+  animation-duration: 300ms;
+  animation-timing-function: ease-in-out;
+}
 @media (prefers-reduced-motion: reduce) {
-  .glass-navigation::after {
+  .glass-navigation > .glass-indicator {
     transition: none;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
   }
 }
 header a[aria-current],

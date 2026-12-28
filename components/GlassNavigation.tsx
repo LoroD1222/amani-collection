@@ -1,8 +1,8 @@
 "use client";
 
-import { useLayoutEffect, useRef, type ReactNode } from "react";
+import { ViewTransition, useLayoutEffect, useRef, type ReactNode } from "react";
 
-const transferKey = "amani.nav-glass";
+const menuTransition = { "menu-switch": "glass-travel", default: "none" };
 
 export function GlassNavigation({ children }: { children: ReactNode }) {
   const navigation = useRef<HTMLElement>(null);
@@ -30,8 +30,11 @@ export function GlassNavigation({ children }: { children: ReactNode }) {
       nav.toggleAttribute("data-selected", !!selected);
     }
     function point(event: PointerEvent) {
-      hovered = item(event.target);
-      position();
+      const target = item(event.target);
+      if (target) {
+        hovered = target;
+        position();
+      }
     }
     function leave() {
       hovered = null;
@@ -44,54 +47,9 @@ export function GlassNavigation({ children }: { children: ReactNode }) {
     function blur() {
       queueMicrotask(position);
     }
-    function remember(event: MouseEvent) {
-      const link = item(event.target);
-      if (
-        !(link instanceof HTMLAnchorElement) ||
-        event.button !== 0 ||
-        event.metaKey ||
-        event.ctrlKey ||
-        event.shiftKey ||
-        event.altKey ||
-        !nav
-      )
-        return;
-      const rendered = getComputedStyle(nav, "::after");
-      try {
-        sessionStorage.setItem(
-          transferKey,
-          JSON.stringify({
-            destination: link.href,
-            time: Date.now(),
-            x: new DOMMatrixReadOnly(rendered.transform).m41,
-            width: parseFloat(rendered.width),
-          }),
-        );
-      } catch {
-        /* The effect also works when storage is unavailable. */
-      }
-    }
     nav.setAttribute("data-initial", "");
     position();
-    try {
-      const previous = JSON.parse(
-        sessionStorage.getItem(transferKey) || "null",
-      );
-      sessionStorage.removeItem(transferKey);
-      if (
-        previous?.destination === location.href &&
-        Date.now() - previous.time < 5000 &&
-        Number.isFinite(previous.x) &&
-        previous.width > 0
-      ) {
-        nav.style.setProperty("--glass-x", previous.x + "px");
-        nav.style.setProperty("--glass-width", previous.width + "px");
-      }
-    } catch {
-      /* A direct visit starts at the current destination. */
-    }
-    // Commit the incoming pill position before starting the destination transition.
-    getComputedStyle(nav, "::after").getPropertyValue("transform");
+    nav.querySelector(".glass-indicator")?.getBoundingClientRect();
     nav.removeAttribute("data-initial");
     const observer = new ResizeObserver(position);
     observer.observe(nav);
@@ -107,7 +65,6 @@ export function GlassNavigation({ children }: { children: ReactNode }) {
     nav.addEventListener("pointerleave", leave);
     nav.addEventListener("focusin", focus);
     nav.addEventListener("focusout", blur);
-    nav.addEventListener("click", remember);
     position();
     return () => {
       observer.disconnect();
@@ -116,12 +73,18 @@ export function GlassNavigation({ children }: { children: ReactNode }) {
       nav.removeEventListener("pointerleave", leave);
       nav.removeEventListener("focusin", focus);
       nav.removeEventListener("focusout", blur);
-      nav.removeEventListener("click", remember);
     };
   }, []);
 
   return (
     <nav ref={navigation} className="glass-navigation" aria-label="Main">
+      <ViewTransition
+        name="main-menu-pill"
+        share={menuTransition}
+        default="none"
+      >
+        <span className="glass-indicator" aria-hidden="true" />
+      </ViewTransition>
       {children}
     </nav>
   );
