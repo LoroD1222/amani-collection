@@ -45,6 +45,7 @@ const repeats = [];
 let direct = 0,
   passed = 0;
 const examples = [];
+const sectionRows = [];
 const groups = new Map();
 let individualCases = 0;
 let errors = 0;
@@ -88,6 +89,23 @@ for (const engine of engines) {
         const k = [engine, r.id, r.width, c.name].join("/");
         if (!groups.has(k)) groups.set(k, new Set());
         groups.get(k).add(c.sha256);
+        if (round === "round-1" && typeof c.ratio === "number") {
+          sectionRows.push([
+            engine,
+            escape(r.id + " / " + c.name),
+            r.width,
+            href(relative(root, c.reference), c.figmaNode),
+            href(relative(root, c.candidate), c.actualSize),
+            href(
+              relative(root, c.candidate.replace(/\.png$/, ".pair.png")),
+              (c.ratio * 100).toFixed(2) + "%",
+            ),
+            href(
+              relative(root, c.candidate.replace(/\.png$/, ".diff.png")),
+              c.status,
+            ),
+          ]);
+        }
         if (
           engine === "chromium" &&
           round === "round-1" &&
@@ -113,7 +131,7 @@ for (const engine of engines) {
     }
     repeats.push([
       engine,
-      round.slice(6),
+      href("final-15/" + engine + "/" + round + "/report.json", round.slice(6)),
       runs.length,
       runs.filter((r) => r.failures.length).length,
     ]);
@@ -274,6 +292,21 @@ html +=
     ["Case", "Width", "Figma", "Browser", "Diff", "Comparison", "Pixels"],
     examples,
   );
+html +=
+  "<details><summary>All native section and frame comparisons from the first final round</summary>" +
+  table(
+    [
+      "Engine",
+      "Case and section",
+      "Width",
+      "Original",
+      "Capture",
+      "Side by side",
+      "Pixel diff",
+    ],
+    sectionRows,
+  ) +
+  "</details>";
 html +=
   "<h2>Repeat matrix</h2>" +
   table(["Engine", "Round", "Cases recorded", "Cases with findings"], repeats);
