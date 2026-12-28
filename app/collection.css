@@ -1595,3 +1595,19 @@
     flex: 1;
   }
 }
+.trip-builder .trip-visual {
+  width: 100%;
+  min-width: 0;
+}
+@media (min-width: 761px) and (max-width: 1024px) {
+  .trip-step-1 .builder-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(330px, 42%);
+  }
+  .trip-step-1 .lodge-nights {
+    margin-right: 16px;
+    padding: 8px 12px;
+  }
+  .trip-step-1 .map-stops button {
+    font-size: 12px;
+  }
+}

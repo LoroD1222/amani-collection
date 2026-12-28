@@ -87,7 +87,7 @@ export function Action({
 }: {
   children: ReactNode;
   href?: string;
-  onClick?: () => void;
+  onClick?: (event: React.MouseEvent<HTMLElement>) => void;
   tone?: "clay" | "light" | "dark";
   chat?: boolean;
   audit?: string;

@@ -27,6 +27,7 @@ for (const engine of ["chromium", "webkit"]) {
         },
         reducedMotion: "no-preference",
       });
+      await ctx.route("**/*", (route) => route.continue());
       const page = await ctx.newPage();
       page.setDefaultTimeout(6000);
       const item = {
@@ -37,12 +38,24 @@ for (const engine of ["chromium", "webkit"]) {
         accessibility: [],
         performance: [],
       };
+      item.fixtureResponses = [];
+      page.on("response", async (res) => {
+        if (new URL(res.url()).pathname === "/api/enquiry")
+          item.fixtureResponses.push({
+            status: res.status(),
+            message: (await res.json().catch(() => ({}))).message,
+          });
+      });
       async function check(label, fn) {
         try {
           await fn();
           item.checks.push(label);
         } catch (e) {
-          item.failures.push({ label, error: e.message });
+          item.failures.push({
+            label,
+            error: e.message,
+            alert: await page.locator("[role=alert]").allTextContents(),
+          });
         }
       }
       await check(
@@ -85,6 +98,7 @@ for (const engine of ["chromium", "webkit"]) {
             .getByRole("button", { name: "Next photo", exact: true })
             .click();
           await page.keyboard.press("Escape");
+          await page.locator("dialog[open]").waitFor({ state: "hidden" });
           assert.equal(
             await trigger.evaluate((el) => el === document.activeElement),
             true,

@@ -182,7 +182,16 @@ export function StayControls({
 }
 export function Book({ label = "Check dates" }: { label?: string }) {
   const book = useContext(Booking);
-  return <Action onClick={book.open}>{label}</Action>;
+  return (
+    <Action
+      onClick={(e) => {
+        e.currentTarget.focus({ preventScroll: true });
+        book.open();
+      }}
+    >
+      {label}
+    </Action>
+  );
 }
 export function Rooms({ options }: { options: Option[] }) {
   const b = useContext(Booking);
@@ -284,14 +293,15 @@ export function Photos({
         {photos.slice(0, 3).map((p, i) => (
           <button
             key={i}
-            onClick={() =>
+            onClick={(event) => {
+              event.currentTarget.focus({ preventScroll: true });
               setStart(
                 Math.max(
                   0,
                   all.findIndex((a) => a.hash === p.hash),
                 ),
-              )
-            }
+              );
+            }}
             aria-label={"Open gallery: " + p.image}
           >
             <Picture photo={p} sizes="65vw" />

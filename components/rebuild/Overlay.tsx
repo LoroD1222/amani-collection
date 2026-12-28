@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Action } from "../Media";
 import { Picture } from "./Picture";
 import type { PhotoSlot } from "./model";
@@ -17,11 +17,16 @@ export function Overlay({
   children: ReactNode;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = ref.current!;
+    const opener =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
     el.showModal();
     return () => {
       el.close();
+      if (opener?.isConnected) opener.focus({ preventScroll: true });
     };
   }, []);
   return (
@@ -40,7 +45,6 @@ export function Overlay({
     >
       <div className="collection-panel">
         <button
-          autoFocus
           className="panel-close"
           type="button"
           onClick={close}

@@ -55,7 +55,10 @@ export function Activities() {
               options[filter].includes(c.name) && (
                 <button
                   key={c.name}
-                  onClick={() => setItem(i)}
+                  onClick={(event) => {
+                    event.currentTarget.focus({ preventScroll: true });
+                    setItem(i);
+                  }}
                   aria-label={"View " + c.name + " details"}
                 >
                   <Picture
@@ -189,7 +192,10 @@ export function Dining() {
                 <button
                   key={c.hash}
                   id={["olduvai", "safari-lodge", "farmhouse", "eserian"][i]}
-                  onClick={() => setOpen(i)}
+                  onClick={(event) => {
+                    event.currentTarget.focus({ preventScroll: true });
+                    setOpen(i);
+                  }}
                   aria-label={"View " + c.text[2] + " details"}
                 >
                   <Picture

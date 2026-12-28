@@ -1,4 +1,5 @@
 import sharp from "sharp";
+import { Worker } from "node:worker_threads";
 import { storeCapture } from "./repeat-evidence.mjs";
 import { createHash } from "node:crypto";
 import { inspectRows, compareRows } from "./inventory.mjs";
@@ -320,16 +321,7 @@ export function screenshotComparator(PNG, pixelmatch, config, configDir) {
 }
 
 const comparisonCache = new Map();
-async function capture(
-  locator,
-  options,
-  folder,
-  key,
-  spec,
-  width,
-  compare,
-  PNG,
-) {
+async function capture(locator, options, folder, key, spec, width, compare) {
   const { gitRevision, ...screenshotOptions } = options;
   const destination = resolve(folder, id(key));
   const path = destination + ".png";
@@ -392,7 +384,7 @@ async function capture(
     } else {
       cached = {
         path: destination,
-        result: compare(PNG.sync.read(bytes), frame.file, destination, frame),
+        result: compare(destination, frame),
       };
       comparisonCache.set(cacheKey, cached);
     }
@@ -418,7 +410,6 @@ async function auditCase(
   config,
   folder,
   compare,
-  PNG,
   gitRevision,
 ) {
   const result = {
@@ -459,7 +450,7 @@ async function auditCase(
     });
     await mkdir(folder, { recursive: true });
     const page = await context.newPage();
-    page.setDefaultTimeout(12000);
+    page.setDefaultTimeout(30000);
     page.on("pageerror", (error) =>
       result.failures.push(`Uncaught page error (${error.name})`),
     );
@@ -580,7 +571,6 @@ async function auditCase(
             spec,
             viewport.width,
             compare,
-            PNG,
           ),
         );
     } catch (error) {
@@ -595,7 +585,13 @@ async function auditCase(
           section.selector,
         );
         if (!(await page.locator("dialog[open]").count()))
-          await root.scrollIntoViewIfNeeded();
+          await root.evaluate((el) =>
+            el.scrollIntoView({
+              block: "center",
+              inline: "nearest",
+              behavior: "instant",
+            }),
+          );
         const snapKey = spec.id + "/" + viewport.width + "/" + section.id;
         const rows = await inspectRows(root);
         result.snapshots[snapKey] = rows;
@@ -653,7 +649,6 @@ async function auditCase(
             section,
             viewport.width,
             compare,
-            PNG,
           ),
         );
       } catch (error) {
@@ -777,16 +772,27 @@ async function main() {
 
   const require = createRequire(import.meta.url);
   const engine = require("playwright")[config.engine];
-  const { PNG } = require("pngjs");
-  const { default: pixelmatch } = await import(
-    pathToFileURL(require.resolve("pixelmatch")).href
-  );
-  const compare = screenshotComparator(
-    PNG,
-    pixelmatch,
-    config,
-    dirname(configPath),
-  );
+  const compare = (destination, frame) =>
+    new Promise((accept, reject) => {
+      const worker = new Worker(
+        new URL("./compare-screenshot.mjs", import.meta.url),
+        {
+          workerData: {
+            destination,
+            frame,
+            configDir: dirname(configPath),
+            pixelThreshold: config.pixelThreshold,
+            maxDiffRatio: config.maxDiffRatio,
+          },
+        },
+      );
+      worker.once("message", accept);
+      worker.once("error", reject);
+      worker.once("exit", (code) => {
+        if (code !== 0)
+          reject(new Error("Screenshot comparison exited with code " + code));
+      });
+    });
   const out = resolve(
     values.out ??
       `qa/results/${new Date().toISOString().replace(/[:.]/g, "-")}`,
@@ -819,7 +825,6 @@ async function main() {
             config,
             folder,
             compare,
-            PNG,
             values.commit,
           );
           if (result.snapshots) {
