@@ -688,16 +688,6 @@ header .glass-navigation a[aria-current] {
 .picker small {
   margin-top: 0.125rem;
 }
-.play {
-  position: absolute;
-  bottom: 0;
-  right: var(--g);
-  width: 2.25rem;
-  height: 2.25rem;
-  text-align: center;
-  font-size: 0.8125rem;
-  color: white;
-}
 
 /* Stays */
 .stays h2 {

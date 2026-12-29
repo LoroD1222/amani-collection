@@ -28,12 +28,12 @@ function Story() {
         <Photo
           name="lioness"
           className="depth-photo"
-          sizes="(max-width: 56.25rem) 135vw, (max-width: 80rem) 53vw, 44rem"
+          sizes="(max-width: 43.75rem) 60.625rem, (max-width: 90rem) 134vw, 100vw"
           alt="A lioness resting in long grass"
         />
       </div>
       <Logo />
-      <div className="story-copy">
+      <div>
         <h2 data-audit="story-title">Amani means peace</h2>
         <div className="row">
           <p>

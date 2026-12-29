@@ -290,46 +290,6 @@
   .collection-home .story .row {
     margin-top: 1.806vw;
   }
-  .collection-home .locations {
-    padding-block: 5.278vw;
-  }
-  .collection-home .map-panel {
-    width: 35.5556vw;
-    padding: 2.43vw 2.5vw 1.667vw;
-    box-shadow: 0 0.556vw 0.972vw #26242129;
-  }
-  .collection-home .map-panel h2 {
-    font-size: 3.611vw;
-    line-height: 1.058;
-  }
-  .collection-home .map-panel p {
-    font-size: max(0.8125rem, 1.181vw);
-    margin: 0.972vw 0 1.528vw;
-  }
-  .collection-home .map-stay button {
-    min-height: calc(6.59722vw - 0.0625rem);
-    gap: 1.25vw;
-    font-size: 1.806vw;
-  }
-  .collection-home .map-stay small {
-    font-size: max(0.75rem, 1.042vw);
-  }
-  .collection-home .map-stay .photo {
-    width: 5.833vw;
-    height: 4.722vw;
-  }
-  .collection-home .map-stay i,
-  .collection-home .map-stay a {
-    width: max(2rem, 3.056vw);
-    height: max(2rem, 3.056vw);
-  }
-  .collection-home .map-stay :is(i, a) img {
-    width: 1.389vw;
-    height: 1.389vw;
-  }
-  .collection-home .map-stay.selected:before {
-    inset-inline: -1.25vw;
-  }
   .collection-home .safaris,
   .collection-home .questions,
   .collection-home .planner {
@@ -504,6 +464,53 @@
   }
 }
 
+/* Scale the map card with its 1440 × 924 artwork at desktop widths. */
+@media (min-width: 60.0625rem) {
+  .collection-home .locations {
+    padding: 5.278vw 2.778vw;
+  }
+  .collection-home .map-panel {
+    width: 35.5556vw;
+    padding: 2.43vw 2.5vw 1.667vw;
+    box-shadow: 0 0.556vw 0.972vw #26242129;
+  }
+  .collection-home .map-panel h2 {
+    font-size: 3.611vw;
+    line-height: 1.058;
+  }
+  .collection-home .map-panel p {
+    font-size: max(0.8125rem, 1.181vw);
+    max-width: 29.167vw;
+    line-height: 1.53;
+    margin: 0.972vw 0 1.528vw;
+  }
+  .collection-home .map-stay button {
+    min-height: calc(6.59722vw - 0.0625rem);
+    gap: 1.25vw;
+    font-size: 1.806vw;
+    line-height: 1.24;
+  }
+  .collection-home .map-stay small {
+    font-size: max(0.75rem, 1.042vw);
+  }
+  .collection-home .map-stay .photo {
+    width: 5.833vw;
+    height: 4.722vw;
+  }
+  .collection-home .map-stay i,
+  .collection-home .map-stay a {
+    width: max(2rem, 3.056vw);
+    height: max(2rem, 3.056vw);
+  }
+  .collection-home .map-stay :is(i, a) img {
+    width: 1.389vw;
+    height: 1.389vw;
+  }
+  .collection-home .map-stay.selected:before {
+    inset-inline: -1.25vw;
+  }
+}
+
 .collection-home .room-art {
   overflow: clip;
 }
@@ -523,9 +530,13 @@
     --depth-start: -7%;
     --depth-end: 7%;
   }
-  .collection-home :is(.compact-map, .map-panel, .rooms) h2.depth-layer {
+  .collection-home :is(.compact-map, .rooms) h2.depth-layer {
     --depth-start: -1.25rem;
     --depth-end: 0rem;
+  }
+  .collection-home .map-panel.depth-layer {
+    --depth-start: -0.5rem;
+    --depth-end: 0.5rem;
   }
   .collection-home .day-number.depth-layer,
   .collection-home + footer .karibu .depth-layer {
@@ -533,38 +544,11 @@
     --depth-end: 14%;
   }
 
-  @media (max-width: 56.25rem) {
-    /* The image holds its place while the story and its link scroll past it. */
-    .collection-home #our-story {
-      display: grid;
-      grid-template-areas: "story";
-      min-height: 145svh;
-      padding: 0;
-    }
-    .collection-home .story > div {
-      grid-area: story;
-    }
-    .collection-home .story-image {
-      position: sticky;
-      inset: 0 auto auto;
-      align-self: start;
-      height: 100svh;
-    }
-    .collection-home .story-image > .photo {
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 42% center;
-    }
-    .collection-home .story::before {
-      background: linear-gradient(to bottom, #27242166, transparent 25%, #27242122 50%, #272421ed 100%);
-    }
-    .collection-home .story > .story-copy {
-      align-self: end;
-      margin-top: 65svh;
-      padding: 0 var(--g) clamp(3rem, 9svh, 7rem);
-    }
+  /* The original artwork already includes the crop needed for scroll travel. */
+  .collection-home .story-image > .depth-photo {
+    --depth-start: -3%;
+    --depth-end: 3%;
+    scale: 1;
   }
   .collection-home .questions {
     overflow: clip;
@@ -593,68 +577,4 @@
 @keyframes section-parallax {
   from { translate: 0 var(--depth-start); }
   to { translate: 0 var(--depth-end); }
-}
-
-@media (min-width: 56.251rem) {
-  .collection-home #our-story {
-    display: grid;
-    grid-template:
-      "brand photo" auto
-      "copy  photo" auto / minmax(0, 30rem) minmax(0, 44rem);
-    gap: 1.25rem clamp(2rem, 5vw, 6rem);
-    justify-content: center;
-    align-content: center;
-    min-height: 0;
-    padding: clamp(3rem, 7svh, 5rem) var(--g);
-  }
-  .collection-home .story::before {
-    content: none;
-  }
-  .collection-home .story .logo {
-    grid-area: brand;
-    position: static;
-    align-self: end;
-    width: 8rem;
-    transform: none;
-  }
-  .collection-home .story .story-copy {
-    grid-area: copy;
-    align-self: start;
-  }
-  .collection-home .story h2 {
-    font-size: clamp(3rem, 4.8vw, 4.5rem);
-  }
-  .collection-home .story .row {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 1.25rem;
-    margin-top: 1.25rem;
-  }
-  .collection-home .story p {
-    max-width: 39ch;
-    font-size: clamp(1.0625rem, 1.25vw, 1.25rem);
-  }
-  .collection-home .story-image {
-    grid-area: photo;
-    position: relative;
-    inset: auto;
-    align-self: center;
-    aspect-ratio: 16 / 10;
-    border-radius: var(--radius);
-    z-index: auto;
-  }
-  .collection-home .story-image > .photo {
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: auto;
-    object-position: center;
-  }
-}
-@media (min-width: 56.251rem) and (prefers-reduced-motion: no-preference) {
-  .collection-home .story-image > .depth-photo {
-    --depth-start: -8%;
-    --depth-end: 8%;
-    scale: 1.17;
-  }
 }

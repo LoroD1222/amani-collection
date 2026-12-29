@@ -321,17 +321,6 @@
     aspect-ratio: 1;
     max-height: 3.5rem;
   }
-  .hero .play {
-    width: 2.75rem;
-    height: 2.75rem;
-    right: 0.875rem;
-    top: 27.875rem;
-    border-radius: 50%;
-    background: #2724218a;
-  }
-  .hero .play[aria-label^="Play"]:not(:focus-visible) {
-    background: #27242180;
-  }
   .stays h2 {
     margin: 0;
     max-width: 21.875rem;
@@ -1446,9 +1435,6 @@
   .hero .picker img {
     height: clamp(2.625rem, 13.23vw, 3.5rem);
   }
-  .hero .play[aria-label^="Play"]:hover {
-    opacity: 1;
-  }
   .activity[aria-pressed="false"]:after {
     background: linear-gradient(90deg, #1f1b17d1, #1f1b1799 45%, #1f1b1747);
   }
@@ -1562,19 +1548,6 @@
     color: #dedbd8;
     opacity: 1;
   }
-  .hero .play {
-    height: 2rem;
-    width: 2rem;
-    font-size: 0.75rem;
-    right: 1.125rem;
-    top: 1.125rem;
-    translate: -2.875rem 0.125rem;
-  }
-  .hero .play:before {
-    position: absolute;
-    inset: -0.375rem;
-    content: "";
-  }
   .map-details {
     display: flow-root;
   }
@@ -1650,12 +1623,6 @@
   .hero .picker > button:nth-of-type(2) img.phone-only {
     transform-origin: center;
     object-position: 50% 68%;
-  }
-  .hero .play {
-    translate: -3.25rem 0.125rem;
-  }
-  .hero .play:focus-visible {
-    outline-offset: 0.125rem;
   }
   .mobile-card button,
   .mobile-pin,

@@ -636,16 +636,6 @@ export default function Hero() {
           </a>
         ))}
       </div>
-      <button
-        className="play"
-        aria-label={manual || !play ? "Play slideshow" : "Pause slideshow"}
-        onClick={() => {
-          setManual(!manual && play);
-          setPlay(true);
-        }}
-      >
-        <span aria-hidden="true">{manual || !play ? "▶" : "Ⅱ"}</span>
-      </button>
     </section>
   );
 }

@@ -523,19 +523,11 @@ async function rotation(b) {
   await p.locator(".picker button").nth(2).press("Enter");
   await p.clock.fastForward(8000);
   assert.match(await p.locator("h1").textContent(), /quiet/);
-  await p.locator(".play").press("Enter");
-  await p.clock.fastForward(7100);
-  await p.waitForFunction(
-    () => document.querySelector("h1").textContent === "Wake up on the estate",
-  );
   await p.emulateMedia({ reducedMotion: "reduce" });
-  await p.clock.fastForward(150);
-  // Wait for the media-query event to reach React before advancing the virtual clock.
-  await p
-    .locator('.play[aria-label="Play slideshow"]')
-    .waitFor({ timeout: 5000 });
+  await ready(p);
+  const initialTitle = await p.locator("h1").textContent();
   await p.clock.fastForward(9000);
-  assert.match(await p.locator("h1").textContent(), /estate/);
+  assert.equal(await p.locator("h1").textContent(), initialTitle);
   await p.close();
 }
 async function server() {

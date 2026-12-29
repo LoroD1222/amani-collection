@@ -344,8 +344,8 @@ export async function checkSequences(out) {
           assert.equal(autoplay.easing, "ease-in-out");
           await picker.nth(1).click();
           assert.equal(
-            await p.getByRole("button", { name: "Play slideshow" }).isVisible(),
-            true,
+            await picker.nth(1).getAttribute("aria-pressed"),
+            "true",
           );
           const manual = await sceneTiming();
           assert.equal(manual.duration, phone ? "0.35s" : "0.7s");

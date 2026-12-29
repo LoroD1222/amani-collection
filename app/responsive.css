@@ -134,9 +134,6 @@
   .collection-home .mosaic:not(.filtered) {
     grid-template-rows: 41.25rem 35rem 38.75rem;
   }
-  .collection-home .story {
-    min-height: min(100svh, 59rem);
-  }
   .collection-home .feature {
     height: min(90svh, 56.25rem);
     min-height: 34rem;
@@ -162,6 +159,18 @@
 }
 .catalog-page .activity-grid h2 {
   font-size: clamp(1.5rem, 2.6vw, 2.34rem);
+}
+/* Keep the full-width story within a single screen on large desktops. */
+@media (width > 90rem) {
+  .collection-home .story {
+    min-height: clamp(min(90svh, 59rem), calc(66.3125rem - (100vw - 90rem) / 2), 66.3125rem);
+  }
+  .collection-home .story-image > .photo {
+    left: 0;
+    bottom: -4%;
+    width: 100%;
+    height: 108%;
+  }
 }
 @media (min-width: 60.0625rem) {
   .detail .cover,
