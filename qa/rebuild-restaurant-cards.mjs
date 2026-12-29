@@ -18,12 +18,21 @@ for (const engine of ["chromium", "webkit"]) {
     const grid = page.locator(".restaurant-grid");
     await page.goto(base + "/restaurants");
     await page.evaluate(() => document.fonts.ready);
-    for (const width of [320, 390, 768, 1049, 1440]) {
+    for (const width of [320, 390, 768, 1049, 1440, 1792, 2048]) {
       await page.setViewportSize({ width, height: 1074 });
       for (const filter of ["All locations", "Arusha", "Ngorongoro"]) {
         await page.getByRole("button", { name: filter, exact: true }).click();
         const cards = grid.locator(":scope > button");
         assert.equal(await cards.count(), filter === "All locations" ? 4 : 2);
+        if (width >= 1440 && filter === "All locations") {
+          const bounds = await grid.boundingBox();
+          assert.ok(Math.abs(bounds.width - 1360) < 1, "desktop grid width");
+          assert.ok(Math.abs(bounds.x - (width - 1360) / 2) < 1, "centered grid");
+          for (const card of (await cards.all()).slice(0, 2)) {
+            const box = await card.boundingBox();
+            assert.ok(Math.abs(box.height - 660) < 1, "desktop card height");
+          }
+        }
         if (filter === "All locations" && [390, 1049, 1440].includes(width)) {
           await grid.screenshot({
             path: out + "/" + engine + "-" + width + ".png",

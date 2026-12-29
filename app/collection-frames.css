@@ -490,6 +490,50 @@
 .restaurant-card-copy small {
   font-size: 0.9375rem;
 }
+@media (min-width: 1200px) {
+  .page-restaurants .catalog-page > header,
+  .page-restaurants .catalog-wall {
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: min(2.778vw, 40px);
+  }
+  .page-restaurants .catalog-page > header {
+    min-height: 110px;
+  }
+  .page-restaurants .catalog-wall {
+    padding-top: 61px;
+  }
+  .catalog-wall[data-audit-section="restaurants"] h1 {
+    font-size: min(7.695vw, 110.8px);
+    margin-inline: -3px;
+  }
+  .page-restaurants .catalog-intro {
+    margin-block: 32px;
+  }
+  .page-restaurants .catalog-intro .choice-row {
+    margin: 0;
+  }
+  .page-restaurants .catalog-intro button {
+    min-height: 48px;
+  }
+  .restaurant-grid {
+    grid-template-columns: 452fr 424fr 452fr;
+    gap: 16px;
+  }
+  .restaurant-grid > button {
+    --card-inset: min(1.945vw, 28px);
+    min-height: min(36vw, 520px);
+  }
+  .restaurant-grid[data-complete="true"] > button:nth-child(-n + 2) {
+    min-height: min(45.8333vw, 660px);
+  }
+  .restaurant-grid[data-complete="true"] > button:nth-child(n + 3) {
+    min-height: min(38.8889vw, 560px);
+  }
+  .restaurant-grid h2 {
+    font-size: min(3.6111vw, 52px);
+  }
+}
 .restaurant-hours {
   padding: clamp(24px, 4vw, 64px) var(--g);
   background: var(--paper);
