@@ -6,7 +6,7 @@ import { whatsApp } from "../content";
 import { Picture } from "./Picture";
 import { Overlay } from "./Overlay";
 import wall from "./activity-wall.json";
-import routes from "./itineraries.json";
+import { TripCards } from "./TripCards";
 import { ItineraryMap } from "./ItineraryMap";
 import { DishTable } from "./DishTable";
 import dining from "./dining.json";
@@ -28,7 +28,9 @@ export function Activities() {
     <div className="catalog-page">
       <Menu detail />
       <section className="catalog-wall" data-audit-section="activities">
-        <h1 id="content">Your days in Tanzania</h1>
+        <h1 id="content">
+          Your days <span>in Tanzania</span>
+        </h1>
         <div className="catalog-intro">
           <p>
             Twelve things to do from our lodges. Pick one to see where it is,
@@ -54,6 +56,7 @@ export function Activities() {
             (c, i) =>
               options[filter].includes(c.name) && (
                 <button
+                  data-activity={i}
                   key={c.name}
                   onClick={(event) => {
                     event.currentTarget.focus({ preventScroll: true });
@@ -79,27 +82,16 @@ export function Activities() {
         data-audit-section="itineraries"
         className="stay-pad sand"
       >
-        <h2>Safaris from 3 to 15 days</h2>
-        <p>
-          Nine trips from Amani Safaris. Open one to see the route, day by day.
-        </p>
-        <div className="route-cards">
-          {routes.map((r, i) => (
-            <button
-              aria-pressed={i === route}
-              key={r.id}
-              data-route-option={i}
-              onClick={() => {
-                setRoute(i);
-                setDay(0);
-              }}
-            >
-              <Picture photo={photo(r.photo, r.name)} sizes="15rem" />
-              <strong>{r.days.length}</strong>
-              <span>{r.name}</span>
-            </button>
-          ))}
-        </div>
+        <h2>
+          Safaris from <span>3 to 15 days</span>
+        </h2>
+        <TripCards
+          route={route}
+          select={(index) => {
+            setRoute(index);
+            setDay(0);
+          }}
+        />
         <ItineraryMap route={route} day={day} onDay={setDay} />
       </section>
       {current && (

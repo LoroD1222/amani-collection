@@ -3,6 +3,8 @@ import Image from "next/image";
 import { CarouselArrow, Action } from "../Media";
 import maps from "./route-maps.json";
 import itineraries from "./itineraries.json";
+import { fullItinerary } from "./TripCards";
+import { whatsApp } from "../content";
 
 type Pin = {
   x: number;
@@ -41,9 +43,21 @@ export function ItineraryMap({
   const map = mapsById[trip.id];
   const selected = map.days[day];
   const stop = trip.days[day];
-  const photo = selected.localPhoto
-    ? "/media/itinerary-days/" + selected.photo + ".webp"
-    : "/media/collection/" + selected.photo + "-480.webp";
+  function dayPhoto(state: MapState) {
+    return state.localPhoto
+      ? "/media/itinerary-days/" + state.photo + ".webp"
+      : "/media/collection/" + state.photo + "-480.webp";
+  }
+  const rail = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const track = rail.current;
+    if (!track || !track.clientWidth) return;
+    const card = track.children[day] as HTMLElement;
+    const first = track.firstElementChild as HTMLElement;
+    const target = card.offsetLeft - first.offsetLeft;
+    if (Math.abs(track.scrollLeft - target) > card.offsetWidth / 2)
+      track.scrollLeft = target;
+  }, [route, day]);
   const terrain = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const area = terrain.current;
@@ -62,6 +76,7 @@ export function ItineraryMap({
     >
       <div className="route-terrain" ref={terrain}>
         <div className="route-map-canvas">
+          <span className="terrain-summit">Kilimanjaro</span>
           <svg
             viewBox="0 0 1440 450"
             aria-hidden="true"
@@ -89,10 +104,12 @@ export function ItineraryMap({
               active && pin.selectedBox ? pin.selectedBox : pin.box;
             const dotY = (pin.y - top) / height;
             const coords = {
-              left: (left / 1440) * 100 + "%",
-              top: (top / 450) * 100 + "%",
-              width: (width / 1440) * 100 + "%",
-              height: (height / 450) * 100 + "%",
+              "--box-left": (left / 1440) * 100 + "%",
+              "--box-top": (top / 450) * 100 + "%",
+              "--box-width": (width / 1440) * 100 + "%",
+              "--box-height": (height / 450) * 100 + "%",
+              "--pin-x": (pin.x / 1440) * 100 + "%",
+              "--pin-y": (pin.y / 450) * 100 + "%",
               "--dot-x": ((pin.x - left) / width) * 100 + "%",
               "--dot-y": dotY * 100 + "%",
               "--stem-top": Math.min(1, dotY) * 100 + "%",
@@ -101,7 +118,16 @@ export function ItineraryMap({
             } as CSSProperties;
             const label = (
               <>
-                {pin.label} {pin.hint && <small>{pin.hint}</small>}
+                <span
+                  className={
+                    pin.label === "Kilimanjaro airport"
+                      ? "airport-name"
+                      : undefined
+                  }
+                >
+                  {pin.label}
+                </span>{" "}
+                {pin.hint && <small>{pin.hint}</small>}
               </>
             );
             return pin.day ? (
@@ -111,6 +137,7 @@ export function ItineraryMap({
                 className="route-pin"
                 data-active={active}
                 style={coords}
+                aria-label={[pin.label, pin.hint].filter(Boolean).join(" ")}
                 aria-pressed={active}
                 onClick={() => {
                   if (pin.day && !active) onDay(pin.day - 1);
@@ -131,7 +158,7 @@ export function ItineraryMap({
           <Image
             unoptimized
             className="day-photo"
-            src={photo}
+            src={dayPhoto(selected)}
             alt=""
             width="300"
             height="248"
@@ -154,29 +181,85 @@ export function ItineraryMap({
             </div>
             <h3>{stop.title}</h3>
             <p>{stop.copy}</p>
-            {stop.night !== stop.direction && <strong>{stop.night}</strong>}
-            <div className="day-arrows">
-              <button
-                aria-label="Previous day"
-                disabled={day === 0}
-                onClick={() => onDay(day - 1)}
-              >
-                <CarouselArrow previous />
-              </button>
-              <button
-                aria-label="Next day"
-                disabled={day === trip.days.length - 1}
-                onClick={() => onDay(day + 1)}
-              >
-                <CarouselArrow />
-              </button>
+            <div className="day-card-foot">
+              {stop.night !== stop.direction && <strong>{stop.night}</strong>}
+              <div className="day-arrows">
+                <button
+                  aria-label="Previous day"
+                  disabled={day === 0}
+                  onClick={() => onDay(day - 1)}
+                >
+                  <CarouselArrow previous />
+                </button>
+                <button
+                  aria-label="Next day"
+                  disabled={day === trip.days.length - 1}
+                  onClick={() => onDay(day + 1)}
+                >
+                  <CarouselArrow />
+                </button>
+              </div>
             </div>
           </div>
         </article>
+        <div
+          key={trip.id}
+          className="mobile-day-rail"
+          ref={rail}
+          aria-label="Itinerary days"
+          tabIndex={0}
+          onKeyDown={(event) => {
+            if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+            event.preventDefault();
+            const offset = event.key === "ArrowRight" ? 1 : -1;
+            onDay(Math.max(0, Math.min(day + offset, trip.days.length - 1)));
+          }}
+          onScroll={(event) => {
+            const track = event.currentTarget;
+            const first = track.children[0] as HTMLElement;
+            const second = track.children[1] as HTMLElement;
+            const stride = second.offsetLeft - first.offsetLeft;
+            if (stride > 0) {
+              const index = Math.max(
+                0,
+                Math.min(
+                  trip.days.length - 1,
+                  Math.round(track.scrollLeft / stride),
+                ),
+              );
+              if (index !== day) onDay(index);
+            }
+          }}
+        >
+          {trip.days.map((reading, i) => (
+            <div className="mobile-day" key={i}>
+              <Image
+                unoptimized
+                src={dayPhoto(map.days[i])}
+                alt=""
+                width={286}
+                height={176}
+              />
+              <div>
+                <small>Day {i + 1}</small>
+                <h3>{reading.title}</h3>
+                <p>{reading.copy}</p>
+                {reading.night !== reading.direction && (
+                  <small>{reading.night}</small>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
         <div className="route-price">
           <h3>{stop.direction}</h3>
           <p>Need it shorter, longer or slower? We’ll change it for you.</p>
-          <Action href="/plan-your-trip">Get a price</Action>
+          <Action href={whatsApp} chat>
+            Get a price
+          </Action>
+          <Action tone="light" href={fullItinerary(trip)}>
+            Full itinerary
+          </Action>
         </div>
       </div>
     </div>

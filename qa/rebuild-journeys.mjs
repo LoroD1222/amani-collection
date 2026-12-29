@@ -190,6 +190,20 @@ for (const engine of engines) {
           }
           for (const r of await page.locator("[data-route-option]").all()) {
             await r.click();
+            const rail = page.locator(".mobile-day-rail");
+            if (await rail.isVisible()) {
+              const days = await rail.locator(".mobile-day").count();
+              for (let day = 1; day < days; day++) {
+                await rail.press("ArrowRight");
+                assert.equal(
+                  await page
+                    .locator(".route-preview")
+                    .getAttribute("data-route-day"),
+                  String(day + 1),
+                );
+              }
+              continue;
+            }
             for (const d of await page
               .locator(".route-preview .choice-row button")
               .all()) {

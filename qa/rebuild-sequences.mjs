@@ -253,17 +253,22 @@ export async function checkSequences(out) {
               easing: "ease-in-out",
             });
             await p.waitForTimeout(480);
-            await map
-              .getByRole("button", { name: "Next day", exact: true })
-              .click();
+            const rail = map.locator(".mobile-day-rail");
+            if (phone) await rail.press("ArrowRight");
+            else
+              await map
+                .getByRole("button", { name: "Next day", exact: true })
+                .click();
             assert.equal(await map.getAttribute("data-route-day"), "3");
-            await map
-              .getByRole("button", { name: "Previous day", exact: true })
-              .press("Enter");
+            if (phone) await rail.press("ArrowLeft");
+            else
+              await map
+                .getByRole("button", { name: "Previous day", exact: true })
+                .press("Enter");
             assert.equal(await map.getAttribute("data-route-day"), "2");
             await p.emulateMedia({ reducedMotion: "reduce" });
-            await map.locator(".day-picker button").first().focus();
-            await map.locator(".day-picker button").first().press("Enter");
+            if (phone) await rail.press("ArrowLeft");
+            else await map.locator(".day-picker button").first().press("Enter");
             assert.equal(await map.getAttribute("data-route-day"), "1");
             const reduced = await map
               .locator(".day-leg")

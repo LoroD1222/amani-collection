@@ -22,7 +22,13 @@
     "direction": "3 days, from Kilimanjaro airport to Arusha"
    }
   ],
-  "photo": "4bd1b01bcde82c95fb42b3a26d0e7d186474f842"
+  "photo": "4bd1b01bcde82c95fb42b3a26d0e7d186474f842",
+  "cutout": "7d60bba21ed71828412c0f070e28a4b1440ce19c",
+  "focus": 50,
+  "slug": "3-day-northern-safari-amani-safari",
+  "summary": "Tarangire’s elephants, a night at Eserian and half a day on the crater floor.",
+  "thumbX": -57.01,
+  "thumbY": -135.64
  },
  {
   "id": "364:3719",
@@ -53,7 +59,13 @@
     "direction": "4 days, starting and ending at Kilimanjaro airport"
    }
   ],
-  "photo": "0c8d56eaae36036267b53d3aec3ccbbc2fc9f288"
+  "photo": "0c8d56eaae36036267b53d3aec3ccbbc2fc9f288",
+  "cutout": "0cbf82d4868d6b0b3f8df7cde31fa2021cda723b",
+  "focus": 54,
+  "slug": "4-day-luxury-fly-in-northern-tanzania-safari",
+  "summary": "Fly between the parks.",
+  "thumbX": -164.63,
+  "thumbY": -85.34
  },
  {
   "id": "364:4062",
@@ -90,7 +102,13 @@
     "direction": "5 days, starting and ending at Kilimanjaro airport"
    }
   ],
-  "photo": "187818d82193105c262f3403b45df03d63e9ef65"
+  "photo": "187818d82193105c262f3403b45df03d63e9ef65",
+  "cutout": "b6802994148b11dc9cafc43e8917cea8e9b5e9a6",
+  "focus": 32,
+  "slug": "5-day-classic-northern-tanzania-safari",
+  "summary": "Baobabs and a full day in the crater.",
+  "thumbX": -101.54,
+  "thumbY": -95.25
  },
  {
   "id": "364:4703",
@@ -139,7 +157,13 @@
     "direction": "7 days, from Kilimanjaro airport to Arusha"
    }
   ],
-  "photo": "88c1324bb4324d20ef6d32eeafa8b18a2639b888"
+  "photo": "88c1324bb4324d20ef6d32eeafa8b18a2639b888",
+  "cutout": "2662da41c257516d3b78642b7cb990162321f00f",
+  "focus": 12,
+  "slug": "7-day-northern-circuit-explorer-safari",
+  "summary": "Through the crater to the wild north.",
+  "thumbX": -42.17,
+  "thumbY": -97.54
  },
  {
   "id": "364:5255",
@@ -188,7 +212,13 @@
     "direction": "7 days, from Kilimanjaro airport to Zanzibar airport"
    }
   ],
-  "photo": "e42728458d3573b44b3b325b2c47eaac09d56647"
+  "photo": "e42728458d3573b44b3b325b2c47eaac09d56647",
+  "cutout": "9aa51ef77e47b919d5da6cb47f80827356f0d4e8",
+  "focus": 40,
+  "slug": "7-day-northern-tanzania-safari-zanzibar-escape",
+  "summary": "Three days of wildlife, then Zanzibar.",
+  "thumbX": -123.81,
+  "thumbY": -53.34
  },
  {
   "id": "364:6067",
@@ -249,7 +279,13 @@
     "direction": "9 days, starting and ending at Kilimanjaro airport"
    }
   ],
-  "photo": "e9d8f5dc26ea681d5971e6c17a1a768ca3ed611b"
+  "photo": "e9d8f5dc26ea681d5971e6c17a1a768ca3ed611b",
+  "cutout": "b1f7a62ad068399175cd92d354ab5b7ed7bca214",
+  "focus": 88,
+  "slug": "9-day-ultimate-northern-tanzania-safari-experience",
+  "summary": "Four parks, with time to stay put.",
+  "thumbX": -264.82,
+  "thumbY": -95.25
  },
  {
   "id": "364:7145",
@@ -316,7 +352,13 @@
     "direction": "10 days, from Kilimanjaro airport to Zanzibar airport"
    }
   ],
-  "photo": "2d03e678f05d8e3ee7bf170c839dc83686026d84"
+  "photo": "2d03e678f05d8e3ee7bf170c839dc83686026d84",
+  "cutout": "1604963f6ee902d54674ab9bc1eef59927dc354e",
+  "focus": 63,
+  "slug": "10-day-ultra-luxury-northern-tanzania-safari-zanzibar-escape",
+  "summary": "10 days, from Kilimanjaro airport to Zanzibar airport.",
+  "thumbX": -190.6,
+  "thumbY": -96.77
  },
  {
   "id": "364:8625",
@@ -395,7 +437,13 @@
     "direction": "12 days, starting and ending at Kilimanjaro airport"
    }
   ],
-  "photo": "0aa4a67979f1627f32459750bb20b610c653b56e"
+  "photo": "0aa4a67979f1627f32459750bb20b610c653b56e",
+  "cutout": "6790524398695e79ab2edc2a2c56d8b61082f1c7",
+  "focus": 14,
+  "slug": "12-day-luxury-northern-tanzania-safari-fly-in-road-adventure",
+  "summary": "12 days, starting and ending at Kilimanjaro airport.",
+  "thumbX": -47.73,
+  "thumbY": -140.97
  },
  {
   "id": "364:10562",
@@ -492,6 +540,12 @@
     "direction": "15 days, from Kilimanjaro airport to Zanzibar airport"
    }
   ],
-  "photo": "7b9a4ea4b70ebae569186d2c08d525187f0ac966"
+  "photo": "7b9a4ea4b70ebae569186d2c08d525187f0ac966",
+  "cutout": "60917d520b740049230192d7264ff9961f46d45e",
+  "focus": 17,
+  "slug": "15-day-grand-northern-tanzania-safari-zanzibar-escape",
+  "summary": "15 days, from Kilimanjaro airport to Zanzibar airport.",
+  "thumbX": -57.01,
+  "thumbY": -91.44
  }
 ]
