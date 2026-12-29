@@ -195,16 +195,80 @@
   overflow-wrap: anywhere;
   font: 400 clamp(1.2rem, 1.6vw, 1.45rem)/1.25 var(--serif);
 }
+.trip-planner + footer .karibu img {
+  filter: none;
+}
+.trip-planner + footer .columns > div:first-child > a:first-child,
+.trip-planner + footer .columns p {
+  opacity: 1;
+}
+.trip-planner + footer .columns h3 {
+  color: white;
+}
+.trip-planner + footer .legal > * {
+  opacity: 0.8;
+}
 .trip-planner + footer .map-credits {
   margin: 0 var(--g);
-  max-width: 62.5rem;
-  padding-bottom: 2rem;
-  color: #c0bbb5;
-  font-size: 0.875rem;
+  max-width: 66.667em;
+  padding-bottom: 1.933em;
+  opacity: 0.62;
+  font-size: 0.9375em;
+  font-weight: 500;
   line-height: 1.45;
 }
 
 @media (min-width: 60.0625rem) {
+  .trip-planner + footer {
+    font-size: clamp(0.84rem, 1.11111vw, 1rem);
+  }
+  .trip-planner + footer .columns > * {
+    gap: 0.625em;
+  }
+  .trip-planner + footer .columns > div:first-child {
+    max-width: 20.625em;
+    gap: 1.625em;
+  }
+  .trip-planner + footer .columns .logo {
+    width: 12.25em;
+  }
+  .trip-planner + footer .columns p {
+    font-size: 1.3125em;
+  }
+  .trip-planner + footer .columns h3 {
+    font-size: 1.625em;
+    line-height: 1.24;
+  }
+  .trip-planner + footer .columns nav > a,
+  .trip-planner + footer .columns > div:last-child > a {
+    font-size: 1.0625em;
+    line-height: 1.55;
+  }
+  .trip-planner + footer .columns .cta {
+    font-size: inherit;
+    background: var(--paper);
+  }
+  .trip-planner + footer .columns .cta:hover {
+    background: white;
+  }
+  .trip-planner + footer .cta span {
+    height: 3.375em;
+    padding-left: 1.625em;
+  }
+  .trip-planner + footer .cta i {
+    width: 3.375em;
+    height: 3.375em;
+  }
+  .trip-planner + footer .legal {
+    font-size: 0.9375em;
+    line-height: 1.45;
+    margin-top: 2.933em;
+    padding-block: 1.467em 0.8em;
+    border-color: #5c5752;
+  }
+  .trip-planner + footer .legal small {
+    font: inherit;
+  }
   .trip-planner .trip-step-1 {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
