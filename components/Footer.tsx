@@ -15,7 +15,7 @@ export function Footer({
   return (
     <footer data-audit-section="footer" className="ink" id="footer">
       <div className="karibu">
-        <h2>Karibu</h2>
+        <h2 className={detail ? undefined : "depth-layer"}>Karibu</h2>
         <Photo name="giraffes" sizes="(max-width:43.75rem) 44.4375rem,100vw" />
       </div>
       <div className="columns">

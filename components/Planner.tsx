@@ -178,6 +178,7 @@ export default function Planner() {
         <div className="preview ink">
           <Photo
             name="river"
+            className="depth-photo"
             alt="Wildebeest crossing the Mara River"
             sizes="(max-width:61.25rem) 100vw, 45vw"
           />
@@ -199,7 +200,7 @@ export default function Planner() {
                   aria-pressed={stops.includes(i)}
                   onClick={() => toggle(i)}
                 >
-                  <Photo name={photo} sizes="(max-width:42.5rem) 40vw, 22vw" />
+                  <Photo name={photo} className="depth-photo" sizes="(max-width:42.5rem) 40vw, 22vw" />
                   <i>{stops.includes(i) && <Icon name="tick" size={16} />}</i>
                   <span>
                     {regions[i]}

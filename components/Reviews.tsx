@@ -69,13 +69,13 @@ export default function Reviews() {
         <figure>
           <Photo
             name="guests"
-            className="wide-only"
+            className="wide-only depth-photo"
             sizes="(max-width:47.5rem) 100vw, 48vw"
             alt="A guest with a member of the Amani team"
           />
           <Photo
             name="guests-mobile"
-            className="phone-only"
+            className="phone-only depth-photo"
             alt="A guest with a member of the Amani team"
             sizes="31.625rem"
           />
@@ -98,13 +98,14 @@ export default function Reviews() {
             >
               {photo === "garden-lunch" ? (
                 <Picture
-                  className="photo"
+                  className="photo depth-photo"
                   photo={{ hash: gardenLunch, image: alt }}
                   sizes="(max-width:43.75rem) 100vw, 25vw"
                 />
               ) : (
                 <Photo
                   name={photo}
+                  className="depth-photo"
                   alt={alt}
                   sizes="(max-width:43.75rem) 100vw, 30vw"
                 />

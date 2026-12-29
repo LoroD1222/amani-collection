@@ -1,5 +1,6 @@
 import { Picture as CollectionPhoto } from "@/components/rebuild/Picture";
 import { Footer } from "@/components/Footer";
+import { HomeSectionMotion } from "@/components/HomeSectionMotion";
 import Hero, { QuickActions } from "@/components/Hero";
 import {
   Stays,
@@ -26,6 +27,7 @@ function Story() {
       <div className="story-image">
         <Photo
           name="lioness"
+          className="depth-photo"
           sizes="135vw"
           alt="A lioness resting in long grass"
         />
@@ -50,7 +52,7 @@ function Dining() {
     <section className="dining" id="dining" data-audit-section="dining">
       <div className="feature ink">
         <CollectionPhoto
-          className="garden-back"
+          className="garden-back depth-layer"
           photo={{
             hash: "763334ffdabc8d99ee7eecb80d68120eee862038",
             image: "Lunch laid out on a garden table at Safari Lodge",
@@ -58,7 +60,7 @@ function Dining() {
         />
         <h2>Come hungry</h2>
         <CollectionPhoto
-          className="garden-flowers"
+          className="garden-flowers depth-layer"
           photo={{
             hash: "763334ffdabc8d99ee7eecb80d68120eee862038",
             image: "",
@@ -151,6 +153,7 @@ export default function Home() {
         Skip to stays
       </a>
       <main className="collection-home">
+        <HomeSectionMotion />
         <Hero />
         <Stays />
         <Activities />

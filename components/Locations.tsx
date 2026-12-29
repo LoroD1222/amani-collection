@@ -73,7 +73,7 @@ export default function Locations() {
       className="locations"
     >
       <div className="phone-only compact-map">
-        <h2>Find your way</h2>
+        <h2 className="depth-layer">Find your way</h2>
         <p>
           Arusha to the Mara, about 500 km by road. Or fly straight in. Tap a
           stay to see the&nbsp;way.
@@ -208,7 +208,7 @@ export default function Locations() {
         </div>
       </div>
       <div className="map-panel">
-        <h2>Find your way</h2>
+        <h2 className="depth-layer">Find your way</h2>
         <p>
           Start in Arusha and finish on the Mara, about 500 km by road. Or fly
           straight in.

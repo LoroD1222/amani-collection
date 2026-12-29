@@ -121,7 +121,7 @@ export function Stays() {
               >
                 <Picture
                   photo={tilePhotos[i]}
-                  className="photo"
+                  className="photo depth-photo"
                   sizes="(max-width: 43.75rem) 51.25rem, (max-width: 47.5rem) 100vw, 65vw"
                 />
                 <div className="tile-top">
@@ -174,6 +174,7 @@ export function Activities() {
           >
             <Photo
               name={photo}
+              className="depth-photo"
               sizes="(max-width:43.75rem) 49.375rem, (max-width:56.25rem) 100vw, 80vw"
             />
             <span className="time">
@@ -232,7 +233,7 @@ export function Safaris() {
             rel="noopener noreferrer"
           >
             <Photo name={photo} sizes="(max-width:43.75rem) 100vw, 40vw" />
-            <span aria-hidden="true" className="day-number">
+            <span aria-hidden="true" className="day-number depth-layer">
               {days}
             </span>
             <Photo
@@ -268,13 +269,14 @@ export function Rooms() {
       className="rooms ink"
       data-audit-section="find-your-room"
     >
-      <h2>Find your room</h2>
-      <Picture
-        key={room.hash}
-        className="photo"
-        photo={{ hash: room.hash, image: room.title + " at " + room.stay }}
-        sizes="(max-width:56.25rem) 100vw, 60vw"
-      />
+      <h2 className="depth-layer">Find your room</h2>
+      <div className="photo room-art" key={room.hash}>
+        <Picture
+          className="photo depth-photo"
+          photo={{ hash: room.hash, image: room.title + " at " + room.stay }}
+          sizes="(max-width:56.25rem) 100vw, 60vw"
+        />
+      </div>
       <div className="room-copy" aria-live="polite">
         <b>{room.location}</b>
         <h3>{room.title}</h3>
@@ -310,7 +312,7 @@ export function Questions() {
       id="questions"
     >
       <span className="faq-image">
-        <Photo name="questions" />
+        <Photo name="questions" className="depth-photo" />
       </span>
       <div>
         <h2>Before you pack</h2>

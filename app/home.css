@@ -503,3 +503,54 @@
     font-size: inherit;
   }
 }
+
+.collection-home .room-art {
+  overflow: clip;
+}
+
+/* Keep interactive elements stationary while their imagery scrolls. */
+@media (prefers-reduced-motion: no-preference) {
+  .collection-home .depth-photo {
+    --depth-start: -8%;
+    --depth-end: 8%;
+    scale: 1.18;
+  }
+  .collection-home :is(.tile, .review-grid button):hover > .depth-photo {
+    scale: 1.22;
+  }
+  .collection-home .depth-layer,
+  .collection-home + footer .depth-layer {
+    --depth-start: -7%;
+    --depth-end: 7%;
+  }
+  .collection-home :is(.compact-map, .map-panel, .rooms) h2.depth-layer {
+    --depth-start: -1.25rem;
+    --depth-end: 0rem;
+  }
+  .collection-home .questions {
+    overflow: clip;
+  }
+  .collection-home :is(.depth-photo, .depth-layer),
+  .collection-home + footer .depth-layer {
+    translate: 0 calc(var(--depth-start) + (var(--depth-end) - var(--depth-start)) * var(--depth-progress, .5));
+  }
+
+  @supports (animation-timeline: view()) {
+    .collection-home > section:not(.hero),
+    .collection-home + footer .karibu {
+      view-timeline-name: --section-depth;
+    }
+    .collection-home .dining > .feature {
+      view-timeline-name: --home-dining, --section-depth;
+    }
+    .collection-home :is(.depth-photo, .depth-layer),
+    .collection-home + footer .depth-layer {
+      animation: section-parallax auto linear both;
+      animation-timeline: --section-depth;
+    }
+  }
+}
+@keyframes section-parallax {
+  from { translate: 0 var(--depth-start); }
+  to { translate: 0 var(--depth-end); }
+}
