@@ -360,21 +360,25 @@
     line-height: 1.1;
   }
   .eserian-stay #getting-here .feature-strip {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0 0.75rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-block: 0.75rem 0.625rem;
   }
   .eserian-stay #getting-here .feature-strip button {
-    min-width: 0;
+    padding: 1.125rem 0;
+    border: 0;
+    border-bottom: 0.0625rem solid var(--line);
+  }
+  .eserian-stay #getting-here .feature-strip button:last-child {
+    border-bottom: 0;
   }
   .eserian-stay #getting-here .feature-strip h3 {
-    font-size: 1.125rem;
+    font-size: 1.5rem;
   }
-  .eserian-stay #getting-here .feature-strip button p {
-    display: none;
-  }
-  .eserian-stay .arrival-description {
-    padding: 0 var(--farm-edge);
+  .eserian-stay #getting-here .feature-strip p {
+    margin-top: 0.3125rem;
+    font-size: 1.0625rem;
+    line-height: 1.48;
   }
   .eserian-stay .faq-split h2 {
     max-width: 9ch;
@@ -382,11 +386,6 @@
   }
   .eserian-stay .faq-split {
     padding-bottom: 0;
-  }
-}
-@media (min-width: 43.8125rem) {
-  .eserian-stay .arrival-description {
-    display: none;
   }
 }
 
@@ -420,8 +419,32 @@
 .eserian-stay .farm-quotes figcaption strong {
   font-weight: 600;
 }
-.eserian-stay .section-link img[src$="whatsapp-light.svg"] {
-  filter: none;
+.transfer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding: 1rem var(--farm-edge) clamp(3.75rem, 6.67vw, 6rem);
+}
+.transfer-row p {
+  margin: 0;
+  font-size: clamp(1rem, 1.46vw, 1.3125rem);
+  line-height: 1.52;
+}
+.transfer-row .cta {
+  flex: none;
+}
+@media (max-width: 43.75rem) {
+  .transfer-row {
+    padding-block: 0.5rem 3.75rem;
+  }
+  .transfer-row p {
+    display: none;
+  }
+  .transfer-row .cta {
+    width: 100%;
+    justify-content: space-between;
+  }
 }
 @media (min-width: 43.8125rem) {
   .eserian-stay .faq-split {

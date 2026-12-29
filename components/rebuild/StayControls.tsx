@@ -698,18 +698,13 @@ export function FeatureOptions({
           </button>
         ))}
       </div>
-      {eserian && map && (
-        <p className="arrival-description" aria-live="polite">
-          {blocks[selected * 2 + 1]}
-        </p>
-      )}
       {lamai && group === "included" && (
         <p className="included-caption" aria-live="polite">
           {blocks[selected * 2 + 1]}
         </p>
       )}
       {map && (
-        <div className="section-link">
+        <div className={eserian ? "transfer-row" : "section-link"}>
           {(lamai || farmhouse || eserian) && <p>{section.text.at(-2)}</p>}
           <Action
             tone="dark"
