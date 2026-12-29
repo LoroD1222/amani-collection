@@ -6,5 +6,25 @@ export default function robots(): MetadataRoute.Robots {
         rules: { userAgent: "*", allow: "/", disallow: "/api/" },
         sitemap: canonical + "sitemap.xml",
       }
-    : { rules: { userAgent: "*", disallow: "/" } };
+    : {
+        rules: [
+          ...(process.env.VERCEL_ENV === "production"
+            ? [
+                {
+                  userAgent: [
+                    "WhatsApp",
+                    "facebookexternalhit",
+                    "Facebot",
+                    "Twitterbot",
+                    "LinkedInBot",
+                    "Slackbot-LinkExpanding",
+                  ],
+                  allow: "/",
+                  disallow: "/api/",
+                },
+              ]
+            : []),
+          { userAgent: "*", disallow: "/" },
+        ],
+      };
 }

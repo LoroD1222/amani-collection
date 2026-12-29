@@ -2,6 +2,7 @@ import { ViewTransition } from "react";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { canonical, indexable } from "./site";
+import { socialMetadata } from "@/components/routes";
 import "./globals.css";
 import "./phone.css";
 import "./detail.css";
@@ -36,27 +37,13 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical },
   robots: { index: indexable, follow: indexable },
-  openGraph: {
+  ...socialMetadata(
     title,
     description,
-    type: "website",
-    url: canonical,
-    siteName: "Amani Collection",
-    images: [
-      {
-        url: "/media/lamai-1920.webp",
-        width: 1920,
-        height: 1200,
-        alt: "Lamai’s tented suites at dusk in the northern Serengeti",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: ["/media/lamai-1920.webp"],
-  },
+    "/",
+    "collection",
+    "Tented suites at dusk in the northern Serengeti",
+  ),
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

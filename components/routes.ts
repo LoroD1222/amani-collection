@@ -1,6 +1,5 @@
 import { canonical, indexable } from "@/app/site";
 import type { Metadata } from "next";
-import media from "./media.json";
 export const pages = {
   "properties/eserian-ngorongoro": [
     "Eserian Ngorongoro Lodge",
@@ -57,9 +56,24 @@ export function searchable(id: string) {
 export function socialMetadata(
   title: string,
   description: string,
-  url: string,
-  images: string[],
+  path: string,
+  photo: string,
+  alt?: string,
 ): Pick<Metadata, "openGraph" | "twitter"> {
+  const origin =
+    "https://" +
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL ||
+      "amani-collection.vercel.app");
+  const url = new URL(path, origin).href;
+  const images = [
+    {
+      url: new URL("/share/" + photo + ".jpg", origin).href,
+      type: "image/jpeg",
+      width: 1200,
+      height: 630,
+      alt,
+    },
+  ];
   return {
     openGraph: {
       title,
@@ -77,15 +91,17 @@ export function details(id: PageName): Metadata {
   const [name, description, photo] = pages[id],
     title = name + " | Amani Collection",
     url = canonical + id;
-  const images = [
-    "/media/" + photo + "-" + media[photo].widths.at(-1) + ".webp",
-  ];
   const allow = indexable && searchable(id);
   return {
     title,
     description,
     alternates: { canonical: id === "not-found" ? null : url },
     robots: { index: allow, follow: allow },
-    ...socialMetadata(title, description, url, images),
+    ...socialMetadata(
+      title,
+      description,
+      "/" + id,
+      id === "not-found" ? "collection" : photo,
+    ),
   };
 }

@@ -10,7 +10,7 @@ export const metadata = {
   title,
   description,
   alternates: { canonical: url },
-  ...socialMetadata(title, description, url, ["/media/river-1200.webp"]),
+  ...socialMetadata(title, description, "/plan-your-trip", "plan-your-trip"),
 };
 export default async function Page({
   searchParams,
