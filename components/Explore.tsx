@@ -11,9 +11,36 @@ import {
   whatsApp,
 } from "./content";
 import { PlanLink, useSelection } from "./Selection";
+import { Picture } from "./rebuild/Picture";
 import questions from "./questions.json";
 
-const filters = ["All six", ...regions];
+const filters = ["All locations", ...regions];
+const tilePhotos = [
+  {
+    hash: "17c110bf399fbab0d23a6ff7244e9422613255c7",
+    image: "Canvas tent at Amani Lamai Luxury Camp",
+  },
+  {
+    hash: "95f025d7c15938e826fdc71f2cf210179c73cbbb",
+    image: "Eserian lodge among the trees",
+  },
+  {
+    hash: "8ffac17e0c59bcd77ada96475f07aeb5aed76f11",
+    image: "Garden and veranda at Amani Farmhouse",
+  },
+  {
+    hash: "545988d01328ff92acc0a031d93a7c4b1146f4f9",
+    image: "Pool at Amani Safari Lodge",
+  },
+  {
+    hash: "00c800cf0130ae83a7992b05019275dcdc76ba7b",
+    image: "Lobo Luxury Lodge villa overlooking the plains",
+  },
+  {
+    hash: "f27e68aa0a66d4546dbf8982ab0c296db10532be",
+    image: "Lobo Luxury Camp overlooking the valley",
+  },
+];
 function currentFilter() {
   const region = new URLSearchParams(location.search).get("region");
   return Math.max(
@@ -92,9 +119,9 @@ export function Stays() {
                 href={stayUrl(i)}
                 onClick={() => choose(p.name)}
               >
-                <Photo
-                  name={i === 3 && !phone ? "lodge-tile" : p.photo}
-                  alt={p.alt}
+                <Picture
+                  photo={tilePhotos[i]}
+                  className="photo"
                   sizes="(max-width: 700px) 820px, (max-width: 760px) 100vw, 65vw"
                 />
                 <div className="tile-top">
@@ -234,7 +261,7 @@ export function Safaris() {
 }
 export function Rooms() {
   const [active, setActive] = useState(0);
-  const [name, photo, property, copy] = rooms[active];
+  const room = rooms[active];
   return (
     <section
       id="find-your-room"
@@ -242,34 +269,32 @@ export function Rooms() {
       data-audit-section="find-your-room"
     >
       <h2>Find your room</h2>
-      <Photo
-        name={photo}
-        key={photo}
-        alt={name + " at " + properties[property].name}
+      <Picture
+        key={room.hash}
+        className="photo"
+        photo={{ hash: room.hash, image: room.title + " at " + room.stay }}
         sizes="(max-width:900px) 100vw, 60vw"
       />
       <div className="room-copy" aria-live="polite">
-        <b>
-          {property === 1
-            ? "Eserian, Ngorongoro"
-            : property === 2
-              ? "Farmhouse, Arusha"
-              : "Safari Lodge, Arusha"}
-        </b>
-        <h3>{name}</h3>
-        <p>{copy}</p>
-        <PlanLink label="Check dates" property={properties[property].name} />
+        <b>{room.location}</b>
+        <h3>{room.title}</h3>
+        <p>{room.copy}</p>
+        <Action href={stayUrl(room.property)}>See {room.stay}</Action>
       </div>
       <div className="room-picker" role="group" aria-label="Choose a room">
-        {rooms.map(([label, pic], i) => (
+        {rooms.map((option, i) => (
           <button
-            key={pic}
-            aria-label={label}
+            key={option.hash}
+            aria-label={option.stay + " · " + option.title}
             onClick={() => setActive(i)}
             aria-pressed={i === active}
           >
-            <Photo name={pic} sizes="146px" />
-            <span className="wide-only">{label}</span>
+            <Picture
+              className="photo"
+              photo={{ hash: option.hash, image: "" }}
+              sizes="146px"
+            />
+            <span className="wide-only">{option.stay}</span>
           </button>
         ))}
       </div>

@@ -43,9 +43,12 @@ try {
         check.note = "Review count and award withheld until confirmed.";
         break;
       case "stays":
-        await compare('[data-audit="stays-all"]', "All six");
+        await compare(
+          '[data-audit="stays-all"]',
+          width === "390" ? "All" : "All locations",
+        );
         check.note =
-          "The written brief names this filter All six. The Figma desktop label differs.";
+          "The desktop and mobile frames use different labels for the unfiltered state.";
         break;
       case "prices": {
         const index = [

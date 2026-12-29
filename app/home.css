@@ -1,0 +1,402 @@
+/* The foreground uses the same crop as the background so the roof crosses the title. */
+.collection-home .scene.lamai {
+  --x: 0%;
+  --y: -64.2857%;
+  --w: 100%;
+  --h: 220.4082%;
+  --mask: url("/media/collection/ba4e2622622095fee99cb8464b1546cf31bcadf8-1440.webp");
+  --pos: center 1.82292vw;
+  --size: 100% 61.22449%;
+}
+.collection-home .picker img.collection-photo {
+  flex-shrink: 0;
+  object-fit: cover;
+}
+.collection-home .map-panel .map-stay img.photo {
+  flex-shrink: 0;
+  border-radius: 6px;
+}
+.collection-home .pin:not([aria-pressed="true"]):not(:hover) {
+  opacity: 0.78;
+}
+.collection-home .review-grid article:last-child img.photo {
+  object-position: center;
+}
+/* The two layers share one image plane. Only the flowers obscure the headline. */
+.collection-home .feature :is(.garden-back, .garden-flowers) {
+  inset: -10.55% auto auto -4.15%;
+  width: 116.3%;
+  height: 123.35%;
+  object-fit: fill;
+}
+.collection-home .feature .garden-flowers {
+  mask: url("/media/collection/55ad6da4136690f827781aa1f4e5db95642856a7-1440.webp")
+    59.84% top / 45.69% 69.66% no-repeat;
+}
+.collection-home .feature:before {
+  background: linear-gradient(#18131042, transparent 43%);
+}
+.collection-home .restaurants a:first-child .collection-photo {
+  transform: scale(1.72);
+  transform-origin: 44% 76%;
+}
+.collection-home .mosaic .tile > .photo {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.collection-home .mosaic .tile.lobo-camp > .photo {
+  height: 162.58%;
+  top: -50.8%;
+}
+@media (min-width: 701px) {
+  .collection-home .scene.lamai .front {
+    display: block;
+  }
+  .collection-home .mosaic .tile.eserian > .photo {
+    width: 139%;
+    height: 142.8%;
+    left: -27.85%;
+    top: -42.8%;
+  }
+  .collection-home .mosaic .tile.farmhouse > .photo {
+    width: 125%;
+    height: 151.46%;
+    left: -15.15%;
+    top: -37.94%;
+  }
+  .collection-home .tile.lamai > .photo {
+    object-position: 18% bottom;
+  }
+}
+@media (max-width: 700px) {
+  .collection-home .scene.lamai {
+    --x: calc(50% - 274px);
+    --y: -168px;
+    --w: 560px;
+    --h: 840px;
+    --size: 560px 233.33px;
+  }
+  .collection-home .scene.lamai {
+    --pos: calc(50% + 6px) 87px;
+  }
+  .collection-home .mosaic .tile.eserian > .photo {
+    width: 147%;
+    height: 142.82%;
+    left: -32.35%;
+    top: -42.6%;
+  }
+  .collection-home .feature:before {
+    background: linear-gradient(var(--ink) 20%, transparent 66%);
+  }
+  .collection-home .feature :is(.garden-back, .garden-flowers) {
+    inset: 148px auto auto calc(50% - 266px);
+    width: 725px;
+    height: 482px;
+  }
+  .collection-home .feature:after {
+    top: 490px;
+    height: 145px;
+    background: linear-gradient(transparent, var(--ink) 94%);
+  }
+  .collection-home .feature h2 {
+    top: 47px;
+  }
+}
+
+/* Between the phone/tablet and wide-desktop layouts, retain the desktop
+   composition while allowing text and touch targets to set a minimum size. */
+@media (min-width: 961px) and (max-width: 1280px) {
+  .collection-home,
+  .collection-home + footer {
+    font-size: clamp(14px, 1.181vw, 17px);
+  }
+  .collection-home .padded {
+    padding-block: 8.3333vw;
+  }
+  .collection-home .hero .picker {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.8333vw;
+    padding-bottom: 2.5vw;
+  }
+  .collection-home .picker > * {
+    gap: 0.83vw;
+    padding-top: 1.25vw;
+    font-size: max(13px, 1.111vw);
+  }
+  .collection-home .picker img {
+    width: 4.1667vw;
+    height: 4.1667vw;
+  }
+  .collection-home .picker small {
+    font-size: max(12px, 1.042vw);
+  }
+  .collection-home .hero-bottom {
+    bottom: 2.7778vw;
+  }
+  .collection-home .place p {
+    max-width: 25.7vw;
+  }
+  .collection-home .place > img {
+    width: 7.78vw;
+    height: auto;
+  }
+  .collection-home .subtitle,
+  .collection-home .faq h3,
+  .collection-home .controls h3,
+  .collection-home + footer .columns h3 {
+    font-size: 1.806vw;
+  }
+  .collection-home .mosaic {
+    gap: 1.111vw;
+  }
+  .collection-home .mosaic:not(.filtered) {
+    grid-template-rows: 45.8333vw 38.8889vw 43.0556vw;
+  }
+  .collection-home .filters {
+    margin-block: 2.222vw;
+  }
+  .collection-home .tile {
+    padding: 1.944vw;
+  }
+  .collection-home .activities {
+    padding-bottom: 2.15vw;
+  }
+  .collection-home .activities .row:first-child p {
+    font-size: 2.083vw;
+  }
+  .collection-home .panels {
+    margin: 3.889vw 0 2.5vw;
+    gap: 0.8333vw;
+  }
+  .collection-home .activity {
+    height: max(425px, 41.667vw);
+  }
+  .collection-home .activity .intro,
+  .collection-home .end-row p,
+  .collection-home .room-copy p,
+  .collection-home .questions > div > p {
+    font-size: max(16px, 1.458vw);
+  }
+  .collection-home .story p {
+    max-width: 48.61vw;
+    font-size: max(17px, 1.667vw);
+  }
+  .collection-home .story .row {
+    margin-top: 1.806vw;
+  }
+  .collection-home .locations {
+    padding-block: 5.278vw;
+  }
+  .collection-home .map-panel {
+    width: 35.5556vw;
+    padding: 2.43vw 2.5vw 1.667vw;
+    box-shadow: 0 0.556vw 0.972vw #26242129;
+  }
+  .collection-home .map-panel h2 {
+    font-size: 3.611vw;
+    line-height: 1.058;
+  }
+  .collection-home .map-panel p {
+    font-size: max(13px, 1.181vw);
+    margin: 0.972vw 0 1.528vw;
+  }
+  .collection-home .map-stay button {
+    min-height: calc(6.59722vw - 1px);
+    gap: 1.25vw;
+    font-size: 1.806vw;
+  }
+  .collection-home .map-stay small {
+    font-size: max(12px, 1.042vw);
+  }
+  .collection-home .map-stay .photo {
+    width: 5.833vw;
+    height: 4.722vw;
+  }
+  .collection-home .map-stay i,
+  .collection-home .map-stay a {
+    width: max(32px, 3.056vw);
+    height: max(32px, 3.056vw);
+  }
+  .collection-home .map-stay :is(i, a) img {
+    width: 1.389vw;
+    height: 1.389vw;
+  }
+  .collection-home .map-stay.selected:before {
+    inset-inline: -1.25vw;
+  }
+  .collection-home .safaris,
+  .collection-home .questions,
+  .collection-home .planner {
+    padding-block: 7.639vw;
+  }
+  .collection-home .safari-grid {
+    margin-block: 3.333vw;
+    gap: 1.389vw;
+  }
+  .collection-home .feature {
+    padding-bottom: 2.5vw;
+  }
+  .collection-home .restaurants {
+    padding-block: 3.889vw 7.639vw;
+    gap: 1.111vw;
+  }
+  .collection-home .restaurants a {
+    display: flex;
+    align-items: center;
+    gap: 1.944vw;
+  }
+  .collection-home .restaurants a > div + div {
+    margin: 0;
+    min-width: 0;
+  }
+  .collection-home .restaurants h3 {
+    font-size: 2.5vw;
+    margin: 0.972vw 0;
+  }
+  .collection-home .restaurants h3 br {
+    display: initial;
+  }
+  .collection-home .rooms {
+    min-height: 55.556vw;
+    padding-block: 4.444vw 3.056vw;
+  }
+  .collection-home .room-copy {
+    max-width: 38.89vw;
+    padding-top: 2.22vw;
+  }
+  .collection-home .room-copy p {
+    min-height: 4.444vw;
+    margin-bottom: 1.667vw;
+  }
+  .collection-home .room-picker {
+    width: 43.056vw;
+    gap: 0.833vw;
+    margin-top: 2.778vw;
+  }
+  .collection-home .room-picker img {
+    height: 6.111vw;
+  }
+  .collection-home .reviews {
+    padding-bottom: 6.25vw;
+  }
+  .collection-home .review-grid {
+    grid-template-columns: 520fr repeat(3, minmax(0, 264fr));
+    gap: 1.111vw;
+    margin-top: 3.611vw;
+  }
+  .collection-home .review-grid figure {
+    grid-column: auto;
+    min-height: 44.444vw;
+    padding: 2.5vw;
+    gap: 1.389vw;
+  }
+  .collection-home .review-grid figure > .photo {
+    object-fit: fill;
+  }
+  .collection-home .review-grid figure blockquote {
+    font-size: 2.917vw;
+  }
+  .collection-home .review-grid article button {
+    height: 20.139vw;
+  }
+  .collection-home .review-grid article > div {
+    padding: 1.667vw 1.528vw;
+    gap: 0.972vw;
+  }
+  .collection-home .review-grid article h3 {
+    font-size: max(17px, 1.528vw);
+    line-height: 1.24;
+  }
+  .collection-home .review-grid article p {
+    font-size: max(13px, 1.042vw);
+    line-height: 1.47;
+  }
+  .collection-home .review-grid article small {
+    font-size: inherit;
+  }
+  .collection-home .questions h2,
+  .collection-home .preview h2 {
+    font-size: 4.444vw;
+  }
+  .collection-home .faq button {
+    padding-block: 1.806vw;
+  }
+  .collection-home .planner-card {
+    grid-template-columns: 39.765% minmax(0, 1fr);
+  }
+  .collection-home .preview > .photo {
+    height: 22.222vw;
+  }
+  .collection-home .preview > div {
+    padding-inline: 3.056vw;
+  }
+  .collection-home .preview ol {
+    margin-top: 1.8056vw;
+    gap: 1.111vw;
+  }
+  .collection-home .preview li {
+    padding-left: 2.361vw;
+    font-size: 1.806vw;
+  }
+  .collection-home .party button {
+    width: max(32px, 3.056vw);
+    height: max(32px, 3.056vw);
+  }
+  .collection-home .party > div > div {
+    padding: 0.417vw;
+    margin-top: 0.695vw;
+  }
+  .collection-home .controls .send {
+    padding-top: 1.944vw;
+  }
+  .collection-home .months button {
+    height: max(34px, 3.333vw);
+  }
+  .collection-home :is(.regions, .months) {
+    margin-top: 1.111vw;
+  }
+  .collection-home .controls {
+    padding: 3.333vw 3.194vw 2.778vw;
+    gap: 2.5vw;
+  }
+  .collection-home .regions button {
+    height: 11.944vw;
+    font-size: 1.806vw;
+  }
+  .collection-home .months {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .collection-home .months button {
+    font-size: max(12px, 1.111vw);
+  }
+  .collection-home + footer .columns > div,
+  .collection-home + footer .columns nav {
+    gap: 0.695vw;
+  }
+  .collection-home + footer .columns > div:first-child {
+    gap: 1.806vw;
+  }
+  .collection-home + footer .columns p {
+    font-size: 1.458vw;
+  }
+  .collection-home + footer .legal {
+    margin-top: 3.056vw;
+    padding-block: 1.528vw 2.083vw;
+  }
+  .collection-home + footer .columns {
+    gap: 2vw;
+  }
+  .collection-home + footer .columns > div:first-child {
+    max-width: 22.917vw;
+  }
+  .collection-home + footer .columns .logo {
+    width: 13.611vw;
+  }
+  .collection-home + footer .columns a:not(.cta) {
+    font-size: inherit;
+  }
+}

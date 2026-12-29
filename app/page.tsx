@@ -52,7 +52,7 @@ function Dining() {
         <CollectionPhoto
           className="garden-back"
           photo={{
-            hash: "ffb05a47072b984fd39130a71a3d7ca976da8378",
+            hash: "763334ffdabc8d99ee7eecb80d68120eee862038",
             image: "Lunch laid out on a garden table at Safari Lodge",
           }}
         />
@@ -60,7 +60,7 @@ function Dining() {
         <CollectionPhoto
           className="garden-flowers"
           photo={{
-            hash: "55ad6da4136690f827781aa1f4e5db95642856a7",
+            hash: "763334ffdabc8d99ee7eecb80d68120eee862038",
             image: "",
           }}
         />
@@ -150,7 +150,7 @@ export default function Home() {
       <a className="skip" href="#stays">
         Skip to stays
       </a>
-      <main>
+      <main className="collection-home">
         <Hero />
         <Stays />
         <Activities />

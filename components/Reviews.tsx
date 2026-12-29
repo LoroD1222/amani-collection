@@ -1,6 +1,8 @@
 "use client";
 import { useState, useRef } from "react";
 import { Photo, Action, Tripadvisor } from "./Media";
+import { Picture } from "./rebuild/Picture";
+const gardenLunch = "763334ffdabc8d99ee7eecb80d68120eee862038";
 const reviews = [
   [
     "visit",
@@ -19,8 +21,8 @@ const reviews = [
     "April 2024, from Spanish",
   ],
   [
-    "fruit",
-    "Fresh fruit in a wooden bowl",
+    "garden-lunch",
+    "Lunch set out on a garden table at Safari Lodge",
     "Great service and very relaxing",
     "The lodge is very relaxing, garden’s beautiful and the food amazing… The staff are wonderfully friendly, fun whilst attentive.",
     "Ed",
@@ -94,11 +96,19 @@ export default function Reviews() {
                 modal.current?.showModal();
               }}
             >
-              <Photo
-                name={photo}
-                alt={alt}
-                sizes="(max-width:700px) 100vw, 30vw"
-              />
+              {photo === "garden-lunch" ? (
+                <Picture
+                  className="photo"
+                  photo={{ hash: gardenLunch, image: alt }}
+                  sizes="(max-width:700px) 100vw, 25vw"
+                />
+              ) : (
+                <Photo
+                  name={photo}
+                  alt={alt}
+                  sizes="(max-width:700px) 100vw, 30vw"
+                />
+              )}
             </button>
             <div>
               <Tripadvisor />
@@ -128,7 +138,14 @@ export default function Reviews() {
         >
           ×
         </button>
-        <Photo name={reviews[slide][0]} alt={reviews[slide][1]} />
+        {reviews[slide][0] === "garden-lunch" ? (
+          <Picture
+            className="photo"
+            photo={{ hash: gardenLunch, image: reviews[slide][1] }}
+          />
+        ) : (
+          <Photo name={reviews[slide][0]} alt={reviews[slide][1]} />
+        )}
         <div className="row">
           <button aria-label="Previous photo" onClick={() => move(-1)}>
             ←

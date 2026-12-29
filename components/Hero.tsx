@@ -4,6 +4,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Book } from "./rebuild/StayControls";
 import { Action, Logo, Photo, Icon } from "./Media";
+import { Picture } from "./rebuild/Picture";
+import { getArt } from "./rebuild/StayArt";
 import { GlassNavigation } from "./GlassNavigation";
 import {
   navigation,
@@ -15,6 +17,15 @@ import {
   whatsApp,
 } from "./content";
 import { PlanLink, useSelection } from "./Selection";
+
+const lamaiHero = {
+  hash: getArt("amani-lamai-luxury-camp").desktop.photo,
+  image: "",
+};
+const loboCamp = {
+  hash: "f27e68aa0a66d4546dbf8982ab0c296db10532be",
+  image: "",
+};
 
 const phonePlaces = [
   ["Lamai Luxury Camp", "Northern Serengeti, under a kilometre from the Mara."],
@@ -393,25 +404,24 @@ export default function Hero() {
             className={"scene " + photo + (i === active ? " current" : "")}
             key={photo}
           >
-            {i !== 1 && (
+            {i > 1 && (
               <div className="sky">
-                <Photo
-                  name={photo}
-                  sizes="(max-width:700px) 992px,112vw"
-                  priority={i === 0}
-                />
+                <Photo name={photo} sizes="(max-width:700px) 992px,112vw" />
               </div>
             )}
-            <Photo
-              name={i === 1 ? "eserian-mobile" : photo}
-              className="land"
-              sizes={
-                i === 1
-                  ? "(max-width:700px) 1152px,100vw"
-                  : "(max-width:700px) 992px,112vw"
-              }
-              priority={i === 0}
-            />
+            {i === 0 ? (
+              <Picture photo={lamaiHero} className="land" priority />
+            ) : (
+              <Photo
+                name={i === 1 ? "eserian-mobile" : photo}
+                className="land"
+                sizes={
+                  i === 1
+                    ? "(max-width:700px) 1152px,100vw"
+                    : "(max-width:700px) 992px,112vw"
+                }
+              />
+            )}
             <div className="grade" />
             {i === active ? (
               <h1 data-audit="hero-title" className="headline">
@@ -432,12 +442,15 @@ export default function Hero() {
             )}
             {i !== 1 && (
               <div className="front">
-                <Photo
-                  name={photo}
-                  className="land"
-                  sizes="(max-width:700px) 992px,112vw"
-                  priority={i === 0}
-                />
+                {i === 0 ? (
+                  <Picture photo={lamaiHero} className="land" priority />
+                ) : (
+                  <Photo
+                    name={photo}
+                    className="land"
+                    sizes="(max-width:700px) 992px,112vw"
+                  />
+                )}
                 <div className="grade" />
               </div>
             )}
@@ -498,11 +511,15 @@ export default function Hero() {
             {i === 1 && (
               <Photo name="sunset" className="phone-only" sizes="60px" />
             )}
-            <Photo
-              className={i === 1 ? "wide-only" : ""}
-              name={i === 1 ? "eserian-picker" : photo}
-              sizes="60px"
-            />
+            {i === 0 ? (
+              <Picture photo={lamaiHero} className="photo" sizes="60px" />
+            ) : (
+              <Photo
+                className={i === 1 ? "wide-only" : ""}
+                name={i === 1 ? "eserian-picker" : photo}
+                sizes="60px"
+              />
+            )}
             <span>
               {label}
               <small>{regions[properties[property].region]}</small>
@@ -515,7 +532,11 @@ export default function Hero() {
             href={stayUrl(i)}
             onClick={() => choose(properties[i].name)}
           >
-            <Photo name={properties[i].photo} sizes="60px" />
+            {i === 5 ? (
+              <Picture photo={loboCamp} className="photo" sizes="60px" />
+            ) : (
+              <Photo name={properties[i].photo} sizes="60px" />
+            )}
             <span>
               {i === 4 ? "Lobo Lodge" : "Lobo Camp"}
               <small>Opens Dec 2026</small>

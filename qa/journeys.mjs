@@ -96,16 +96,17 @@ async function test(engine, width, b) {
         await check(await link.getAttribute("href"), value);
       }
     }
-    const names = [
-      "Eserian Ngorongoro",
-      "Eserian Ngorongoro",
-      "Amani Safari Lodge",
-      "Amani Farmhouse",
+    const roomDestinations = [
+      "eserian-ngorongoro",
+      "amani-lamai-luxury-camp",
+      "amani-safari-lodge",
+      "amani-farmhouse",
     ];
-    for (let i = 0; i < 4; i++) {
-      await activate(p.locator(".room-picker button").nth(i));
-      await activate(".room-copy .cta");
-      await check("room " + i, names[i]);
+    for (const [index, slug] of roomDestinations.entries()) {
+      await activate(p.locator(".room-picker button").nth(index));
+      const href = await p.locator(".room-copy .cta").getAttribute("href");
+      assert.equal(href, "/properties/" + slug);
+      run.journeys.push({ from: "room " + index, href });
     }
     for (let i = 0; i < 4; i++) {
       await activate(p.locator(".picker button").nth(i));

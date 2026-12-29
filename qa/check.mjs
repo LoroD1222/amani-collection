@@ -413,11 +413,11 @@ async function flow(b, m, engine, touch) {
     await pressed(el);
     assert.equal(
       await loc(".room-copy h3").textContent(),
-      await el.textContent(),
+      (await el.getAttribute("aria-label")).split(" · ")[1],
     );
     assert.equal(
-      await loc(".rooms>.photo").getAttribute("data-photo"),
-      await el.locator("img").getAttribute("data-photo"),
+      await loc(".rooms>.photo").getAttribute("src"),
+      await el.locator("img").getAttribute("src"),
     );
   }
   await follow(".room-copy .cta");

@@ -171,30 +171,38 @@ export const activities = [
   ],
 ] as const;
 export const rooms = [
-  [
-    "Twin with a view",
-    "twin",
-    1,
-    "Open the doors and the plains are right there, with two chairs already waiting.",
-  ],
-  [
-    "King suite",
-    "king",
-    1,
-    "A wide king bed, woven rugs underfoot, and a lounge next door for slow mornings.",
-  ],
-  [
-    "Four-poster room",
-    "poster",
-    3,
-    "Draped nets, a carved chest at the foot of the bed, and a private veranda outside.",
-  ],
-  [
-    "Attic bedroom",
-    "attic",
-    2,
-    "Tucked under the roof of the house, with the gardens and pool downstairs.",
-  ],
+  {
+    stay: "Eserian",
+    property: 1,
+    title: "King suite",
+    location: "Eserian, Ngorongoro",
+    hash: "6c2b294d2fde64ba0f51aae04d933742d6e8b701",
+    copy: "A wide king bed with woven rugs underfoot, and your own lounge next door.",
+  },
+  {
+    stay: "Lamai Camp",
+    property: 0,
+    title: "Tented suite",
+    location: "Lamai Luxury Camp, Serengeti",
+    hash: "2fce5d14bc25369f279e5d8ab32569e15d60643a",
+    copy: "A four-poster under canvas, with wooden floors and lamps of woven grass.",
+  },
+  {
+    stay: "Safari Lodge",
+    property: 3,
+    title: "Junior suite",
+    location: "Safari Lodge, Arusha",
+    hash: "fb275c152edfa77eb42243d16f31eea6c9c5a257",
+    copy: "A wide bed under a white net, and your own veranda over the coffee garden.",
+  },
+  {
+    stay: "Farmhouse",
+    property: 2,
+    title: "Attic room",
+    location: "Farmhouse, Arusha",
+    hash: "292eb43a529bf7ed517e3321a745260197ff073f",
+    copy: "A wide bed up under the roof beams, with a white net around it.",
+  },
 ] as const;
 export const safaris = [
   [

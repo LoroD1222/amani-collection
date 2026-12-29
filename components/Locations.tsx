@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Icon, Photo } from "./Media";
+import { Picture } from "./rebuild/Picture";
 import { properties, stayUrl } from "./content";
 import { useSelection } from "./Selection";
 const pins = [
@@ -221,7 +222,21 @@ export default function Locations() {
               key={p.id}
             >
               <button aria-pressed={active} onClick={() => select(i)}>
-                <Photo name={i === 1 ? "eserian-list" : p.photo} sizes="84px" />
+                {i === 5 ? (
+                  <Picture
+                    className="photo"
+                    photo={{
+                      hash: "f27e68aa0a66d4546dbf8982ab0c296db10532be",
+                      image: "",
+                    }}
+                    sizes="84px"
+                  />
+                ) : (
+                  <Photo
+                    name={i === 1 ? "eserian-list" : p.photo}
+                    sizes="84px"
+                  />
+                )}
                 <span>
                   {i === 0 ? "Lamai Luxury Camp" : p.name}
                   <small>{p.access}</small>
