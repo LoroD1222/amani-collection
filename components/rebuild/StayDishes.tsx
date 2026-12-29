@@ -51,6 +51,13 @@ export function StayDishes({
         <div>
           <h2>{section.text[0]}</h2>
         </div>
+        {property === "Safari Lodge" && (
+          <Picture
+            photo={section.photos[1]}
+            className="garden-foreground"
+            decorative
+          />
+        )}
         {property === "Eserian" &&
           section.photos
             .slice(1, 3)

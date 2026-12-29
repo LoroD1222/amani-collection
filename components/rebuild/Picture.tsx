@@ -1,12 +1,14 @@
 import type { PhotoSlot } from "./model";
 export function Picture({
   photo,
+  decorative = false,
   priority = false,
   sizes = "100vw",
   loading = "lazy",
   className = "",
 }: {
   photo?: PhotoSlot;
+  decorative?: boolean;
   priority?: boolean;
   sizes?: string;
   loading?: "eager" | "lazy";
@@ -17,9 +19,13 @@ export function Picture({
   return (
     <img
       className={"collection-photo " + className}
-      alt={photo.image
-        .replace(/^(Photo|Picture|Tile): /, "")
-        .replace(/^Photo$/, "")}
+      alt={
+        decorative
+          ? ""
+          : photo.image
+              .replace(/^(Photo|Picture|Tile): /, "")
+              .replace(/^Photo$/, "")
+      }
       width={1440}
       height={900}
       src={file + "-1440.webp"}

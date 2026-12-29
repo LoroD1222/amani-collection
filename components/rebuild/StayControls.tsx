@@ -503,6 +503,7 @@ export function FeatureOptions({
   options,
   section,
   group,
+  illustratedDays,
   lamai = false,
   farmhouse = false,
   eserian = false,
@@ -510,6 +511,7 @@ export function FeatureOptions({
   options: Option[];
   section: Section;
   group: string;
+  illustratedDays: boolean;
   lamai?: boolean;
   farmhouse?: boolean;
   eserian?: boolean;
@@ -550,7 +552,7 @@ export function FeatureOptions({
                 <small>{v.text[at - 1]}</small>
                 <div>
                   <h3>{name}</h3>
-                  {(lamai || farmhouse || eserian || selected === i) && (
+                  {(illustratedDays || selected === i) && (
                     <p>{v.text[at + 1]}</p>
                   )}
                 </div>
@@ -558,7 +560,7 @@ export function FeatureOptions({
             );
           })}
         </div>
-        {!lamai && !farmhouse && !eserian && (
+        {!illustratedDays && (
           <Action tone="light" href="/activities">
             Explore activities
           </Action>
@@ -709,8 +711,7 @@ export function FeatureOptions({
           <Action
             tone="dark"
             href={whatsApp}
-            chat={farmhouse}
-            icon={eserian ? "whatsapp-light" : undefined}
+            chat={lamai || farmhouse || eserian}
           >
             Ask about transfers
           </Action>

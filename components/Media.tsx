@@ -93,7 +93,6 @@ export function Action({
   onClick,
   tone = "clay",
   chat = false,
-  icon,
   audit,
   target,
   current,
@@ -103,28 +102,21 @@ export function Action({
   onClick?: (event: React.MouseEvent<HTMLElement>) => void;
   tone?: "clay" | "light" | "dark";
   chat?: boolean;
-  icon?: "whatsapp-light";
   audit?: string;
   target?: string;
   current?: "location" | "page";
 }) {
-  const props = { className: "cta " + tone, onClick, "data-audit": audit };
+  const props = { className: "cta " + tone + (chat ? " chat" : ""), onClick, "data-audit": audit };
+  const arrow = { clay: "arrow", light: "arrow-dark", dark: "arrow-white" };
+  const whatsapp = tone === "light" ? "chat" : "whatsapp-light";
+  const iconName = chat ? whatsapp : arrow[tone];
   const content = (
     <>
       <span>{children}</span>
       <i>
         <Icon
-          name={
-            icon ??
-            (chat
-              ? "chat"
-              : tone === "light"
-                ? "arrow-dark"
-                : tone === "dark"
-                  ? "arrow-white"
-                  : "arrow")
-          }
-          size={tone === "clay" ? 22 : 20}
+          name={iconName}
+          size={tone === "clay" && !chat ? 22 : 20}
         />
       </i>
     </>

@@ -14,6 +14,7 @@ import "./lamai.css";
 import "./responsive.css";
 import "./farmhouse.css";
 import "./eserian.css";
+import "./safari-lodge.css";
 const sans = localFont({
   src: "./fonts/instrument-sans.woff2",
   weight: "400 700",

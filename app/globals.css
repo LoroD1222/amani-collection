@@ -229,6 +229,46 @@ header,
 .cta:hover i img {
   animation: enter 0.3s ease-in-out;
 }
+.cta.light.chat {
+  transition: background-color 0.55s ease-in-out;
+}
+.cta.light.chat:hover i {
+  background: transparent;
+}
+.cta.light.chat:focus-visible {
+  background-color: white;
+}
+.cta.light.chat:is(:hover, :focus-visible) i img {
+  animation: enter 1.2s ease-in-out;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stay-booking-row .chat {
+    --icon-offset: 0rem;
+    --icon-travel: 3.375rem;
+  }
+  .stay-booking-row .chat:focus-visible {
+    --icon-offset: var(--icon-travel);
+  }
+  @media (hover: hover) {
+    .stay-booking-row .chat:hover {
+      --icon-offset: var(--icon-travel);
+    }
+  }
+  .stay-booking-row .cta.light.chat i img,
+  .stay-booking-row .chat i::after {
+    grid-area: 1 / 1;
+    animation: none;
+    transform: translateX(var(--icon-offset));
+    transition: transform 1.2s ease-in-out;
+  }
+  .stay-booking-row .chat i::after {
+    content: "";
+    width: 1.25rem;
+    height: 1.25rem;
+    background: url("/media/chat.svg") center / contain no-repeat;
+    transform: translateX(calc(var(--icon-offset) - var(--icon-travel)));
+  }
+}
 @keyframes enter {
   0% {
     transform: translateX(0);

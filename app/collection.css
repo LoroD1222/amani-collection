@@ -284,7 +284,6 @@
 .section-link {
   display: block;
   padding: 0 var(--g) 2.375rem;
-  text-decoration: underline;
 }
 .sand {
   background: #efeae1;

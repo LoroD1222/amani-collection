@@ -49,6 +49,10 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
   const farmhouse = stay === stays["amani-farmhouse"];
   const eserian = stay === stays["eserian-ngorongoro"];
   const lodgeFeatures = farmhouse || eserian;
+  const safariLodge = stay === stays["amani-safari-lodge"];
+  const illustrated = lamai || lodgeFeatures || safariLodge;
+  if (safariLodge && s.name === "Lunch in the garden")
+    return <StayDishes property="Safari Lodge" section={s} options={o.food} />;
   if (lodgeFeatures && /Stay for dinner|Lunch at Olduvai/.test(s.name))
     return (
       <StayDishes
@@ -104,7 +108,13 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
           }
         />
         {at >= 0 && (
-          <div className="overview-grid">
+          <div
+            className={
+              illustrated
+                ? "overview-grid illustrated-amenities"
+                : "overview-grid"
+            }
+          >
             <div>
               <h3>{t[at]}</h3>
               <p>{t[at + 1]}</p>
@@ -146,7 +156,9 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
         <div>
           <h2>{t[0]}</h2>
           <p>{t[1]}</p>
-          <Action href={whatsApp}>Chat on WhatsApp</Action>
+          <Action href={whatsApp} chat>
+            Chat on WhatsApp
+          </Action>
         </div>
         <div>
           <Questions
@@ -204,6 +216,7 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
         options={o[group]}
         section={s}
         group={group}
+        illustratedDays={illustrated}
         lamai={lamai}
         farmhouse={farmhouse}
         eserian={eserian}
@@ -328,7 +341,9 @@ export function StayPage({ slug }: { slug: string }) {
               ? "new-stay illustrated-stay lodge-features farmhouse-stay"
               : slug === "eserian-ngorongoro"
                 ? "new-stay illustrated-stay lodge-features eserian-stay"
-                : "new-stay"
+                : slug === "amani-safari-lodge"
+                  ? "new-stay safari-lodge-stay"
+                  : "new-stay"
         }
       >
         <section
@@ -384,6 +399,12 @@ export function StayPage({ slug }: { slug: string }) {
         </SectionTabs>
         {sections.map((s) => (
           <section
+            className={
+              slug === "amani-safari-lodge" &&
+              ["Things to do", "Lunch in the garden"].includes(s.name)
+                ? "illustrated-stay lodge-features"
+                : undefined
+            }
             id={anchor(s.name)}
             data-audit-section={anchor(s.name)}
             key={s.id}

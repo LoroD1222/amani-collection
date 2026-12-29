@@ -1,0 +1,178 @@
+.safari-lodge-stay .stay-hero[data-stay] h1 {
+  letter-spacing: 0;
+}
+.safari-lodge-stay .illustrated-amenities .fact-grid > :nth-child(1) {
+  --amenity: url("/media/farmhouse/pool.png");
+}
+.safari-lodge-stay .illustrated-amenities .fact-grid > :nth-child(2) {
+  --amenity: url("/media/safari-lodge/spa.png");
+}
+.safari-lodge-stay .illustrated-amenities .fact-grid > :nth-child(3) {
+  --amenity: url("/media/safari-lodge/coffee.png");
+}
+.safari-lodge-stay .illustrated-amenities .fact-grid > :nth-child(4) {
+  --amenity: url("/media/farmhouse/meals.png");
+}
+.safari-lodge-stay .illustrated-amenities .fact-grid > :nth-child(5) {
+  --amenity: url("/media/farmhouse/palm.png");
+}
+.safari-lodge-stay .illustrated-amenities .fact-grid > :nth-child(6) {
+  --amenity: url("/media/safari-lodge/arrival.png");
+}
+.safari-lodge-stay #overview .illustrated-amenities dd {
+  font: 400 clamp(0.9375rem, 1.18vw, 1.125rem)/1.5 var(--sans);
+  margin-top: 0.25rem;
+}
+.safari-lodge-stay .excursions button {
+  border: 1px solid rgb(255 255 255 / 16%);
+}
+.safari-lodge-stay .food-feature .big-scene {
+  background: var(--ink);
+  min-height: 0;
+  padding: 0;
+  aspect-ratio: 1440/890;
+}
+.safari-lodge-stay .food-feature .big-scene > .collection-photo:first-child {
+  top: -0.34%;
+  height: 118.06%;
+}
+.safari-lodge-stay .food-feature .big-scene::after {
+  background: linear-gradient(
+    #2724219e,
+    transparent 50%,
+    transparent 70%,
+    #27242159
+  );
+}
+.safari-lodge-stay .food-feature .big-scene > div {
+  position: absolute;
+  inset: 9.96% auto auto var(--g);
+  width: auto;
+}
+.safari-lodge-stay .food-feature .big-scene h2 {
+  font-size: min(9.52vw, 9rem);
+  letter-spacing: 0;
+  line-height: 1;
+}
+.safari-lodge-stay .food-feature .big-scene > .garden-foreground {
+  inset: 9.89% auto auto 32.15%;
+  width: 46.46%;
+  height: auto;
+  z-index: 1;
+  pointer-events: none;
+}
+@media (min-width: 43.8125rem) {
+  .safari-lodge-stay .stay-hero[data-stay]::after {
+    background:
+      linear-gradient(#223a5c85, #223a5c66 50%, #223a5c42 80%, transparent)
+        top / 100% 22.3% no-repeat,
+      radial-gradient(
+        ellipse 43% 37.5% at 14% 96%,
+        #272421e6,
+        #272421b8 45%,
+        #2724214d 75%,
+        transparent
+      ),
+      radial-gradient(
+        ellipse 35% 27% at 86% 98%,
+        #272421bf,
+        #27242180 45%,
+        transparent
+      );
+  }
+  .safari-lodge-stay .stay-hero[data-stay] h1 {
+    top: max(6.4rem, 12.19%);
+  }
+  .safari-lodge-stay .stay-booking-row > div:first-child {
+    display: grid;
+    align-content: center;
+    min-height: min(7.64vw, 6.875rem);
+    padding-left: min(9.58vw, 8.625rem);
+    background: url("/media/lodge-map.svg") left center / min(7.78vw, 7rem) auto
+      no-repeat;
+  }
+  .safari-lodge-stay .stay-booking-row p {
+    margin-top: 0.375rem;
+  }
+  .safari-lodge-stay .excursions button[aria-pressed="true"] {
+    flex: 0 0 40.59%;
+  }
+  .safari-lodge-stay .excursions small {
+    display: flex;
+    justify-content: space-between;
+  }
+  .safari-lodge-stay .excursions img {
+    height: 89.29%;
+  }
+  .safari-lodge-stay .excursions [aria-pressed="true"] img {
+    height: 78.57%;
+  }
+  .safari-lodge-stay .excursions button:nth-child(4) img {
+    top: -29.76%;
+    height: 119.05%;
+    object-position: 30.2% center;
+  }
+  .safari-lodge-stay .excursions [aria-pressed="true"]::after {
+    background: linear-gradient(
+      #27242199,
+      transparent 32%,
+      #2724211a 52%,
+      var(--ink) 79%
+    );
+  }
+  .safari-lodge-stay .dish-copy h3 {
+    white-space: pre;
+    font-size: min(3.61vw, 3.25rem);
+  }
+  .safari-lodge-stay .dish-progress {
+    --line: rgb(250 248 244 / 28%);
+  }
+}
+@media (max-width: 43.75rem) {
+  .safari-lodge-stay .stay-hero[data-stay]::after {
+    background:
+      linear-gradient(#627c98 0 37%, #627c98bf 55%, #627c9840 80%, transparent)
+        top / 100% 39.47% no-repeat,
+      linear-gradient(
+        transparent 50%,
+        #27242166 65%,
+        #272421cc 76%,
+        var(--ink)
+      );
+  }
+  .safari-lodge-stay .stay-hero[data-stay] h1 {
+    font-size: 12.82vw;
+  }
+  .safari-lodge-stay #overview .illustrated-amenities .fact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .safari-lodge-stay .food-feature .big-scene {
+    aspect-ratio: 390/640;
+  }
+  .safari-lodge-stay .food-feature .big-scene > .collection-photo:first-child {
+    inset: 17.26% auto auto -64.1%;
+    width: 206.77%;
+    max-width: none;
+    height: 91.94%;
+  }
+  .safari-lodge-stay .food-feature .big-scene::after {
+    background: linear-gradient(var(--ink) 0 17%, transparent 56.25%);
+  }
+  .safari-lodge-stay .food-feature .big-scene h2 {
+    max-width: 90vw;
+    font-size: 17.11vw;
+  }
+  .safari-lodge-stay .food-feature .big-scene > .garden-foreground {
+    inset: 25.2% auto auto 2.36%;
+    width: 96%;
+  }
+  .safari-lodge-stay .food-slider {
+    background: var(--paper);
+    color: var(--ink);
+    margin: 0;
+  }
+  .safari-lodge-stay .dish-copy h3 {
+    font-size: 1.75rem;
+  }
+}

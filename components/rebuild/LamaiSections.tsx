@@ -82,17 +82,26 @@ export function LamaiReviews({ section }: { section: Section }) {
               index * 4,
               index * 4 + 4,
             );
+            const [name, date] = author.split(", ");
             return (
               <figure key={lodge}>
                 <h3>{lodge}</h3>
                 <small>
-                  <span className="review-circles" aria-hidden="true">
-                    ●●●●●
+                  <span
+                    className="lamai-rating"
+                    data-half={rating.startsWith("4.5 ")}
+                    aria-hidden="true"
+                  >
+                    {Array.from({ length: 5 }, (_, i) => <i key={i} />)}
                   </span>
                   {rating}
                 </small>
                 <blockquote>{quote}</blockquote>
-                <figcaption>{author}</figcaption>
+                <figcaption>
+                  {name}
+                  <span className="author-separator">, </span>
+                  <span>{date}</span>
+                </figcaption>
               </figure>
             );
           })}
