@@ -14,7 +14,7 @@
 }
 .collection-home .map-panel .map-stay img.photo {
   flex-shrink: 0;
-  border-radius: 6px;
+  border-radius: 0.375rem;
 }
 .collection-home .pin:not([aria-pressed="true"]):not(:hover) {
   opacity: 0.78;
@@ -51,7 +51,7 @@
   height: 162.58%;
   top: -50.8%;
 }
-@media (min-width: 701px) {
+@media (min-width: 43.8125rem) {
   .collection-home .scene.lamai .front {
     display: block;
   }
@@ -71,16 +71,16 @@
     object-position: 18% bottom;
   }
 }
-@media (max-width: 700px) {
+@media (max-width: 43.75rem) {
   .collection-home .scene.lamai {
-    --x: calc(50% - 274px);
-    --y: -168px;
-    --w: 560px;
-    --h: 840px;
-    --size: 560px 233.33px;
+    --x: calc(50% - 17.125rem);
+    --y: -10.5rem;
+    --w: 35rem;
+    --h: 52.5rem;
+    --size: 35rem 14.583125rem;
   }
   .collection-home .scene.lamai {
-    --pos: calc(50% + 6px) 87px;
+    --pos: calc(50% + 0.375rem) 5.4375rem;
   }
   .collection-home .mosaic .tile.eserian > .photo {
     width: 147%;
@@ -92,26 +92,26 @@
     background: linear-gradient(var(--ink) 20%, transparent 66%);
   }
   .collection-home .feature :is(.garden-back, .garden-flowers) {
-    inset: 148px auto auto calc(50% - 266px);
-    width: 725px;
-    height: 482px;
+    inset: 9.25rem auto auto calc(50% - 16.625rem);
+    width: 45.3125rem;
+    height: 30.125rem;
   }
   .collection-home .feature:after {
-    top: 490px;
-    height: 145px;
+    top: 30.625rem;
+    height: 9.0625rem;
     background: linear-gradient(transparent, var(--ink) 94%);
   }
   .collection-home .feature h2 {
-    top: 47px;
+    top: 2.9375rem;
   }
 }
 
 /* Between the phone/tablet and wide-desktop layouts, retain the desktop
    composition while allowing text and touch targets to set a minimum size. */
-@media (min-width: 961px) and (max-width: 1280px) {
+@media (min-width: 60.0625rem) and (max-width: 80rem) {
   .collection-home,
   :is(.collection-home, .lamai-stay) + footer {
-    font-size: clamp(14px, 1.181vw, 17px);
+    font-size: clamp(0.875rem, 1.181vw, 1.0625rem);
   }
   .collection-home .padded {
     padding-block: 8.3333vw;
@@ -124,14 +124,14 @@
   .collection-home .picker > * {
     gap: 0.83vw;
     padding-top: 1.25vw;
-    font-size: max(13px, 1.111vw);
+    font-size: max(0.8125rem, 1.111vw);
   }
   .collection-home .picker img {
     width: 4.1667vw;
     height: 4.1667vw;
   }
   .collection-home .picker small {
-    font-size: max(12px, 1.042vw);
+    font-size: max(0.75rem, 1.042vw);
   }
   .collection-home .hero-bottom {
     bottom: 2.7778vw;
@@ -172,17 +172,17 @@
     gap: 0.8333vw;
   }
   .collection-home .activity {
-    height: max(425px, 41.667vw);
+    height: max(26.5625rem, 41.667vw);
   }
   .collection-home .activity .intro,
   .collection-home .end-row p,
   .collection-home .room-copy p,
   .collection-home .questions > div > p {
-    font-size: max(16px, 1.458vw);
+    font-size: max(1rem, 1.458vw);
   }
   .collection-home .story p {
     max-width: 48.61vw;
-    font-size: max(17px, 1.667vw);
+    font-size: max(1.0625rem, 1.667vw);
   }
   .collection-home .story .row {
     margin-top: 1.806vw;
@@ -200,16 +200,16 @@
     line-height: 1.058;
   }
   .collection-home .map-panel p {
-    font-size: max(13px, 1.181vw);
+    font-size: max(0.8125rem, 1.181vw);
     margin: 0.972vw 0 1.528vw;
   }
   .collection-home .map-stay button {
-    min-height: calc(6.59722vw - 1px);
+    min-height: calc(6.59722vw - 0.0625rem);
     gap: 1.25vw;
     font-size: 1.806vw;
   }
   .collection-home .map-stay small {
-    font-size: max(12px, 1.042vw);
+    font-size: max(0.75rem, 1.042vw);
   }
   .collection-home .map-stay .photo {
     width: 5.833vw;
@@ -217,8 +217,8 @@
   }
   .collection-home .map-stay i,
   .collection-home .map-stay a {
-    width: max(32px, 3.056vw);
-    height: max(32px, 3.056vw);
+    width: max(2rem, 3.056vw);
+    height: max(2rem, 3.056vw);
   }
   .collection-home .map-stay :is(i, a) img {
     width: 1.389vw;
@@ -307,11 +307,11 @@
     gap: 0.972vw;
   }
   .collection-home .review-grid article h3 {
-    font-size: max(17px, 1.528vw);
+    font-size: max(1.0625rem, 1.528vw);
     line-height: 1.24;
   }
   .collection-home .review-grid article p {
-    font-size: max(13px, 1.042vw);
+    font-size: max(0.8125rem, 1.042vw);
     line-height: 1.47;
   }
   .collection-home .review-grid article small {
@@ -342,8 +342,8 @@
     font-size: 1.806vw;
   }
   .collection-home .party button {
-    width: max(32px, 3.056vw);
-    height: max(32px, 3.056vw);
+    width: max(2rem, 3.056vw);
+    height: max(2rem, 3.056vw);
   }
   .collection-home .party > div > div {
     padding: 0.417vw;
@@ -353,7 +353,7 @@
     padding-top: 1.944vw;
   }
   .collection-home .months button {
-    height: max(34px, 3.333vw);
+    height: max(2.125rem, 3.333vw);
   }
   .collection-home :is(.regions, .months) {
     margin-top: 1.111vw;
@@ -368,10 +368,10 @@
   }
   .collection-home .months {
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 4px;
+    gap: 0.25rem;
   }
   .collection-home .months button {
-    font-size: max(12px, 1.111vw);
+    font-size: max(0.75rem, 1.111vw);
   }
   :is(.collection-home, .lamai-stay) + footer .columns > div,
   :is(.collection-home, .lamai-stay) + footer .columns nav {

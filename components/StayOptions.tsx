@@ -104,7 +104,7 @@ export function Suites() {
     <div className="suites" data-state={roomOptions[room][0]}>
       <Photo
         name={roomOptions[room][1]}
-        sizes="(max-width:840px) 100vw,62vw"
+        sizes="(max-width:52.5rem) 100vw,62vw"
         alt={roomOptions[room][0] + " at Eserian"}
       />
       <div>

@@ -91,7 +91,7 @@ function Dining() {
                     ? "A garden lunch at Amani Farmhouse"
                     : "Fresh dishes at Olduvai Restaurant",
                 }}
-                sizes="(max-width:700px) 42vw,25vw"
+                sizes="(max-width:43.75rem) 42vw,25vw"
               />
               <Icon name="open" size={52} />
             </div>

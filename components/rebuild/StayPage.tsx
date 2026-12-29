@@ -5,6 +5,7 @@ import {
   LamaiReviews,
   LamaiRelated,
 } from "./LamaiSections";
+import { SectionTabs } from "./SectionTabs";
 import { LamaiDishes } from "./LamaiDishes";
 import { getArt, StayArt } from "./StayArt";
 import { notFound } from "next/navigation";
@@ -312,7 +313,7 @@ export function StayPage({ slug }: { slug: string }) {
             </div>
           </div>
         </section>
-        <nav className="section-tabs" aria-label="On this page">
+        <SectionTabs>
           {stay.sections[1].text.slice(0, -1).map((label) => {
             const target = sections.find(
               (s) =>
@@ -330,7 +331,7 @@ export function StayPage({ slug }: { slug: string }) {
             );
           })}
           <span>{stay.sections[1].text.at(-1)}</span>
-        </nav>
+        </SectionTabs>
         {sections.map((s) => (
           <section
             id={anchor(s.name)}

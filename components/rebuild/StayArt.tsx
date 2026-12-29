@@ -20,7 +20,7 @@ export function StayArt({
     "/media/collection/" + hash + "-" + width + ".webp";
   return (
     <picture className={front ? "art-cut" : "art-bg"}>
-      {phone && <source media="(max-width:700px)" srcSet={file(phone, 1440)} />}
+      {phone && <source media="(max-width:43.75rem)" srcSet={file(phone, 1440)} />}
       <img
         alt={front ? "" : alt}
         src={file(desk || phone, 1440)}

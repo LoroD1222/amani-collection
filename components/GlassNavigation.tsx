@@ -1,4 +1,5 @@
 "use client";
+import { measuredRem, rootFontSize } from "./measure";
 
 import { ViewTransition, useLayoutEffect, useRef, type ReactNode } from "react";
 
@@ -25,8 +26,15 @@ export function GlassNavigation({ children }: { children: ReactNode }) {
         item(document.activeElement) ??
         nav.querySelector<HTMLElement>("[aria-current]");
       if (selected && nav.offsetWidth) {
-        nav.style.setProperty("--glass-x", selected.offsetLeft + "px");
-        nav.style.setProperty("--glass-width", selected.offsetWidth + "px");
+        const root = rootFontSize();
+        nav.style.setProperty(
+          "--glass-x",
+          measuredRem(selected.offsetLeft, root),
+        );
+        nav.style.setProperty(
+          "--glass-width",
+          measuredRem(selected.offsetWidth, root),
+        );
       }
       nav.toggleAttribute("data-selected", !!selected);
     }

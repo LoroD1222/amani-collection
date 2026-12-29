@@ -124,7 +124,7 @@ export function Gallery({
               aria-pressed={index === i}
               onClick={() => setIndex(i)}
             >
-              <Picture photo={p} sizes="90px" />
+              <Picture photo={p} sizes="5.625rem" />
             </button>
           ))}
         </div>

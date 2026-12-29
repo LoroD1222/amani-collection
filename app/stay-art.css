@@ -136,7 +136,7 @@
   width: 108.3333%;
   height: 25.0363%;
 }
-@media (max-width: 700px) {
+@media (max-width: 43.75rem) {
   .stay-hero[data-stay="eserian-ngorongoro"] {
     height: 194.8718vw;
   }

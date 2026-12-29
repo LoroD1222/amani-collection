@@ -179,7 +179,7 @@ export default function Planner() {
           <Photo
             name="river"
             alt="Wildebeest crossing the Mara River"
-            sizes="(max-width:980px) 100vw, 45vw"
+            sizes="(max-width:61.25rem) 100vw, 45vw"
           />
           <div>
             <h2 data-audit="trip-title">Plan your trip</h2>
@@ -199,7 +199,7 @@ export default function Planner() {
                   aria-pressed={stops.includes(i)}
                   onClick={() => toggle(i)}
                 >
-                  <Photo name={photo} sizes="(max-width:680px) 40vw, 22vw" />
+                  <Photo name={photo} sizes="(max-width:42.5rem) 40vw, 22vw" />
                   <i>{stops.includes(i) && <Icon name="tick" size={16} />}</i>
                   <span>
                     {regions[i]}

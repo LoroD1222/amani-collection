@@ -8,7 +8,7 @@ import {
 } from "react";
 import { whatsApp } from "../content";
 import { months } from "../trip";
-import { Action } from "../Media";
+import { Action, Icon } from "../Media";
 import { Overlay, Confirmation, Gallery } from "./Overlay";
 import { Picture } from "./Picture";
 import { Enquiry } from "./Enquiry";
@@ -309,7 +309,7 @@ export function Rooms({
             aria-pressed={b.room === i}
             onClick={() => b.choose(i)}
           >
-            <Picture photo={v.photos[0]} sizes="100px" />
+            <Picture photo={v.photos[0]} sizes="6.25rem" />
             <span>
               {v.text[0]}
               <small>{v.text[4 + 2 * i]}</small>
@@ -403,7 +403,12 @@ export function Photos({
             aria-label={i === 0 ? "See all photos" : "Open gallery: " + p.image}
           >
             <Picture photo={p} sizes="65vw" />
-            {i === 0 && <span>See all photos ↗</span>}
+            {i === 0 && (
+              <span className="gallery-open-label">
+                See all photos
+                <Icon name="arrow-dark" />
+              </span>
+            )}
           </button>
         ))}
       </div>
@@ -564,7 +569,7 @@ export function FeatureOptions({
           <picture>
             {selected === 0 && (
               <source
-                media="(max-width:700px)"
+                media="(max-width:43.75rem)"
                 srcSet="/media/lamai/map-plane-phone.webp"
               />
             )}

@@ -88,7 +88,7 @@ export function RouteMap({
                 style={at(x, y)}
                 className={stop === i ? "selected-place" : ""}
               >
-                <Photo name={photo} sizes="38px" />
+                <Photo name={photo} sizes="2.375rem" />
                 {name}
               </a>
             </div>

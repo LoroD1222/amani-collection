@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
-import { Action } from "../Media";
+import { Action, Icon } from "../Media";
 import { Picture } from "./Picture";
 import type { Option, Section } from "./model";
 
@@ -57,31 +57,36 @@ export function LamaiDishes({
           <Action tone="dark" href="/restaurants">
             {active.text[2]}
           </Action>
-          <div className="dish-progress">
-            {options.map((dish, i) => (
+          <div className="dish-footer">
+            <div className="dish-progress">
+              {options.map((dish, i) => (
+                <button
+                  key={dish.name}
+                  type="button"
+                  aria-label={"Show " + dish.text[3]}
+                  aria-pressed={i === selected}
+                  onClick={() => select(i)}
+                />
+              ))}
+            </div>
+            <div className="dish-caption">
+              <h4>{active.text[3]}</h4>
+              <small>{active.text[4]}</small>
+            </div>
+            <div className="gallery-control">
               <button
-                key={dish.name}
-                type="button"
-                aria-label={"Show " + dish.text[3]}
-                aria-pressed={i === selected}
-                onClick={() => select(i)}
-              />
-            ))}
-          </div>
-          <div className="dish-caption">
-            <h4>{active.text[3]}</h4>
-            <small>{active.text[4]}</small>
-          </div>
-          <div className="gallery-control">
-            <button
-              aria-label="Previous dish"
-              onClick={() => select(selected - 1)}
-            >
-              ←
-            </button>
-            <button aria-label="Next dish" onClick={() => select(selected + 1)}>
-              →
-            </button>
+                aria-label="Previous dish"
+                onClick={() => select(selected - 1)}
+              >
+                <Icon name="arrow-dark" />
+              </button>
+              <button
+                aria-label="Next dish"
+                onClick={() => select(selected + 1)}
+              >
+                <Icon name="arrow-dark" />
+              </button>
+            </div>
           </div>
         </div>
         <div
@@ -97,7 +102,7 @@ export function LamaiDishes({
                 photo={dish.photos.find(
                   (p) => p.image === "Photo: " + dish.text[3],
                 )}
-                sizes="(max-width:700px) 75vw,57vw"
+                sizes="(max-width:43.75rem) 75vw,57vw"
               />
               <figcaption>
                 <h4>{dish.text[3]}</h4>

@@ -39,7 +39,14 @@ export function Photo({
 }
 export function Icon({ name, size = 20 }: { name: string; size?: number }) {
   return (
-    <img alt="" width={size} height={size} src={"/media/" + name + ".svg"} />
+    <img
+      alt=""
+      className="media-icon"
+      width={size}
+      height={size}
+      style={{ "--icon-size": size / 16 + "rem" } as CSSProperties}
+      src={"/media/" + name + ".svg"}
+    />
   );
 }
 export function Logo() {

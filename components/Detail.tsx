@@ -72,7 +72,7 @@ export function Cover({
         name={photo}
         priority
         sizes={
-          photo === "balloonSky" ? "(max-width: 700px) 100vw, 135vw" : "100vw"
+          photo === "balloonSky" ? "(max-width: 43.75rem) 100vw, 135vw" : "100vw"
         }
       />
     </div>
@@ -93,7 +93,7 @@ export function Cover({
             name={cutout}
             priority
             className="cutout"
-            sizes="(max-width:700px) 100vw, 56vw"
+            sizes="(max-width:43.75rem) 100vw, 56vw"
           />
           <div className="fade" />
         </>
@@ -103,7 +103,7 @@ export function Cover({
   );
 }
 export function Picture({ name, alt }: { name: PhotoName; alt: string }) {
-  return <Photo name={name} sizes="(max-width:840px) 100vw, 55vw" alt={alt} />;
+  return <Photo name={name} sizes="(max-width:52.5rem) 100vw, 55vw" alt={alt} />;
 }
 export function SceneCard({
   title,

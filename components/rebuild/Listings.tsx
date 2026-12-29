@@ -63,7 +63,7 @@ export function Activities() {
                   <Picture
                     photo={photo(c.hash, "")}
                     priority={i === 0}
-                    sizes="(max-width:700px) 50vw, 40vw"
+                    sizes="(max-width:43.75rem) 50vw, 40vw"
                   />
                   <div>
                     <h2>{c.name}</h2>
@@ -94,7 +94,7 @@ export function Activities() {
                 setDay(0);
               }}
             >
-              <Picture photo={photo(r.photo, r.name)} sizes="240px" />
+              <Picture photo={photo(r.photo, r.name)} sizes="15rem" />
               <strong>{r.days.length}</strong>
               <span>{r.name}</span>
             </button>
@@ -222,7 +222,7 @@ export function Dining() {
                   }}
                 >
                   <Picture
-                    sizes="(max-width:700px) 100vw, 55vw"
+                    sizes="(max-width:43.75rem) 100vw, 55vw"
                     photo={photo(c.hash, "")}
                     priority={i === 0}
                   />
@@ -254,7 +254,7 @@ export function Dining() {
             className="reservation-waiter"
             name="reservations/waiter"
             alt="Amani host serving drinks"
-            sizes="(max-width:700px) 100vw, 49vw"
+            sizes="(max-width:43.75rem) 100vw, 49vw"
           />
         </section>
         <section

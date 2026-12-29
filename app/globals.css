@@ -4,9 +4,9 @@
   --clay: #b5622a;
   --deep: #904a1e;
   --line: #27242129;
-  --g: clamp(20px, 2.77778vw, 64px);
+  --g: clamp(1.25rem, 2.77778vw, 4rem);
   --button: #ab5723;
-  --radius: 6px;
+  --radius: 0.375rem;
 }
 * {
   box-sizing: border-box;
@@ -28,7 +28,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   font:
-    400 17px/1.55 var(--sans),
+    400 1.0625rem/1.55 var(--sans),
     sans-serif;
 }
 body:has(dialog[open]) {
@@ -60,13 +60,17 @@ button:disabled {
   opacity: 0.5;
 }
 :focus-visible {
-  outline: 3px solid #11669b;
-  outline-offset: 3px;
-  box-shadow: 0 0 0 3px white;
+  outline: 0.1875rem solid #11669b;
+  outline-offset: 0.1875rem;
+  box-shadow: 0 0 0 0.1875rem white;
 }
 img {
   display: block;
   max-width: 100%;
+}
+:where(.media-icon) {
+  width: var(--icon-size);
+  height: var(--icon-size);
 }
 .photo {
   object-fit: cover;
@@ -82,17 +86,17 @@ h3,
 .activity-name,
 blockquote {
   font:
-    400 96px/1.04 var(--serif),
+    400 6rem/1.04 var(--serif),
     serif;
   letter-spacing: -0.025em;
 }
 h2 {
-  font-size: clamp(44px, 6.66667vw, 113px);
+  font-size: clamp(2.75rem, 6.66667vw, 7.0625rem);
 }
 h3,
 .map-panel h2,
 .activity-name {
-  font-size: clamp(36px, 3.61111vw, 62px);
+  font-size: clamp(2.25rem, 3.61111vw, 3.875rem);
   line-height: 1.06;
   letter-spacing: -0.015em;
 }
@@ -105,7 +109,7 @@ h3,
 .regions button,
 .party output {
   font:
-    400 26px/1.24 var(--serif),
+    400 1.625rem/1.24 var(--serif),
     serif;
   letter-spacing: -0.005em;
 }
@@ -113,7 +117,7 @@ small,
 .legal {
   display: block;
   font:
-    500 15px/1.45 var(--sans),
+    500 0.9375rem/1.45 var(--sans),
     sans-serif;
   letter-spacing: 0;
 }
@@ -121,7 +125,7 @@ b,
 strong,
 .cta {
   font:
-    600 16px/1.4 var(--sans),
+    600 1rem/1.4 var(--sans),
     sans-serif;
 }
 .ink {
@@ -129,7 +133,7 @@ strong,
   background-color: var(--ink);
 }
 .padded {
-  padding: 120px var(--g);
+  padding: 7.5rem var(--g);
 }
 .row,
 .actions,
@@ -161,21 +165,21 @@ header,
 }
 .row {
   align-items: flex-end;
-  gap: 20px;
+  gap: 1.25rem;
 }
 .actions {
-  gap: clamp(12px, 2.08333vw, 30px);
+  gap: clamp(0.75rem, 2.08333vw, 1.875rem);
 }
 .cta {
   display: inline-flex;
-  border-radius: 4px;
+  border-radius: 0.25rem;
   overflow: hidden;
   white-space: nowrap;
   flex: none;
   vertical-align: top;
 }
 .cta span {
-  padding: 0 26px;
+  padding: 0 1.625rem;
 }
 .cta span,
 .cta i,
@@ -185,15 +189,15 @@ header,
 .party button {
   display: grid;
   place-items: center;
-  height: 54px;
+  height: 3.375rem;
 }
 .cta i {
-  width: 54px;
+  width: 3.375rem;
   overflow: hidden;
   transition: background-color 0.3s;
 }
 .cta.clay {
-  gap: 3px;
+  gap: 0.1875rem;
   color: white;
 }
 .clay span,
@@ -230,10 +234,10 @@ header,
     transform: translateX(0);
   }
   45% {
-    transform: translateX(42px);
+    transform: translateX(2.625rem);
   }
   46% {
-    transform: translateX(-42px);
+    transform: translateX(-2.625rem);
   }
   100% {
     transform: none;
@@ -250,8 +254,8 @@ header,
 .skip,
 .sr-only {
   position: absolute;
-  width: 1px;
-  height: 1px;
+  width: 0.0625rem;
+  height: 0.0625rem;
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
@@ -260,7 +264,7 @@ header,
   width: auto;
   height: auto;
   clip-path: none;
-  padding: 16px;
+  padding: 1rem;
   z-index: 30;
   background: white;
   color: black;
@@ -269,9 +273,9 @@ dialog {
   border: 0;
   color: var(--ink);
   background: var(--paper);
-  border-radius: 8px;
-  padding: 40px;
-  width: min(560px, 94vw);
+  border-radius: 0.5rem;
+  padding: 2.5rem;
+  width: min(35rem, 94vw);
   max-height: 90dvh;
   overscroll-behavior: contain;
 }
@@ -282,22 +286,22 @@ dialog::backdrop {
   background: #17120ed6;
 }
 dialog h3 {
-  padding-right: 32px;
-  font-size: 36px;
-  margin-bottom: 16px;
+  padding-right: 2rem;
+  font-size: 2.25rem;
+  margin-bottom: 1rem;
 }
 .close,
 .gallery button {
-  font: 32px/1 var(--sans);
-  height: 44px;
-  width: 44px;
+  font: 2rem/1 var(--sans);
+  height: 2.75rem;
+  width: 2.75rem;
   text-align: center;
   flex: none;
 }
 .close {
   position: absolute;
-  right: 10px;
-  top: 10px;
+  right: 0.625rem;
+  top: 0.625rem;
   background: var(--paper);
   color: var(--ink);
   border-radius: 50%;
@@ -305,9 +309,9 @@ dialog h3 {
 }
 .overview {
   display: grid;
-  gap: 4px;
-  border-top: 1px solid var(--line);
-  padding: 14px 0;
+  gap: 0.25rem;
+  border-top: 0.0625rem solid var(--line);
+  padding: 0.875rem 0;
   width: 100%;
 }
 .overview:hover {
@@ -329,30 +333,30 @@ dialog h3 {
 }
 .stage {
   height: 68.05556vw;
-  min-height: 650px;
+  min-height: 40.625rem;
   overflow: clip;
 }
 header {
   position: relative;
   margin: 0 var(--g);
-  padding: 28px 0 24px;
-  border-bottom: 1px solid #faf8f43d;
+  padding: 1.75rem 0 1.5rem;
+  border-bottom: 0.0625rem solid #faf8f43d;
   z-index: 3;
 }
 header nav {
-  gap: 34px;
+  gap: 2.125rem;
   font-weight: 600;
-  line-height: 24px;
+  line-height: 1.5rem;
 }
 header .glass-navigation {
-  gap: 2px;
-  padding: 7px 9px;
-  margin-inline-start: -12px;
-  --glass-x: 0px;
-  --glass-width: 0px;
+  gap: 0.125rem;
+  padding: 0.4375rem 0.5625rem;
+  margin-inline-start: -0.75rem;
+  --glass-x: 0rem;
+  --glass-width: 0rem;
   position: relative;
   isolation: isolate;
-  border-radius: 999px;
+  border-radius: 62.4375rem;
 }
 .glass-navigation::before,
 .glass-navigation > .glass-indicator {
@@ -365,19 +369,19 @@ header .glass-navigation {
   inset: 0;
   z-index: -2;
   background: linear-gradient(160deg, #ffffff30, #b3a59514 70%, #ffffff21);
-  border: 1px solid color-mix(in srgb, currentColor 17%, transparent);
-  box-shadow: inset 0 1px 0 #ffffff61, 0 3px 10px #30251912;
-  -webkit-backdrop-filter: blur(16px) saturate(125%);
-  backdrop-filter: blur(16px) saturate(125%);
+  border: 0.0625rem solid color-mix(in srgb, currentColor 17%, transparent);
+  box-shadow: inset 0 0.0625rem 0 #ffffff61, 0 0.1875rem 0.625rem #30251912;
+  -webkit-backdrop-filter: blur(1rem) saturate(125%);
+  backdrop-filter: blur(1rem) saturate(125%);
 }
 .glass-navigation > .glass-indicator {
   z-index: -1;
-  inset: 7px auto 7px 0;
+  inset: 0.4375rem auto 0.4375rem 0;
   width: var(--glass-width);
   opacity: 0;
   transform: translateX(var(--glass-x));
   background: linear-gradient(145deg, #fffdf7db, #deccb48f 58%, #faf1dfac);
-  box-shadow: inset 0 1px 1px #fff9, inset 0 -1px 1px #4f341b25, 0 2px 5px #33211124;
+  box-shadow: inset 0 0.0625rem 0.0625rem #fff9, inset 0 -0.0625rem 0.0625rem #4f341b25, 0 0.125rem 0.3125rem #33211124;
   transition: transform 580ms cubic-bezier(.42,0,.22,1), width 480ms cubic-bezier(.42,0,.22,1), opacity 200ms ease-out;
 }
 .glass-navigation[data-selected] > .glass-indicator {
@@ -393,14 +397,14 @@ header .glass-navigation {
   background: linear-gradient(145deg, #fff8e83d, #ddcdb22b 60%, #ffffff45);
 }
 header .glass-navigation > :is(a, button) {
-  padding: 10px clamp(9px, calc(7vw - 59px), 18px);
-  border-radius: 999px;
+  padding: 0.625rem clamp(0.5625rem, calc(7vw - 3.6875rem), 1.125rem);
+  border-radius: 62.4375rem;
   white-space: nowrap;
   text-decoration: none;
 }
 .glass-navigation > :focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
+  outline: 0.125rem solid currentColor;
+  outline-offset: 0.125rem;
 }
 ::view-transition-group(.glass-travel) {
   animation-duration: 580ms;
@@ -428,20 +432,20 @@ header nav:not(.glass-navigation) a:hover,
 .legal a:hover,
 .menu a:hover {
   text-decoration: underline;
-  text-underline-offset: 5px;
+  text-underline-offset: 0.3125rem;
 }
 header .glass-navigation a[aria-current] {
   text-decoration: none;
 }
 .brand {
   position: absolute;
-  top: 22px;
+  top: 1.375rem;
   left: 50%;
   transform: translateX(-50%);
 }
-@media (min-width: 701px) and (max-width: 1176px) {
+@media (min-width: 43.8125rem) and (max-width: 73.5rem) {
   header > .brand .logo {
-    width: clamp(118px, calc(25vw - 112px), 182px);
+    width: clamp(7.375rem, calc(25vw - 7rem), 11.375rem);
   }
 }
 .logo {
@@ -457,10 +461,10 @@ header .glass-navigation a[aria-current] {
 .menu nav {
   display: grid;
   gap: 0;
-  font: 24px var(--serif);
+  font: 1.5rem var(--serif);
 }
 .menu nav a {
-  padding: 10px 0;
+  padding: 0.625rem 0;
 }
 .scene,
 .grade,
@@ -506,7 +510,7 @@ header .glass-navigation a[aria-current] {
 .scene.eserian .land {
   filter: saturate(0.88) contrast(1.03);
 }
-@media (min-width: 701px) {
+@media (min-width: 43.8125rem) {
   .scene.eserian .grade {
     background: linear-gradient(
       #1f1a16d1,
@@ -552,7 +556,7 @@ header .glass-navigation a[aria-current] {
   height: var(--h);
 }
 .sky {
-  transform: translateY(calc(-100% + 1px)) scaleY(-1);
+  transform: translateY(calc(-100% + 0.0625rem)) scaleY(-1);
 }
 .lodge .sky img {
   object-fit: fill;
@@ -588,33 +592,33 @@ header .glass-navigation a[aria-current] {
 }
 .hero-bottom {
   position: absolute;
-  bottom: 40px;
+  bottom: 2.5rem;
   left: var(--g);
   right: var(--g);
 }
 .place {
-  gap: 26px;
+  gap: 1.625rem;
 }
 .place > img {
-  height: 110px;
+  height: 6.875rem;
 }
 .place p {
-  max-width: 370px;
-  margin-top: 6px;
+  max-width: 23.125rem;
+  margin-top: 0.375rem;
 }
 .picker {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  padding: 0 var(--g) 36px;
-  gap: 12px;
+  padding: 0 var(--g) 2.25rem;
+  gap: 0.75rem;
 }
 .picker > * {
   display: flex;
   align-items: center;
-  gap: 14px;
-  border-top: 3px solid #faf8f440;
-  padding-top: 18px;
-  font: 600 16px/1.4 var(--sans);
+  gap: 0.875rem;
+  border-top: 0.1875rem solid #faf8f440;
+  padding-top: 1.125rem;
+  font: 600 1rem/1.4 var(--sans);
   min-width: 0;
 }
 .picker span,
@@ -632,22 +636,22 @@ header .glass-navigation a[aria-current] {
   border-color: var(--clay);
 }
 .picker img {
-  width: 60px;
-  height: 60px;
+  width: 3.75rem;
+  height: 3.75rem;
   flex: none;
-  border-radius: 4px;
+  border-radius: 0.25rem;
 }
 .picker small {
-  margin-top: 2px;
+  margin-top: 0.125rem;
 }
 .play {
   position: absolute;
   bottom: 0;
   right: var(--g);
-  width: 36px;
-  height: 36px;
+  width: 2.25rem;
+  height: 2.25rem;
   text-align: center;
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: white;
 }
 
@@ -657,25 +661,25 @@ header .glass-navigation a[aria-current] {
   white-space: nowrap;
 }
 .filters {
-  gap: 8px;
-  margin: 32px 0;
+  gap: 0.5rem;
+  margin: 2rem 0;
 }
 .filters button,
 .months button {
   line-height: 1.4;
-  height: 48px;
-  font-size: 16px;
+  height: 3rem;
+  font-size: 1rem;
   font-weight: 600;
   text-align: center;
-  border-radius: 4px;
+  border-radius: 0.25rem;
   background: #efeae2;
   transition: background-color 0.25s;
 }
 .filters button {
-  padding: 0 20px;
+  padding: 0 1.25rem;
 }
 .filters button:first-child {
-  min-width: 132px;
+  min-width: 8.25rem;
 }
 .filters button:hover,
 .months button:hover {
@@ -689,7 +693,7 @@ header .glass-navigation a[aria-current] {
 .mosaic {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: 1rem;
 }
 .tile,
 .activity,
@@ -706,18 +710,18 @@ header .glass-navigation a[aria-current] {
   background: var(--ink);
 }
 .tile {
-  padding: 28px;
+  padding: 1.75rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   min-height: 43.05556vw;
-  gap: 60px;
+  gap: 3.75rem;
 }
 .mosaic:not(.filtered) {
   grid-template-columns: 452fr 204fr 204fr 452fr;
-  grid-template-rows: round(45.83333vw, 1px) round(38.88889vw, 1px) round(
+  grid-template-rows: round(45.83333vw, 0.0625rem) round(38.88889vw, 0.0625rem) round(
       43.05556vw,
-      1px
+      0.0625rem
     );
 }
 .mosaic:not(.filtered) .tile {
@@ -793,38 +797,38 @@ header .glass-navigation a[aria-current] {
   align-items: flex-start;
 }
 .tile-top span {
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 500;
-  line-height: 22px;
+  line-height: 1.375rem;
   background: var(--paper);
   color: var(--ink);
-  padding: 8px 14px;
-  border-radius: 4px;
+  padding: 0.5rem 0.875rem;
+  border-radius: 0.25rem;
 }
 .tile-copy {
   display: grid;
-  gap: 10px;
+  gap: 0.625rem;
 }
 .tile-copy strong {
-  font-size: 18px;
+  font-size: 1.125rem;
 }
 
 /* Day panels and story */
 .activities {
-  padding-bottom: 31px;
+  padding-bottom: 1.9375rem;
 }
 .activities .row:first-child p {
-  font-size: 30px;
+  font-size: 1.875rem;
   line-height: 1.3;
   letter-spacing: -0.01em;
 }
 .panels {
   display: flex;
-  gap: 12px;
-  margin: 56px 0 36px;
+  gap: 0.75rem;
+  margin: 3.5rem 0 2.25rem;
 }
 .activity {
-  height: clamp(520px, 41.66667vw, 760px);
+  height: clamp(32.5rem, 41.66667vw, 47.5rem);
   flex: 1 1 0;
   display: flex;
   flex-direction: column;
@@ -894,28 +898,28 @@ header .glass-navigation a[aria-current] {
 }
 .time,
 .facts {
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1.4;
 }
 .time {
-  padding: 22px 18px;
+  padding: 1.375rem 1.125rem;
   width: 100%;
 }
 .activity-copy {
   display: grid;
-  gap: 12px;
-  padding: 22px 18px;
+  gap: 0.75rem;
+  padding: 1.375rem 1.125rem;
 }
 .activity[aria-pressed="true"] .time {
-  padding-inline: 32px;
+  padding-inline: 2rem;
 }
 .activity[aria-pressed="true"] .activity-copy {
-  padding: 0 32px 30px;
+  padding: 0 2rem 1.875rem;
   animation: reveal 0.4s;
 }
 .activity[aria-pressed="false"] .activity-name {
-  font-size: clamp(18px, 1.59722vw, 28px);
+  font-size: clamp(1.125rem, 1.59722vw, 1.75rem);
   letter-spacing: -0.005em;
   line-height: 1.24;
 }
@@ -924,21 +928,21 @@ header .glass-navigation a[aria-current] {
 .room-copy p,
 .questions > div > p,
 .columns p {
-  font-size: 21px;
+  font-size: 1.3125rem;
   line-height: 1.52;
   opacity: 0.8;
 }
 .facts {
-  gap: 40px;
-  padding-top: 10px;
+  gap: 2.5rem;
+  padding-top: 0.625rem;
 }
 .facts small {
   opacity: 0.8;
-  margin-bottom: 1px;
+  margin-bottom: 0.0625rem;
 }
 .end-row {
-  border-top: 1px solid #ffffff26;
-  padding-top: 28px;
+  border-top: 0.0625rem solid #ffffff26;
+  padding-top: 1.75rem;
   align-items: center;
 }
 .story {
@@ -1004,12 +1008,12 @@ header .glass-navigation a[aria-current] {
   letter-spacing: -0.03em;
 }
 .story .row {
-  margin-top: 26px;
+  margin-top: 1.625rem;
 }
 .story p {
-  font-size: 24px;
+  font-size: 1.5rem;
   line-height: 1.5;
-  max-width: 700px;
+  max-width: 43.75rem;
   opacity: 0.85;
 }
 /* Map artwork and route picker */
@@ -1017,7 +1021,7 @@ header .glass-navigation a[aria-current] {
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  padding: 76px var(--g);
+  padding: 4.75rem var(--g);
   min-height: 64.16667vw;
   background: #e2dbbb;
 }
@@ -1046,8 +1050,8 @@ header .glass-navigation a[aria-current] {
   font-weight: 500;
   line-height: 1.45;
   text-shadow:
-    0 0 7px var(--paper),
-    0 0 7px var(--paper);
+    0 0 0.4375rem var(--paper),
+    0 0 0.4375rem var(--paper);
 }
 .terrain .major {
   font: 2.91667cqw/1.24 var(--serif);
@@ -1056,7 +1060,7 @@ header .glass-navigation a[aria-current] {
 .terrain .credit {
   bottom: 1.95%;
   left: 1.66667%;
-  font-size: max(11px, 0.76389cqw);
+  font-size: max(0.6875rem, 0.76389cqw);
   font-weight: 500;
 }
 .pin {
@@ -1065,12 +1069,12 @@ header .glass-navigation a[aria-current] {
   gap: 0.69444cqw;
   font: 600 1.11111cqw/1.4 var(--sans);
   padding: 0.34722cqw 0.97222cqw 0.34722cqw 0.34722cqw;
-  border-radius: 5px;
+  border-radius: 0.3125rem;
   background: #faf8f4e6;
   transition:
     color 0.3s,
     background-color 0.3s;
-  box-shadow: 0 2px 8px #27242115;
+  box-shadow: 0 0.125rem 0.5rem #27242115;
 }
 .pin[aria-pressed="true"],
 .pin:hover {
@@ -1096,53 +1100,53 @@ header .glass-navigation a[aria-current] {
 .pin img {
   height: 2.63889cqw;
   width: 2.63889cqw;
-  border-radius: 3px;
+  border-radius: 0.1875rem;
 }
 .map-panel {
   position: relative;
-  width: 512px;
-  padding: 36px 36px 24px;
+  width: 32rem;
+  padding: 2.25rem 2.25rem 1.5rem;
   background: white;
-  border-radius: 6px;
-  box-shadow: 0 8px 32px #27242124;
+  border-radius: 0.375rem;
+  box-shadow: 0 0.5rem 2rem #27242124;
 }
 .map-panel p {
-  margin: 14px 0 22px;
-  max-width: 420px;
+  margin: 0.875rem 0 1.375rem;
+  max-width: 26.25rem;
   color: #58524d;
 }
 .map-stay {
-  border-top: 1px solid #27242124;
+  border-top: 0.0625rem solid #27242124;
   position: relative;
 }
 .map-stay.selected:before {
   content: "";
   position: absolute;
-  inset: 0 -18px;
+  inset: 0 -1.125rem;
   background: #b5622a1f;
-  border-radius: 5px;
+  border-radius: 0.3125rem;
   pointer-events: none;
 }
 .map-stay button {
-  gap: 18px;
+  gap: 1.125rem;
   flex: 1;
-  min-height: 94px;
+  min-height: 5.875rem;
   position: relative;
 }
 .map-stay small {
-  margin-top: 3px;
+  margin-top: 0.1875rem;
   color: #605a54;
 }
 .map-stay .photo {
-  width: 84px;
-  height: 68px;
-  border-radius: 4px;
+  width: 5.25rem;
+  height: 4.25rem;
+  border-radius: 0.25rem;
 }
 .map-stay i,
 .map-stay a {
-  width: 44px;
-  height: 44px;
-  border-radius: 4px;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.25rem;
   margin-left: auto;
   position: relative;
 }
@@ -1150,12 +1154,12 @@ header .glass-navigation a[aria-current] {
   color: var(--deep);
 }
 .map-stay:last-of-type button {
-  min-height: 93px;
+  min-height: 5.8125rem;
 }
 
 /* Itineraries */
 .safaris {
-  padding-block: 110px;
+  padding-block: 6.875rem;
 }
 .safaris h2 {
   font-size: 8.61111vw;
@@ -1164,8 +1168,8 @@ header .glass-navigation a[aria-current] {
 .safari-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-  margin: 48px 0;
+  gap: 1.25rem;
+  margin: 3rem 0;
 }
 .safari-grid a {
   display: flex;
@@ -1225,27 +1229,27 @@ header .glass-navigation a[aria-current] {
 }
 .safari-grid .row {
   align-items: start;
-  gap: 2px;
+  gap: 0.125rem;
   flex-direction: column;
 }
 .safari-grid strong {
-  font-size: max(14px, 3.63636cqw);
+  font-size: max(0.875rem, 3.63636cqw);
 }
 .safari-grid p {
-  font-size: max(14px, 3.86364cqw);
-  margin-top: 6px;
+  font-size: max(0.875rem, 3.86364cqw);
+  margin-top: 0.375rem;
 }
 .safari-credit {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 1.5rem;
 }
 .safari-credit img {
   object-fit: cover;
 }
 .safari-credit p {
-  border-left: 1px solid #d4c4a8;
-  padding-left: 24px;
+  border-left: 0.0625rem solid #d4c4a8;
+  padding-left: 1.5rem;
 }
 .safaris .end-row {
   border-color: var(--line);
@@ -1256,7 +1260,7 @@ header .glass-navigation a[aria-current] {
   overflow: clip;
   display: flex;
   align-items: end;
-  padding: 0 var(--g) 36px;
+  padding: 0 var(--g) 2.25rem;
 }
 .feature > .photo,
 .salad .photo {
@@ -1301,16 +1305,16 @@ header .glass-navigation a[aria-current] {
   align-items: center;
 }
 .feature p {
-  margin-top: 4px;
+  margin-top: 0.25rem;
 }
 .restaurants {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  padding: 56px var(--g) 110px;
+  gap: 1rem;
+  padding: 3.5rem var(--g) 6.875rem;
 }
 .restaurants a {
-  gap: 28px;
+  gap: 1.75rem;
 }
 .restaurants a > div:first-child {
   flex: 0 0 53.57143%;
@@ -1318,8 +1322,8 @@ header .glass-navigation a[aria-current] {
 }
 .restaurants a > div:first-child img + img {
   position: absolute;
-  right: 16px;
-  top: 16px;
+  right: 1rem;
+  top: 1rem;
 }
 .restaurants b {
   color: var(--deep);
@@ -1328,16 +1332,16 @@ header .glass-navigation a[aria-current] {
   font-size: 2.5vw;
   letter-spacing: -0.005em;
   line-height: 1.16;
-  margin: 14px 0;
+  margin: 0.875rem 0;
 }
 .restaurants p {
-  max-width: 256px;
+  max-width: 16rem;
   color: #58524d;
 }
 /* Rooms, reviews and questions */
 .rooms {
-  min-height: 800px;
-  padding: 64px var(--g) 44px;
+  min-height: 50rem;
+  padding: 4rem var(--g) 2.75rem;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -1369,60 +1373,60 @@ header .glass-navigation a[aria-current] {
   margin-bottom: auto;
 }
 .room-copy {
-  max-width: 560px;
-  padding-top: 32px;
+  max-width: 35rem;
+  padding-top: 2rem;
 }
 .room-copy b {
   display: block;
 }
 .room-copy h3 {
-  margin: 6px 0 12px;
+  margin: 0.375rem 0 0.75rem;
 }
 .room-copy p {
-  margin-bottom: 24px;
-  min-height: 64px;
+  margin-bottom: 1.5rem;
+  min-height: 4rem;
 }
 .room-picker {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  width: min(620px, 100%);
-  margin-top: 40px;
+  gap: 0.75rem;
+  width: min(38.75rem, 100%);
+  margin-top: 2.5rem;
 }
 .room-picker button {
-  border-top: 3px solid #faf8f440;
-  padding-top: 10px;
-  font-size: 15px;
-  line-height: 22px;
+  border-top: 0.1875rem solid #faf8f440;
+  padding-top: 0.625rem;
+  font-size: 0.9375rem;
+  line-height: 1.375rem;
   font-weight: 500;
 }
 .room-picker img {
-  height: 88px;
-  border-radius: 4px;
-  margin-bottom: 10px;
+  height: 5.5rem;
+  border-radius: 0.25rem;
+  margin-bottom: 0.625rem;
 }
 .reviews {
-  padding-bottom: 90px;
+  padding-bottom: 5.625rem;
 }
 .score {
-  gap: 18px;
-  margin-top: 22px;
+  gap: 1.125rem;
+  margin-top: 1.375rem;
 }
 .score p {
   color: #59534c;
 }
 .rating {
-  gap: 5px;
+  gap: 0.3125rem;
 }
 .rating i {
-  width: 16px;
-  height: 16px;
+  width: 1rem;
+  height: 1rem;
   border-radius: 50%;
   background: var(--clay);
 }
 .half i {
-  width: 24px;
-  height: 24px;
+  width: 1.5rem;
+  height: 1.5rem;
 }
 .half i:last-child {
   background: linear-gradient(to right, var(--clay) 50%, #eaded3 50%);
@@ -1430,15 +1434,15 @@ header .glass-navigation a[aria-current] {
 .review-grid {
   display: grid;
   grid-template-columns: 520fr repeat(3, 264fr);
-  gap: 16px;
-  margin-top: 52px;
+  gap: 1rem;
+  margin-top: 3.25rem;
 }
 .review-grid figure {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 36px;
-  min-height: 640px;
+  padding: 2.25rem;
+  min-height: 40rem;
 }
 .review-grid figure:before {
   background: linear-gradient(
@@ -1449,18 +1453,18 @@ header .glass-navigation a[aria-current] {
   );
 }
 blockquote {
-  font-size: clamp(30px, 2.91667vw, 50px);
+  font-size: clamp(1.875rem, 2.91667vw, 3.125rem);
   line-height: 1.24;
   letter-spacing: -0.01em;
-  margin: 20px 0;
+  margin: 1.25rem 0;
 }
 figcaption {
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1.4;
 }
 figcaption small {
-  margin-top: 2px;
+  margin-top: 0.125rem;
 }
 .review-grid button {
   cursor: zoom-in;
@@ -1470,7 +1474,7 @@ figcaption small {
   inset: 0;
 }
 .gallery {
-  width: min(1000px, 95vw);
+  width: min(62.5rem, 95vw);
   padding: 0;
   background: var(--ink);
   color: white;
@@ -1480,14 +1484,14 @@ figcaption small {
   height: 65dvh;
 }
 .gallery .row {
-  padding: 12px;
+  padding: 0.75rem;
   align-items: center;
 }
 .questions {
   display: grid;
   grid-template-columns: 29.41176% 58.82353%;
   justify-content: space-between;
-  padding-block: 110px;
+  padding-block: 6.875rem;
 }
 .faq-image > .photo {
   z-index: -2;
@@ -1507,26 +1511,26 @@ figcaption small {
 }
 .questions h2,
 .preview h2 {
-  font-size: 64px;
+  font-size: 4rem;
   line-height: 1.08;
   letter-spacing: -0.02em;
 }
 .questions > div > p {
-  margin: 28px 0;
-  max-width: 360px;
+  margin: 1.75rem 0;
+  max-width: 22.5rem;
 }
 .faq {
-  border-bottom: 1px solid #ffffff2e;
+  border-bottom: 0.0625rem solid #ffffff2e;
 }
 .faq button {
-  gap: 12px;
+  gap: 0.75rem;
   width: 100%;
-  padding: 26px 0;
+  padding: 1.625rem 0;
 }
 .faq p {
   opacity: 0.88;
-  max-width: 680px;
-  margin: -12px 0 26px;
+  max-width: 42.5rem;
+  margin: -0.75rem 0 1.625rem;
   animation: reveal 0.3s;
 }
 .faq img {
@@ -1534,38 +1538,38 @@ figcaption small {
 }
 /* Planner */
 .planner {
-  padding-block: 110px;
+  padding-block: 6.875rem;
 }
 .planner-card {
   display: grid;
   grid-template-columns: 39.765% 1fr;
-  border: 1px solid #2724211f;
+  border: 0.0625rem solid #2724211f;
   border-radius: var(--radius);
   overflow: clip;
   background: white;
 }
 .preview > .photo {
-  height: 320px;
+  height: 20rem;
 }
 .preview > div {
-  padding: 8px 44px 36px;
+  padding: 0.5rem 2.75rem 2.25rem;
   position: relative;
 }
 .preview > div:before {
   content: "";
   position: absolute;
-  inset: -128px 0 100%;
+  inset: -8rem 0 100%;
   background: linear-gradient(transparent, var(--ink));
 }
 .preview ol {
   list-style: none;
   display: grid;
-  gap: 16px;
+  gap: 1rem;
   padding: 0;
-  margin-top: 26px;
+  margin-top: 1.625rem;
 }
 .preview li {
-  padding-left: 34px;
+  padding-left: 2.125rem;
   position: relative;
 }
 :is(.preview, .itinerary) li:before {
@@ -1573,22 +1577,22 @@ figcaption small {
   position: absolute;
   left: 0;
   top: 0;
-  height: calc(100% + 31px);
-  width: 14px;
-  background: url(/media/marker.svg) top/14px 100% no-repeat;
+  height: calc(100% + 1.9375rem);
+  width: 0.875rem;
+  background: url(/media/marker.svg) top/0.875rem 100% no-repeat;
 }
 :is(.preview, .itinerary) li:last-child:before {
-  height: 54px;
+  height: 3.375rem;
   background-image: url(/media/marker-end.svg);
 }
 .preview small {
-  margin-top: 1px;
+  margin-top: 0.0625rem;
   opacity: 0.85;
 }
 .controls {
-  padding: 48px 46px 40px 48px;
+  padding: 3rem 2.875rem 2.5rem 3rem;
   display: grid;
-  gap: 36px;
+  gap: 2.25rem;
 }
 .controls .row {
   align-items: center;
@@ -1601,31 +1605,31 @@ figcaption small {
 .party {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  gap: 0.75rem;
 }
 .regions,
 .months {
-  margin-top: 16px;
+  margin-top: 1rem;
 }
 .regions button {
-  height: 172px;
+  height: 10.75rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 14px 16px;
+  padding: 0.875rem 1rem;
 }
 .regions button:before {
   background: linear-gradient(#1f1c1a1f 40%, #1f1c1adb);
 }
 .regions button[aria-pressed="true"] {
-  box-shadow: inset 0 0 0 3px var(--clay);
-  padding: 17px 19px;
+  box-shadow: inset 0 0 0 0.1875rem var(--clay);
+  padding: 1.0625rem 1.1875rem;
 }
 .regions i {
-  height: 28px;
-  width: 28px;
-  border: 1px solid white;
-  border-radius: 4px;
+  height: 1.75rem;
+  width: 1.75rem;
+  border: 0.0625rem solid white;
+  border-radius: 0.25rem;
   background: #27242147;
 }
 .regions button[aria-pressed="true"] i {
@@ -1634,11 +1638,11 @@ figcaption small {
 }
 .regions small {
   color: white;
-  margin-top: 2px;
+  margin-top: 0.125rem;
 }
 .months {
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 6px;
+  gap: 0.375rem;
 }
 .months button:not([aria-pressed="true"]),
 .party > div > div {
@@ -1651,16 +1655,16 @@ figcaption small {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-radius: 4px;
-  margin-top: 10px;
-  padding: 6px;
+  border-radius: 0.25rem;
+  margin-top: 0.625rem;
+  padding: 0.375rem;
 }
 .party button {
-  width: 44px;
-  height: 44px;
+  width: 2.75rem;
+  height: 2.75rem;
   background: white;
-  border: 1px solid #27242120;
-  border-radius: 4px;
+  border: 0.0625rem solid #27242120;
+  border-radius: 0.25rem;
 }
 .party button:last-of-type {
   order: 3;
@@ -1670,49 +1674,49 @@ figcaption small {
   background: #efeae2;
 }
 .controls .send {
-  border-top: 1px solid var(--line);
-  padding-top: 28px;
+  border-top: 0.0625rem solid var(--line);
+  padding-top: 1.75rem;
 }
 .send small {
-  margin-top: 4px;
+  margin-top: 0.25rem;
 }
 .enquiry form,
 .enquiry label {
   display: grid;
-  gap: 12px;
+  gap: 0.75rem;
 }
 .enquiry p {
-  margin: 12px 0;
+  margin: 0.75rem 0;
 }
 .enquiry label {
-  gap: 4px;
-  font-size: 16px;
+  gap: 0.25rem;
+  font-size: 1rem;
   font-weight: 600;
 }
 .enquiry input:not([hidden]),
 .enquiry textarea,
 .enquiry select {
-  border: 1px solid #756e65;
-  border-radius: 4px;
+  border: 0.0625rem solid #756e65;
+  border-radius: 0.25rem;
   background: white;
   min-width: 0;
   width: 100%;
-  padding: 10px;
+  padding: 0.625rem;
   font-weight: 400;
 }
 .enquiry select {
   /* Native WebKit menus override min-height but honor a specified height. */
-  height: max(44px, 2.75em);
+  height: max(2.75rem, 2.75em);
 }
 .enquiry .notice {
   background: #f0e7db;
-  padding: 10px;
-  font-size: 15px;
+  padding: 0.625rem;
+  font-size: 0.9375rem;
 }
 .submit {
   color: white;
-  padding: 14px;
-  border-radius: 4px;
+  padding: 0.875rem;
+  border-radius: 0.25rem;
   font-weight: 600;
   text-align: center;
 }
@@ -1756,30 +1760,30 @@ figcaption small {
   align-items: flex-start;
 }
 .columns > div:first-child {
-  max-width: 330px;
-  gap: 26px;
+  max-width: 20.625rem;
+  gap: 1.625rem;
 }
 .columns .logo {
-  width: 196px;
+  width: 12.25rem;
 }
 .columns > div,
 .columns nav {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 10px;
+  gap: 0.625rem;
 }
 .columns a:not(.cta) {
   opacity: 0.86;
 }
 .legal {
-  border-top: 1px solid #faf8f429;
-  padding: 22px 0 30px;
-  margin-top: 44px;
+  border-top: 0.0625rem solid #faf8f429;
+  padding: 1.375rem 0 1.875rem;
+  margin-top: 2.75rem;
 }
-@media (min-width: 1601px) {
+@media (min-width: 100.0625rem) {
   .map-panel {
-    width: min(36vw, 700px);
+    width: min(36vw, 43.75rem);
   }
   .map-stay button {
     min-height: 6.6vw;
@@ -1797,92 +1801,92 @@ figcaption small {
     height: 6.11vw;
   }
   .preview > .photo {
-    height: 360px;
+    height: 22.5rem;
   }
 }
-@media (max-width: 1280px) {
+@media (max-width: 80rem) {
   .picker > * {
-    gap: 9px;
-    font-size: 15px;
+    gap: 0.5625rem;
+    font-size: 0.9375rem;
   }
   .picker small {
-    font-size: 14px;
+    font-size: 0.875rem;
   }
   .picker img {
-    width: 44px;
-    height: 50px;
+    width: 2.75rem;
+    height: 3.125rem;
   }
   .actions {
-    gap: 14px;
+    gap: 0.875rem;
   }
   .place {
-    gap: 16px;
+    gap: 1rem;
   }
   .place p {
-    max-width: 340px;
+    max-width: 21.25rem;
   }
   .place img {
-    width: 82px;
+    width: 5.125rem;
     height: auto;
   }
   .activity[aria-pressed="true"] .activity-copy,
   .activity[aria-pressed="true"] .time {
-    padding-inline: 18px;
+    padding-inline: 1.125rem;
   }
   .activity-copy,
   .time {
-    padding-inline: 10px;
+    padding-inline: 0.625rem;
   }
   .time {
-    font-size: 14px;
+    font-size: 0.875rem;
   }
   .facts {
-    gap: 14px;
-    font-size: 14px;
+    gap: 0.875rem;
+    font-size: 0.875rem;
   }
   .restaurants a {
-    gap: 18px;
+    gap: 1.125rem;
   }
   .map-panel {
     width: 37%;
-    padding: 24px;
+    padding: 1.5rem;
   }
   .map-stay .photo {
-    width: 56px;
-    height: 58px;
+    width: 3.5rem;
+    height: 3.625rem;
   }
   .map-stay button {
-    font-size: 21px;
-    gap: 12px;
-    min-height: 80px;
+    font-size: 1.3125rem;
+    gap: 0.75rem;
+    min-height: 5rem;
   }
   .map-stay:last-of-type button {
-    min-height: 79px;
+    min-height: 4.9375rem;
   }
   .map-stay small {
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
   .map-stay.selected:before {
-    inset-inline: -10px;
+    inset-inline: -0.625rem;
   }
   .locations {
-    padding-block: 40px;
+    padding-block: 2.5rem;
   }
   .controls {
-    padding: 36px 28px;
+    padding: 2.25rem 1.75rem;
   }
   .regions button,
   .preview li {
-    font-size: 22px;
+    font-size: 1.375rem;
   }
   .preview > div {
-    padding-inline: 26px;
+    padding-inline: 1.625rem;
   }
   .preview h2 {
     font-size: 5vw;
   }
   .score {
-    gap: 12px;
+    gap: 0.75rem;
   }
   .room-copy {
     width: 41vw;
@@ -1891,111 +1895,111 @@ figcaption small {
     width: 50vw;
   }
   .room-picker button {
-    font-size: 14px;
+    font-size: 0.875rem;
   }
   .room-picker img {
     height: 7vw;
   }
   .rooms {
-    min-height: 720px;
+    min-height: 45rem;
   }
   .questions h2 {
     font-size: 5vw;
   }
 }
-@media (max-width: 1100px) {
+@media (max-width: 68.75rem) {
   .padded {
-    padding-block: 80px;
+    padding-block: 5rem;
   }
   .activities {
-    padding-bottom: 28px;
+    padding-bottom: 1.75rem;
   }
   .hero .picker {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    row-gap: 18px;
+    row-gap: 1.125rem;
   }
   .picker > * {
-    padding-top: 10px;
+    padding-top: 0.625rem;
   }
   .picker img {
-    width: 52px;
+    width: 3.25rem;
   }
   .place p {
-    max-width: 280px;
+    max-width: 17.5rem;
   }
   header nav {
-    gap: 18px;
+    gap: 1.125rem;
   }
   .tile {
-    padding: 20px;
+    padding: 1.25rem;
   }
   .tile-copy {
-    gap: 6px;
+    gap: 0.375rem;
   }
   .tile-top span {
-    font-size: 13px;
-    padding: 6px 8px;
+    font-size: 0.8125rem;
+    padding: 0.375rem 0.5rem;
   }
   .tile-top img {
-    width: 44px;
+    width: 2.75rem;
     height: auto;
   }
   .tile-copy p {
-    font-size: 16px;
+    font-size: 1rem;
   }
   .mosaic:not(.filtered) {
-    grid-template-rows: 520px 490px 485px;
+    grid-template-rows: 32.5rem 30.625rem 30.3125rem;
   }
   .story p {
     max-width: 62%;
-    font-size: 20px;
+    font-size: 1.25rem;
   }
   .panels {
-    gap: 8px;
+    gap: 0.5rem;
   }
   .activity .intro {
-    font-size: 18px;
+    font-size: 1.125rem;
   }
   .activities .end-row p {
     max-width: 36%;
   }
   .time {
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
   .activity[aria-pressed="false"] .activity-name {
-    font-size: 16px;
+    font-size: 1rem;
   }
   .map-panel {
     width: 39%;
-    padding: 16px;
+    padding: 1rem;
   }
   .map-stay button {
-    font-size: 19px;
-    gap: 8px;
+    font-size: 1.1875rem;
+    gap: 0.5rem;
   }
   .map-stay small {
-    font-size: 12px;
+    font-size: 0.75rem;
   }
   .map-stay i {
-    width: 28px;
+    width: 1.75rem;
   }
   .map-panel p {
-    margin: 10px 0 14px;
-    font-size: 16px;
+    margin: 0.625rem 0 0.875rem;
+    font-size: 1rem;
   }
   .map-stay .photo {
-    width: 52px;
-    height: 54px;
+    width: 3.25rem;
+    height: 3.375rem;
   }
   .restaurants a {
     display: block;
   }
   .restaurants a > div + div {
-    margin-top: 16px;
+    margin-top: 1rem;
   }
   .restaurants h3 {
-    font-size: 32px;
-    margin: 6px 0;
+    font-size: 2rem;
+    margin: 0.375rem 0;
   }
   .restaurants h3 br {
     display: none;
@@ -2004,22 +2008,22 @@ figcaption small {
     max-width: none;
   }
   .restaurants {
-    padding-block: 40px 80px;
+    padding-block: 2.5rem 5rem;
   }
   .review-grid {
     grid-template-columns: 2fr repeat(3, 1fr);
-    gap: 10px;
+    gap: 0.625rem;
   }
   .review-grid figure {
-    padding: 24px;
-    min-height: 500px;
+    padding: 1.5rem;
+    min-height: 31.25rem;
   }
   .score {
     flex-wrap: wrap;
   }
   .controls {
-    gap: 28px;
-    padding: 30px 20px;
+    gap: 1.75rem;
+    padding: 1.875rem 1.25rem;
   }
   .planner-card {
     grid-template-columns: 35% 1fr;
@@ -2029,41 +2033,41 @@ figcaption small {
   }
   .regions button,
   .regions button[aria-pressed="true"] {
-    padding: 12px;
-    font-size: 20px;
+    padding: 0.75rem;
+    font-size: 1.25rem;
   }
   .months {
     grid-template-columns: repeat(6, 1fr);
   }
   .columns > div:first-child {
-    max-width: 240px;
+    max-width: 15rem;
   }
   .columns p {
-    font-size: 18px;
+    font-size: 1.125rem;
   }
   .columns a {
-    font-size: 16px;
+    font-size: 1rem;
   }
 }
-@media (max-width: 960px) {
+@media (max-width: 60rem) {
   header > nav {
     display: none;
   }
   .menu-toggle {
     display: block;
-    height: 48px;
+    height: 3rem;
     font-weight: 600;
   }
   .menu-toggle:before {
     content: "";
     display: inline-block;
-    width: 20px;
-    height: 7px;
-    border-block: 2px solid;
-    margin-right: 9px;
+    width: 1.25rem;
+    height: 0.4375rem;
+    border-block: 0.125rem solid;
+    margin-right: 0.5625rem;
   }
   .stage {
-    min-height: 680px;
+    min-height: 42.5rem;
   }
   .front {
     display: none;
@@ -2071,10 +2075,10 @@ figcaption small {
   .hero-bottom {
     flex-direction: column;
     align-items: flex-start;
-    bottom: 30px;
+    bottom: 1.875rem;
   }
   .place p {
-    max-width: 390px;
+    max-width: 24.375rem;
   }
   .headline {
     top: 26%;
@@ -2088,14 +2092,14 @@ figcaption small {
     object-position: 30% center;
   }
   .cta span {
-    padding-inline: 18px;
+    padding-inline: 1.125rem;
   }
   .cta i {
-    width: 48px;
+    width: 3rem;
   }
   .cta span,
   .cta i {
-    height: 48px;
+    height: 3rem;
   }
   .mosaic:not(.filtered) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2104,7 +2108,7 @@ figcaption small {
   .mosaic:not(.filtered) .tile:nth-child(n),
   .tile {
     grid-column: auto;
-    min-height: 470px;
+    min-height: 29.375rem;
   }
   .mosaic:not(.filtered) .lamai > .photo {
     height: 100%;
@@ -2113,41 +2117,41 @@ figcaption small {
     object-position: 30% center;
   }
   .activities .row:first-child p {
-    font-size: 22px;
+    font-size: 1.375rem;
   }
   .panels {
     flex-direction: column;
-    margin: 32px 0;
+    margin: 2rem 0;
   }
   .activity,
   .activity[aria-pressed="true"] {
     flex: none;
-    height: 98px;
+    height: 6.125rem;
     width: 100%;
   }
   .activity[aria-pressed="true"] {
-    height: 440px;
+    height: 27.5rem;
   }
   .time,
   .activity[aria-pressed="true"] .time {
-    font-size: 15px;
-    padding: 14px 20px;
+    font-size: 0.9375rem;
+    padding: 0.875rem 1.25rem;
   }
   .activity-copy,
   .activity[aria-pressed="true"] .activity-copy {
-    padding: 0 20px 18px;
+    padding: 0 1.25rem 1.125rem;
   }
   .activity[aria-pressed="false"] .activity-name {
-    font-size: 24px;
+    font-size: 1.5rem;
   }
   .activity .photo {
     object-position: 50% 47%;
   }
   .facts {
-    gap: 28px;
+    gap: 1.75rem;
   }
   .end-row p {
-    font-size: 18px;
+    font-size: 1.125rem;
   }
   .locations {
     display: grid;
@@ -2166,33 +2170,33 @@ figcaption small {
   .map-panel {
     width: 100%;
     border-radius: 0;
-    padding: 32px var(--g);
+    padding: 2rem var(--g);
     box-shadow: none;
   }
   .map-panel p {
     max-width: 38em;
   }
   .map-stay button {
-    font-size: 22px;
-    gap: 14px;
+    font-size: 1.375rem;
+    gap: 0.875rem;
   }
   .map-stay small {
-    font-size: 15px;
+    font-size: 0.9375rem;
   }
   .map-stay .photo {
-    width: 72px;
-    height: 60px;
+    width: 4.5rem;
+    height: 3.75rem;
   }
   .safari-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
+    gap: 0.875rem;
   }
   .rooms {
-    padding: 52px var(--g);
+    padding: 3.25rem var(--g);
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: center;
-    gap: 24px;
+    gap: 1.5rem;
   }
   .rooms:before {
     display: none;
@@ -2206,8 +2210,8 @@ figcaption small {
   .rooms > .photo {
     position: static;
     width: 100%;
-    height: 380px;
-    border-radius: 6px;
+    height: 23.75rem;
+    border-radius: 0.375rem;
   }
   .room-copy {
     padding: 0;
@@ -2223,10 +2227,10 @@ figcaption small {
     grid-template-columns: 34% 60%;
   }
   .questions h2 {
-    font-size: 44px;
+    font-size: 2.75rem;
   }
   .faq h3 {
-    font-size: 22px;
+    font-size: 1.375rem;
   }
   .reviews > .row {
     align-items: flex-start;
@@ -2245,16 +2249,16 @@ figcaption small {
     grid-template-columns: 100%;
   }
   .preview > .photo {
-    height: 280px;
+    height: 17.5rem;
   }
   .preview h2 {
-    font-size: 48px;
+    font-size: 3rem;
   }
   .preview > div {
-    padding: 0 30px 32px;
+    padding: 0 1.875rem 2rem;
   }
   .controls {
-    padding: 32px;
+    padding: 2rem;
   }
   .months {
     grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -2262,23 +2266,23 @@ figcaption small {
   .columns {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 35px;
+    gap: 2.1875rem;
   }
   .columns > div:first-child {
-    max-width: 300px;
+    max-width: 18.75rem;
   }
   .columns a,
   .legal a {
     display: flex;
     align-items: center;
-    min-height: 44px;
+    min-height: 2.75rem;
   }
   .columns nav,
   .columns > div {
     gap: 0;
   }
   .columns h3 {
-    margin-bottom: 8px;
+    margin-bottom: 0.5rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -2305,26 +2309,26 @@ figcaption small {
   object-fit: fill;
 }
 .review-grid figure {
-  padding-bottom: 34px;
-  gap: 20px;
+  padding-bottom: 2.125rem;
+  gap: 1.25rem;
 }
 .review-grid figure blockquote {
   margin: 0;
 }
 .review-grid figure p {
-  max-width: 420px;
+  max-width: 26.25rem;
   opacity: 0.9;
 }
 .review-grid article {
   background: white;
-  border-radius: 6px;
+  border-radius: 0.375rem;
   overflow: clip;
   display: flex;
   flex-direction: column;
 }
 .review-grid article button {
   width: 100%;
-  height: 290px;
+  height: 18.125rem;
   border-radius: 0;
   flex: none;
 }
@@ -2340,43 +2344,43 @@ figcaption small {
 .review-grid article > div {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 24px 22px;
+  gap: 0.875rem;
+  padding: 1.5rem 1.375rem;
   flex: 1;
 }
 .review-grid article > div img {
-  width: 117px;
+  width: 7.3125rem;
   height: auto;
 }
 .review-grid article h3 {
-  font-size: 22px;
-  line-height: 27px;
+  font-size: 1.375rem;
+  line-height: 1.6875rem;
   letter-spacing: -0.005em;
 }
 .review-grid article p {
-  font-size: 15px;
-  line-height: 22px;
+  font-size: 0.9375rem;
+  line-height: 1.375rem;
   font-weight: 500;
   color: #57514b;
 }
 .review-grid article p:last-child {
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--ink);
   margin-top: auto;
 }
 .review-grid article small {
-  margin-top: 2px;
+  margin-top: 0.125rem;
   color: #635c56;
 }
-@media (min-width: 1281px) and (max-width: 1600px) {
+@media (min-width: 80.0625rem) and (max-width: 100rem) {
   .map-panel h2,
   .tile h3,
   .room-copy h3 {
-    line-height: 55px;
+    line-height: 3.4375rem;
   }
   .map-panel p {
-    line-height: 26px;
+    line-height: 1.625rem;
   }
 
   .faq h3,
@@ -2384,32 +2388,32 @@ figcaption small {
   .preview li,
   .party output,
   .columns h3 {
-    line-height: 32px;
+    line-height: 2rem;
   }
   .faq p,
   .columns a:not(.cta) {
-    line-height: 26px;
+    line-height: 1.625rem;
   }
   .preview h2 {
-    line-height: 69px;
+    line-height: 4.3125rem;
   }
   .party b,
   .legal,
   .legal small,
   .controls small {
-    line-height: 22px;
+    line-height: 1.375rem;
   }
   .score {
-    height: 30px;
+    height: 1.875rem;
   }
 }
-@media (max-width: 1280px) {
+@media (max-width: 80rem) {
   .review-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .review-grid figure {
     grid-column: 1/-1;
-    min-height: 520px;
+    min-height: 32.5rem;
   }
   .review-grid figure > .photo {
     width: 100%;
@@ -2419,12 +2423,12 @@ figcaption small {
     object-position: center 26%;
   }
 }
-@media (max-width: 960px) {
+@media (max-width: 60rem) {
   .review-grid article > div {
-    padding: 18px 14px;
+    padding: 1.125rem 0.875rem;
   }
   .review-grid article h3 {
-    font-size: 20px;
+    font-size: 1.25rem;
     line-height: 1.2;
   }
   .review-grid article button {
@@ -2501,14 +2505,14 @@ figcaption small {
   content: "";
   position: absolute;
   inset: 0;
-  border: 3px solid var(--clay);
-  border-radius: 6px;
+  border: 0.1875rem solid var(--clay);
+  border-radius: 0.375rem;
 }
-@media (min-width: 1281px) {
+@media (min-width: 80.0625rem) {
   .karibu h2 {
     position: relative;
     left: -0.35vw;
-    top: -1px;
+    top: -0.0625rem;
   }
   .feature h2 {
     left: -0.20833vw;
@@ -2517,10 +2521,10 @@ figcaption small {
     left: -0.14vw;
   }
   .lodge .headline {
-    top: calc(var(--top) + 1.5px);
+    top: calc(var(--top) + 0.09375rem);
   }
   .estate .headline {
-    top: calc(var(--top) + 1px);
+    top: calc(var(--top) + 0.0625rem);
   }
   .hero .place h2,
   .tile-copy strong,
@@ -2539,25 +2543,25 @@ figcaption small {
   .review-grid figure p,
   .safari-grid strong {
     position: relative;
-    top: 1px;
+    top: 0.0625rem;
   }
   .restaurants h3,
   .restaurants p {
     position: relative;
-    top: -2px;
+    top: -0.125rem;
   }
   .feature .row h3 {
     position: relative;
-    top: 2px;
+    top: 0.125rem;
   }
   .map-stay > button > span {
     position: relative;
-    top: 1px;
+    top: 0.0625rem;
   }
 
   .map-stay small {
     position: relative;
-    top: -1px;
+    top: -0.0625rem;
   }
   .stays h2,
   .safaris h2,
@@ -2565,7 +2569,7 @@ figcaption small {
   .activities h2,
   .rooms h2 {
     position: relative;
-    top: 1px;
+    top: 0.0625rem;
   }
 }
 body {
@@ -2576,21 +2580,21 @@ body {
 .review-grid figure > .photo {
   filter: none;
 }
-@media (min-width: 1101px) {
+@media (min-width: 68.8125rem) {
   .restaurants a > div:first-child {
-    height: round((100vw - 2 * var(--g) - 16px) * 0.223214286, 1px);
+    height: round((100vw - 2 * var(--g) - 1rem) * 0.223214286, 0.0625rem);
   }
   .stays h2,
   .activities h2,
   .safaris h2,
   .reviews h2 {
-    line-height: round(1.04em, 1px);
+    line-height: round(1.04em, 0.0625rem);
   }
 }
-@media (min-width: 1281px) {
+@media (min-width: 80.0625rem) {
   .map-panel {
-    padding-top: 35px;
-    padding-bottom: 24px;
+    padding-top: 2.1875rem;
+    padding-bottom: 1.5rem;
   }
 
   .karibu h2 {
@@ -2607,7 +2611,7 @@ body {
 }
 .activity[aria-pressed="false"] .activity-name {
   position: relative;
-  top: -1px;
+  top: -0.0625rem;
 }
 .activity:nth-child(3) .photo {
   filter: sepia(0.13) brightness(1.04) saturate(1.13);
@@ -2615,14 +2619,14 @@ body {
 .activity:nth-child(3) {
   --crop: 53.67%;
 }
-@media (max-width: 700px) {
+@media (max-width: 43.75rem) {
   .activity[aria-pressed="false"] .photo {
     filter: brightness(0.78);
   }
 }
 
 /* Original frame crop matrices for the five expandable panels. */
-@media (min-width: 1101px) {
+@media (min-width: 68.8125rem) {
   .activity:nth-child(1)[aria-pressed="true"] > .photo {
     object-fit: fill;
     max-width: none;
@@ -2704,7 +2708,7 @@ body {
     top: 0%;
   }
 }
-@media (max-width: 700px) {
+@media (max-width: 43.75rem) {
   .activity:nth-child(1)[aria-pressed="true"] > .photo {
     object-fit: fill;
     max-width: none;

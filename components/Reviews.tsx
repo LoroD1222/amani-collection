@@ -70,14 +70,14 @@ export default function Reviews() {
           <Photo
             name="guests"
             className="wide-only"
-            sizes="(max-width:760px) 100vw, 48vw"
+            sizes="(max-width:47.5rem) 100vw, 48vw"
             alt="A guest with a member of the Amani team"
           />
           <Photo
             name="guests-mobile"
             className="phone-only"
             alt="A guest with a member of the Amani team"
-            sizes="506px"
+            sizes="31.625rem"
           />
           <blockquote>“Staff gave us a superb experience!!!”</blockquote>
           <p>
@@ -100,13 +100,13 @@ export default function Reviews() {
                 <Picture
                   className="photo"
                   photo={{ hash: gardenLunch, image: alt }}
-                  sizes="(max-width:700px) 100vw, 25vw"
+                  sizes="(max-width:43.75rem) 100vw, 25vw"
                 />
               ) : (
                 <Photo
                   name={photo}
                   alt={alt}
-                  sizes="(max-width:700px) 100vw, 30vw"
+                  sizes="(max-width:43.75rem) 100vw, 30vw"
                 />
               )}
             </button>

@@ -1,4 +1,5 @@
 "use client";
+import { measuredRem } from "./measure";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
@@ -54,7 +55,7 @@ function StayChoices({ path }: { path: string }) {
             href={stayUrl(index)}
             aria-current={path === stayUrl(index) ? "page" : undefined}
           >
-            <Photo name={p.photo} sizes="52px" />
+            <Photo name={p.photo} sizes="3.25rem" />
             <span>
               <strong>{p.name}</strong>
               <small>{p.area}</small>
@@ -88,8 +89,11 @@ export function Menu({
       panel.hidePopover();
       return;
     }
-    panel.style.setProperty("--stays-left", rect.left + "px");
-    panel.style.setProperty("--stays-top", rect.bottom + 12 + "px");
+    panel.style.setProperty("--stays-left", measuredRem(rect.left));
+    panel.style.setProperty(
+      "--stays-top",
+      "calc(" + measuredRem(rect.bottom) + " + 0.75rem)",
+    );
   }
   useEffect(() => {
     if (!showStays) return;
@@ -101,7 +105,7 @@ export function Menu({
     };
   }, [showStays]);
   useEffect(() => {
-    const wide = matchMedia("(min-width: 961px)");
+    const wide = matchMedia("(min-width: 60.0625rem)");
     const closeDrawer = () => {
       if (wide.matches) dialog.current?.close();
     };
@@ -382,7 +386,7 @@ export default function Hero() {
     if (!play || manual || !visible) return;
     const timer = setTimeout(
       () => setActive((i) => (i + 1) % scenes.length),
-      matchMedia("(max-width: 700px)").matches ? 6000 : 7000,
+      matchMedia("(max-width: 43.75rem)").matches ? 6000 : 7000,
     );
     return () => clearTimeout(timer);
   }, [play, manual, active, visible]);
@@ -409,7 +413,7 @@ export default function Hero() {
           >
             {i > 1 && (
               <div className="sky">
-                <Photo name={photo} sizes="(max-width:700px) 992px,112vw" />
+                <Photo name={photo} sizes="(max-width:43.75rem) 62rem,112vw" />
               </div>
             )}
             {i === 0 ? (
@@ -420,8 +424,8 @@ export default function Hero() {
                 className="land"
                 sizes={
                   i === 1
-                    ? "(max-width:700px) 1152px,100vw"
-                    : "(max-width:700px) 992px,112vw"
+                    ? "(max-width:43.75rem) 72rem,100vw"
+                    : "(max-width:43.75rem) 62rem,112vw"
                 }
               />
             )}
@@ -451,7 +455,7 @@ export default function Hero() {
                   <Photo
                     name={photo}
                     className="land"
-                    sizes="(max-width:700px) 992px,112vw"
+                    sizes="(max-width:43.75rem) 62rem,112vw"
                   />
                 )}
                 <div className="grade" />
@@ -512,15 +516,15 @@ export default function Hero() {
             }}
           >
             {i === 1 && (
-              <Photo name="sunset" className="phone-only" sizes="60px" />
+              <Photo name="sunset" className="phone-only" sizes="3.75rem" />
             )}
             {i === 0 ? (
-              <Picture photo={lamaiHero} className="photo" sizes="60px" />
+              <Picture photo={lamaiHero} className="photo" sizes="3.75rem" />
             ) : (
               <Photo
                 className={i === 1 ? "wide-only" : ""}
                 name={i === 1 ? "eserian-picker" : photo}
-                sizes="60px"
+                sizes="3.75rem"
               />
             )}
             <span>
@@ -536,9 +540,9 @@ export default function Hero() {
             onClick={() => choose(properties[i].name)}
           >
             {i === 5 ? (
-              <Picture photo={loboCamp} className="photo" sizes="60px" />
+              <Picture photo={loboCamp} className="photo" sizes="3.75rem" />
             ) : (
-              <Photo name={properties[i].photo} sizes="60px" />
+              <Photo name={properties[i].photo} sizes="3.75rem" />
             )}
             <span>
               {i === 4 ? "Lobo Lodge" : "Lobo Camp"}

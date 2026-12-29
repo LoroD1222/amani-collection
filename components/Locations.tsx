@@ -81,7 +81,7 @@ export default function Locations() {
         <div className="map-details">
           <div className="map-art">
             <div className="mobile-relief">
-              <Photo name="terrain" sizes="1200px" />
+              <Photo name="terrain" sizes="75rem" />
               {[
                 "parks",
                 "lakes",
@@ -135,7 +135,7 @@ export default function Locations() {
           <div className="mobile-card">
             <a key={stay.id} href={stayUrl(selected)} aria-live="polite">
               <span className="map-image">
-                <Photo name={stay.photo} sizes="960px" />
+                <Photo name={stay.photo} sizes="60rem" />
               </span>
               <h3>{selected === 0 ? "Lamai Luxury Camp" : stay.name}</h3>
               <small>{stay.access}</small>
@@ -197,7 +197,7 @@ export default function Locations() {
               />
               <Photo
                 name={i === 1 ? "eserian-pin" : properties[i].photo}
-                sizes="48px"
+                sizes="3rem"
               />
               {label}
             </button>
@@ -229,12 +229,12 @@ export default function Locations() {
                       hash: "f27e68aa0a66d4546dbf8982ab0c296db10532be",
                       image: "",
                     }}
-                    sizes="84px"
+                    sizes="5.25rem"
                   />
                 ) : (
                   <Photo
                     name={i === 1 ? "eserian-list" : p.photo}
-                    sizes="84px"
+                    sizes="5.25rem"
                   />
                 )}
                 <span>

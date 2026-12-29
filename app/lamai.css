@@ -65,7 +65,7 @@
 .crossing-season ol,
 .review-cards {
   display: grid;
-  gap: 8px;
+  gap: 0.5rem;
 }
 .crossing-season ol {
   padding: 0;
@@ -74,9 +74,9 @@
   grid-template-columns: repeat(12, 1fr);
 }
 .crossing-season li {
-  padding: 12px 0;
+  padding: 0.75rem 0;
   text-align: center;
-  border-radius: 3px;
+  border-radius: 0.1875rem;
   background: #f0ebe1;
 }
 .crossing-season [data-peak="true"] {
@@ -87,11 +87,11 @@
 .sunset-notes > div {
   min-width: 0;
   padding-top: 1.25em;
-  border-top: 1px solid var(--line);
+  border-top: 0.0625rem solid var(--line);
 }
 .review-cards small {
   display: flex;
-  gap: 8px;
+  gap: 0.5rem;
   align-items: center;
   margin-block: 0.6em 1.2em;
 }
@@ -104,7 +104,7 @@
   font: 600 1em/1.4 var(--sans);
 }
 .review-cards blockquote {
-  font-size: clamp(21px, 1.8056vw, 32px);
+  font-size: clamp(1.3125rem, 1.8056vw, 2rem);
   line-height: 1.24;
   margin-bottom: 0.5em;
 }
@@ -135,14 +135,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 1.5rem;
 }
 .lamai-stay .feature-strip h3,
 .sunset-notes h3 {
-  font-size: clamp(22px, 2.22vw, 40px);
+  font-size: clamp(1.375rem, 2.22vw, 2.5rem);
 }
 .lamai-stay .related-grid a {
-  border-radius: 6px;
+  border-radius: 0.375rem;
 }
 .lamai-stay .related-grid :is(small, strong) {
   display: block;
@@ -156,8 +156,8 @@
   top: var(--tile-inset);
   background: var(--paper);
   color: var(--ink);
-  padding: 8px 12px;
-  border-radius: 4px;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.25rem;
   font-weight: 600;
 }
 .stay-status {
@@ -169,19 +169,19 @@
   line-height: 1.25;
 }
 .lamai-stay .related-grid a {
-  --tile-inset: clamp(16px, 1.945vw, 32px);
+  --tile-inset: clamp(1rem, 1.945vw, 2rem);
 }
 .lamai-stay .related-grid a::after {
   background: linear-gradient(transparent 30%, #272421bb 65%, #272421f5);
 }
 .lamai-stay #overview .overview-grid:last-child .fact-grid div {
-  background: var(--amenity) left center / clamp(30px, 3.9vw, 56px) auto
+  background: var(--amenity) left center / clamp(1.875rem, 3.9vw, 3.5rem) auto
     no-repeat;
-  padding: 0 0 0 clamp(42px, 5.28vw, 76px);
+  padding: 0 0 0 clamp(2.625rem, 5.28vw, 4.75rem);
   border: 0;
 }
 .lamai-stay #overview .overview-grid:last-child dt {
-  font: 400 clamp(20px, 1.67vw, 28px)/1.2 var(--serif);
+  font: 400 clamp(1.25rem, 1.67vw, 1.75rem)/1.2 var(--serif);
 }
 .lamai-stay #overview .overview-grid:last-child dd {
   font: inherit;
@@ -204,23 +204,30 @@
 .lamai-stay #overview .overview-grid:last-child .fact-grid div:nth-child(6) {
   --amenity: url("/media/lamai/walking.svg");
 }
+.dish-footer .gallery-control button {
+  display: grid;
+  place-items: center;
+}
+.dish-footer .gallery-control button:first-child img {
+  transform: rotate(180deg);
+}
 .dish-progress {
   display: flex;
-  gap: 8px;
+  gap: 0.5rem;
 }
 .dish-progress button {
   flex: 1;
-  min-height: 24px;
-  background: linear-gradient(var(--line), var(--line)) center / 100% 3px
+  min-height: 1.5rem;
+  background: linear-gradient(var(--line), var(--line)) center / 100% 0.1875rem
     no-repeat;
 }
 .dish-progress [aria-pressed="true"] {
   background-image: linear-gradient(var(--clay), var(--clay));
 }
 
-@media (min-width: 701px) {
+@media (min-width: 43.8125rem) {
   .lamai-stay {
-    font-size: clamp(14px, 1.18vw, 20px);
+    font-size: clamp(0.875rem, 1.18vw, 1.25rem);
   }
   .lamai-stay .stay-hero .art-bg img {
     height: 207.69%;
@@ -237,7 +244,7 @@
     max-width: 25.7vw;
   }
   .lamai-stay .section-tabs {
-    font-size: clamp(14px, 1.11vw, 17px);
+    font-size: clamp(0.875rem, 1.11vw, 1.0625rem);
     padding-block: 1.53vw;
   }
   .lamai-stay .stay-pad {
@@ -253,7 +260,7 @@
     margin: 3.33vw 0;
   }
   .lamai-stay .overview-grid:first-of-type > div p {
-    font-size: clamp(16px, 1.458vw, 24px);
+    font-size: clamp(1rem, 1.458vw, 1.5rem);
     max-width: 38.89vw;
     line-height: 1.52;
   }
@@ -268,7 +275,7 @@
   }
   .lamai-stay .overview-grid:last-child p {
     max-width: 18vw;
-    margin-top: 10px;
+    margin-top: 0.625rem;
   }
   .lamai-stay .overview-grid:last-child .fact-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -281,7 +288,7 @@
     font-size: 9.72vw;
   }
   .lamai-stay .room-description p {
-    font-size: clamp(16px, 1.46vw, 24px);
+    font-size: clamp(1rem, 1.46vw, 1.5rem);
     max-width: 39vw;
   }
   .lamai-stay .room-tabs {
@@ -333,7 +340,7 @@
   }
   .lamai-stay .days-wall .catalog-intro p {
     max-width: 30.56vw;
-    font-size: clamp(16px, 1.46vw, 24px);
+    font-size: clamp(1rem, 1.46vw, 1.5rem);
   }
   .lamai-stay .excursions {
     gap: 0.83vw;
@@ -348,13 +355,13 @@
     padding-inline: 2.22vw;
   }
   .lamai-stay .excursions h3 {
-    font-size: clamp(17px, 1.6vw, 28px);
+    font-size: clamp(1.0625rem, 1.6vw, 1.75rem);
   }
   .lamai-stay .excursions [aria-pressed="true"] h3 {
     font-size: 3.61vw;
   }
   .lamai-stay .excursions [aria-pressed="true"] p {
-    font-size: clamp(15px, 1.46vw, 24px);
+    font-size: clamp(0.9375rem, 1.46vw, 1.5rem);
   }
   .lamai-stay .excursions button::after {
     background: linear-gradient(
@@ -391,7 +398,7 @@
   }
   .crossing-season h3 {
     max-width: 54.17vw;
-    font-size: clamp(22px, 1.81vw, 32px);
+    font-size: clamp(1.375rem, 1.81vw, 2rem);
   }
   .sunset-scene {
     height: 65.28vw;
@@ -421,19 +428,69 @@
   .lamai-stay .food-feature .big-scene:after {
     background: linear-gradient(#27242188, transparent 60%, var(--ink));
   }
-  .lamai-stay .dish-progress {
-    position: absolute;
-    bottom: 7.94vw;
-    left: 3.89vw;
-    right: 3.89vw;
-  }
-  .lamai-stay .food-slider h4 {
-    max-width: 62%;
-    font-size: 1.8vw;
-    bottom: 5vw;
-  }
   .lamai-stay .food-slider {
-    border-radius: 6px;
+    height: auto;
+    min-height: 44.444vw;
+    grid-template-columns: minmax(0, 540fr) minmax(0, 820fr);
+    border-radius: 0.375rem;
+  }
+  .lamai-stay .dish-rail {
+    contain: size;
+  }
+  .lamai-stay .dish-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 3.61vw 3.89vw;
+  }
+  .lamai-stay .dish-copy h3 {
+    font-size: clamp(1.875rem, 3.61vw, 4rem);
+    line-height: 1.06;
+    letter-spacing: -0.015em;
+  }
+  .lamai-stay .dish-copy p {
+    margin: clamp(0.75rem, 1.39vw, 1.5rem) 0 clamp(1.125rem, 2.22vw, 2.25rem);
+    font-size: clamp(1rem, 1.46vw, 1.5rem);
+    line-height: 1.52;
+  }
+  .lamai-stay .dish-footer {
+    display: grid;
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(0.5rem, 1.11vw, 1rem);
+    padding-top: 1.5rem;
+    margin-top: auto;
+  }
+  .lamai-stay .dish-progress {
+    grid-column: 1 / -1;
+  }
+  .lamai-stay .dish-caption :is(h4, small) {
+    position: static;
+    display: block;
+    margin: 0;
+  }
+  .lamai-stay .dish-caption h4 {
+    font-size: clamp(1.25rem, 1.806vw, 2rem);
+    line-height: 1.24;
+  }
+  .lamai-stay .dish-caption small {
+    font-size: clamp(0.875rem, 1.04vw, 1.125rem);
+    font-weight: 500;
+    line-height: 1.45;
+    color: rgb(39 36 33 / 80%);
+  }
+  .lamai-stay .food-slider .gallery-control {
+    position: static;
+    width: auto;
+    padding: 0;
+    gap: 0.25rem;
+  }
+  .lamai-stay .dish-footer .gallery-control button {
+    width: clamp(2.75rem, 3.61vw, 3.75rem);
+    height: clamp(2.75rem, 3.61vw, 3.75rem);
+    padding: 0;
+    border-radius: 0.25rem;
   }
   .fire-scene {
     min-height: 72.22vw;
@@ -450,7 +507,7 @@
     max-width: 36.11vw;
   }
   .fire-booking p {
-    font-size: clamp(16px, 1.46vw, 24px);
+    font-size: clamp(1rem, 1.46vw, 1.5rem);
     margin-bottom: 1.8vw;
   }
   .lamai-reviews {
@@ -478,7 +535,7 @@
     margin: 0;
   }
   .lamai-stay #other-stays .stay-pad > p {
-    font-size: clamp(16px, 1.46vw, 24px);
+    font-size: clamp(1rem, 1.46vw, 1.5rem);
   }
   .lamai-stay .related-grid {
     gap: 1.11vw;
@@ -493,7 +550,7 @@
   }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 43.75rem) {
   .lamai-stay .stay-hero::after {
     background: linear-gradient(
       #27242199,
@@ -503,22 +560,22 @@
     );
   }
   .lamai-stay #overview .overview-grid:last-child {
-    margin-block: 36px 0;
+    margin-block: 2.25rem 0;
   }
   .lamai-stay #overview .overview-grid:last-child .fact-grid div {
     background-position: left top;
-    background-size: 44px 42px;
-    padding: 49px 0 0;
+    background-size: 2.75rem 2.625rem;
+    padding: 3.0625rem 0 0;
   }
   .lamai-stay .feature-strip {
     display: grid;
     grid-template-columns: 1fr;
     gap: 0;
-    padding-block: 12px 32px;
+    padding-block: 0.75rem 2rem;
   }
   .lamai-stay .feature-strip button {
-    padding: 16px 0;
-    border-top-width: 1px;
+    padding: 1rem 0;
+    border-top-width: 0.0625rem;
   }
   .lamai-stay #whats-included .scene-feature,
   .sunset-scene {
@@ -528,7 +585,7 @@
   .crossing-scene h2,
   .fire-scene h2,
   .lamai-stay .food-feature .big-scene h2 {
-    font-size: clamp(44px, 15vw, 82px);
+    font-size: clamp(2.75rem, 15vw, 5.125rem);
     max-width: 9em;
     line-height: 1;
   }
@@ -546,22 +603,22 @@
   }
   .crossing-season,
   .sunset-notes {
-    padding: 20px var(--g) 44px;
+    padding: 1.25rem var(--g) 2.75rem;
   }
   .crossing-season h3 {
-    font-size: 24px;
+    font-size: 1.5rem;
   }
   .crossing-season p,
   .sunset-notes p {
-    margin-top: 8px;
+    margin-top: 0.5rem;
   }
   .crossing-season ol {
     grid-template-columns: repeat(6, 1fr);
-    gap: 6px;
-    margin-top: 16px;
+    gap: 0.375rem;
+    margin-top: 1rem;
   }
   .sunset-notes > div {
-    padding: 18px 0;
+    padding: 1.125rem 0;
   }
   .sunset-scene h2 {
     font-size: 14.2vw;
@@ -598,23 +655,23 @@
     );
   }
   .fire-booking {
-    padding: 20px var(--g) 56px;
+    padding: 1.25rem var(--g) 3.5rem;
   }
   .fire-booking p {
-    margin-bottom: 18px;
+    margin-bottom: 1.125rem;
   }
   .lamai-reviews {
-    padding: 60px 0;
+    padding: 3.75rem 0;
   }
   .lamai-reviews > :is(h2, p) {
     margin-inline: var(--g);
   }
   .lamai-reviews h2 {
-    font-size: clamp(44px, 13.6vw, 70px);
+    font-size: clamp(2.75rem, 13.6vw, 4.375rem);
     line-height: 1;
   }
   .lamai-reviews > p {
-    margin-block: 18px 24px;
+    margin-block: 1.125rem 1.5rem;
   }
   .review-cards,
   .lamai-stay .related-grid {
@@ -622,14 +679,14 @@
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     padding-inline: var(--g);
-    gap: 12px;
+    gap: 0.75rem;
   }
   .review-cards figure {
-    min-height: 283px;
+    min-height: 17.6875rem;
     display: flex;
     flex-direction: column;
     flex: 0 0 82%;
-    padding: 20px;
+    padding: 1.25rem;
     background: #f0ebe1;
     scroll-snap-align: center;
   }
@@ -638,7 +695,7 @@
     overflow: hidden;
   }
   .lamai-stay .arrival-map h2 {
-    margin: 50px var(--g) 0;
+    margin: 3.125rem var(--g) 0;
     font-size: 14vw;
     max-width: 7em;
   }
@@ -649,16 +706,16 @@
     left: -30%;
   }
   .lamai-stay .section-link {
-    padding: 0 var(--g) 40px;
+    padding: 0 var(--g) 2.5rem;
     flex-direction: column;
     align-items: stretch;
   }
   .lamai-stay .related-grid {
-    margin-inline: calc(0px - var(--g));
+    margin-inline: calc(0rem - var(--g));
   }
   .lamai-stay .related-grid a {
     flex: 0 0 88%;
-    min-height: 480px;
+    min-height: 30rem;
     scroll-snap-align: center;
   }
 }
@@ -689,7 +746,7 @@
 .lamai-map-art {
   mask-image: linear-gradient(transparent, black 5%);
 }
-@media (min-width: 701px) {
+@media (min-width: 43.8125rem) {
   .lamai-stay .stay-hero[data-stay] h1 {
     letter-spacing: 0;
   }
@@ -745,23 +802,12 @@
     min-height: 0;
     object-fit: cover;
   }
-  .lamai-stay .food-slider .gallery-control {
-    width: auto;
-    left: auto;
-  }
-  .lamai-stay .food-slider h4 {
-    bottom: 5vw;
-    line-height: 1;
-  }
-  .lamai-stay .food-slider small {
-    bottom: 3.6vw;
-  }
   .lamai-stay .food-feature .big-scene h2,
   .lamai-stay #whats-included .scene-feature h2 {
     letter-spacing: 0;
   }
 }
-@media (max-width: 700px) {
+@media (max-width: 43.75rem) {
   .booking-mobile-label {
     display: inline;
   }
@@ -771,7 +817,7 @@
   .lamai-stay #overview .overview-photos {
     height: 139.5vw;
     grid-template-rows: 1.85fr 1fr;
-    gap: 8px;
+    gap: 0.5rem;
   }
   .lamai-stay .room-scene {
     height: 120.51vw;
@@ -811,7 +857,7 @@
     flex: 0 0 74.36vw;
     height: 102.56vw;
     justify-content: flex-end;
-    gap: 5px;
+    gap: 0.3125rem;
   }
   .lamai-stay .days-wall .excursions {
     scroll-snap-type: x proximity;
@@ -832,11 +878,11 @@
   .lamai-stay .food-slider {
     display: flex;
     position: relative;
-    padding-bottom: 66px;
+    padding-bottom: 4.125rem;
   }
   .lamai-stay .food-slider .dish-copy {
     position: static;
-    padding: 32px var(--g) 24px;
+    padding: 2rem var(--g) 1.5rem;
   }
   .lamai-stay .food-slider .dish-copy > .cta,
   .lamai-stay .food-slider .dish-caption {
@@ -844,32 +890,32 @@
   }
   .lamai-stay .food-slider .dish-rail {
     padding: 0 var(--g);
-    gap: 12px;
+    gap: 0.75rem;
     scroll-padding-left: var(--g);
   }
   .dish-rail figure {
-    flex-basis: min(74.36vw, 400px);
+    flex-basis: min(74.36vw, 25rem);
   }
   .dish-rail::after {
     content: "";
-    flex: 0 0 calc(100% - min(74.36vw, 400px) - 12px);
+    flex: 0 0 calc(100% - min(74.36vw, 25rem) - 0.75rem);
   }
   .dish-rail figcaption {
     display: block;
-    padding: 10px 0;
+    padding: 0.625rem 0;
   }
   .lamai-stay .dish-rail .collection-photo {
     aspect-ratio: 290/226;
     height: auto;
     min-height: 0;
-    border-radius: 4px;
+    border-radius: 0.25rem;
   }
   .lamai-stay .dish-rail h4 {
-    font-size: 22px;
+    font-size: 1.375rem;
   }
   .lamai-stay .food-slider .gallery-control {
     position: absolute;
-    bottom: 12px;
+    bottom: 0.75rem;
     right: var(--g);
   }
   .lamai-stay .lamai-map-art[data-mode="plane"] {
@@ -882,7 +928,7 @@
 .included-caption {
   display: none;
 }
-@media (min-width: 701px) {
+@media (min-width: 43.8125rem) {
   .lamai-stay .section-tabs {
     line-height: 1.35;
   }
@@ -899,19 +945,19 @@
     padding-bottom: 8.33vw;
   }
 }
-@media (max-width: 700px) {
+@media (max-width: 43.75rem) {
   .lamai-stay #whats-included .scene-feature {
     height: 112.82vw;
     min-height: 0;
   }
   .lamai-stay #whats-included .feature-strip {
     grid-template-columns: 1fr 1fr;
-    gap: 0 16px;
-    padding: 16px var(--g) 0;
+    gap: 0 1rem;
+    padding: 1rem var(--g) 0;
   }
   .lamai-stay #whats-included .feature-strip button {
-    border-top-width: 3px;
-    padding: 10px 0 16px;
+    border-top-width: 0.1875rem;
+    padding: 0.625rem 0 1rem;
   }
   .lamai-stay #whats-included .feature-strip p {
     display: none;
@@ -919,7 +965,7 @@
   .included-caption {
     display: block;
     min-height: 5em;
-    padding: 6px var(--g) 40px;
+    padding: 0.375rem var(--g) 2.5rem;
   }
   .lamai-stay .days-wall {
     padding-block: 15.38vw;
@@ -934,7 +980,7 @@
     margin-bottom: 0;
   }
   .lamai-stay .sunset-notes {
-    padding-bottom: 18px;
+    padding-bottom: 1.125rem;
   }
   .fire-booking {
     position: relative;
@@ -943,50 +989,50 @@
   }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 43.75rem) {
   .lamai-stay .section-tabs {
-    min-height: 56px;
+    min-height: 3.5rem;
     align-items: center;
   }
   .lamai-stay #overview .stay-pad,
   .lamai-stay #other-stays .stay-pad {
-    padding-block: 60px;
+    padding-block: 3.75rem;
   }
   .lamai-stay #overview .overview-grid p,
   .lamai-stay .room-description p,
   .fire-booking p {
-    font-size: 18px;
+    font-size: 1.125rem;
     line-height: 1.5;
   }
   .lamai-stay #overview .overview-grid:last-child .fact-grid {
-    row-gap: 24px;
+    row-gap: 1.5rem;
   }
   .lamai-stay .room-tabs button {
-    padding-top: 8px;
+    padding-top: 0.5rem;
   }
   .lamai-stay .room-description p {
-    margin: 12px 0 20px;
+    margin: 0.75rem 0 1.25rem;
   }
   .lamai-stay .rooms-feature {
-    padding-bottom: 56px;
+    padding-bottom: 3.5rem;
   }
   .crossing-season {
-    padding-block: 28px 60px;
+    padding-block: 1.75rem 3.75rem;
   }
   .crossing-season ol {
-    margin-top: 24px;
+    margin-top: 1.5rem;
   }
   .sunset-notes p {
-    font-size: 17px;
+    font-size: 1.0625rem;
     line-height: 1.5;
   }
   .review-cards figure blockquote {
-    margin-block: auto 16px;
+    margin-block: auto 1rem;
   }
   .review-cards figcaption {
     font-weight: 600;
   }
   .lamai-stay .food-slider {
-    padding-bottom: 54px;
+    padding-bottom: 3.375rem;
   }
 }

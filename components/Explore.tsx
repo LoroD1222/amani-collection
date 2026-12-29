@@ -49,14 +49,14 @@ function currentFilter() {
   );
 }
 function subscribePhone(notify: () => void) {
-  const mq = matchMedia("(max-width: 700px)");
+  const mq = matchMedia("(max-width: 43.75rem)");
   mq.addEventListener("change", notify);
   return () => mq.removeEventListener("change", notify);
 }
 export function Stays() {
   const phone = useSyncExternalStore(
     subscribePhone,
-    () => matchMedia("(max-width: 700px)").matches,
+    () => matchMedia("(max-width: 43.75rem)").matches,
     () => false,
   );
   const order = phone ? [1, 0, 3, 2, 4, 5] : [0, 1, 2, 3, 4, 5];
@@ -122,7 +122,7 @@ export function Stays() {
                 <Picture
                   photo={tilePhotos[i]}
                   className="photo"
-                  sizes="(max-width: 700px) 820px, (max-width: 760px) 100vw, 65vw"
+                  sizes="(max-width: 43.75rem) 51.25rem, (max-width: 47.5rem) 100vw, 65vw"
                 />
                 <div className="tile-top">
                   <span>{i < 4 ? "Open now" : "Opening December 2026"}</span>
@@ -174,7 +174,7 @@ export function Activities() {
           >
             <Photo
               name={photo}
-              sizes="(max-width:700px) 790px, (max-width:900px) 100vw, 80vw"
+              sizes="(max-width:43.75rem) 49.375rem, (max-width:56.25rem) 100vw, 80vw"
             />
             <span className="time">
               {time}
@@ -231,13 +231,13 @@ export function Safaris() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <Photo name={photo} sizes="(max-width:700px) 100vw, 40vw" />
+            <Photo name={photo} sizes="(max-width:43.75rem) 100vw, 40vw" />
             <span aria-hidden="true" className="day-number">
               {days}
             </span>
             <Photo
               name={`${photo}-cut`}
-              sizes="(max-width:700px) 100vw, 40vw"
+              sizes="(max-width:43.75rem) 100vw, 40vw"
             />
             <div>
               <div className="row">
@@ -273,7 +273,7 @@ export function Rooms() {
         key={room.hash}
         className="photo"
         photo={{ hash: room.hash, image: room.title + " at " + room.stay }}
-        sizes="(max-width:900px) 100vw, 60vw"
+        sizes="(max-width:56.25rem) 100vw, 60vw"
       />
       <div className="room-copy" aria-live="polite">
         <b>{room.location}</b>
@@ -292,7 +292,7 @@ export function Rooms() {
             <Picture
               className="photo"
               photo={{ hash: option.hash, image: "" }}
-              sizes="146px"
+              sizes="9.125rem"
             />
             <span className="wide-only">{option.stay}</span>
           </button>

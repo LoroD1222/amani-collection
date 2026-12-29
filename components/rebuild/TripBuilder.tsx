@@ -87,7 +87,7 @@ export function TripBuilder({ stay }: { stay: string }) {
     if (
       !document.startViewTransition ||
       !matchMedia(
-        "(max-width: 700px) and (prefers-reduced-motion: no-preference)",
+        "(max-width: 43.75rem) and (prefers-reduced-motion: no-preference)",
       ).matches
     ) {
       change();
@@ -164,7 +164,7 @@ export function TripBuilder({ stay }: { stay: string }) {
                     id={"nights-" + i}
                     data-highlight={highlight === i}
                   >
-                    <Photo name={properties[i].photo} sizes="80px" alt="" />
+                    <Photo name={properties[i].photo} sizes="5rem" alt="" />
                     <div>
                       <strong>{short[i]}</strong>
                       <small>{properties[i].area}</small>
@@ -237,7 +237,7 @@ export function TripBuilder({ stay }: { stay: string }) {
                   >
                     <Picture
                       photo={{ hash: w.hash, image: "" }}
-                      sizes="(max-width:700px) 48vw, 25vw"
+                      sizes="(max-width:43.75rem) 48vw, 25vw"
                     />
                     <span>{w.label}</span>
                   </button>
@@ -302,7 +302,7 @@ export function TripBuilder({ stay }: { stay: string }) {
                         });
                       }}
                     >
-                      <Photo name={properties[i].photo} sizes="40px" />
+                      <Photo name={properties[i].photo} sizes="2.5rem" />
                       {short[i]} {nights[i] > 0 && <b>{nights[i]}</b>}
                     </button>
                   ))}
