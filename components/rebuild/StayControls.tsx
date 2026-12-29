@@ -1,4 +1,5 @@
 "use client";
+import { EserianMap } from "./EserianMap";
 import {
   createContext,
   useContext,
@@ -321,11 +322,11 @@ export function Rooms({
   );
 }
 export function Prices({
-  farmhouse = false,
+  illustrated = false,
   options,
   section,
 }: {
-  farmhouse?: boolean;
+  illustrated?: boolean;
   options: Option[];
   section: Section;
 }) {
@@ -348,7 +349,7 @@ export function Prices({
               onClick={() => b.setPeople(g)}
               aria-pressed={b.people === g}
             >
-              {farmhouse ? lines[i + 1] : g}
+              {illustrated ? lines[i + 1] : g}
             </button>
           ))}
         </div>
@@ -366,7 +367,7 @@ export function Prices({
         </div>
         <p>{lines[at + 1]}</p>
         <Book />
-        {farmhouse && (
+        {illustrated && (
           <div className="mobile-rate-contact">
             <Action href={whatsApp} chat>
               Ask on WhatsApp
@@ -379,6 +380,9 @@ export function Prices({
         <div key={v?.name}>
           <p>{lines[at + 2]}</p>
           <h2>{lines[at + 3]}</h2>
+          {v?.photos[1]?.image === "Flamingos in front of the price" && (
+            <Picture photo={v.photos[1]} className="rate-foreground" />
+          )}
           <h3>{lines[at + 4]}</h3>
           <p>{lines[at + 5]}</p>
         </div>
@@ -389,7 +393,9 @@ export function Prices({
 export function Photos({
   photos,
   all,
+  mobileAlternate,
 }: {
+  mobileAlternate?: PhotoSlot;
   photos: PhotoSlot[];
   all: PhotoSlot[];
 }) {
@@ -405,13 +411,41 @@ export function Photos({
               setStart(
                 Math.max(
                   0,
-                  i === 0 ? 0 : all.findIndex((a) => a.hash === p.hash),
+                  i === 0
+                    ? 0
+                    : all.findIndex(
+                        (a) =>
+                          a.hash ===
+                          (i === 2 &&
+                          mobileAlternate &&
+                          window.matchMedia("(max-width:43.75rem)").matches
+                            ? mobileAlternate.hash
+                            : p.hash),
+                      ),
                 ),
               );
             }}
-            aria-label={i === 0 ? "See all photos" : "Open gallery: " + p.image}
+            aria-label={
+              i === 0
+                ? "See all photos"
+                : i === 2 && mobileAlternate
+                  ? "Open property gallery"
+                  : "Open gallery: " + p.image
+            }
           >
-            <Picture photo={p} sizes="65vw" />
+            {i === 2 && mobileAlternate ? (
+              <picture>
+                <source
+                  media="(max-width:43.75rem)"
+                  srcSet={
+                    "/media/collection/" + mobileAlternate.hash + "-480.webp"
+                  }
+                />
+                <Picture photo={p} sizes="65vw" />
+              </picture>
+            ) : (
+              <Picture photo={p} sizes="65vw" />
+            )}
             {i === 0 && (
               <span className="gallery-open-label">
                 See all photos
@@ -471,12 +505,14 @@ export function FeatureOptions({
   group,
   lamai = false,
   farmhouse = false,
+  eserian = false,
 }: {
   options: Option[];
   section: Section;
   group: string;
   lamai?: boolean;
   farmhouse?: boolean;
+  eserian?: boolean;
 }) {
   const [selected, setSelected] = useState(0),
     active = options[selected],
@@ -514,7 +550,7 @@ export function FeatureOptions({
                 <small>{v.text[at - 1]}</small>
                 <div>
                   <h3>{name}</h3>
-                  {(lamai || farmhouse || selected === i) && (
+                  {(lamai || farmhouse || eserian || selected === i) && (
                     <p>{v.text[at + 1]}</p>
                   )}
                 </div>
@@ -522,7 +558,7 @@ export function FeatureOptions({
             );
           })}
         </div>
-        {!lamai && !farmhouse && (
+        {!lamai && !farmhouse && !eserian && (
           <Action tone="light" href="/activities">
             Explore activities
           </Action>
@@ -584,7 +620,9 @@ export function FeatureOptions({
         className={"big-scene scene-feature " + (map ? "arrival-map" : "")}
         {...swipe}
       >
-        {map && farmhouse ? (
+        {map && eserian ? (
+          <EserianMap route={selected} />
+        ) : map && farmhouse ? (
           <picture className="farm-map-art" key={selected}>
             {selected === 0 && (
               <source
@@ -640,7 +678,7 @@ export function FeatureOptions({
           />
         )}
         <h2>{heading}</h2>
-        {map && !lamai && !farmhouse && (
+        {map && !lamai && !farmhouse && !eserian && (
           <div className="arrival-stops">
             {active.text.slice(0, active.text.indexOf(heading)).map((s, i) => (
               <span key={i}>{s}</span>
@@ -660,6 +698,11 @@ export function FeatureOptions({
           </button>
         ))}
       </div>
+      {eserian && map && (
+        <p className="arrival-description" aria-live="polite">
+          {blocks[selected * 2 + 1]}
+        </p>
+      )}
       {lamai && group === "included" && (
         <p className="included-caption" aria-live="polite">
           {blocks[selected * 2 + 1]}
@@ -667,8 +710,8 @@ export function FeatureOptions({
       )}
       {map && (
         <div className="section-link">
-          {(lamai || farmhouse) && <p>{section.text.at(-2)}</p>}
-          <Action tone="dark" href={whatsApp} chat={farmhouse}>
+          {(lamai || farmhouse || eserian) && <p>{section.text.at(-2)}</p>}
+          <Action tone="dark" href={whatsApp} chat={farmhouse || eserian}>
             Ask about transfers
           </Action>
         </div>

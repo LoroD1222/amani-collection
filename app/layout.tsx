@@ -13,6 +13,7 @@ import "./home.css";
 import "./lamai.css";
 import "./responsive.css";
 import "./farmhouse.css";
+import "./eserian.css";
 const sans = localFont({
   src: "./fonts/instrument-sans.woff2",
   weight: "400 700",

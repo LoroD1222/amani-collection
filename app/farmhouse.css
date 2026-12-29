@@ -20,7 +20,7 @@ button:has(> .carousel-arrow:only-child) {
   border-radius: 0.25rem;
 }
 
-.farmhouse-stay {
+.lodge-features {
   --farm-edge: var(--content-gutter, var(--g));
   --farm-space: clamp(3.75rem, 7.64vw, 6.875rem);
 }
@@ -42,39 +42,39 @@ button:has(> .carousel-arrow:only-child) {
 .farmhouse-stay #overview .fact-grid div:nth-child(6) {
   --amenity: url("/media/farmhouse/fire.png");
 }
-.farmhouse-stay #overview .overview-grid:last-child .fact-grid dd {
+.lodge-features #overview .overview-grid:last-child .fact-grid dd {
   font: 1rem/1.5 var(--sans);
 }
-.farmhouse-stay .days-wall .excursions {
+.lodge-features .days-wall .excursions {
   flex-wrap: nowrap;
 }
-.farmhouse-stay .excursions button {
+.lodge-features .excursions button {
   min-width: 0;
 }
-.farmhouse-stay .dish-caption small {
+.lodge-features .dish-caption small {
   color: var(--paper);
 }
-.farmhouse-stay .food-feature {
+.lodge-features .food-feature {
   background: var(--paper);
 }
-.farmhouse-stay .food-slider {
+.lodge-features .food-slider {
   background: var(--ink);
   color: var(--paper);
 }
-.farmhouse-stay .dish-footer .gallery-control button {
+.lodge-features .dish-footer .gallery-control button {
   color: var(--ink);
   background: var(--paper);
 }
-.farmhouse-stay #prices {
+.lodge-features #prices {
   padding-block: 0;
 }
-.farmhouse-stay #prices .stay-pad {
+.lodge-features #prices .stay-pad {
   padding: var(--farm-space) var(--farm-edge);
 }
-.farmhouse-stay .price-card {
+.lodge-features .price-card {
   min-height: min(44.45vw, 40rem);
 }
-.farmhouse-stay .price-card > div:first-child {
+.lodge-features .price-card > div:first-child {
   padding: clamp(1.5rem, 3.9vw, 3.5rem);
   display: grid;
   grid-template-columns: 1fr auto;
@@ -82,19 +82,19 @@ button:has(> .carousel-arrow:only-child) {
   align-items: center;
   grid-template-rows: auto auto auto auto auto minmax(1rem, 1fr) auto;
 }
-.farmhouse-stay .price-card :is(.choice-row, h2, h3) {
+.lodge-features .price-card :is(.choice-row, h2, h3) {
   grid-column: 1 / -1;
 }
-.farmhouse-stay .price-card .choice-row {
+.lodge-features .price-card .choice-row {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.65rem;
 }
-.farmhouse-stay .price-card .choice-row:nth-of-type(2) {
+.lodge-features .price-card .choice-row:nth-of-type(2) {
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 0.375rem;
 }
-.farmhouse-stay .price-card .choice-row button {
+.lodge-features .price-card .choice-row button {
   display: grid;
   place-items: center;
   min-width: 0;
@@ -105,42 +105,42 @@ button:has(> .carousel-arrow:only-child) {
   background: var(--paper);
   color: var(--ink);
 }
-.farmhouse-stay .price-card .choice-row button[aria-pressed="true"] {
+.lodge-features .price-card .choice-row button[aria-pressed="true"] {
   background: var(--ink);
   color: white;
 }
-.farmhouse-stay .price-card > div:first-child > p {
+.lodge-features .price-card > div:first-child > p {
   grid-row: 7;
   margin: 0 1rem 0 0;
   max-width: 38ch;
   font-size: 1rem;
 }
-.farmhouse-stay .price-card .mobile-rate-contact {
+.lodge-features .price-card .mobile-rate-contact {
   display: none;
 }
-.farmhouse-stay .price-card > div:first-child > .cta {
+.lodge-features .price-card > div:first-child > .cta {
   grid-row: 7;
   justify-self: end;
 }
-.farmhouse-stay .rate-picture {
+.lodge-features .rate-picture {
   align-items: stretch;
   padding: clamp(1.5rem, 3.33vw, 3rem);
 }
-.farmhouse-stay .rate-picture > div {
+.lodge-features .rate-picture > div {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
 }
-.farmhouse-stay .rate-picture :is(h2, h3, p) {
+.lodge-features .rate-picture :is(h2, h3, p) {
   margin: 0;
 }
-.farmhouse-stay .rate-picture h2 {
+.lodge-features .rate-picture h2 {
   font-size: clamp(5rem, 10.5vw, 9.45rem);
 }
-.farmhouse-stay .rate-picture h3 {
+.lodge-features .rate-picture h3 {
   margin-top: auto;
 }
-.farmhouse-stay .rate-picture:after {
+.lodge-features .rate-picture:after {
   background: linear-gradient(#27242166, transparent 48%, #272421dd);
 }
 
@@ -212,7 +212,7 @@ button:has(> .carousel-arrow:only-child) {
   font-size: 1rem;
 }
 
-.farmhouse-stay .arrival-map {
+.lodge-features .arrival-map {
   position: relative;
   height: auto;
   min-height: 0;
@@ -224,34 +224,34 @@ button:has(> .carousel-arrow:only-child) {
   height: 100%;
   object-fit: cover;
 }
-.farmhouse-stay .arrival-map:after {
+.lodge-features .arrival-map:after {
   background: linear-gradient(var(--cream, #f0ebe1), transparent 44%);
 }
-.farmhouse-stay .arrival-map h2 {
+.lodge-features .arrival-map h2 {
   position: absolute;
   inset: 7.5% var(--farm-edge) auto;
   margin: 0;
   font-size: min(7vw, 6.32rem);
   line-height: 1.02;
 }
-.farmhouse-stay #getting-here .feature-strip {
+.lodge-features #getting-here .feature-strip {
   padding: 1.5rem var(--farm-edge);
 }
-.farmhouse-stay #getting-here .feature-strip button {
+.lodge-features #getting-here .feature-strip button {
   text-align: left;
 }
-.farmhouse-stay .mobile-rate-contact img,
-.farmhouse-stay .section-link .cta img {
+.lodge-features .mobile-rate-contact img,
+.lodge-features .section-link .cta img {
   filter: brightness(0) invert(1);
 }
-.farmhouse-stay .section-link {
+.lodge-features .section-link {
   text-decoration: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 1rem var(--farm-edge) 4rem;
 }
-.farmhouse-stay .faq-split {
+.lodge-features .faq-split {
   position: relative;
   isolation: isolate;
   padding: var(--farm-space) var(--farm-edge) min(32vw, 29rem);
@@ -267,20 +267,20 @@ button:has(> .carousel-arrow:only-child) {
   object-position: center 56%;
   mask-image: linear-gradient(transparent, #000 60%);
 }
-.farmhouse-stay .faq-split h2 {
+.lodge-features .faq-split h2 {
   max-width: 7ch;
   line-height: 1.02;
 }
-.farmhouse-stay .faq-split > div:first-of-type p {
+.lodge-features .faq-split > div:first-of-type p {
   max-width: 31ch;
   margin: 1.5rem 0;
 }
-.farmhouse-stay .faq-split .choice-row {
+.lodge-features .faq-split .choice-row {
   display: flex;
   gap: 0;
   margin-bottom: 0;
 }
-.farmhouse-stay .faq-split .choice-row button {
+.lodge-features .faq-split .choice-row button {
   flex: 1;
   text-align: left;
   color: inherit;
@@ -289,91 +289,91 @@ button:has(> .carousel-arrow:only-child) {
   border-bottom: 0.125rem solid var(--line);
   padding: 0.75rem 0;
 }
-.farmhouse-stay .faq-split .choice-row button[aria-pressed="true"] {
+.lodge-features .faq-split .choice-row button[aria-pressed="true"] {
   border-color: var(--clay);
 }
-.farmhouse-stay .faq-split summary {
+.lodge-features .faq-split summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
   list-style: none;
 }
-.farmhouse-stay .faq-split summary::-webkit-details-marker {
+.lodge-features .faq-split summary::-webkit-details-marker {
   display: none;
 }
-.farmhouse-stay .faq-split summary:after {
+.lodge-features .faq-split summary:after {
   content: "+";
   font: 1.5rem var(--sans);
 }
-.farmhouse-stay .faq-split details[open] summary:after {
+.lodge-features .faq-split details[open] summary:after {
   content: "−";
 }
-.farmhouse-stay .faq-split details p {
+.lodge-features .faq-split details p {
   margin-top: 0.75rem;
 }
-.farmhouse-stay .related-grid a {
+.lodge-features .related-grid a {
   --tile-inset: clamp(1rem, 1.95vw, 1.75rem);
 }
-.farmhouse-stay #other-stays h2 {
+.lodge-features #other-stays h2 {
   font-size: min(9.65vw, 8.7rem);
 }
 @media (min-width: 43.8125rem) {
-  .farmhouse-stay .excursions button:not([aria-pressed="true"]) p {
+  .lodge-features .excursions button:not([aria-pressed="true"]) p {
     display: none;
   }
-  .farmhouse-stay .excursions button[aria-pressed="true"] {
+  .lodge-features .excursions button[aria-pressed="true"] {
     flex: 2.9;
   }
-  .farmhouse-stay .food-slider .dish-caption small {
+  .lodge-features .food-slider .dish-caption small {
     color: var(--paper);
   }
 }
 @media (min-width: 43.8125rem) and (max-width: 66rem) {
-  .farmhouse-stay .price-card .choice-row:nth-of-type(2) {
+  .lodge-features .price-card .choice-row:nth-of-type(2) {
     grid-template-columns: repeat(6, 1fr);
     gap: 0.25rem;
   }
 }
 @media (max-width: 43.75rem) {
-  .farmhouse-stay #overview .overview-grid:last-child .fact-grid {
+  .lodge-features #overview .overview-grid:last-child .fact-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .farmhouse-stay #overview .overview-grid:last-child .fact-grid div {
+  .lodge-features #overview .overview-grid:last-child .fact-grid div {
     padding: 3.2rem 0 0;
     background-position: left top;
     background-size: 2.75rem;
   }
-  .farmhouse-stay .price-card,
-  .farmhouse-stay .price-card > div:first-child {
+  .lodge-features .price-card,
+  .lodge-features .price-card > div:first-child {
     display: contents;
   }
-  .farmhouse-stay #prices .stay-pad {
+  .lodge-features #prices .stay-pad {
     display: flex;
     flex-direction: column;
     align-items: stretch;
   }
-  .farmhouse-stay .price-card .choice-row:nth-of-type(2) {
+  .lodge-features .price-card .choice-row:nth-of-type(2) {
     grid-template-columns: repeat(6, 1fr);
     gap: 0.375rem;
   }
-  .farmhouse-stay .price-card > div:first-child > p {
+  .lodge-features .price-card > div:first-child > p {
     order: 2;
     margin: 1.25rem 0;
   }
-  .farmhouse-stay .price-card > div:first-child > .cta {
+  .lodge-features .price-card > div:first-child > .cta {
     display: none;
   }
-  .farmhouse-stay .price-card .mobile-rate-contact {
+  .lodge-features .price-card .mobile-rate-contact {
     display: block;
     order: 3;
   }
-  .farmhouse-stay .mobile-rate-contact .cta {
+  .lodge-features .mobile-rate-contact .cta {
     width: 100%;
     justify-content: space-between;
   }
-  .farmhouse-stay .rate-picture {
+  .lodge-features .rate-picture {
     margin-top: 1.5rem;
     min-height: 19rem;
     border-radius: 0.375rem;
@@ -410,50 +410,50 @@ button:has(> .carousel-arrow:only-child) {
     background: #efeae1;
     padding: 1.25rem;
   }
-  .farmhouse-stay .arrival-map {
+  .lodge-features .arrival-map {
     aspect-ratio: 390/430;
   }
-  .farmhouse-stay .arrival-map:has(img[src$="crater.webp"]),
-  .farmhouse-stay .arrival-map:has(img[src$="serengeti.webp"]) {
+  .lodge-features .arrival-map:has(img[src$="crater.webp"]),
+  .lodge-features .arrival-map:has(img[src$="serengeti.webp"]) {
     aspect-ratio: 1.4;
   }
-  .farmhouse-stay .arrival-map h2 {
+  .lodge-features .arrival-map h2 {
     font-size: clamp(2.25rem, 10.4vw, 3.5rem);
   }
   .farm-map-art img {
     object-fit: fill;
   }
-  .farmhouse-stay #getting-here .feature-strip {
+  .lodge-features #getting-here .feature-strip {
     display: grid;
     grid-template-columns: 1fr;
   }
-  .farmhouse-stay .section-link {
+  .lodge-features .section-link {
     display: block;
   }
-  .farmhouse-stay .section-link p {
+  .lodge-features .section-link p {
     display: none;
   }
-  .farmhouse-stay .faq-split {
+  .lodge-features .faq-split {
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
     padding-bottom: 3.5rem;
   }
-  .farmhouse-stay .faq-split {
+  .lodge-features .faq-split {
     padding-bottom: 19rem;
   }
-  .farmhouse-stay .faq-garden {
+  .lodge-features .faq-garden {
     height: 18.75rem;
     object-position: center 55%;
   }
-  .farmhouse-stay .faq-split > div:first-of-type {
+  .lodge-features .faq-split > div:first-of-type {
     display: contents;
   }
-  .farmhouse-stay .faq-split > div:first-of-type :is(p, a) {
+  .lodge-features .faq-split > div:first-of-type :is(p, a) {
     order: 1;
     margin: 0;
   }
-  .farmhouse-stay #other-stays h2 {
+  .lodge-features #other-stays h2 {
     font-size: clamp(2.75rem, 12vw, 4rem);
   }
 }

@@ -51,6 +51,16 @@ export function StayDishes({
         <div>
           <h2>{section.text[0]}</h2>
         </div>
+        {property === "Eserian" &&
+          section.photos
+            .slice(1, 3)
+            .map((layer) => (
+              <Picture
+                key={layer.hash}
+                photo={layer}
+                className="olduvai-foreground"
+              />
+            ))}
       </div>
       <div className="food-slider">
         <div className="dish-copy">
@@ -101,12 +111,14 @@ export function StayDishes({
           aria-label={"Dishes at " + property}
           tabIndex={0}
         >
-          {options.map((dish) => (
+          {options.map((dish, i) => (
             <figure key={dish.name}>
               <Picture
-                photo={dish.photos.find(
-                  (p) => p.image === "Photo: " + dish.text[3],
-                )}
+                photo={
+                  dish.photos.find(
+                    (p) => p.image === "Photo: " + dish.text[3],
+                  ) ?? dish.photos[i]
+                }
                 sizes="(max-width:43.75rem) 75vw,57vw"
               />
               <figcaption>

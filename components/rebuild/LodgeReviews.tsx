@@ -2,13 +2,25 @@ import { Action, Tripadvisor } from "../Media";
 import { Picture } from "./Picture";
 import type { Section } from "./model";
 
-export function FarmhouseReviews({ section }: { section: Section }) {
-  const [title, rating, summary, action, ...reviews] = section.text;
+export function LodgeReviews({
+  section,
+  eserian,
+}: {
+  section: Section;
+  eserian: boolean;
+}) {
+  const [title, byline] = section.text;
+  const [rating, summary, action, ...reviews] = section.text.slice(
+    eserian ? 2 : 1,
+  );
   return (
     <>
       <div className="farm-review-photo">
         <Picture photo={section.photos[0]} />
-        <h2>{title}</h2>
+        <div>
+          <h2>{title}</h2>
+          {eserian && <p>{byline}</p>}
+        </div>
       </div>
       <div className="farm-reviews">
         <div className="farm-rating">
@@ -21,7 +33,11 @@ export function FarmhouseReviews({ section }: { section: Section }) {
         </div>
         <Action
           tone="dark"
-          href="https://www.tripadvisor.com/Hotel_Review-g28094353-d28643291-Reviews-Amani_Farm_House_Cottages-Maroroni_Arusha_Region.html#REVIEWS"
+          href={
+            eserian
+              ? "https://www.tripadvisor.com/Hotel_Review-g317085-d28648121-Reviews-Amani_Eserian_Ngorongoro-Ngorongoro_Conservation_Area_Arusha_Region.html#REVIEWS"
+              : "https://www.tripadvisor.com/Hotel_Review-g28094353-d28643291-Reviews-Amani_Farm_House_Cottages-Maroroni_Arusha_Region.html#REVIEWS"
+          }
         >
           {action}
         </Action>

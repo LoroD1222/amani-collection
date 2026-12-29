@@ -1,0 +1,359 @@
+.eserian-stay #overview .fact-grid > div:nth-child(1) {
+  --amenity: url("/media/eserian/armchair.svg");
+}
+.eserian-stay #overview .fact-grid > div:nth-child(2) {
+  --amenity: url("/media/eserian/towel.svg");
+}
+.eserian-stay #overview .fact-grid > div:nth-child(3) {
+  --amenity: url("/media/eserian/martini.svg");
+}
+.eserian-stay #overview .fact-grid > div:nth-child(4) {
+  --amenity: url("/media/eserian/fire.svg");
+}
+.eserian-stay #overview .fact-grid > div:nth-child(5) {
+  --amenity: url("/media/eserian/teapot.svg");
+}
+.eserian-stay #overview .fact-grid > div:nth-child(6) {
+  --amenity: url("/media/eserian/feather.svg");
+}
+
+.eserian-stay .farm-review-photo {
+  overflow: hidden;
+  align-items: start;
+  aspect-ratio: 1440 / 860;
+  padding-top: clamp(2rem, 5vw, 4.5rem);
+}
+.eserian-stay .farm-review-photo img {
+  height: 209.3%;
+  top: -30.6%;
+}
+.eserian-stay .farm-review-photo:after {
+  background:
+    linear-gradient(#27242199, transparent 70%),
+    linear-gradient(transparent 78%, var(--paper));
+}
+.eserian-stay .farm-review-photo h2 {
+  padding-bottom: 0;
+  line-height: 1;
+}
+.eserian-stay .farm-review-photo p {
+  margin: 0.75rem var(--farm-edge);
+}
+.eserian-stay .farm-reviews {
+  padding-top: 1rem;
+}
+
+.eserian-map {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.eserian-map svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.eserian-map .phone-map {
+  display: none;
+}
+.eserian-map .map-place {
+  fill: var(--ink);
+  font-family: var(--serif);
+  paint-order: stroke;
+  stroke: #f0ebe1aa;
+  stroke-width: 0.12em;
+  stroke-linejoin: round;
+}
+.eserian-stay .arrival-map h2 {
+  font-size: clamp(3rem, 9.53vw, 8.58rem);
+}
+.eserian-stay .stay-closing {
+  background: var(--ink);
+  isolation: isolate;
+}
+.eserian-stay .stay-closing::after {
+  background: linear-gradient(
+    180deg,
+    var(--paper),
+    transparent 32%,
+    transparent 53%,
+    var(--ink) 85%
+  );
+}
+.eserian-stay .stay-closing .closing-mark {
+  z-index: 1;
+}
+.eserian-stay .food-feature > .big-scene {
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1440 / 890;
+  align-items: start;
+  justify-content: center;
+  padding: 0;
+  background: var(--ink);
+}
+.eserian-stay .food-feature .big-scene > .collection-photo {
+  inset: -5.62% auto auto -2.78%;
+  width: 105.56%;
+  height: 106.74%;
+  max-width: none;
+}
+.eserian-stay .food-feature .big-scene > .olduvai-foreground {
+  pointer-events: none;
+  z-index: 1;
+}
+.eserian-stay .food-feature .big-scene > div {
+  position: absolute;
+  top: 14.6%;
+  inset-inline: var(--g);
+  width: auto;
+  text-align: center;
+}
+.eserian-stay .food-feature .big-scene h2 {
+  max-width: none;
+  font-size: clamp(3rem, 9.56vw, 8.61rem);
+  line-height: 1;
+  letter-spacing: 0;
+}
+.eserian-stay .food-slider {
+  z-index: 2;
+}
+.eserian-stay .rate-picture .rate-foreground {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.eserian-stay .rate-picture :is(h3, p) {
+  position: relative;
+  z-index: 1;
+}
+.eserian-stay .mobile-closing-contact {
+  display: none;
+}
+
+@media (min-width: 43.8125rem) {
+  .eserian-stay .stay-booking-row > div:first-child {
+    display: grid;
+    align-content: center;
+    min-height: min(7.63vw, 6.875rem);
+    padding-left: min(9.58vw, 8.625rem);
+    background: url("/media/eserian-map.svg") left center / min(7.78vw, 7rem)
+      auto no-repeat;
+  }
+  .eserian-stay #overview h2 {
+    font-size: clamp(2.75rem, 5.84vw, 5.263rem);
+    line-height: 1.08;
+  }
+  .eserian-stay #overview .overview-photos {
+    grid-template-columns: 2fr 1fr;
+    height: auto;
+    aspect-ratio: 1360 / 648;
+  }
+  .eserian-stay .stay-closing > .collection-photo {
+    inset: 7.22% auto auto -18.19%;
+    width: 169.33%;
+    max-width: none;
+    height: 78.56%;
+  }
+  .eserian-stay .stay-closing h2 {
+    font-size: clamp(4rem, 10.06vw, 9.06rem);
+  }
+  .eserian-stay #other-stays h2 {
+    font-size: clamp(3.5rem, 7vw, 6.313rem);
+  }
+}
+
+@media (max-width: 43.75rem) {
+  .eserian-stay .arrival-map h2 {
+    font-size: clamp(2.25rem, 10.4vw, 3.5rem);
+  }
+  .eserian-map[data-route="airport"] .wide-map {
+    display: none;
+  }
+  .eserian-map .phone-map {
+    display: block;
+  }
+  .eserian-stay .arrival-map:has(.eserian-map:not([data-route="airport"])) {
+    aspect-ratio: 1440 / 760;
+  }
+  .eserian-stay .farm-review-photo {
+    aspect-ratio: 390 / 580;
+  }
+  .eserian-stay .farm-review-photo h2 {
+    max-width: 13ch;
+  }
+  .eserian-stay .food-feature > .big-scene {
+    aspect-ratio: 390 / 630;
+  }
+  .eserian-stay .food-feature .big-scene > .collection-photo {
+    inset: 12.06% auto auto -65.33%;
+    width: 241.64%;
+    height: 93.49%;
+  }
+  .eserian-stay .food-feature .big-scene > div {
+    top: 9.52%;
+    text-align: left;
+  }
+  .eserian-stay .food-feature .big-scene h2 {
+    max-width: 8ch;
+    font-size: clamp(3.25rem, 18.46vw, 5.25rem);
+  }
+  .eserian-stay .food-slider {
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .eserian-stay .stay-closing {
+    min-height: 0;
+    display: block;
+    padding: 0;
+  }
+  .eserian-stay .stay-closing > .collection-photo {
+    top: 0;
+    left: -109.9%;
+    width: 450.17%;
+    height: auto;
+    aspect-ratio: 1756 / 549;
+    max-width: none;
+  }
+  .eserian-stay .stay-closing:after {
+    background: linear-gradient(transparent 40%, var(--ink) 75%);
+  }
+  .eserian-stay .stay-closing h2 {
+    padding: 112.8% var(--g) 8%;
+    font-size: clamp(3rem, 14.9vw, 4.7rem);
+    max-width: 10ch;
+  }
+  .eserian-stay .closing-row {
+    padding: 0 var(--g) 3.5rem;
+  }
+  .eserian-stay .closing-row > .cta {
+    display: none;
+  }
+  .eserian-stay .mobile-closing-contact {
+    display: block;
+  }
+}
+
+@media (min-width: 43.8125rem) {
+  .eserian-stay .stay-hero[data-stay]::after {
+    background:
+      radial-gradient(ellipse 16% 23% at 12% 36%, #27242160, transparent),
+      linear-gradient(#2724218c, #2724215c 30%, transparent 55%),
+      linear-gradient(to top, #272421e0, transparent 38%);
+  }
+  .eserian-stay .stay-closing h2 {
+    font-size: clamp(3.75rem, 9.78vw, 8.8rem);
+    letter-spacing: -0.035em;
+    line-height: 1;
+  }
+  .eserian-stay .excursions button:first-child img {
+    height: 79%;
+    object-position: 24% bottom;
+  }
+  .eserian-stay .excursions button[aria-pressed="true"] h3 {
+    font-size: clamp(1.875rem, 3.35vw, 3rem);
+  }
+  .eserian-stay .overview-photos button:first-child img {
+    object-position: bottom;
+  }
+}
+@media (max-width: 43.75rem) {
+  .eserian-stay #overview h2 {
+    font-size: clamp(2.25rem, 11.6vw, 3.25rem);
+    line-height: 1.02;
+  }
+  .eserian-stay #overview .overview-photos {
+    aspect-ratio: 350 / 548;
+    height: auto;
+    grid-template-rows: 350fr 190fr;
+    gap: 0.5rem;
+  }
+  .eserian-stay .overview-photos button:first-child img {
+    object-position: 71% center;
+  }
+  .eserian-stay #overview .overview-grid:last-child .fact-grid {
+    grid-template-columns: 1fr;
+    row-gap: 1.1rem;
+  }
+  .eserian-stay #overview .overview-grid:last-child .fact-grid div {
+    padding: 0 0 0 3.6rem;
+    background-position: left center;
+    min-height: 2.8rem;
+  }
+  .eserian-stay .excursions button:first-child img {
+    width: 537.5%;
+    height: 192.31%;
+    inset: -92.31% auto auto -127.38%;
+    max-width: none;
+    object-fit: fill;
+  }
+  .eserian-stay .food-feature .big-scene::after {
+    background: linear-gradient(var(--ink), #272421b0 18%, transparent 48%);
+  }
+  .eserian-stay .food-feature .big-scene > div {
+    z-index: 0;
+  }
+  .eserian-stay .dish-copy h3 {
+    font-size: 1.75rem;
+  }
+  .eserian-stay .stay-closing h2 {
+    max-width: none;
+    letter-spacing: -0.025em;
+  }
+  .eserian-stay .rate-picture {
+    width: 100%;
+    min-height: 0;
+    aspect-ratio: 350 / 340;
+  }
+  .eserian-stay .rate-picture h2 {
+    font-size: clamp(4.5rem, 24vw, 6.5rem);
+    line-height: 1.1;
+  }
+  .eserian-stay .rate-picture .rate-foreground {
+    display: none;
+  }
+  .eserian-stay .farm-review-photo img {
+    inset: -22.4% auto auto -30.77%;
+    width: 164.1%;
+    max-width: none;
+    height: 137.93%;
+  }
+  .eserian-stay .arrival-map h2 {
+    font-size: clamp(1.75rem, 8vw, 2.75rem);
+    line-height: 1.1;
+  }
+  .eserian-stay #getting-here .feature-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 0.75rem;
+  }
+  .eserian-stay #getting-here .feature-strip button {
+    min-width: 0;
+  }
+  .eserian-stay #getting-here .feature-strip h3 {
+    font-size: 1.125rem;
+  }
+  .eserian-stay #getting-here .feature-strip button p {
+    display: none;
+  }
+  .eserian-stay .arrival-description {
+    padding: 0 var(--farm-edge);
+  }
+  .eserian-stay .faq-split h2 {
+    max-width: 9ch;
+    font-size: clamp(3rem, 16.1vw, 4rem);
+  }
+  .eserian-stay .faq-split {
+    padding-bottom: 3.75rem;
+  }
+  .eserian-stay .faq-garden {
+    display: none;
+  }
+}
+@media (min-width: 43.8125rem) {
+  .eserian-stay .arrival-description {
+    display: none;
+  }
+}

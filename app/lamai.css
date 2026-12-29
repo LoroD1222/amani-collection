@@ -141,13 +141,13 @@
 .sunset-notes h3 {
   font-size: clamp(1.375rem, 2.22vw, 2.5rem);
 }
-:is(.lamai-stay, .farmhouse-stay) .related-grid a {
+.illustrated-stay .related-grid a {
   border-radius: 0.375rem;
 }
-:is(.lamai-stay, .farmhouse-stay) .related-grid :is(small, strong) {
+.illustrated-stay .related-grid :is(small, strong) {
   display: block;
 }
-:is(.lamai-stay, .farmhouse-stay) .related-grid strong {
+.illustrated-stay .related-grid strong {
   margin-top: 0.6em;
 }
 .stay-status,
@@ -172,22 +172,22 @@
   width: clamp(2rem, 3.61vw, 3.25rem);
   height: auto;
 }
-:is(.lamai-stay, .farmhouse-stay) .related-grid a {
+.illustrated-stay .related-grid a {
   --tile-inset: clamp(1rem, 1.945vw, 2rem);
 }
-:is(.lamai-stay, .farmhouse-stay) .related-grid a::after {
+.illustrated-stay .related-grid a::after {
   background: linear-gradient(transparent 30%, #272421bb 65%, #272421f5);
 }
-:is(.lamai-stay, .farmhouse-stay) #overview .overview-grid:last-child .fact-grid div {
+.illustrated-stay #overview .overview-grid:last-child .fact-grid div {
   background: var(--amenity) left center / clamp(1.875rem, 3.9vw, 3.5rem) auto
     no-repeat;
   padding: 0 0 0 clamp(2.625rem, 5.28vw, 4.75rem);
   border: 0;
 }
-:is(.lamai-stay, .farmhouse-stay) #overview .overview-grid:last-child dt {
+.illustrated-stay #overview .overview-grid:last-child dt {
   font: 400 clamp(1.25rem, 1.67vw, 1.75rem)/1.2 var(--serif);
 }
-:is(.lamai-stay, .farmhouse-stay) #overview .overview-grid:last-child dd {
+.illustrated-stay #overview .overview-grid:last-child dd {
   font: inherit;
 }
 .lamai-stay #overview .overview-grid:last-child .fact-grid div:nth-child(1) {
@@ -270,15 +270,15 @@
     gap: 1.11vw;
     grid-template-columns: 892fr 452fr;
   }
-  :is(.lamai-stay, .farmhouse-stay) .overview-grid:last-child {
+  .illustrated-stay .overview-grid:last-child {
     grid-template-columns: 322fr 1014fr;
     margin: 4.44vw 0 0;
   }
-  :is(.lamai-stay, .farmhouse-stay) .overview-grid:last-child p {
+  .illustrated-stay .overview-grid:last-child p {
     max-width: 18vw;
     margin-top: 0.625rem;
   }
-  :is(.lamai-stay, .farmhouse-stay) .overview-grid:last-child .fact-grid {
+  .illustrated-stay .overview-grid:last-child .fact-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 2.5vw 1.67vw;
   }
@@ -330,41 +330,41 @@
   .lamai-stay .feature-strip button {
     padding-top: 1.67vw;
   }
-  :is(.lamai-stay, .farmhouse-stay) .days-wall {
+  .illustrated-stay .days-wall {
     padding: 7.64vw var(--g) 6.94vw;
   }
-  :is(.lamai-stay, .farmhouse-stay) .days-wall .catalog-intro {
+  .illustrated-stay .days-wall .catalog-intro {
     margin: 0 0 3.05vw;
   }
-  :is(.lamai-stay, .farmhouse-stay) .days-wall h2 {
+  .illustrated-stay .days-wall h2 {
     font-size: min(4.44vw, 3.996rem);
   }
-  :is(.lamai-stay, .farmhouse-stay) .days-wall .catalog-intro p {
+  .illustrated-stay .days-wall .catalog-intro p {
     max-width: 30.56vw;
     font-size: clamp(1rem, 1.46vw, 1.5rem);
   }
-  :is(.lamai-stay, .farmhouse-stay) .excursions {
+  .illustrated-stay .excursions {
     gap: 0.83vw;
     margin: 0;
   }
-  :is(.lamai-stay, .farmhouse-stay) .excursions button {
+  .illustrated-stay .excursions button {
     height: 38.89vw;
     padding: 1.53vw 1.25vw 1.94vw;
     min-width: 0;
   }
-  :is(.lamai-stay, .farmhouse-stay) .excursions button[aria-pressed="true"] {
+  .illustrated-stay .excursions button[aria-pressed="true"] {
     padding-inline: 2.22vw;
   }
-  :is(.lamai-stay, .farmhouse-stay) .excursions h3 {
+  .illustrated-stay .excursions h3 {
     font-size: clamp(1.0625rem, 1.6vw, 1.75rem);
   }
-  :is(.lamai-stay, .farmhouse-stay) .excursions [aria-pressed="true"] h3 {
+  .illustrated-stay .excursions [aria-pressed="true"] h3 {
     font-size: min(3.61vw, 3.249rem);
   }
-  :is(.lamai-stay, .farmhouse-stay) .excursions [aria-pressed="true"] p {
+  .illustrated-stay .excursions [aria-pressed="true"] p {
     font-size: clamp(0.9375rem, 1.46vw, 1.5rem);
   }
-  :is(.lamai-stay, .farmhouse-stay) .excursions button::after {
+  .illustrated-stay .excursions button::after {
     background: linear-gradient(
       #27242199,
       transparent 32%,
@@ -372,7 +372,7 @@
       var(--ink) 96%
     );
   }
-  :is(.lamai-stay, .farmhouse-stay) .excursions [aria-pressed="false"] small::after {
+  .illustrated-stay .excursions [aria-pressed="false"] small::after {
     content: "+";
     float: right;
     margin-left: 0.5em;
@@ -429,32 +429,32 @@
   .lamai-stay .food-feature .big-scene:after {
     background: linear-gradient(#27242188, transparent 60%, var(--ink));
   }
-  :is(.lamai-stay, .farmhouse-stay) .food-slider {
+  .illustrated-stay .food-slider {
     height: auto;
     min-height: 44.444vw;
     grid-template-columns: minmax(0, 540fr) minmax(0, 820fr);
     border-radius: 0.375rem;
   }
-  :is(.lamai-stay, .farmhouse-stay) .dish-rail {
+  .illustrated-stay .dish-rail {
     contain: size;
   }
-  :is(.lamai-stay, .farmhouse-stay) .dish-copy {
+  .illustrated-stay .dish-copy {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     padding: 3.61vw 3.89vw;
   }
-  :is(.lamai-stay, .farmhouse-stay) .dish-copy h3 {
+  .illustrated-stay .dish-copy h3 {
     font-size: clamp(1.875rem, 3.61vw, 4rem);
     line-height: 1.06;
     letter-spacing: -0.015em;
   }
-  :is(.lamai-stay, .farmhouse-stay) .dish-copy p {
+  .illustrated-stay .dish-copy p {
     margin: clamp(0.75rem, 1.39vw, 1.5rem) 0 clamp(1.125rem, 2.22vw, 2.25rem);
     font-size: clamp(1rem, 1.46vw, 1.5rem);
     line-height: 1.52;
   }
-  :is(.lamai-stay, .farmhouse-stay) .dish-footer {
+  .illustrated-stay .dish-footer {
     display: grid;
     width: 100%;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -463,31 +463,31 @@
     padding-top: 1.5rem;
     margin-top: auto;
   }
-  :is(.lamai-stay, .farmhouse-stay) .dish-progress {
+  .illustrated-stay .dish-progress {
     grid-column: 1 / -1;
   }
-  :is(.lamai-stay, .farmhouse-stay) .dish-caption :is(h4, small) {
+  .illustrated-stay .dish-caption :is(h4, small) {
     position: static;
     display: block;
     margin: 0;
   }
-  :is(.lamai-stay, .farmhouse-stay) .dish-caption h4 {
+  .illustrated-stay .dish-caption h4 {
     font-size: clamp(1.25rem, 1.806vw, 2rem);
     line-height: 1.24;
   }
-  :is(.lamai-stay, .farmhouse-stay) .dish-caption small {
+  .illustrated-stay .dish-caption small {
     font-size: clamp(0.875rem, 1.04vw, 1.125rem);
     font-weight: 500;
     line-height: 1.45;
     color: rgb(39 36 33 / 80%);
   }
-  :is(.lamai-stay, .farmhouse-stay) .food-slider .gallery-control {
+  .illustrated-stay .food-slider .gallery-control {
     position: static;
     width: auto;
     padding: 0;
     gap: 0.25rem;
   }
-  :is(.lamai-stay, .farmhouse-stay) .dish-footer .gallery-control button {
+  .illustrated-stay .dish-footer .gallery-control button {
     width: clamp(2.75rem, 3.61vw, 3.75rem);
     height: clamp(2.75rem, 3.61vw, 3.75rem);
     padding: 0;
@@ -531,22 +531,22 @@
   .lamai-stay .section-link {
     padding: 0 var(--g) 6.67vw;
   }
-  :is(.lamai-stay, .farmhouse-stay) #other-stays h2 {
+  .illustrated-stay #other-stays h2 {
     font-size: min(8.3vw, 7.47rem);
     margin: 0;
   }
-  :is(.lamai-stay, .farmhouse-stay) #other-stays .stay-pad > p {
+  .illustrated-stay #other-stays .stay-pad > p {
     font-size: clamp(1rem, 1.46vw, 1.5rem);
   }
-  :is(.lamai-stay, .farmhouse-stay) .related-grid {
+  .illustrated-stay .related-grid {
     gap: 1.11vw;
     margin-top: 2.78vw;
   }
-  :is(.lamai-stay, .farmhouse-stay) .related-grid a {
+  .illustrated-stay .related-grid a {
     min-height: 38.89vw;
     padding: var(--tile-inset);
   }
-  :is(.lamai-stay, .farmhouse-stay) .related-grid h3 {
+  .illustrated-stay .related-grid h3 {
     font-size: min(3.61vw, 3.249rem);
   }
 }
@@ -560,10 +560,10 @@
       var(--ink) 92%
     );
   }
-  :is(.lamai-stay, .farmhouse-stay) #overview .overview-grid:last-child {
+  .illustrated-stay #overview .overview-grid:last-child {
     margin-block: 2.25rem 0;
   }
-  :is(.lamai-stay, .farmhouse-stay) #overview .overview-grid:last-child .fact-grid div {
+  .illustrated-stay #overview .overview-grid:last-child .fact-grid div {
     background-position: left top;
     background-size: 2.75rem 2.625rem;
     padding: 3.0625rem 0 0;
@@ -635,7 +635,7 @@
     min-height: 143.59vw;
     padding-top: 15.38vw;
   }
-  :is(.lamai-stay, .farmhouse-stay) .dish-progress {
+  .illustrated-stay .dish-progress {
     display: none;
   }
   .fire-scene > .collection-photo {
@@ -675,7 +675,7 @@
     margin-block: 1.125rem 1.5rem;
   }
   .review-cards,
-  :is(.lamai-stay, .farmhouse-stay) .related-grid {
+  .illustrated-stay .related-grid {
     display: flex;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
@@ -711,10 +711,10 @@
     flex-direction: column;
     align-items: stretch;
   }
-  :is(.lamai-stay, .farmhouse-stay) .related-grid {
+  .illustrated-stay .related-grid {
     margin-inline: calc(0rem - var(--g));
   }
-  :is(.lamai-stay, .farmhouse-stay) .related-grid a {
+  .illustrated-stay .related-grid a {
     flex: 0 0 88%;
     min-height: 30rem;
     scroll-snap-align: center;
@@ -728,7 +728,7 @@
 .booking-mobile-label {
   font-weight: inherit;
 }
-:is(.lamai-stay, .farmhouse-stay) .food-slider .dish-rail {
+.illustrated-stay .food-slider .dish-rail {
   position: relative;
   display: flex;
   padding: 0;
@@ -797,7 +797,7 @@
   .fire-booking {
     margin: 0 0 6.67vw 50.83vw;
   }
-  :is(.lamai-stay, .farmhouse-stay) .food-slider .dish-rail img {
+  .illustrated-stay .food-slider .dish-rail img {
     width: 100%;
     height: 100%;
     min-height: 0;
@@ -853,17 +853,17 @@
     top: -84.6vw;
     left: -15.38vw;
   }
-  :is(.lamai-stay, .farmhouse-stay) .excursions button,
-  :is(.lamai-stay, .farmhouse-stay) .excursions button[aria-pressed="true"] {
+  .illustrated-stay .excursions button,
+  .illustrated-stay .excursions button[aria-pressed="true"] {
     flex: 0 0 74.36vw;
     height: 102.56vw;
     justify-content: flex-end;
     gap: 0.3125rem;
   }
-  :is(.lamai-stay, .farmhouse-stay) .days-wall .excursions {
+  .illustrated-stay .days-wall .excursions {
     scroll-snap-type: x proximity;
   }
-  :is(.lamai-stay, .farmhouse-stay) .excursions button {
+  .illustrated-stay .excursions button {
     scroll-snap-align: center;
   }
   .lamai-stay .fire-scene h2 {
@@ -876,20 +876,20 @@
     top: -64.1vw;
     left: -16.67vw;
   }
-  :is(.lamai-stay, .farmhouse-stay) .food-slider {
+  .illustrated-stay .food-slider {
     display: flex;
     position: relative;
     padding-bottom: 4.125rem;
   }
-  :is(.lamai-stay, .farmhouse-stay) .food-slider .dish-copy {
+  .illustrated-stay .food-slider .dish-copy {
     position: static;
     padding: 2rem var(--g) 1.5rem;
   }
-  :is(.lamai-stay, .farmhouse-stay) .food-slider .dish-copy > .cta,
-  :is(.lamai-stay, .farmhouse-stay) .food-slider .dish-caption {
+  .illustrated-stay .food-slider .dish-copy > .cta,
+  .illustrated-stay .food-slider .dish-caption {
     display: none;
   }
-  :is(.lamai-stay, .farmhouse-stay) .food-slider .dish-rail {
+  .illustrated-stay .food-slider .dish-rail {
     padding: 0 var(--g);
     gap: 0.75rem;
     scroll-padding-left: var(--g);
@@ -905,16 +905,16 @@
     display: block;
     padding: 0.625rem 0;
   }
-  :is(.lamai-stay, .farmhouse-stay) .dish-rail .collection-photo {
+  .illustrated-stay .dish-rail .collection-photo {
     aspect-ratio: 290/226;
     height: auto;
     min-height: 0;
     border-radius: 0.25rem;
   }
-  :is(.lamai-stay, .farmhouse-stay) .dish-rail h4 {
+  .illustrated-stay .dish-rail h4 {
     font-size: 1.375rem;
   }
-  :is(.lamai-stay, .farmhouse-stay) .food-slider .gallery-control {
+  .illustrated-stay .food-slider .gallery-control {
     position: absolute;
     bottom: 0.75rem;
     right: var(--g);
@@ -933,7 +933,7 @@
   .lamai-stay .section-tabs {
     line-height: 1.35;
   }
-  :is(.lamai-stay, .farmhouse-stay) .excursions [aria-pressed="false"] p {
+  .illustrated-stay .excursions [aria-pressed="false"] p {
     display: none;
   }
   .lamai-stay .sunset-notes {
@@ -942,7 +942,7 @@
   .lamai-reviews {
     min-height: 44.24vw;
   }
-  :is(.lamai-stay, .farmhouse-stay) #other-stays .stay-pad {
+  .illustrated-stay #other-stays .stay-pad {
     padding-bottom: 8.33vw;
   }
 }
@@ -968,16 +968,16 @@
     min-height: 5em;
     padding: 0.375rem var(--g) 2.5rem;
   }
-  :is(.lamai-stay, .farmhouse-stay) .days-wall {
+  .illustrated-stay .days-wall {
     padding-block: 15.38vw;
   }
-  :is(.lamai-stay, .farmhouse-stay) .days-wall .catalog-intro {
+  .illustrated-stay .days-wall .catalog-intro {
     margin: 0;
   }
-  :is(.lamai-stay, .farmhouse-stay) .days-wall h2 {
+  .illustrated-stay .days-wall h2 {
     font-size: 14.33vw;
   }
-  :is(.lamai-stay, .farmhouse-stay) .days-wall .excursions {
+  .illustrated-stay .days-wall .excursions {
     margin-bottom: 0;
   }
   .lamai-stay .sunset-notes {
@@ -996,7 +996,7 @@
     align-items: center;
   }
   .lamai-stay #overview .stay-pad,
-  :is(.lamai-stay, .farmhouse-stay) #other-stays .stay-pad {
+  .illustrated-stay #other-stays .stay-pad {
     padding-block: 3.75rem;
   }
   .lamai-stay #overview .overview-grid p,
@@ -1005,7 +1005,7 @@
     font-size: 1.125rem;
     line-height: 1.5;
   }
-  :is(.lamai-stay, .farmhouse-stay) #overview .overview-grid:last-child .fact-grid {
+  .illustrated-stay #overview .overview-grid:last-child .fact-grid {
     row-gap: 1.5rem;
   }
   .lamai-stay .room-tabs button {
@@ -1033,7 +1033,7 @@
   .review-cards figcaption {
     font-weight: 600;
   }
-  :is(.lamai-stay, .farmhouse-stay) .food-slider {
+  .illustrated-stay .food-slider {
     padding-bottom: 3.375rem;
   }
 }

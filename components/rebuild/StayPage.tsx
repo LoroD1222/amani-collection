@@ -1,4 +1,4 @@
-import { FarmhouseReviews } from "./FarmhouseReviews";
+import { LodgeReviews } from "./LodgeReviews";
 import {
   LamaiSeason,
   LamaiSunset,
@@ -47,11 +47,19 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
     t = s.text;
   const lamai = stay === stays["amani-lamai-luxury-camp"];
   const farmhouse = stay === stays["amani-farmhouse"];
-  if (farmhouse && s.name === "Stay for dinner")
-    return <StayDishes property="Farmhouse" section={s} options={o.food} />;
-  if (farmhouse && s.name === "Reviews")
-    return <FarmhouseReviews section={s} />;
-  if (farmhouse && s.name === "Other stays")
+  const eserian = stay === stays["eserian-ngorongoro"];
+  const lodgeFeatures = farmhouse || eserian;
+  if (lodgeFeatures && /Stay for dinner|Lunch at Olduvai/.test(s.name))
+    return (
+      <StayDishes
+        property={eserian ? "Eserian" : "Farmhouse"}
+        section={s}
+        options={o.food}
+      />
+    );
+  if (lodgeFeatures && s.name === "Reviews")
+    return <LodgeReviews section={s} eserian={eserian} />;
+  if (lodgeFeatures && s.name === "Other stays")
     return <RelatedStays section={s} />;
   if (lamai) {
     switch (s.name) {
@@ -88,7 +96,13 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
             lines={t.slice(3, stop).filter((v) => v !== "Artist’s impression")}
           />
         </div>
-        <Photos photos={s.photos} all={gallery} />
+        <Photos
+          photos={s.photos}
+          all={gallery}
+          mobileAlternate={
+            eserian ? gallery.find((p) => p.image === "The balcony") : undefined
+          }
+        />
         {at >= 0 && (
           <div className="overview-grid">
             <div>
@@ -118,13 +132,19 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
   if (s.name === "Prices")
     return (
       <div className="stay-pad sand">
-        <Prices options={o.prices || []} section={s} farmhouse={farmhouse} />
+        <Prices
+          options={o.prices || []}
+          section={s}
+          illustrated={lodgeFeatures}
+        />
       </div>
     );
   if (s.name === "Questions")
     return (
       <div className="stay-pad faq-split">
-        {farmhouse && <Picture photo={s.photos[0]} className="faq-garden" />}
+        {lodgeFeatures && (
+          <Picture photo={s.photos[0]} className="faq-garden" />
+        )}
         <div>
           <h2>{t[0]}</h2>
           <p>{t[1]}</p>
@@ -133,7 +153,7 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
         <div>
           <Questions
             options={o.questions || []}
-            labels={farmhouse ? t.slice(3, 5) : undefined}
+            labels={lodgeFeatures ? t.slice(3, 5) : undefined}
           />
         </div>
       </div>
@@ -181,6 +201,7 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
         group={group}
         lamai={lamai}
         farmhouse={farmhouse}
+        eserian={eserian}
       />
     );
   if (s.name === "Reviews") {
@@ -236,6 +257,13 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
                 ))}
             </div>
             <Book label={action || "Check dates"} />
+            {eserian && (
+              <span className="mobile-closing-contact">
+                <Action href={whatsApp} chat>
+                  Chat on WhatsApp
+                </Action>
+              </span>
+            )}
           </div>
         </div>
       </div>
@@ -290,10 +318,12 @@ export function StayPage({ slug }: { slug: string }) {
         id="content"
         className={
           slug === "amani-lamai-luxury-camp"
-            ? "new-stay lamai-stay"
+            ? "new-stay illustrated-stay lamai-stay"
             : slug === "amani-farmhouse"
-              ? "new-stay farmhouse-stay"
-              : "new-stay"
+              ? "new-stay illustrated-stay lodge-features farmhouse-stay"
+              : slug === "eserian-ngorongoro"
+                ? "new-stay illustrated-stay lodge-features eserian-stay"
+                : "new-stay"
         }
       >
         <section
