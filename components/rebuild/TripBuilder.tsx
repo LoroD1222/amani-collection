@@ -5,7 +5,7 @@ import { flushSync } from "react-dom";
 import { Menu } from "../Hero";
 import { properties, regions, whatsApp } from "../content";
 import { months } from "../trip";
-import { Action, Photo } from "../Media";
+import { Action, Icon, Photo } from "../Media";
 import { Confirmation } from "./Overlay";
 import { Enquiry } from "./Enquiry";
 import { Picture } from "./Picture";
@@ -144,7 +144,8 @@ export function TripBuilder({ stay }: { stay: string }) {
       "Walking safari",
       "River crossing",
     ]),
-    [sent, setSent] = useState(false);
+    [sent, setSent] = useState(false),
+    [sending, setSending] = useState(false);
   const title = useRef<HTMLHeadingElement>(null);
   const [highlight, setHighlight] = useState(-1);
   const total = nights.reduce((a, b) => a + b, 0);
@@ -181,13 +182,23 @@ export function TripBuilder({ stay }: { stay: string }) {
       }
     });
   }
+  const nightsLabel = total + (total === 1 ? " night" : " nights");
+  const party = [
+    adults + (adults === 1 ? " adult" : " adults"),
+    ...(kids ? [kids + (kids === 1 ? " child" : " children")] : []),
+  ];
   const summary = [
     ...order
       .filter((i) => nights[i])
-      .map((i) => short[i] + ": " + nights[i] + " nights"),
+      .map(
+        (i) =>
+          short[i] +
+          ": " +
+          nights[i] +
+          (nights[i] === 1 ? " night" : " nights"),
+      ),
     months[month],
-    adults + " adults",
-    kids + " children",
+    ...party,
     ...activities,
   ];
   return (
@@ -205,7 +216,7 @@ export function TripBuilder({ stay }: { stay: string }) {
             key={s}
             aria-label={s}
             data-complete={i <= step}
-            disabled={i > step}
+            disabled={i > step || sending}
             aria-current={i === step ? "step" : undefined}
             onClick={() => go(i)}
           >
@@ -311,6 +322,7 @@ export function TripBuilder({ stay }: { stay: string }) {
                 {wishes.map((w) => (
                   <button
                     key={w.label}
+                    aria-label={w.label}
                     aria-pressed={activities.includes(w.label)}
                     onClick={() =>
                       setActivities((old) =>
@@ -336,121 +348,140 @@ export function TripBuilder({ stay }: { stay: string }) {
                 We’ll write back with a route and a price. There’s nothing to
                 pay now.
               </p>
-              <h2>
-                {total} nights in {months[month]}
-              </h2>
-              <p>
-                {adults} adults · {kids} children
-              </p>
-              <p>{activities.join(" · ")}</p>
-              <Enquiry
-                label="Send my trip"
-                summary={summary.join(" · ")}
-                formId="planner-enquiry"
-                draft={draft}
-                onDraftChange={setDraft}
-                done={() => setSent(true)}
-              />
+              <section
+                className="planner-details"
+                aria-label="Your trip details"
+              >
+                <h2>
+                  {nightsLabel} in {months[month]}
+                </h2>
+                <p>{party.join(" · ")}</p>
+                {activities.length > 0 && (
+                  <ul aria-label="Selected activities">
+                    {activities.map((activity) => (
+                      <li key={activity}>{activity}</li>
+                    ))}
+                  </ul>
+                )}
+                <Enquiry
+                  label="Send my trip"
+                  summary={summary.join(" · ")}
+                  formId="planner-enquiry"
+                  draft={draft}
+                  onDraftChange={setDraft}
+                  onPendingChange={setSending}
+                  done={() => setSent(true)}
+                />
+              </section>
             </>
           )}
         </div>
-        <div
-          className={
-            "trip-visual " + (step === 0 || step === 4 ? "trip-map" : "")
-          }
-        >
-          {step === 0 || step === 4 ? (
-            <>
-              {step === 0 && <PlannerRoads nights={nights} />}
-              <div className="map-stops">
-                {order
-                  .filter((i) => step === 0 || nights[i] > 0)
-                  .map((i) => (
-                    <button
-                      type="button"
-                      key={i}
-                      data-pin={i}
-                      aria-label={
-                        short[i] +
-                        (nights[i] ? " " + nights[i] : "") +
-                        ", choose nights"
-                      }
-                      onClick={() => {
-                        const focusCounter = () => {
-                          setHighlight(i);
-                          document
-                            .getElementById("nights-" + i)
-                            ?.querySelector<HTMLButtonElement>(
-                              "button:not(:disabled)",
-                            )
-                            ?.focus();
-                        };
-                        if (step === 4) go(0, focusCounter);
-                        else focusCounter();
-                      }}
-                    >
-                      <Photo name={properties[i].photo} sizes="2.5rem" />
-                      {short[i]} {nights[i] > 0 && <b>{nights[i]}</b>}
-                    </button>
-                  ))}
-              </div>
-              {step === 4 && (
-                <strong>
-                  {total} {total === 1 ? "night" : "nights"} in total
-                </strong>
-              )}
-            </>
-          ) : (
-            <>
-              <Picture
-                photo={
-                  step === 2
-                    ? {
-                        hash: "5ddfc4d43ce4e0dcab5b5a10a6caad25bb4d9408",
-                        image: "Guests walking to their tent at Lamai",
-                      }
-                    : {
-                        hash: "7feb2c2523eb77479d8f3a84170dd5ec2e9ed3de",
-                        image: "Wildebeest crossing the Mara",
-                      }
-                }
-                priority
-              />
-              {step === 1 && month === 6 && (
-                <div className="season-description">
-                  <h2>The herds cross the Mara</h2>
-                  <p>
-                    This is when the wildebeest usually swim the river. Sleep at
-                    Lamai, the nearest crossing is under a kilometre away.
-                  </p>
+        {step !== 3 && (
+          <div
+            className={
+              "trip-visual " + (step === 0 || step === 4 ? "trip-map" : "")
+            }
+          >
+            {step === 0 || step === 4 ? (
+              <>
+                <PlannerRoads nights={nights} />
+                <div className="map-stops">
+                  {order
+                    .filter((i) => step === 0 || nights[i] > 0)
+                    .map((i) => (
+                      <button
+                        type="button"
+                        key={i}
+                        data-pin={i}
+                        disabled={sending}
+                        aria-label={
+                          short[i] +
+                          (nights[i] ? " " + nights[i] : "") +
+                          ", choose nights"
+                        }
+                        onClick={() => {
+                          const focusCounter = () => {
+                            setHighlight(i);
+                            document
+                              .getElementById("nights-" + i)
+                              ?.querySelector<HTMLButtonElement>(
+                                "button:not(:disabled)",
+                              )
+                              ?.focus();
+                          };
+                          if (step === 4) go(0, focusCounter);
+                          else focusCounter();
+                        }}
+                      >
+                        <Photo name={properties[i].photo} sizes="2.5rem" />
+                        {short[i]} {nights[i] > 0 && <b>{nights[i]}</b>}
+                      </button>
+                    ))}
                 </div>
-              )}
-            </>
-          )}
-        </div>
+              </>
+            ) : (
+              <>
+                <Picture
+                  photo={
+                    step === 2
+                      ? {
+                          hash: "5ddfc4d43ce4e0dcab5b5a10a6caad25bb4d9408",
+                          image: "Guests walking to their tent at Lamai",
+                        }
+                      : {
+                          hash: "7feb2c2523eb77479d8f3a84170dd5ec2e9ed3de",
+                          image: "Wildebeest crossing the Mara",
+                        }
+                  }
+                  priority
+                />
+                {step === 1 && month === 6 && (
+                  <div className="season-description">
+                    <h2>The herds cross the Mara</h2>
+                    <p>
+                      This is when the wildebeest usually swim the river. Sleep
+                      at Lamai, the nearest crossing is under a kilometre away.
+                    </p>
+                  </div>
+                )}
+              </>
+            )}
+          </div>
+        )}
+        {step === 2 && (
+          <Picture
+            className="planner-couple"
+            photo={{
+              hash: "a6db3f6200f23009ab89437b6a8adc0ba7cfc822",
+              image: "",
+            }}
+            decorative
+            priority
+          />
+        )}
       </div>
       <div className="builder-actions">
-        {step > 0 && <button onClick={() => go(step - 1)}>← Back</button>}
-        {step === 4 && (
-          <button
-            type="submit"
-            className="solid-action planner-submit"
-            form="planner-enquiry"
-          >
-            Send my trip →
+        {step > 0 && (
+          <button type="button" disabled={sending} onClick={() => go(step - 1)}>
+            Back
           </button>
         )}
-        {step < 4 && (
-          <button
-            className="solid-action"
-            disabled={!total}
-            data-step-next
-            onClick={() => go(step + 1)}
-          >
-            <span>Next</span>
-            <i aria-hidden="true">→</i>
-          </button>
-        )}
+        <button
+          key={step === 4 ? "submit" : "next"}
+          type={step === 4 ? "submit" : "button"}
+          form={step === 4 ? "planner-enquiry" : undefined}
+          className="solid-action planner-forward"
+          disabled={!total || sending}
+          data-step-next={step < 4 ? "" : undefined}
+          onClick={step < 4 ? () => go(step + 1) : undefined}
+        >
+          <span>
+            {step < 4 ? "Next" : sending ? "Checking…" : "Send my trip"}
+          </span>
+          <i aria-hidden="true">
+            <Icon name="arrow" size={22} />
+          </i>
+        </button>
       </div>
       {step === 0 && (
         <section className="ask-us">

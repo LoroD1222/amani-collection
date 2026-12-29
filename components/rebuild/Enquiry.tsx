@@ -7,11 +7,13 @@ export function Enquiry({
   formId,
   draft,
   onDraftChange,
+  onPendingChange,
   done,
 }: {
   label: string;
   summary: string;
   formId?: string;
+  onPendingChange?: (pending: boolean) => void;
   draft?: { name: string; replyTo: string; message: string };
   onDraftChange?: (value: {
     name: string;
@@ -29,6 +31,7 @@ export function Enquiry({
     if (busy.current || disabled) return;
     busy.current = true;
     setPending(true);
+    onPendingChange?.(true);
     setError("");
     const fields = new FormData(e.currentTarget);
     try {
@@ -60,6 +63,7 @@ export function Enquiry({
     } finally {
       busy.current = false;
       setPending(false);
+      onPendingChange?.(false);
     }
   }
   return (
@@ -112,9 +116,11 @@ export function Enquiry({
       </label>
       <small>Preview only. Use test details.</small>
       {error && <p role="alert">{error}</p>}
-      <button className="solid-action" disabled={disabled || pending}>
-        {pending ? "Checking…" : label}
-      </button>
+      {!formId && (
+        <button className="solid-action" disabled={disabled || pending}>
+          {pending ? "Checking…" : label}
+        </button>
+      )}
     </form>
   );
 }

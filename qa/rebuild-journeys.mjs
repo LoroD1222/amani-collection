@@ -162,7 +162,7 @@ for (const engine of engines) {
             .getByRole("button", { name: "Coffee tour", exact: true })
             .click();
           await page
-            .getByRole("button", { name: "← Back", exact: true })
+            .getByRole("button", { name: "Back", exact: true })
             .click();
           assert.equal(
             await page.locator("output[aria-label=adults]").innerText(),

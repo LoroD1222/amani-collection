@@ -5,7 +5,7 @@
 .trip-planner .trip-step-1 .builder-grid {
   background-color: var(--planner-cream);
 }
-.trip-planner .trip-step-1 .trip-map {
+.trip-planner :is(.trip-step-1, .trip-step-5) .trip-map {
   position: relative;
   overflow: hidden;
   background-size: 100% 100%;
@@ -44,7 +44,7 @@
   top: 74%;
   font-size: 2.64vw;
 }
-.trip-planner .trip-step-1 .trip-map::after {
+.trip-planner :is(.trip-step-1, .trip-step-5) .trip-map::after {
   content: "";
   position: absolute;
   inset: 0 0 auto;
@@ -55,7 +55,7 @@
 .trip-planner .map-stops {
   z-index: 1;
 }
-.trip-planner .trip-step-1 .map-stops button {
+.trip-planner :is(.trip-step-1, .trip-step-5) .map-stops button {
   max-width: 100%;
   white-space: nowrap;
   min-height: 2rem;
@@ -63,7 +63,7 @@
   font-weight: 600;
   padding: 0.25em 0.75em;
 }
-.trip-planner .trip-step-1 .map-stops button:has(b) {
+.trip-planner :is(.trip-step-1, .trip-step-5) .map-stops button:has(b) {
   background: var(--ink);
   padding-right: 0.3em;
 }
@@ -120,7 +120,7 @@
   font-size: clamp(1.65rem, 2.2vw, 2rem);
   margin: 0.5em 0 0;
 }
-.trip-planner .builder-actions > button[data-step-next] {
+.trip-planner .builder-actions > button.planner-forward {
   display: flex;
   align-items: stretch;
   justify-content: space-between;
@@ -129,7 +129,7 @@
   background: transparent;
   font-weight: 600;
 }
-.trip-planner [data-step-next] :is(span, i) {
+.trip-planner .planner-forward :is(span, i) {
   display: grid;
   place-items: center;
   padding: 0 1.5rem;
@@ -137,7 +137,7 @@
   background: var(--clay);
   border-radius: 0.25rem 0 0 0.25rem;
 }
-.trip-planner [data-step-next] i {
+.trip-planner .planner-forward i {
   font: 400 1.4rem/1 var(--sans);
   padding: 0;
   width: 3.4rem;
@@ -279,11 +279,11 @@
   .trip-planner + footer .legal small {
     font: inherit;
   }
-  .trip-planner .trip-step-1 {
+  .trip-planner .trip-builder {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
   }
-  .trip-planner .trip-step-1 > :is(header, .builder-grid, .ask-us) {
+  .trip-planner .trip-builder > :is(header, .builder-grid, .ask-us) {
     grid-column: 1/-1;
   }
   .trip-planner .trip-step-1 .builder-grid {
@@ -294,7 +294,7 @@
     min-height: max(35rem, 52.29vw);
     isolation: isolate;
   }
-  .trip-planner .trip-step-1 .trip-map {
+  .trip-planner :is(.trip-step-1, .trip-step-5) .trip-map {
     position: absolute;
     inset: 0;
     height: 100%;
@@ -328,64 +328,64 @@
     width: clamp(2.6rem, 4.3vw, 4rem);
     height: clamp(2.5rem, 3.75vw, 3.5rem);
   }
-  .trip-planner .trip-step-1 .map-stops button {
+  .trip-planner :is(.trip-step-1, .trip-step-5) .map-stops button {
     font-size: clamp(0.75rem, 1.18vw, 1.2rem);
     min-height: 2.4em;
   }
-  .trip-planner .trip-step-1 .map-stops .photo {
+  .trip-planner :is(.trip-step-1, .trip-step-5) .map-stops .photo {
     display: none;
   }
-  .trip-planner .trip-step-1 [data-pin="0"] {
+  .trip-planner :is(.trip-step-1, .trip-step-5) [data-pin="0"] {
     left: 18.19%;
     top: 21.5%;
   }
-  .trip-planner .trip-step-1 [data-pin="1"] {
+  .trip-planner :is(.trip-step-1, .trip-step-5) [data-pin="1"] {
     left: 13.75%;
     top: 78%;
   }
-  .trip-planner .trip-step-1 [data-pin="2"] {
+  .trip-planner :is(.trip-step-1, .trip-step-5) [data-pin="2"] {
     left: 52%;
     top: 82.34%;
   }
-  .trip-planner .trip-step-1 [data-pin="3"] {
+  .trip-planner :is(.trip-step-1, .trip-step-5) [data-pin="3"] {
     left: auto;
     right: 49%;
     top: 82.34%;
   }
-  .trip-planner .trip-step-1 [data-pin="4"] {
+  .trip-planner :is(.trip-step-1, .trip-step-5) [data-pin="4"] {
     left: 22.64%;
     top: 33.2%;
   }
-  .trip-planner .trip-step-1 [data-pin="5"] {
+  .trip-planner :is(.trip-step-1, .trip-step-5) [data-pin="5"] {
     left: 22.64%;
     top: 39.58%;
   }
-  .trip-planner .trip-step-1 .builder-actions,
-  .trip-planner .trip-step-1 .step-progress {
+  .trip-planner .trip-builder .builder-actions,
+  .trip-planner .trip-builder .step-progress {
     grid-row: 3;
     position: static;
     border: 0;
     background: white;
     padding-block: 1.4rem;
   }
-  .trip-planner .trip-step-1 .step-progress {
+  .trip-planner .trip-builder .step-progress {
     grid-column: 1;
     gap: 0.75rem;
   }
-  .trip-planner .trip-step-1 .step-progress button {
+  .trip-planner .trip-builder .step-progress button {
     border: 0;
     border-top: 0.25rem solid var(--line);
     text-align: left;
     max-width: 9.375rem;
     padding-top: 0.75rem;
   }
-  .trip-planner .trip-step-1 .step-progress button[data-complete="true"] {
+  .trip-planner .trip-builder .step-progress button[data-complete="true"] {
     border-color: var(--clay);
   }
-  .trip-planner .trip-step-1 .builder-actions {
+  .trip-planner .trip-builder .builder-actions {
     grid-column: 2;
   }
-  .trip-planner .builder-actions [data-step-next] {
+  .trip-planner .builder-actions .planner-forward {
     min-height: 3.4rem;
   }
   .trip-planner .trip-builder .ask-us {
@@ -395,7 +395,7 @@
 }
 
 @media (max-width: 60rem) {
-  .trip-planner .trip-step-1 .step-progress {
+  .trip-planner .trip-builder .step-progress {
     display: flex;
     background: var(--planner-cream);
     padding: 0.5rem 1.25rem 0;
@@ -403,7 +403,7 @@
     gap: 0.375rem;
     align-items: start;
   }
-  .trip-planner .trip-step-1 .step-progress button {
+  .trip-planner .trip-builder .step-progress button {
     min-height: 1.5rem;
     border: 0;
     border-top: 0.25rem solid #d0c9bd;
@@ -411,10 +411,10 @@
     padding: 0;
     font-size: 0;
   }
-  .trip-planner .trip-step-1 .step-progress button::before {
+  .trip-planner .trip-builder .step-progress button::before {
     display: none;
   }
-  .trip-planner .trip-step-1 .step-progress button[data-complete="true"] {
+  .trip-planner .trip-builder .step-progress button[data-complete="true"] {
     border-color: var(--clay);
   }
   .trip-planner .trip-step-1 .builder-grid {
@@ -432,7 +432,7 @@
     font-size: clamp(3rem, 14.87vw, 4.5rem);
     line-height: 1;
   }
-  .trip-planner .trip-step-1 .trip-map {
+  .trip-planner :is(.trip-step-1, .trip-step-5) .trip-map {
     order: 1;
     min-height: 0;
     aspect-ratio: 390/478;
@@ -448,43 +448,43 @@
   .trip-planner .planner-terrain span {
     display: none;
   }
-  .trip-planner .trip-step-1 .trip-map::after {
+  .trip-planner :is(.trip-step-1, .trip-step-5) .trip-map::after {
     height: 22%;
     background: linear-gradient(var(--planner-cream), transparent);
   }
-  .trip-planner .trip-step-1 .map-stops button {
+  .trip-planner :is(.trip-step-1, .trip-step-5) .map-stops button {
     font-size: clamp(0.8125rem, 3.7vw, 1rem);
     font-weight: 500;
     min-height: 2.45em;
     padding: 0.2em 0.4em;
   }
-  .trip-planner .trip-step-1 .map-stops .photo {
+  .trip-planner :is(.trip-step-1, .trip-step-5) .map-stops .photo {
     width: 1.9em;
     height: 1.55em;
   }
-  .trip-planner .trip-step-1 [data-pin="0"] {
+  .trip-planner :is(.trip-step-1, .trip-step-5) [data-pin="0"] {
     left: 14.6%;
     top: 16.3%;
   }
-  .trip-planner .trip-step-1 [data-pin="1"] {
+  .trip-planner :is(.trip-step-1, .trip-step-5) [data-pin="1"] {
     left: 29.54%;
     top: 57.3%;
   }
-  .trip-planner .trip-step-1 [data-pin="2"] {
+  .trip-planner :is(.trip-step-1, .trip-step-5) [data-pin="2"] {
     left: auto;
     right: 4%;
     top: 81.4%;
   }
-  .trip-planner .trip-step-1 [data-pin="3"] {
+  .trip-planner :is(.trip-step-1, .trip-step-5) [data-pin="3"] {
     left: auto;
     right: 4%;
     top: 67%;
   }
-  .trip-planner .trip-step-1 [data-pin="4"] {
+  .trip-planner :is(.trip-step-1, .trip-step-5) [data-pin="4"] {
     left: 23.33%;
     top: 25.5%;
   }
-  .trip-planner .trip-step-1 [data-pin="5"] {
+  .trip-planner :is(.trip-step-1, .trip-step-5) [data-pin="5"] {
     left: 23.33%;
     top: 34.3%;
   }
@@ -528,18 +528,18 @@
     background: white;
     padding-bottom: max(1rem, env(safe-area-inset-bottom));
   }
-  .trip-planner .trip-step-1 .builder-actions {
+  .trip-planner .trip-builder .builder-actions {
     position: fixed;
     inset: auto 0 0;
     z-index: 3;
     padding: 1rem 1.25rem max(1rem, env(safe-area-inset-bottom));
     border: 0;
   }
-  .trip-planner .trip-step-1 [data-step-next] {
+  .trip-planner .trip-step-1 .planner-forward {
     width: 100%;
     min-height: 3.5rem;
   }
-  .trip-planner [data-step-next] span {
+  .trip-planner .planner-forward span {
     flex: 1;
     justify-content: start;
   }
@@ -589,22 +589,6 @@
 .trip-planner .ask-us .chat .media-icon {
   content: normal;
 }
-.trip-planner .trip-step-5 .map-stops [data-pin="2"] {
-  left: auto;
-  right: 3%;
-  top: 81%;
-}
-.trip-planner .trip-step-5 .map-stops [data-pin="3"] {
-  left: auto;
-  right: 5%;
-  top: 67%;
-}
-.trip-planner .trip-step-5 .map-stops [data-pin="4"] {
-  top: 26%;
-}
-.trip-planner .trip-step-5 .map-stops [data-pin="5"] {
-  top: 38%;
-}
 @media (min-width: 60.0625rem) {
   .trip-planner .trip-step-1 .lodge-nights {
     margin-top: max(1rem, 5.25vw);
@@ -618,7 +602,7 @@
   .trip-planner .trip-step-1 .builder-main h1 {
     max-width: none;
   }
-  .trip-planner .trip-step-1 .trip-map {
+  .trip-planner :is(.trip-step-1, .trip-step-5) .trip-map {
     aspect-ratio: 1440 / 753;
     max-height: none;
     background-image: url("/media/planner-map.webp");
@@ -628,29 +612,29 @@
     width: 100%;
     height: 122.71%;
   }
-  .trip-planner .trip-step-1 [data-pin="0"] {
+  .trip-planner :is(.trip-step-1, .trip-step-5) [data-pin="0"] {
     left: 18.2%;
     top: 15%;
   }
-  .trip-planner .trip-step-1 [data-pin="1"] {
+  .trip-planner :is(.trip-step-1, .trip-step-5) [data-pin="1"] {
     left: 4%;
     top: 73%;
   }
-  .trip-planner .trip-step-1 [data-pin="2"] {
+  .trip-planner :is(.trip-step-1, .trip-step-5) [data-pin="2"] {
     right: auto;
     left: 52%;
     top: 87%;
   }
-  .trip-planner .trip-step-1 [data-pin="3"] {
+  .trip-planner :is(.trip-step-1, .trip-step-5) [data-pin="3"] {
     right: auto;
     left: 50%;
     top: 71%;
   }
-  .trip-planner .trip-step-1 [data-pin="4"] {
+  .trip-planner :is(.trip-step-1, .trip-step-5) [data-pin="4"] {
     left: 23%;
     top: 31%;
   }
-  .trip-planner .trip-step-1 [data-pin="5"] {
+  .trip-planner :is(.trip-step-1, .trip-step-5) [data-pin="5"] {
     left: 23%;
     top: 45%;
   }
@@ -681,5 +665,432 @@
   }
   .trip-planner .lodge-nights > div:nth-child(2) {
     border-top: 0;
+  }
+}
+
+.trip-planner .trip-builder {
+  background: var(--planner-cream);
+}
+.trip-planner .builder-actions > button:not(.planner-forward) {
+  background: var(--planner-cream);
+  font-weight: 600;
+  border-radius: 0.125rem;
+  padding-inline: 1.625rem;
+  min-height: 3.375rem;
+}
+.trip-planner .planner-forward:hover i {
+  background: var(--deep);
+}
+.trip-planner .month-grid button {
+  text-align: center;
+  background: white;
+  font-weight: 600;
+}
+.trip-planner .month-grid button[aria-pressed="true"] {
+  background: var(--clay);
+  color: white;
+}
+.trip-planner .people-picks {
+  background: white;
+  border-radius: 0.25rem;
+}
+.trip-planner .people-picks h2 {
+  margin: 0;
+}
+.trip-planner .people-picks > div:first-child {
+  border: 0;
+}
+.trip-planner .people-picks .step-counter {
+  background: var(--planner-cream);
+  padding: 0.375rem;
+  border-radius: 0.25rem;
+  gap: 0;
+}
+.trip-planner .people-picks .step-counter button {
+  background: white;
+  width: clamp(2.75rem, 3.67vw, 3.5rem);
+  height: clamp(2.75rem, 3.67vw, 3.5rem);
+  padding: 0;
+  font-size: 1.4rem;
+}
+.trip-planner .people-picks output {
+  min-width: 2em;
+  text-align: center;
+  font: 400 clamp(1.4rem, 2vw, 1.875rem)/1 var(--serif);
+}
+.trip-planner .wish-grid button {
+  color: var(--ink);
+  padding: clamp(0.375rem, 0.7vw, 0.75rem);
+}
+.trip-planner .wish-grid button::after,
+.trip-planner .wish-grid button[aria-pressed="true"] span::before {
+  content: none;
+}
+.trip-planner .wish-grid button[aria-pressed="true"] {
+  outline: none;
+}
+.trip-planner .wish-grid button:focus-visible {
+  outline: 3px solid var(--clay);
+  outline-offset: 2px;
+}
+.trip-planner .wish-grid span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
+  padding: 0.45em 0.45em 0.45em 0.75em;
+  border-radius: 0.2rem;
+  background: white;
+  font: 400 clamp(1rem, 1.53vw, 1.6rem)/1.12 var(--serif);
+  text-align: left;
+}
+.trip-planner .wish-grid span::after {
+  content: "+";
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.65em;
+  aspect-ratio: 1;
+  background: var(--planner-cream);
+  border-radius: 0.15rem;
+  font-family: var(--sans);
+}
+.trip-planner .wish-grid [aria-pressed="true"] span,
+.trip-planner .planner-details li {
+  background: var(--ink);
+  color: white;
+}
+.trip-planner .wish-grid [aria-pressed="true"] span::after {
+  content: "✓";
+  background: var(--clay);
+}
+.trip-planner .planner-details {
+  background: white;
+  padding: clamp(1.125rem, 1.67vw, 1.75rem);
+  border-radius: 0.25rem;
+}
+.trip-planner .planner-details h2 {
+  margin: 0;
+  font-size: clamp(1.6rem, 2vw, 2rem);
+}
+.trip-planner .planner-details ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  padding: 0;
+  margin: 0.5rem 0;
+  list-style: none;
+}
+.trip-planner .planner-details li {
+  font-size: 0.875rem;
+  border-radius: 0.15rem;
+  padding: 0.2rem 0.65rem;
+}
+.trip-planner .planner-details .collection-form {
+  padding: 0;
+  margin: 1rem 0 0;
+  gap: 0.65rem;
+}
+.trip-planner .planner-details :is(input, textarea) {
+  min-height: 3rem;
+  background: var(--planner-cream);
+  border: 0;
+}
+.trip-planner .planner-details textarea {
+  height: 3.25rem;
+}
+.trip-planner .planner-couple {
+  position: absolute;
+  pointer-events: none;
+  height: auto;
+}
+.trip-planner .trip-step-5 .trip-map {
+  color: var(--ink);
+}
+
+@media (min-width: 60.0625rem) {
+  .trip-planner .trip-builder:not(.trip-step-1) .builder-grid {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 32vw);
+    grid-template-rows: auto 1fr;
+    min-height: 52.29vw;
+    padding: 2vw var(--g);
+    gap: 2vw;
+  }
+  .trip-planner .trip-builder:not(.trip-step-1) .builder-main {
+    display: contents;
+  }
+  .trip-planner .trip-builder:not(.trip-step-1) .builder-main h1 {
+    margin: 0;
+    font-size: 6.39vw;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .trip-planner .builder-main > h1 + p {
+    align-self: center;
+    font-size: clamp(1rem, 1.46vw, 1.5rem);
+    line-height: 1.52;
+    margin: 0;
+  }
+  .trip-planner :is(.trip-step-2, .trip-step-3) .builder-main h1 {
+    white-space: nowrap;
+    grid-column: 1/-1;
+    align-self: start;
+  }
+  .trip-planner .trip-step-2.trip-builder .builder-main h1 {
+    font-size: 7.2vw;
+    margin-top: 0.7vw;
+  }
+  .trip-planner .trip-step-2 .month-grid {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-self: start;
+    gap: 0.42vw;
+    margin: 2vw 0 0;
+  }
+  .trip-planner .month-grid button {
+    min-height: max(2.75rem, 4.45vw);
+    padding: 0;
+  }
+  .trip-planner :is(.trip-step-2, .trip-step-3) .trip-visual {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    min-height: 0;
+  }
+  .trip-planner .trip-step-2 .trip-visual {
+    top: 10.42vw;
+  }
+  .trip-planner .trip-step-2 .trip-visual > img {
+    height: 56.25vw;
+    top: -9vw;
+  }
+  .trip-planner .trip-step-2 .trip-visual::before,
+  .trip-planner .trip-step-3 .trip-visual::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .trip-planner .trip-step-2 .trip-visual::before {
+    background: linear-gradient(
+      var(--planner-cream),
+      #f0ebe1cc 4vw,
+      transparent 13.2vw
+    );
+  }
+  .trip-planner .season-description {
+    display: grid;
+    align-items: end;
+    grid-template-columns: 1fr 34.72vw;
+    padding: 11vw var(--g) 3vw;
+    background: linear-gradient(transparent, #272421eb);
+  }
+  .trip-planner .season-description h2 {
+    margin: 0;
+    font-size: 4.44vw;
+  }
+  .trip-planner .season-description p {
+    font-size: 1.46vw;
+  }
+  .trip-planner .trip-step-3.trip-builder .builder-main h1 {
+    font-size: 12.88vw;
+    margin-top: 1.3vw;
+    color: var(--paper);
+  }
+  .trip-planner .trip-step-3 .trip-visual > img {
+    top: -56.94vw;
+    height: 150vw;
+  }
+  .trip-planner .trip-step-3 .trip-visual::after {
+    background: linear-gradient(#2724219e, transparent 29.2vw);
+  }
+  .trip-planner .planner-couple {
+    width: 57.29%;
+    left: 14.97%;
+    top: 8.81vw;
+  }
+  .trip-planner .people-picks {
+    align-self: end;
+    justify-self: end;
+    grid-column: 1/-1;
+    z-index: 1;
+    width: max(28%, 30.55vw);
+    padding: 1vw 1.94vw;
+  }
+  .trip-planner .people-picks > div {
+    min-height: 6.94vw;
+  }
+  .trip-planner .people-picks h2 {
+    font-size: 2.22vw;
+  }
+  .trip-planner .trip-step-4 .wish-grid {
+    grid-column: 1/-1;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(2, 1fr);
+    gap: 0.83vw;
+    margin: 0;
+  }
+  .trip-planner .wish-grid button {
+    height: auto;
+    min-height: 17vw;
+  }
+  .trip-planner .trip-step-5 .planner-details {
+    grid-column: 2;
+    align-self: end;
+  }
+  .trip-planner .trip-step-5 .map-stops button {
+    color: white;
+    background: var(--ink);
+  }
+}
+@media (max-width: 60rem) {
+  .trip-planner .trip-builder:not(.trip-step-1) .builder-grid {
+    display: flex;
+    flex-direction: column;
+    min-height: auto;
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+  }
+  .trip-planner .trip-builder:not(.trip-step-1) .builder-main {
+    display: contents;
+  }
+  .trip-planner .trip-builder:not(.trip-step-1) .builder-main h1 {
+    margin: 0;
+    padding: 0 1.25rem 1rem;
+    font-size: clamp(2.55rem, 12.64vw, 4.375rem);
+    line-height: 1;
+    text-wrap: pretty;
+  }
+  .trip-planner .trip-step-2 .month-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    margin: 0;
+    gap: 0.3rem;
+    padding: 0.25rem 1.25rem;
+    z-index: 1;
+  }
+  .trip-planner .trip-step-2 .month-grid button {
+    padding: 0;
+    min-height: 2.875rem;
+  }
+  .trip-planner .trip-step-2 .trip-visual {
+    min-height: max(23rem, calc(100svh - 25.5rem));
+  }
+  .trip-planner .trip-step-2 .trip-visual::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0 0 auto;
+    height: 3rem;
+    background: linear-gradient(var(--planner-cream), transparent);
+  }
+  .trip-planner .trip-step-2 .season-description {
+    padding: 6rem 1.25rem 1.5rem;
+    background: linear-gradient(transparent, var(--ink) 60%);
+  }
+  .trip-planner .trip-step-3 .builder-grid {
+    min-height: max(32rem, calc(100svh - 12rem)) !important;
+    justify-content: space-between;
+  }
+  .trip-planner .trip-step-3 .trip-visual {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  .trip-planner .trip-step-3 .trip-visual img {
+    width: 165.42%;
+    max-width: none;
+    left: -21.54%;
+    height: auto;
+    top: -50vw;
+  }
+  .trip-planner .trip-step-3 .trip-visual::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(#2724219e, transparent 65%);
+  }
+  .trip-planner .planner-couple {
+    width: 94.77%;
+    left: 3.23%;
+    top: 58.77vw;
+  }
+  .trip-planner .trip-step-3 .builder-main h1 {
+    color: white;
+    padding-top: 1.25rem;
+  }
+  .trip-planner .people-picks {
+    margin: 1rem 1.25rem;
+    padding: 0.25rem 1rem;
+    z-index: 1;
+  }
+  .trip-planner .trip-step-4 .wish-grid {
+    margin: 0;
+    padding: 0 1.25rem 1.5rem;
+  }
+  .trip-planner .trip-step-4 .wish-grid button {
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .trip-planner .trip-step-4 .wish-grid span {
+    font: 600 clamp(0.78rem, 3.55vw, 1rem)/1.15 var(--sans);
+  }
+  .trip-planner .trip-step-5 .planner-details {
+    order: 2;
+    border-radius: 0;
+    padding: 1.75rem 1.25rem;
+  }
+  .trip-planner .trip-step-5 .trip-map {
+    order: 1;
+    aspect-ratio: 390 / 395;
+    max-height: 30rem;
+  }
+  .trip-planner .trip-builder:not(.trip-step-1) .builder-actions {
+    display: grid;
+    grid-template-columns: minmax(4rem, 2fr) minmax(0, 5fr);
+    gap: 0.5rem;
+    padding-inline: 1.25rem;
+    min-height: 5.5rem;
+  }
+  .trip-planner .builder-actions > button:not(.planner-forward) {
+    padding: 0 0.5rem;
+  }
+  .trip-planner .trip-builder:not(.trip-step-1) {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+}
+
+@media (min-width: 43.8125rem) and (max-width: 60rem) {
+  .trip-planner .trip-step-3 .trip-visual img {
+    top: -56.94vw;
+    left: 0;
+    width: 100%;
+  }
+  .trip-planner .planner-couple {
+    top: 8.81vw;
+    left: 14.97%;
+    width: 57.29%;
+  }
+  .trip-planner .trip-step-3 .builder-main h1 {
+    font-size: 12.8vw;
+    white-space: nowrap;
+    padding-top: 1.5rem;
+  }
+  .trip-planner .people-picks {
+    width: min(26rem, 52%);
+    align-self: end;
+  }
+  .trip-planner :is(.trip-step-4, .trip-step-5) .builder-main > p {
+    margin: 0 1.25rem 1rem;
+  }
+  .trip-planner .trip-step-4 .wish-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }

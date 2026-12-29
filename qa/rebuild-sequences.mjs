@@ -369,7 +369,7 @@ export async function checkSequences(out) {
           async (p) => {
             await p.goto(base + "/plan-your-trip");
             const next = p.locator("[data-step-next]"),
-              back = p.getByRole("button", { name: "← Back" });
+              back = p.getByRole("button", { name: "Back" });
             await p.evaluate(() => {
               window.pushes = [];
               document.addEventListener("animationstart", (e) => {
@@ -428,7 +428,10 @@ export async function checkSequences(out) {
               .filter({ visible: true })
               .first();
             await send.click();
-            assert.equal(await form.locator("button").isDisabled(), true);
+            assert.equal(
+              await p.locator('button[form="planner-enquiry"]').isDisabled(),
+              true,
+            );
             await form.getByRole("alert").waitFor();
             await send.click();
             await p.locator("[data-audit-overlay=trip-sent]").waitFor();
