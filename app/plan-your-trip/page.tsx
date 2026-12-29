@@ -2,6 +2,8 @@ import { Footer } from "@/components/Footer";
 import { TripBuilder } from "@/components/rebuild/TripBuilder";
 import { socialMetadata } from "@/components/routes";
 import { canonical } from "../site";
+import "./planner.css";
+
 const title = "Plan your trip | Amani Collection";
 const description =
   "Choose your lodges, travel month and activities for a Tanzania safari.";
@@ -19,10 +21,10 @@ export default async function Page({
 }) {
   return (
     <>
-      <main>
+      <main className="trip-planner">
         <TripBuilder stay={(await searchParams).stay || ""} />
       </main>
-      <Footer detail />
+      <Footer detail mapCredits />
     </>
   );
 }

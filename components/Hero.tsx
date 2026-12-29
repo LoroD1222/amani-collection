@@ -70,9 +70,11 @@ function StayChoices({ path }: { path: string }) {
 export function Menu({
   property = "",
   detail = false,
+  planner = false,
 }: {
   property?: string;
   detail?: boolean;
+  planner?: boolean;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const staysMenu = useRef<HTMLDivElement>(null);
@@ -215,7 +217,9 @@ export function Menu({
       <a href={detail ? "/" : "#home"} className="brand">
         <Logo />
       </a>
-      {detail ? (
+      {planner ? (
+        <Action href={whatsApp} tone="dark" chat>Chat on WhatsApp</Action>
+      ) : detail ? (
         <Action
           href="/plan-your-trip"
           current={path === "/your-route" ? "location" : undefined}
