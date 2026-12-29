@@ -24,7 +24,7 @@ export default async function Page({
       <main className="trip-planner">
         <TripBuilder stay={(await searchParams).stay || ""} />
       </main>
-      <Footer detail mapCredits />
+      <Footer detail />
     </>
   );
 }

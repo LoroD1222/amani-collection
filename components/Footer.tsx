@@ -9,10 +9,8 @@ import {
 } from "./content";
 export function Footer({
   detail = false,
-  mapCredits = false,
 }: {
   detail?: boolean;
-  mapCredits?: boolean;
 }) {
   return (
     <footer data-audit-section="footer" className="ink" id="footer">
@@ -65,17 +63,6 @@ export function Footer({
         <small>© 2026 Amani Collection</small>
         <a href="/privacy-policy">Privacy policy</a>
       </div>
-      {mapCredits && (
-        <p className="map-credits">
-          Some photos on this page come from Wikimedia Commons, by Arnold
-          Tibaijuka, ArunprakashN92, Eric Kilby, George Lamson, Giles Laurent,
-          LizaLotter, Rasheedhrasheed, Reginald Victor Runyoro, Richard Mortel,
-          Timothy A. Gonsalves and Zenith4237 (CC BY and CC BY-SA). Land seen
-          from the air: Sentinel-2 cloudless by EOX IT Services GmbH (contains
-          modified Copernicus Sentinel data 2016), terrain from SRTM and Mapzen,
-          roads © OpenStreetMap contributors.
-        </p>
-      )}
     </footer>
   );
 }

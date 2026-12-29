@@ -208,17 +208,27 @@
 .trip-planner + footer .legal > * {
   opacity: 0.8;
 }
-.trip-planner + footer .map-credits {
-  margin: 0 var(--g);
-  max-width: 66.667em;
-  padding-bottom: 1.933em;
-  opacity: 0.62;
-  font-size: 0.9375em;
-  font-weight: 500;
-  line-height: 1.45;
-}
 
 @media (min-width: 60.0625rem) {
+  .trip-builder > header > .chat {
+    font-size: clamp(0.875rem, 1.11111vw, 1rem);
+    position: absolute;
+    top: 1.75em;
+    right: var(--content-gutter, var(--g));
+    border-radius: 0.25em;
+  }
+  .trip-builder > header > .chat span {
+    height: 3.375em;
+    padding-left: 1.625em;
+  }
+  .trip-builder > header > .chat i {
+    width: 3.375em;
+    height: 3.375em;
+  }
+  .trip-builder > header > .chat img {
+    width: 1.25em;
+    height: 1.25em;
+  }
   .trip-planner + footer {
     font-size: clamp(0.84rem, 1.11111vw, 1rem);
   }
@@ -263,7 +273,7 @@
     font-size: 0.9375em;
     line-height: 1.45;
     margin-top: 2.933em;
-    padding-block: 1.467em 0.8em;
+    padding-block: 1.467em 2em;
     border-color: #5c5752;
   }
   .trip-planner + footer .legal small {
@@ -573,9 +583,6 @@
   }
   .trip-planner + footer .legal {
     flex-wrap: wrap;
-  }
-  .trip-planner + footer .map-credits {
-    display: none;
   }
 }
 

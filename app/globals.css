@@ -474,8 +474,6 @@ header .glass-navigation > :is(a, button) {
 }
 header a[aria-current],
 header nav:not(.glass-navigation) a:hover,
-.columns a:not(.cta):hover,
-.legal a:hover,
 .menu a:hover {
   text-decoration: underline;
   text-underline-offset: 0.3125rem;
@@ -1821,6 +1819,29 @@ figcaption small {
 }
 .columns a:not(.cta) {
   opacity: 0.86;
+}
+footer :is(.columns nav, .columns > div:last-child, .legal) a {
+  position: relative;
+}
+footer :is(.columns nav, .columns > div:last-child, .legal) a::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0.05em;
+  height: max(1px, 0.07em);
+  background: currentColor;
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms ease-out;
+}
+footer :is(.columns nav, .columns > div:last-child, .legal) a:focus-visible::after {
+  transform: scaleX(1);
+}
+@media (hover: hover) {
+  footer :is(.columns nav, .columns > div:last-child, .legal) a:hover::after {
+    transform: scaleX(1);
+  }
 }
 .legal {
   border-top: 0.0625rem solid #faf8f429;
