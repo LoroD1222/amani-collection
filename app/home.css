@@ -1,3 +1,33 @@
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: exit 0% exit 100%) {
+    .collection-home .hero > .stage,
+    .collection-home .dining > .feature {
+      view-timeline-name: --home-scene;
+    }
+
+    /* Move the lettering behind the existing cutouts. Both photo crops stay aligned. */
+    .collection-home .scene > .headline,
+    .collection-home .dining > .feature > h2 {
+      animation: home-heading-parallax auto linear;
+      animation-timeline: --home-scene;
+      animation-range: exit 0% exit 100%;
+    }
+
+    .collection-home .dining > .feature > h2 {
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+
+@keyframes home-heading-parallax {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(min(8vw, 6rem));
+  }
+}
+
 /* The foreground uses the same crop as the background so the roof crosses the title. */
 .collection-home .scene.lamai {
   --x: 0%;
