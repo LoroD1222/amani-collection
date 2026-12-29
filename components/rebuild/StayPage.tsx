@@ -49,7 +49,29 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
   const farmhouse = stay === stays["amani-farmhouse"];
   const eserian = stay === stays["eserian-ngorongoro"];
   const safariLodge = stay === stays["amani-safari-lodge"];
-  const lodgeFeatures = farmhouse || eserian || safariLodge;
+  const lobo = stay === stays["lobo-luxury-lodge"];
+  const lodgeFeatures = farmhouse || eserian || safariLodge || lobo;
+  if (lobo && s.name === "Dinner on the plains")
+    return <StayDishes property="Lobo Lodge" section={s} options={o.food} />;
+  if (lobo && s.name === "The view is ready")
+    return (
+      <>
+        <div className="big-scene lobo-view">
+          <Picture photo={s.photos[0]} />
+          <h2>{t[0]}</h2>
+          <Book label={t[1]} />
+        </div>
+        <div className="lobo-opening">
+          {[2, 4].map((i) => (
+            <div key={t[i]}>
+              <h3>{t[i]}</h3>
+              <p>{t[i + 1]}</p>
+            </div>
+          ))}
+          <Book label={t[1]} />
+        </div>
+      </>
+    );
   const illustrated = lamai || lodgeFeatures;
   if (safariLodge && s.name === "Lunch in the garden")
     return <StayDishes property="Safari Lodge" section={s} options={o.food} />;
@@ -104,6 +126,7 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
         </div>
         <Photos
           photos={s.photos}
+          artCaption={lobo ? "Artist’s impression" : undefined}
           all={gallery}
           mobileAlternate={
             eserian ? gallery.find((p) => p.image === "The balcony") : undefined
@@ -131,7 +154,13 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
     return (
       <Rooms
         options={o.rooms || []}
-        mobileBookLabel={lamai ? "Ask about the tents" : undefined}
+        mobileBookLabel={
+          lobo
+            ? "Ask about the villas"
+            : lamai
+              ? "Ask about the tents"
+              : undefined
+        }
         heading={
           s.name === "The tents"
             ? "Step inside your tent"
@@ -148,7 +177,7 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
           options={o.prices || []}
           section={s}
           illustrated={lodgeFeatures}
-          seasonalMonths={safariLodge}
+          seasonalMonths={safariLodge || lobo}
         />
       </div>
     );
@@ -223,6 +252,7 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
         group={group}
         illustratedStay={illustrated}
         safariLodge={safariLodge}
+        lobo={lobo}
         lamai={lamai}
         farmhouse={farmhouse}
         eserian={eserian}
@@ -349,7 +379,9 @@ export function StayPage({ slug }: { slug: string }) {
                 ? "new-stay illustrated-stay lodge-features eserian-stay"
                 : slug === "amani-safari-lodge"
                   ? "new-stay illustrated-stay lodge-features safari-lodge-stay"
-                  : "new-stay"
+                  : slug === "lobo-luxury-lodge"
+                    ? "new-stay illustrated-stay lodge-features lobo-stay"
+                    : "new-stay"
         }
       >
         <section
@@ -366,6 +398,9 @@ export function StayPage({ slug }: { slug: string }) {
           <StayArt art={art} front />
           <div className="stay-booking-row">
             <div>
+              {slug === "lobo-luxury-lodge" && (
+                <small className="lobo-hero-caption">Artist’s impression</small>
+              )}
               <h3>{hero.text[loc]}</h3>
               <p>{hero.text[loc + 1]}</p>
             </div>
@@ -417,7 +452,11 @@ export function StayPage({ slug }: { slug: string }) {
       <QuickActions
         booking
         bookingLabel={
-          slug === "amani-lamai-luxury-camp" ? "Ask for a price" : undefined
+          slug === "amani-lamai-luxury-camp"
+            ? "Ask for a price"
+            : slug === "lobo-luxury-lodge"
+              ? "Ask about dates"
+              : undefined
         }
       />
     </StayControls>

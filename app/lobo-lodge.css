@@ -1,0 +1,330 @@
+.lobo-stay .stay-hero h1 {
+  letter-spacing: 0;
+}
+.lobo-stay .lobo-hero-caption,
+.lobo-stay .art-caption,
+.lobo-stay .villa-credit {
+  position: absolute;
+  z-index: 2;
+  right: var(--g);
+  bottom: 1rem;
+  font: 500 0.875rem/1.4 var(--sans);
+  color: white;
+}
+.lobo-stay .overview-photos .art-caption {
+  left: 1rem;
+  right: auto;
+  padding: 0.35em 0.65em;
+  background: #272421c9;
+  border-radius: 0.2rem;
+}
+.lobo-stay .villa-credit {
+  top: var(--g);
+  bottom: auto;
+}
+.lobo-stay .illustrated-amenities .fact-grid > :nth-child(1) {
+  --amenity: url("/media/farmhouse/pool.png");
+}
+.lobo-stay .illustrated-amenities .fact-grid > :nth-child(2) {
+  --amenity: url("/media/safari-lodge/spa.png");
+}
+.lobo-stay .illustrated-amenities .fact-grid > :nth-child(3) {
+  --amenity: url("/media/lobo-lodge/gym.svg");
+}
+.lobo-stay .illustrated-amenities .fact-grid > :nth-child(4) {
+  --amenity: url("/media/farmhouse/meals.png");
+}
+.lobo-stay .illustrated-amenities .fact-grid > :nth-child(5) {
+  --amenity: url("/media/lobo-lodge/wine.svg");
+}
+.lobo-stay .illustrated-amenities .fact-grid > :nth-child(6) {
+  --amenity: url("/media/lobo-lodge/bar.svg");
+}
+
+.lobo-stay :is(.scene-feature, .food-feature .big-scene, .lobo-view) {
+  min-height: 0;
+  padding: 0;
+}
+.lobo-stay :is(.scene-feature, .food-feature .big-scene, .lobo-view) h2 {
+  position: absolute;
+  inset: 9% var(--farm-edge) auto;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+  line-height: 1;
+}
+.lobo-stay #whats-included .scene-feature {
+  aspect-ratio: 1440/700;
+}
+.lobo-stay #whats-included h2 {
+  font-size: min(11.32vw, 11rem);
+}
+.lobo-stay #whats-included .scene-feature::after {
+  background: linear-gradient(var(--ink), #27242188 32%, transparent 62%);
+}
+.lobo-stay #who-lives-here .scene-feature {
+  background: var(--paper);
+  color: var(--ink);
+  aspect-ratio: 1440/765;
+}
+.lobo-stay #who-lives-here h2 {
+  font-size: min(13.5vw, 13rem);
+  letter-spacing: -0.03em;
+}
+.lobo-stay #who-lives-here .scene-feature img {
+  z-index: 1;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.lobo-stay
+  #who-lives-here
+  .scene-feature:has(+ .feature-strip button:first-child[aria-pressed="true"])
+  img {
+  height: 165.44%;
+  top: -18.3%;
+}
+.lobo-stay
+  #who-lives-here
+  .scene-feature:has(
+    + .feature-strip button:not(:first-child)[aria-pressed="true"]
+  )
+  h2 {
+  z-index: 2;
+  color: white;
+  text-shadow: 0 1px 8px #272421aa;
+}
+.lobo-stay #who-lives-here .scene-feature::after,
+.lobo-stay .arrival-map::after {
+  display: none;
+}
+.lobo-stay .excursions button {
+  border: 1px solid #ffffff25;
+}
+.lobo-stay .food-feature {
+  background: var(--ink);
+}
+.lobo-stay .food-feature .big-scene {
+  aspect-ratio: 1440/890;
+}
+.lobo-stay .food-feature .big-scene::after,
+.lobo-stay .lobo-view::after {
+  background: linear-gradient(#272421b3, transparent 53%);
+}
+.lobo-stay .food-feature .big-scene h2 {
+  font-size: min(9.45vw, 9rem);
+}
+.lobo-stay .food-slider,
+.lobo-stay .food-slider .dish-copy {
+  background: var(--paper);
+  color: var(--ink);
+}
+.lobo-stay .food-slider .dish-caption small {
+  color: var(--ink);
+}
+.lobo-stay .dish-footer .gallery-control button {
+  background: var(--sand, #f0ebe1);
+}
+.lobo-stay .lobo-view {
+  aspect-ratio: 1440/740;
+}
+.lobo-stay .lobo-view h2 {
+  font-size: min(11.05vw, 10.8rem);
+  letter-spacing: -0.03em;
+}
+.lobo-stay .lobo-view .cta {
+  position: absolute;
+  right: var(--farm-edge);
+  bottom: 4%;
+}
+.lobo-opening {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  padding: 1.5rem var(--farm-edge) var(--farm-space);
+}
+.lobo-opening > div {
+  border-top: 2px solid var(--line);
+  padding-top: 1.3rem;
+}
+.lobo-opening h3 {
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+}
+.lobo-opening p {
+  margin-top: 0.5rem;
+  max-width: 55ch;
+}
+.lobo-opening > .cta {
+  display: none;
+}
+.lobo-stay .price-card .choice-row[aria-label="Number of guests"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.lobo-stay .price-card button[data-in-season="true"] {
+  background: var(--ink);
+  color: white;
+}
+.lobo-stay .arrival-map {
+  aspect-ratio: 1440/900;
+  height: auto;
+}
+.lobo-stay .arrival-map h2 {
+  top: 5%;
+  font-size: min(11.65vw, 11rem);
+}
+.lobo-stay #other-stays h2 {
+  font-size: min(7.37vw, 6.75rem);
+  letter-spacing: -0.025em;
+}
+
+@media (min-width: 43.8125rem) {
+  .lobo-stay .stay-booking-row > div:first-child {
+    padding-left: min(9.6vw, 8.625rem);
+    min-height: min(7.64vw, 6.875rem);
+    background: url("/media/lobo-lodge/location.svg") left center / auto 100%
+      no-repeat;
+    display: grid;
+    align-content: center;
+  }
+  .lobo-stay .stay-booking-row {
+    bottom: max(2.75rem, 4.2vw);
+  }
+  .lobo-stay .lobo-hero-caption {
+    right: 0;
+    bottom: -2em;
+  }
+  .lobo-stay
+    #whats-included
+    .scene-feature:has(+ .feature-strip button:first-child[aria-pressed="true"])
+    img {
+    inset: -48.57% auto auto -8.33%;
+    width: 108.33%;
+    max-width: none;
+    height: 148.57%;
+  }
+  .lobo-stay .room-scene {
+    height: min(59.72vw, 70rem);
+  }
+  .lobo-stay .room-description {
+    position: relative;
+  }
+  .lobo-stay .room-description .cta {
+    bottom: 2rem;
+  }
+  .lobo-stay .room-tabs button {
+    text-align: left;
+  }
+  .lobo-stay .room-description h2 {
+    font-size: min(9.72vw, 9rem);
+  }
+  .lobo-stay .food-feature .big-scene .art-caption {
+    bottom: 17%;
+  }
+  .lobo-stay .dish-copy h3 {
+    font-size: min(3.61vw, 3.25rem);
+  }
+  .lobo-stay #other-stays .related-grid a {
+    aspect-ratio: 672/560;
+  }
+}
+@media (max-width: 43.75rem) {
+  .lobo-stay .lobo-hero-caption {
+    display: block;
+    position: static;
+    margin: 0 0 0.35rem;
+  }
+  .lobo-stay .villa-credit {
+    display: none;
+  }
+  .lobo-stay #whats-included .scene-feature,
+  .lobo-stay #who-lives-here .scene-feature {
+    aspect-ratio: 390/480;
+  }
+  .lobo-stay
+    :is(
+      #whats-included,
+      #who-lives-here,
+      .food-feature,
+      .lobo-view,
+      .arrival-map
+    )
+    h2 {
+    font-size: clamp(3.1rem, 17.9vw, 5.25rem);
+    max-width: 8ch;
+  }
+  .lobo-stay
+    #who-lives-here
+    .scene-feature:has(+ .feature-strip button:first-child[aria-pressed="true"])
+    img {
+    width: 203%;
+    height: 145%;
+    max-width: none;
+    left: -87%;
+    top: -14.6%;
+  }
+  .lobo-stay
+    :is(#whats-included, #who-lives-here, #getting-here)
+    .feature-strip {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 0.75rem var(--g) 2.75rem;
+  }
+  .lobo-stay .feature-strip button {
+    text-align: left;
+    border-width: 1px;
+    padding: 0.75rem 0;
+  }
+  .lobo-stay .feature-strip p {
+    display: block;
+  }
+  .lobo-stay .food-feature .big-scene h2 {
+    font-size: clamp(2.75rem, 16.8vw, 5.5rem);
+    max-width: none;
+    letter-spacing: -0.03em;
+  }
+  .lobo-stay .food-feature .big-scene {
+    aspect-ratio: 390/560;
+  }
+  .lobo-stay .food-feature {
+    background: var(--paper);
+  }
+  .lobo-stay .food-slider {
+    margin: 0;
+  }
+  .lobo-stay .food-slider .dish-copy h3 {
+    font-size: 1.75rem;
+  }
+  .lobo-stay .lobo-view {
+    aspect-ratio: 390/510;
+  }
+  .lobo-stay .lobo-view .cta {
+    display: none;
+  }
+  .lobo-opening {
+    grid-template-columns: 1fr;
+    padding: 1.5rem var(--g) 3.75rem;
+  }
+  .lobo-opening > .cta {
+    display: inline-flex;
+  }
+  .lobo-stay .arrival-map {
+    aspect-ratio: 390/570;
+  }
+  .lobo-stay .arrival-map h2 {
+    top: 8.5%;
+  }
+  .lobo-stay .arrival-map:has(source) img {
+    object-fit: cover;
+  }
+  .lobo-stay .arrival-map:not(:has(source)) {
+    aspect-ratio: 1;
+    background: #f0ebe1;
+  }
+  .lobo-stay .arrival-map:not(:has(source)) img {
+    object-fit: contain;
+    object-position: bottom;
+  }
+  .lobo-stay #other-stays h2 {
+    font-size: clamp(2.7rem, 11.7vw, 4rem);
+  }
+}

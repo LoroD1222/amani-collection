@@ -51,6 +51,9 @@ export function StayDishes({
         <div>
           <h2>{section.text[0]}</h2>
         </div>
+        {property === "Lobo Lodge" && (
+          <small className="art-caption">Artist’s impression</small>
+        )}
         {property === "Safari Lodge" && (
           <Picture
             photo={section.photos[1]}
@@ -74,7 +77,11 @@ export function StayDishes({
           <h3>{active.text[0]}</h3>
           <p>{active.text[1]}</p>
           <Action
-            tone={property === "Lamai" ? "dark" : "light"}
+            tone={
+              property === "Lamai" || property === "Lobo Lodge"
+                ? "dark"
+                : "light"
+            }
             href="/restaurants"
           >
             {active.text[2]}

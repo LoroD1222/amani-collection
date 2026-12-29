@@ -284,11 +284,15 @@ export function Rooms({
 }) {
   const b = useContext(Booking);
   const r = options[b.room];
+  const impression = r?.text[3] === "Artist’s impression";
+  const roomDetail = (index: number) =>
+    options[index].text[(impression ? 5 : 4) + 2 * index];
   if (!r) return null;
   return (
     <div className="rooms-feature">
       <div className="room-scene">
         <h2 className="room-intro">{heading}</h2>
+        {impression && <small className="villa-credit">{r.text[3]}</small>}
         <div className="room-photos">
           {options.map((option, i) => (
             <div key={option.name} aria-hidden={i !== b.room}>
@@ -298,10 +302,10 @@ export function Rooms({
         </div>
       </div>
       <div className="room-description">
-        <small>{r.text[4 + 2 * b.room]}</small>
+        <small>{impression ? r.text[3] : roomDetail(b.room)}</small>
         <h2>{r.text[0]}</h2>
         <p>{r.text[1]}</p>
-        <Book mobileLabel={mobileBookLabel} />
+        <Book label={r.text[2]} mobileLabel={mobileBookLabel} />
       </div>
       <div className="room-tabs">
         {options.map((v, i) => (
@@ -313,7 +317,7 @@ export function Rooms({
             <Picture photo={v.photos[0]} sizes="6.25rem" />
             <span>
               {v.text[0]}
-              <small>{v.text[4 + 2 * i]}</small>
+              <small>{roomDetail(i)}</small>
             </span>
           </button>
         ))}
@@ -371,7 +375,7 @@ export function Prices({
           ))}
         </div>
         <p>{lines[at + 1]}</p>
-        <Book />
+        <Book label={illustrated ? lines[at - 1] : undefined} />
         {illustrated && (
           <div className="mobile-rate-contact">
             <Action href={whatsApp} chat>
@@ -399,7 +403,9 @@ export function Photos({
   photos,
   all,
   mobileAlternate,
+  artCaption,
 }: {
+  artCaption?: string;
   mobileAlternate?: PhotoSlot;
   photos: PhotoSlot[];
   all: PhotoSlot[];
@@ -450,6 +456,9 @@ export function Photos({
               </picture>
             ) : (
               <Picture photo={p} sizes="65vw" />
+            )}
+            {i === 0 && artCaption && (
+              <small className="art-caption">{artCaption}</small>
             )}
             {i === 0 && (
               <span className="gallery-open-label">
@@ -510,6 +519,7 @@ export function FeatureOptions({
   group,
   illustratedStay,
   safariLodge,
+  lobo = false,
   lamai = false,
   farmhouse = false,
   eserian = false,
@@ -519,6 +529,7 @@ export function FeatureOptions({
   group: string;
   illustratedStay: boolean;
   safariLodge: boolean;
+  lobo?: boolean;
   lamai?: boolean;
   farmhouse?: boolean;
   eserian?: boolean;
@@ -547,7 +558,8 @@ export function FeatureOptions({
         </div>
         <div className="excursions">
           {options.map((v, i) => {
-            const name = label(v),
+            const name =
+                lobo && label(v) === "Birdwatching" ? "Birds" : label(v),
               at = v.text.indexOf(name);
             return (
               <button
@@ -614,7 +626,14 @@ export function FeatureOptions({
         </div>
       </div>
     );
-  const regionalMap = safariLodge ? "safari-lodge" : "farmhouse";
+  const regionalMap = lobo
+    ? "lobo-lodge"
+    : safariLodge
+      ? "safari-lodge"
+      : "farmhouse";
+  const routeNames = lobo
+    ? ["plane", "road", "mara"]
+    : ["airport", "crater", "serengeti"];
   const map = group === "map",
     heading = map
       ? active.text.find((t) =>
@@ -623,7 +642,7 @@ export function FeatureOptions({
       : section.text[0];
   const blocks = map
     ? active.text.slice(active.text.findIndex((t) => t === heading) + 1)
-    : active.text.slice(1);
+    : active.text.slice(1).filter((line) => line !== "Artist’s impression");
   return (
     <>
       <div
@@ -632,19 +651,17 @@ export function FeatureOptions({
       >
         {map && eserian ? (
           <EserianMap route={selected} />
-        ) : map && (farmhouse || safariLodge) ? (
+        ) : map && (farmhouse || safariLodge || lobo) ? (
           <picture className="farm-map-art" key={selected}>
             {selected === 0 && (
               <source
                 media="(max-width:43.75rem)"
-                srcSet={`/media/${regionalMap}/map-airport-mobile.webp`}
+                srcSet={`/media/${regionalMap}/map-${routeNames[0]}-mobile.webp`}
               />
             )}
             <img
               src={
-                `/media/${regionalMap}/map-` +
-                ["airport", "crater", "serengeti"][selected] +
-                ".webp"
+                `/media/${regionalMap}/map-` + routeNames[selected] + ".webp"
               }
               alt={
                 label(active) +
@@ -688,6 +705,9 @@ export function FeatureOptions({
           />
         )}
         <h2>{heading}</h2>
+        {lobo && active.text.includes("Artist’s impression") && (
+          <small className="art-caption">Artist’s impression</small>
+        )}
         {map && !illustratedStay && (
           <div className="arrival-stops">
             {active.text.slice(0, active.text.indexOf(heading)).map((s, i) => (
@@ -715,7 +735,9 @@ export function FeatureOptions({
       )}
       {map && (
         <div
-          className={eserian || safariLodge ? "transfer-row" : "section-link"}
+          className={
+            eserian || safariLodge || lobo ? "transfer-row" : "section-link"
+          }
         >
           {illustratedStay && <p>{section.text.at(-2)}</p>}
           <Action tone="dark" href={whatsApp} chat={illustratedStay}>
