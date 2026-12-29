@@ -1,21 +1,64 @@
+.collection-home .hero-scenery {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) and (animation-range: exit 0% exit 100%) {
-    .collection-home .hero > .stage,
-    .collection-home .dining > .feature {
-      view-timeline-name: --home-scene;
+  .collection-home .hero-scenery .headline {
+    transform: translateY(var(--title-drift, 0px));
+  }
+
+  @supports (animation-timeline: view()) and
+    (animation-range: exit-crossing 0% exit-crossing 100%) {
+    .collection-home .hero > .stage {
+      view-timeline-name: --home-hero;
     }
 
-    /* Move the lettering behind the existing cutouts. Both photo crops stay aligned. */
-    .collection-home .scene > .headline,
+    /* Move the photo and its foreground mask together to keep their crops aligned. */
+    .collection-home .hero-scenery {
+      container-type: size;
+      animation: hero-landscape-drift auto linear both;
+      animation-timeline: --home-hero;
+      animation-range: exit-crossing 0% exit-crossing 100%;
+    }
+
+    .collection-home .hero-scenery .headline {
+      animation: hero-title-drift auto linear both;
+      animation-timeline: --home-hero;
+      animation-range: exit-crossing 0% exit-crossing 50%;
+    }
+  }
+
+  @supports (animation-timeline: view()) and
+    (animation-range: exit 0% exit 100%) {
+    .collection-home .dining > .feature {
+      view-timeline-name: --home-dining;
+    }
+
     .collection-home .dining > .feature > h2 {
       animation: home-heading-parallax auto linear;
-      animation-timeline: --home-scene;
-      animation-range: exit 0% exit 100%;
-    }
-
-    .collection-home .dining > .feature > h2 {
+      animation-timeline: --home-dining;
       animation-range: entry 0% exit 100%;
     }
+  }
+}
+
+@keyframes hero-landscape-drift {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(34%);
+  }
+}
+
+@keyframes hero-title-drift {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(16cqh);
   }
 }
 

@@ -17,7 +17,6 @@ export function Detail({
   children: ReactNode;
 }) {
   const [name, description] = pages[id];
-  const full = id === "not-found" || id === "thank-you";
   const schema = {
     "@context": "https://schema.org",
     "@type":
@@ -47,7 +46,7 @@ export function Detail({
       {intro}
       <div className="detail-body">
         <main>{children}</main>
-        {!full && <Footer detail />}
+        <Footer detail />
         {booking}
       </div>
     </div>

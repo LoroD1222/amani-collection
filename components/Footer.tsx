@@ -46,6 +46,8 @@ export function Footer({
               {name}
             </a>
           ))}
+          <a href="/plan-your-trip">Plan your trip</a>
+          <a href="/your-route">Your route</a>
           <a href="/contact#questions">Questions</a>
         </nav>
         <div>

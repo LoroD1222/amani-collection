@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Footer } from "@/components/Footer";
 import { Menu, QuickActions } from "@/components/Hero";
 import { SafariFinder } from "./SafariFinder";
 import { details } from "@/components/routes";
@@ -43,47 +44,50 @@ export default async function Page({ searchParams }: PageProps<"/safaris">) {
     { name: "level", label: "Level", options: levels, value: level },
   ];
   return (
-    <main className="safari-landing">
-      <a className="skip" href="#itineraries">
-        Skip to safaris
-      </a>
-      <section className="safari-cover" aria-labelledby="safari-title">
-        <Menu detail />
-        <div className="safari-scene">
-          <div className="safari-canvas">
-            <picture>
-              <source
-                media="(max-width: 600px)"
-                srcSet="/media/safari-track-800.webp"
-              />
+    <>
+      <main className="safari-landing">
+        <a className="skip" href="#itineraries">
+          Skip to safaris
+        </a>
+        <section className="safari-cover" aria-labelledby="safari-title">
+          <Menu detail />
+          <div className="safari-scene">
+            <div className="safari-canvas">
+              <picture>
+                <source
+                  media="(max-width: 600px)"
+                  srcSet="/media/safari-track-800.webp"
+                />
+                <Image
+                  unoptimized
+                  priority
+                  src="/media/safari-track-1600.webp"
+                  alt="Two cheetahs beside a savannah track with a safari vehicle in the distance"
+                  width={1600}
+                  height={900}
+                  className="safari-track"
+                />
+              </picture>
+              <h1 id="safari-title">See them wild</h1>
               <Image
                 unoptimized
-                priority
-                src="/media/safari-track-1600.webp"
-                alt="Two cheetahs beside a savannah track with a safari vehicle in the distance"
-                width={1600}
-                height={900}
-                className="safari-track"
+                src="/media/safari-track-cheetahs.webp"
+                alt=""
+                width={760}
+                height={240}
+                className="safari-cheetahs"
               />
-            </picture>
-            <h1 id="safari-title">See them wild</h1>
-            <Image
-              unoptimized
-              src="/media/safari-track-cheetahs.webp"
-              alt=""
-              width={760}
-              height={240}
-              className="safari-cheetahs"
-            />
+            </div>
+            <p className="safari-intro">
+              Private safaris in northern Tanzania, with your own guide and 4×4.
+            </p>
           </div>
-          <p className="safari-intro">
-            Private safaris in northern Tanzania, with your own guide and 4×4.
-          </p>
-        </div>
-        <SafariFinder fields={fields} />
-      </section>
-      <SafariRoutes key={length} length={length} month={month} level={level} />
+          <SafariFinder fields={fields} />
+        </section>
+        <SafariRoutes key={length} length={length} month={month} level={level} />
+      </main>
+      <Footer detail />
       <QuickActions />
-    </main>
+    </>
   );
 }

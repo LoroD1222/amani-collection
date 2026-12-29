@@ -360,6 +360,7 @@ export default function Hero() {
   const [manual, setManual] = useState(false);
   const { choose } = useSelection();
   const heroRef = useRef<HTMLElement>(null);
+  const sceneryRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(true);
   useEffect(() => {
     const el = heroRef.current;
@@ -391,6 +392,44 @@ export default function Hero() {
     );
     return () => clearTimeout(timer);
   }, [play, manual, active, visible]);
+  useEffect(() => {
+    if (!visible || !play) return;
+    if (
+      CSS.supports("animation-timeline: view()") &&
+      CSS.supports("animation-range: exit-crossing 0% exit-crossing 100%")
+    )
+      return;
+
+    const scenery = sceneryRef.current;
+    const stage = scenery?.parentElement;
+    if (!scenery || !stage) return;
+
+    // Older browsers sample the visible stage once per scroll frame.
+    let frame = 0;
+    const paint = () => {
+      frame = 0;
+      const { top, height } = stage.getBoundingClientRect();
+      const distance = Math.min(height, Math.max(0, -top));
+      scenery.style.transform = `translateY(${distance * 0.34}px)`;
+      scenery.style.setProperty(
+        "--title-drift",
+        `${Math.min(distance * 0.32, height * 0.16)}px`,
+      );
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(paint);
+    };
+    paint();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      scenery.style.removeProperty("transform");
+      scenery.style.removeProperty("--title-drift");
+    };
+  }, [visible, play]);
   function select(i: number) {
     setActive(i);
     setManual(true);
@@ -406,64 +445,69 @@ export default function Hero() {
     >
       <div className={"stage" + (manual ? " paused" : "")}>
         <Menu property={property} />
-        {scenes.map(({ photo, title }, i) => (
-          <div
-            aria-hidden={i !== active}
-            className={"scene " + photo + (i === active ? " current" : "")}
-            key={photo}
-          >
-            {i > 1 && (
-              <div className="sky">
-                <Photo name={photo} sizes="(max-width:43.75rem) 62rem,112vw" />
-              </div>
-            )}
-            {i === 0 ? (
-              <Picture photo={lamaiHero} className="land" priority />
-            ) : (
-              <Photo
-                name={i === 1 ? "eserian-mobile" : photo}
-                className="land"
-                sizes={
-                  i === 1
-                    ? "(max-width:43.75rem) 72rem,100vw"
-                    : "(max-width:43.75rem) 62rem,112vw"
-                }
-              />
-            )}
-            <div className="grade" />
-            {i === active ? (
-              <h1 data-audit="hero-title" className="headline">
-                {i === 0 ? (
-                  <>
-                    Wake up <span className="hero-line">by the Mara</span>
-                  </>
-                ) : i === 3 ? (
-                  <>
-                    Wake up <span className="hero-line">on the estate</span>
-                  </>
-                ) : (
-                  title
-                )}
-              </h1>
-            ) : (
-              <div className="headline">{title}</div>
-            )}
-            {i !== 1 && (
-              <div className="front">
-                {i === 0 ? (
-                  <Picture photo={lamaiHero} className="land" priority />
-                ) : (
+        <div className="hero-scenery" ref={sceneryRef}>
+          {scenes.map(({ photo, title }, i) => (
+            <div
+              aria-hidden={i !== active}
+              className={"scene " + photo + (i === active ? " current" : "")}
+              key={photo}
+            >
+              {i > 1 && (
+                <div className="sky">
                   <Photo
                     name={photo}
-                    className="land"
                     sizes="(max-width:43.75rem) 62rem,112vw"
                   />
-                )}
-                <div className="grade" />
-              </div>
-            )}
-          </div>
-        ))}
+                </div>
+              )}
+              {i === 0 ? (
+                <Picture photo={lamaiHero} className="land" priority />
+              ) : (
+                <Photo
+                  name={i === 1 ? "eserian-mobile" : photo}
+                  className="land"
+                  sizes={
+                    i === 1
+                      ? "(max-width:43.75rem) 72rem,100vw"
+                      : "(max-width:43.75rem) 62rem,112vw"
+                  }
+                />
+              )}
+              <div className="grade" />
+              {i === active ? (
+                <h1 data-audit="hero-title" className="headline">
+                  {i === 0 ? (
+                    <>
+                      Wake up <span className="hero-line">by the Mara</span>
+                    </>
+                  ) : i === 3 ? (
+                    <>
+                      Wake up <span className="hero-line">on the estate</span>
+                    </>
+                  ) : (
+                    title
+                  )}
+                </h1>
+              ) : (
+                <div className="headline">{title}</div>
+              )}
+              {i !== 1 && (
+                <div className="front">
+                  {i === 0 ? (
+                    <Picture photo={lamaiHero} className="land" priority />
+                  ) : (
+                    <Photo
+                      name={photo}
+                      className="land"
+                      sizes="(max-width:43.75rem) 62rem,112vw"
+                    />
+                  )}
+                  <div className="grade" />
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
         <div className="hero-bottom row">
           <div className="place" aria-live={manual ? "polite" : "off"}>
             <Icon name={scene.photo + "-map"} size={112} />
