@@ -1677,3 +1677,9 @@
 .map-layer:last-child {
   animation: reveal 0.35s ease-out;
 }
+
+@media (max-width: 43.75rem) {
+  :is(.catalog-page, .trip-builder, .new-stay .stay-hero, .page-our-story .story-cover) > header {
+    padding-inline: 0.75rem;
+  }
+}

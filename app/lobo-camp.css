@@ -251,10 +251,6 @@
   .lobo-camp-stay .overview-photos button:nth-child(2) img {
     object-position: center bottom;
   }
-  .lobo-camp-stay .stay-hero header > .brand {
-    left: var(--g);
-    transform: none;
-  }
   .lobo-camp-stay :is(#lions-for-neighbours, #whats-included) .feature-strip {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

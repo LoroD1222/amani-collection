@@ -1419,9 +1419,6 @@ html:has(.reserve) {
     left: 4%;
     top: 5.625rem;
   }
-  .detail .cover header {
-    margin: 0 0.5rem;
-  }
   .detail .cover .menu-toggle {
     display: block;
     min-height: 3rem;

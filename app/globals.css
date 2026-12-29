@@ -377,6 +377,7 @@ dialog h3 {
   overflow: clip;
 }
 header {
+  font-size: 1.0625rem;
   position: relative;
   margin: 0 var(--g);
   padding: 1.75rem 0 1.5rem;
@@ -397,6 +398,11 @@ header .glass-navigation {
   position: relative;
   isolation: isolate;
   border-radius: 62.4375rem;
+}
+@media (min-width: 60.0625rem) and (max-width: 80rem) {
+  header {
+    font-size: clamp(0.875rem, 1.181vw, 1.0625rem);
+  }
 }
 .glass-navigation::before,
 .glass-navigation > .glass-indicator {

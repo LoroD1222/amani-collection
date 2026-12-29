@@ -735,7 +735,7 @@
   background: var(--paper);
   color: var(--ink);
   width: 100%;
-  padding: 1.125rem var(--g);
+  padding-inline: var(--g);
 }
 .catalog-page header .brand img,
 .trip-builder header .brand img {
@@ -908,10 +908,6 @@
   }
   .route-cards > button {
     min-height: 13.125rem;
-  }
-  .catalog-page header,
-  .trip-builder header {
-    height: 4.6875rem;
   }
   .catalog-page header .menu-toggle,
   .trip-builder header .menu-toggle {
@@ -1256,10 +1252,6 @@
   }
   .contact-rows div {
     display: block;
-  }
-  .new-stay header,
-  .story-cover header {
-    padding: 0.9375rem 1.25rem;
   }
 }
 .scene-feature {
@@ -1753,9 +1745,6 @@
     position: relative;
     padding-bottom: 5.5rem;
     min-height: 100svh;
-  }
-  .trip-builder:not(.trip-step-1) header {
-    height: 4.25rem;
   }
   .trip-builder .step-progress {
     height: 1.75rem;

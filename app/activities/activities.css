@@ -318,10 +318,6 @@
     line-height: 1;
     margin: 0;
   }
-  .page-activities .catalog-page > header .brand {
-    left: var(--edge);
-    transform: none;
-  }
   .page-activities .catalog-wall .catalog-intro {
     margin: 1rem 0 1.75rem;
   }

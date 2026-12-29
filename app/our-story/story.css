@@ -254,10 +254,6 @@
   }
 }
 @media (max-width: 43.75rem) {
-  .story-cover header .brand {
-    left: 1.25rem;
-    transform: none;
-  }
   .page-our-story .story-cover::after {
     background:
       linear-gradient(#27242173, transparent 21.67%),
