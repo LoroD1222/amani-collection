@@ -28,7 +28,7 @@ function Story() {
         <Photo
           name="lioness"
           className="depth-photo"
-          sizes="135vw"
+          sizes="(max-width: 56.25rem) 135vw, (max-width: 80rem) 53vw, 44rem"
           alt="A lioness resting in long grass"
         />
       </div>
