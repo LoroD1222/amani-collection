@@ -1,3 +1,4 @@
+import "./restaurants.css";
 import { Detail } from "@/components/Detail";
 import { Dining } from "@/components/rebuild/Listings";
 import { details } from "@/components/routes";

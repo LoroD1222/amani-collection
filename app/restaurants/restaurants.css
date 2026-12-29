@@ -1,0 +1,329 @@
+.page-restaurants .catalog-wall {
+  padding-block: 4.445vw 8.333vw;
+}
+.page-restaurants .catalog-wall h1 {
+  font-size: 7.65vw;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+.page-restaurants .catalog-intro {
+  margin-block: 2.222vw;
+}
+.page-restaurants .catalog-intro .choice-row {
+  margin: 0;
+  gap: 0.5rem;
+}
+.page-restaurants .catalog-intro button {
+  padding: 0.75em 1.25em;
+  font-size: clamp(0.875rem, 1.111vw, 1.125rem);
+  font-weight: 600;
+}
+.page-restaurants .catalog-intro button[aria-pressed="true"] {
+  background: var(--button);
+  color: white;
+}
+.page-restaurants .catalog-intro p {
+  font-size: clamp(1rem, 1.18vw, 1.25rem);
+  opacity: 0.8;
+}
+.page-restaurants .restaurant-grid {
+  gap: 1.111vw;
+}
+.page-restaurants .restaurant-grid > button {
+  --shade: linear-gradient(
+    #1f1c1a5c,
+    transparent 22%,
+    #1f1c1a0a 46%,
+    #1f1c1a9e 60%,
+    #1f1c1afa 74%,
+    #1f1c1a
+  );
+  background: #1f1c1a;
+}
+.page-restaurants .restaurant-grid > button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--shade);
+}
+.page-restaurants .restaurant-card-copy::before {
+  content: none;
+}
+.page-restaurants .restaurant-card-copy {
+  gap: clamp(0.375rem, 0.694vw, 0.75rem);
+}
+.page-restaurants .restaurant-card-copy h2 {
+  font-size: clamp(1.75rem, 3.611vw, 4rem);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+}
+.page-restaurants .restaurant-card-copy p:first-child,
+.page-restaurants .restaurant-card-copy small,
+.page-restaurants .restaurant-grid > button > small {
+  font-size: clamp(0.8125rem, 1.042vw, 1.0625rem);
+  font-weight: 500;
+}
+.page-restaurants .restaurant-card-copy p:nth-of-type(2) {
+  font-size: clamp(0.9375rem, 1.18vw, 1.25rem);
+  line-height: 1.55;
+}
+.page-restaurants .restaurant-grid > button > small {
+  padding: 0.53em 0.93em;
+}
+.page-restaurants
+  .dish-show[data-interactive="false"]
+  :is(.dish-plate, .dish-title, .dish-shadow) {
+  transition: none;
+}
+.page-restaurants .reservations-picture {
+  background: #f0ebe1;
+}
+.page-restaurants .reservations-picture::before {
+  background: linear-gradient(
+    #f0ebe1 16%,
+    #f0ebe1db 28%,
+    #f0ebe180 38%,
+    #f0ebe11f 47%,
+    transparent 54%
+  );
+}
+.page-restaurants .reservations-picture::after {
+  background: linear-gradient(
+    transparent 68.75%,
+    #2724214d 76.56%,
+    #272421c7 84.375%,
+    #272421f7 90.625%,
+    #272421 93.75%
+  );
+}
+.page-restaurants .reservations-picture h2 {
+  font-size: 9.722vw;
+  letter-spacing: -0.03em;
+}
+.page-restaurants .table-contact p {
+  max-width: 20ch;
+  line-height: 1.52;
+}
+.page-restaurants .table-contact .cta > span {
+  flex: 1;
+  justify-content: flex-start;
+}
+.page-restaurants .table-contact b {
+  font: inherit;
+}
+.page-restaurants .reservation-email-label {
+  display: none;
+}
+@media (min-width: 47.5625rem) {
+  .page-restaurants .catalog-wall {
+    padding-inline: 2.778vw;
+  }
+  .page-restaurants .restaurant-grid {
+    grid-template-columns: 452fr 424fr 452fr;
+  }
+  .page-restaurants
+    .restaurant-grid[data-complete="true"]
+    > button:nth-child(-n + 2) {
+    min-height: 45.833vw;
+  }
+  .page-restaurants
+    .restaurant-grid[data-complete="true"]
+    > button:nth-child(n + 3) {
+    min-height: 38.889vw;
+  }
+  .restaurant-grid[data-complete="true"] .collection-photo {
+    width: var(--crop-width);
+    height: auto;
+    max-width: none;
+    inset: var(--crop-top) auto auto var(--crop-left);
+  }
+  .restaurant-grid #olduvai {
+    --crop-width: 137.6%;
+    --crop-top: -48.6%;
+    --crop-left: -12.9%;
+  }
+  .restaurant-grid #safari-lodge {
+    --crop-width: 153.11%;
+    --crop-top: 0%;
+    --crop-left: -43.54%;
+    --shade: linear-gradient(
+      #1f1c1a4d,
+      transparent 20%,
+      #1f1c1a0a 44%,
+      #1f1c1a9e 56.5%,
+      #1f1c1afa 68%,
+      #1f1c1a
+    );
+  }
+  .restaurant-grid #farmhouse {
+    --crop-width: 238.1%;
+    --crop-top: -28.32%;
+    --crop-left: -64.29%;
+  }
+  .restaurant-grid #eserian {
+    --crop-width: 109.6%;
+    --crop-top: -15.5%;
+    --crop-left: -9.1%;
+    --shade: linear-gradient(
+      #1f1c1a4d,
+      transparent 20%,
+      #1f1c1a0a 55%,
+      #1f1c1a9e 69.5%,
+      #1f1c1afa 84%,
+      #1f1c1a
+    );
+  }
+  .page-restaurants .table-contact {
+    top: 7.9167%;
+  }
+  .page-restaurants .table-contact .cta {
+    font-size: clamp(0.8125rem, 1.111vw, 1.125rem);
+  }
+  .page-restaurants .dining-reservations dl {
+    top: 87.083%;
+    bottom: auto;
+    margin: 0;
+  }
+}
+@media (max-width: 47.5rem) {
+  .page-restaurants .catalog-wall {
+    padding: 1.25rem 1.25rem 4.5rem;
+  }
+  .page-restaurants .catalog-wall h1 {
+    font-size: clamp(2.5rem, 11.693vw, 4rem);
+    line-height: 1;
+    letter-spacing: 0;
+    max-width: none;
+  }
+  .page-restaurants .catalog-wall h1 span {
+    display: block;
+  }
+  .page-restaurants .catalog-intro {
+    gap: 1.625rem;
+    margin: 1rem 0 1.25rem;
+  }
+  .page-restaurants .catalog-intro p {
+    font-size: 1.125rem;
+    line-height: 1.45;
+  }
+  .page-restaurants .catalog-intro .choice-row {
+    padding: 0;
+  }
+  .page-restaurants .catalog-intro button {
+    font-size: 1rem;
+    font-weight: 500;
+    border-radius: 2px;
+    padding: 0.8125rem 1.125rem;
+  }
+  .page-restaurants .catalog-intro button[aria-pressed="true"] {
+    background: var(--ink);
+  }
+  .page-restaurants .restaurant-grid {
+    gap: 0.625rem;
+  }
+  .page-restaurants .restaurant-grid > button:nth-child(n) {
+    padding: 1rem 1rem 1.125rem;
+    border-radius: 2px;
+  }
+  .page-restaurants .restaurant-grid > button::after {
+    inset: auto 0 0;
+    height: 70%;
+    background: linear-gradient(
+      transparent,
+      #272421a8 45%,
+      #272421ed 75%,
+      #272421fa
+    );
+  }
+  .page-restaurants .restaurant-grid > button > .media-icon,
+  .page-restaurants .restaurant-card-copy small {
+    display: none;
+  }
+  .page-restaurants .restaurant-grid > button > small {
+    padding: 0.375rem 0.75rem;
+    font-size: 0.9375rem;
+    border-radius: 2px;
+  }
+  .page-restaurants .restaurant-card-copy {
+    gap: 0.25rem;
+    margin-inline: 0.25rem;
+  }
+  .page-restaurants .restaurant-card-copy h2 {
+    font-size: 1.875rem;
+    line-height: 1.12;
+    letter-spacing: 0;
+  }
+  .page-restaurants .restaurant-card-copy p:first-child {
+    font-size: 0.9375rem;
+    opacity: 0.85;
+  }
+  .page-restaurants .restaurant-card-copy p:nth-of-type(2) {
+    font-size: 1.0625rem;
+    line-height: 1.45;
+    opacity: 0.9;
+  }
+  .page-restaurants .reservation-field,
+  .page-restaurants .reservation-waiter {
+    max-width: none;
+  }
+  .page-restaurants .reservations-picture h2 {
+    font-size: 21.54vw;
+    letter-spacing: 0;
+  }
+  .page-restaurants .reservations-picture::before {
+    background: linear-gradient(
+      #f0ebe1 24%,
+      #f0ebe1f2 40%,
+      #f0ebe173 54%,
+      transparent 64%
+    );
+  }
+  .page-restaurants .reservations-picture::after {
+    background: linear-gradient(transparent 71.4%, #272421b3 87%, #272421);
+  }
+  .page-restaurants .dining-reservations .restaurant-hours {
+    padding-bottom: 3.5rem;
+  }
+  .page-restaurants .table-contact p {
+    max-width: none;
+    font-size: 1.125rem;
+    line-height: 1.48;
+    margin-bottom: 0.625rem;
+  }
+  .page-restaurants .table-contact .cta {
+    height: 3.5rem;
+  }
+  .page-restaurants .reservation-address {
+    display: none;
+  }
+  .page-restaurants .reservation-email-label {
+    display: inline;
+  }
+  .page-restaurants .table-contact a[href^="mailto:"] {
+    background: #e4dfd7;
+    color: var(--ink);
+  }
+  .page-restaurants .table-contact a[href^="mailto:"] img {
+    filter: brightness(0);
+  }
+}
+.dish-navigation {
+  display: contents;
+}
+@media (min-width: 47.5625rem) {
+  .dish-navigation {
+    position: absolute;
+    right: 2.778%;
+    top: 88.317%;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 1.111cqw;
+  }
+  .dish-navigation .dish-arrows,
+  .dish-navigation .dish-link {
+    position: static;
+  }
+}

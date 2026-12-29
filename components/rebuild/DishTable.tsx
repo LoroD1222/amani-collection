@@ -14,11 +14,13 @@ export function DishTable({
   openRestaurant: (index: number) => void;
 }) {
   const [index, setIndex] = useState(0);
+  const [hasSelected, setHasSelected] = useState(false);
   const touch = useRef<{ x: number; y: number } | null>(null);
   const choices = useRef<HTMLDivElement>(null);
   const layout = positions[index];
   const dish = dishes[index];
   function select(next: number) {
+    setHasSelected(true);
     const i = (next + dishes.length) % dishes.length;
     setIndex(i);
     const rail = choices.current;
@@ -33,6 +35,7 @@ export function DishTable({
     <section
       className="dish-show ink"
       data-audit-section="dishes"
+      data-interactive={hasSelected}
       aria-label="What’s on the table"
       onKeyDown={(event) => {
         if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
@@ -171,30 +174,32 @@ export function DishTable({
           </div>
         ))}
       </div>
-      <div className="dish-arrows">
-        {[-1, 1].map((n) => (
-          <button
-            key={n}
-            aria-label={n < 0 ? "Previous dish" : "Next dish"}
-            onClick={() => select(index + n)}
+      <div className="dish-navigation">
+        <div className="dish-arrows">
+          {[-1, 1].map((n) => (
+            <button
+              key={n}
+              aria-label={n < 0 ? "Previous dish" : "Next dish"}
+              onClick={() => select(index + n)}
+            >
+              <CarouselArrow previous={n < 0} />
+            </button>
+          ))}
+        </div>
+        <div className="dish-link">
+          <Action
+            onClick={(e) => {
+              e.currentTarget.focus({ preventScroll: true });
+              openRestaurant(
+                dining.cards.findIndex((c) =>
+                  dish.location.startsWith(c.text[2]),
+                ),
+              );
+            }}
           >
-            <CarouselArrow previous={n < 0} />
-          </button>
-        ))}
-      </div>
-      <div className="dish-link">
-        <Action
-          onClick={(e) => {
-            e.currentTarget.focus({ preventScroll: true });
-            openRestaurant(
-              dining.cards.findIndex((c) =>
-                dish.location.startsWith(c.text[2]),
-              ),
-            );
-          }}
-        >
-          See the restaurant
-        </Action>
+            See the restaurant
+          </Action>
+        </div>
       </div>
     </section>
   );

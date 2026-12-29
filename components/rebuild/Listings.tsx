@@ -182,7 +182,9 @@ export function Dining() {
     <div className="catalog-page">
       <Menu detail />
       <section className="catalog-wall" data-audit-section="restaurants">
-        <h1 id="content">Eat well in wild Tanzania</h1>
+        <h1 id="content">
+          Eat well in <span>wild Tanzania</span>
+        </h1>
         <div className="catalog-intro">
           <div className="choice-row">
             {["All locations", "Arusha", "Ngorongoro"].map((s) => (
@@ -258,8 +260,14 @@ export function Dining() {
           <div className="table-contact">
             <p>Call or write to us and we’ll keep a table for you.</p>
             <Action href="tel:+255742136679">{dining.times[2]}</Action>
-            <Action tone="dark" href={"mailto:" + dining.times[3]}>
-              {dining.times[3]}
+            <Action
+              tone="dark"
+              href={
+                "mailto:" + dining.times[3] + "?subject=Table%20reservation"
+              }
+            >
+              <b className="reservation-address">{dining.times[3]}</b>
+              <b className="reservation-email-label">Email reservations</b>
             </Action>
           </div>
           <dl>
