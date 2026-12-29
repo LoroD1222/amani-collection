@@ -1,6 +1,6 @@
 "use client";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { Action } from "../Media";
+import { CarouselArrow, Action } from "../Media";
 import { Picture } from "./Picture";
 import type { PhotoSlot } from "./model";
 import { whatsApp } from "../content";
@@ -107,13 +107,13 @@ export function Gallery({
         <h3 className="gallery-caption">{photos[index].image}</h3>
         <div className="gallery-control">
           <button onClick={() => go(-1)} aria-label="Previous photo">
-            ←
+            <CarouselArrow previous />
           </button>
           <span aria-live="polite">
             {index + 1} of {photos.length}
           </span>
           <button onClick={() => go(1)} aria-label="Next photo">
-            →
+            <CarouselArrow />
           </button>
         </div>
         <div className="gallery-thumbs">

@@ -1,3 +1,4 @@
+import { Icon } from "../Media";
 import { properties, stayUrl } from "../content";
 import { Book } from "./StayControls";
 import { Picture } from "./Picture";
@@ -100,7 +101,7 @@ export function LamaiReviews({ section }: { section: Section }) {
   );
 }
 
-export function LamaiRelated({ section }: { section: Section }) {
+export function RelatedStays({ section }: { section: Section }) {
   const t = section.text;
   return (
     <div className="stay-pad sand">
@@ -116,7 +117,7 @@ export function LamaiRelated({ section }: { section: Section }) {
               <Picture photo={photo} />
               <span className="stay-status">{status}</span>
               <span className="stay-arrow" aria-hidden="true">
-                ↗
+                <Icon name="open" size={52} />
               </span>
               <div>
                 <small>{location}</small>

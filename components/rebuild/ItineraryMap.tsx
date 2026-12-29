@@ -1,6 +1,6 @@
 import { useEffect, useRef, type CSSProperties } from "react";
 import Image from "next/image";
-import { Action } from "../Media";
+import { CarouselArrow, Action } from "../Media";
 import maps from "./route-maps.json";
 import itineraries from "./itineraries.json";
 
@@ -161,14 +161,14 @@ export function ItineraryMap({
                 disabled={day === 0}
                 onClick={() => onDay(day - 1)}
               >
-                ←
+                <CarouselArrow previous />
               </button>
               <button
                 aria-label="Next day"
                 disabled={day === trip.days.length - 1}
                 onClick={() => onDay(day + 1)}
               >
-                →
+                <CarouselArrow />
               </button>
             </div>
           </div>

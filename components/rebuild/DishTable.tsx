@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
-import { Action } from "../Media";
+import { CarouselArrow, Action } from "../Media";
 import dining from "./dining.json";
 import positions from "./dish-positions.json";
 
@@ -178,7 +178,7 @@ export function DishTable({
             aria-label={n < 0 ? "Previous dish" : "Next dish"}
             onClick={() => select(index + n)}
           >
-            {n < 0 ? "←" : "→"}
+            <CarouselArrow previous={n < 0} />
           </button>
         ))}
       </div>

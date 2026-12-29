@@ -49,6 +49,11 @@ export function Icon({ name, size = 20 }: { name: string; size?: number }) {
     />
   );
 }
+export function CarouselArrow({ previous = false }: { previous?: boolean }) {
+  return (
+    <i aria-hidden="true" className="carousel-arrow" data-previous={previous} />
+  );
+}
 export function Logo() {
   return (
     <img

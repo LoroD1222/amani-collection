@@ -1,15 +1,17 @@
 "use client";
 import { useRef, useState } from "react";
-import { Action, Icon } from "../Media";
+import { CarouselArrow, Action } from "../Media";
 import { Picture } from "./Picture";
 import type { Option, Section } from "./model";
 
-export function LamaiDishes({
+export function StayDishes({
   options,
   section,
+  property,
 }: {
   options: Option[];
   section: Section;
+  property: string;
 }) {
   const rail = useRef<HTMLDivElement>(null);
   const [selected, setSelected] = useState(0);
@@ -54,7 +56,10 @@ export function LamaiDishes({
         <div className="dish-copy">
           <h3>{active.text[0]}</h3>
           <p>{active.text[1]}</p>
-          <Action tone="dark" href="/restaurants">
+          <Action
+            tone={property === "Lamai" ? "dark" : "light"}
+            href="/restaurants"
+          >
             {active.text[2]}
           </Action>
           <div className="dish-footer">
@@ -78,13 +83,13 @@ export function LamaiDishes({
                 aria-label="Previous dish"
                 onClick={() => select(selected - 1)}
               >
-                <Icon name="arrow-dark" />
+                <CarouselArrow previous />
               </button>
               <button
                 aria-label="Next dish"
                 onClick={() => select(selected + 1)}
               >
-                <Icon name="arrow-dark" />
+                <CarouselArrow />
               </button>
             </div>
           </div>
@@ -93,7 +98,7 @@ export function LamaiDishes({
           className="dish-rail"
           ref={rail}
           onScroll={updateSelection}
-          aria-label="Dishes at Lamai"
+          aria-label={"Dishes at " + property}
           tabIndex={0}
         >
           {options.map((dish) => (

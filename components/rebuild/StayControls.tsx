@@ -8,7 +8,7 @@ import {
 } from "react";
 import { whatsApp } from "../content";
 import { months } from "../trip";
-import { Action, Icon } from "../Media";
+import { CarouselArrow, Action, Icon } from "../Media";
 import { Overlay, Confirmation, Gallery } from "./Overlay";
 import { Picture } from "./Picture";
 import { Enquiry } from "./Enquiry";
@@ -78,7 +78,7 @@ function ArrivalCalendar({
             aria-label={delta < 0 ? "Previous month" : "Next month"}
             onClick={() => setShown(new Date(year, month + delta, 1))}
           >
-            {delta < 0 ? "‹" : "›"}
+            <CarouselArrow previous={delta < 0} />
           </button>
         ))}
       </div>
@@ -321,9 +321,11 @@ export function Rooms({
   );
 }
 export function Prices({
+  farmhouse = false,
   options,
   section,
 }: {
+  farmhouse?: boolean;
   options: Option[];
   section: Section;
 }) {
@@ -339,19 +341,19 @@ export function Prices({
       <div>
         <h2>Prices</h2>
         <h3>How many of you?</h3>
-        <div className="choice-row">
-          {groups.map((g) => (
+        <div className="choice-row" role="group" aria-label="Number of guests">
+          {groups.map((g, i) => (
             <button
               key={g}
               onClick={() => b.setPeople(g)}
               aria-pressed={b.people === g}
             >
-              {g}
+              {farmhouse ? lines[i + 1] : g}
             </button>
           ))}
         </div>
         <h3>When?</h3>
-        <div className="choice-row">
+        <div className="choice-row" role="group" aria-label="Travel month">
           {months.map((m, i) => (
             <button
               key={m}
@@ -364,6 +366,13 @@ export function Prices({
         </div>
         <p>{lines[at + 1]}</p>
         <Book />
+        {farmhouse && (
+          <div className="mobile-rate-contact">
+            <Action href={whatsApp} chat>
+              Ask on WhatsApp
+            </Action>
+          </div>
+        )}
       </div>
       <div className="rate-picture">
         <Picture photo={v?.photos[0] || section.photos[0]} />
@@ -418,7 +427,13 @@ export function Photos({
     </>
   );
 }
-export function Questions({ options }: { options: Option[] }) {
+export function Questions({
+  options,
+  labels,
+}: {
+  options: Option[];
+  labels?: string[];
+}) {
   const [topic, setTopic] = useState(0);
   const q = options[topic]?.text.slice(2) || [];
   return (
@@ -430,7 +445,7 @@ export function Questions({ options }: { options: Option[] }) {
             aria-pressed={i === topic}
             onClick={() => setTopic(i)}
           >
-            {o.name.split("=")[1]}
+            {labels?.[i] ?? o.name.split("=")[1]}
           </button>
         ))}
       </div>
@@ -455,11 +470,13 @@ export function FeatureOptions({
   section,
   group,
   lamai = false,
+  farmhouse = false,
 }: {
   options: Option[];
   section: Section;
   group: string;
   lamai?: boolean;
+  farmhouse?: boolean;
 }) {
   const [selected, setSelected] = useState(0),
     active = options[selected],
@@ -497,13 +514,15 @@ export function FeatureOptions({
                 <small>{v.text[at - 1]}</small>
                 <div>
                   <h3>{name}</h3>
-                  {(lamai || selected === i) && <p>{v.text[at + 1]}</p>}
+                  {(lamai || farmhouse || selected === i) && (
+                    <p>{v.text[at + 1]}</p>
+                  )}
                 </div>
               </button>
             );
           })}
         </div>
-        {!lamai && (
+        {!lamai && !farmhouse && (
           <Action tone="light" href="/activities">
             Explore activities
           </Action>
@@ -528,10 +547,10 @@ export function FeatureOptions({
             </Action>
             <div className="gallery-control">
               <button aria-label="Previous dish" onClick={() => step(-1)}>
-                ←
+                <CarouselArrow previous />
               </button>
               <button aria-label="Next dish" onClick={() => step(1)}>
-                →
+                <CarouselArrow />
               </button>
             </div>
             <h4>{active.text[3]}</h4>
@@ -565,7 +584,30 @@ export function FeatureOptions({
         className={"big-scene scene-feature " + (map ? "arrival-map" : "")}
         {...swipe}
       >
-        {map && lamai ? (
+        {map && farmhouse ? (
+          <picture className="farm-map-art" key={selected}>
+            {selected === 0 && (
+              <source
+                media="(max-width:43.75rem)"
+                srcSet="/media/farmhouse/map-airport-mobile.webp"
+              />
+            )}
+            <img
+              src={
+                "/media/farmhouse/map-" +
+                ["airport", "crater", "serengeti"][selected] +
+                ".webp"
+              }
+              alt={
+                label(active) +
+                ": " +
+                active.text.slice(0, active.text.indexOf(heading)).join(", ")
+              }
+              width={1440}
+              height={760}
+            />
+          </picture>
+        ) : map && lamai ? (
           <picture>
             {selected === 0 && (
               <source
@@ -598,7 +640,7 @@ export function FeatureOptions({
           />
         )}
         <h2>{heading}</h2>
-        {map && !lamai && (
+        {map && !lamai && !farmhouse && (
           <div className="arrival-stops">
             {active.text.slice(0, active.text.indexOf(heading)).map((s, i) => (
               <span key={i}>{s}</span>
@@ -625,8 +667,8 @@ export function FeatureOptions({
       )}
       {map && (
         <div className="section-link">
-          {lamai && <p>{section.text.at(-2)}</p>}
-          <Action tone="dark" href={whatsApp}>
+          {(lamai || farmhouse) && <p>{section.text.at(-2)}</p>}
+          <Action tone="dark" href={whatsApp} chat={farmhouse}>
             Ask about transfers
           </Action>
         </div>

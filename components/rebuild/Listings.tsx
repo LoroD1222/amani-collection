@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Menu } from "../Hero";
-import { Action, Icon, Photo } from "../Media";
+import { CarouselArrow, Action, Icon, Photo } from "../Media";
 import { whatsApp } from "../content";
 import { Picture } from "./Picture";
 import { Overlay } from "./Overlay";
@@ -144,7 +144,7 @@ export function Activities() {
                     );
                   }}
                 >
-                  {delta < 0 ? "←" : "→"}
+                  <CarouselArrow previous={delta < 0} />
                 </button>
               ))}
             </div>

@@ -1,12 +1,13 @@
+import { FarmhouseReviews } from "./FarmhouseReviews";
 import {
   LamaiSeason,
   LamaiSunset,
   LamaiFire,
   LamaiReviews,
-  LamaiRelated,
+  RelatedStays,
 } from "./LamaiSections";
 import { SectionTabs } from "./SectionTabs";
-import { LamaiDishes } from "./LamaiDishes";
+import { StayDishes } from "./StayDishes";
 import { getArt, StayArt } from "./StayArt";
 import { notFound } from "next/navigation";
 import { Menu, QuickActions } from "../Hero";
@@ -45,10 +46,17 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
   const o = stay.options,
     t = s.text;
   const lamai = stay === stays["amani-lamai-luxury-camp"];
+  const farmhouse = stay === stays["amani-farmhouse"];
+  if (farmhouse && s.name === "Stay for dinner")
+    return <StayDishes property="Farmhouse" section={s} options={o.food} />;
+  if (farmhouse && s.name === "Reviews")
+    return <FarmhouseReviews section={s} />;
+  if (farmhouse && s.name === "Other stays")
+    return <RelatedStays section={s} />;
   if (lamai) {
     switch (s.name) {
       case "Lunch with a view":
-        return <LamaiDishes section={s} options={o.food} />;
+        return <StayDishes property="Lamai" section={s} options={o.food} />;
       case "The crossing":
         return <LamaiSeason section={s} />;
       case "Sundowners":
@@ -58,7 +66,7 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
       case "Reviews":
         return <LamaiReviews section={s} />;
       case "Other stays":
-        return <LamaiRelated section={s} />;
+        return <RelatedStays section={s} />;
     }
   }
   if (s.name === "Overview") {
@@ -110,19 +118,23 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
   if (s.name === "Prices")
     return (
       <div className="stay-pad sand">
-        <Prices options={o.prices || []} section={s} />
+        <Prices options={o.prices || []} section={s} farmhouse={farmhouse} />
       </div>
     );
   if (s.name === "Questions")
     return (
       <div className="stay-pad faq-split">
+        {farmhouse && <Picture photo={s.photos[0]} className="faq-garden" />}
         <div>
           <h2>{t[0]}</h2>
           <p>{t[1]}</p>
           <Action href={whatsApp}>Chat on WhatsApp</Action>
         </div>
         <div>
-          <Questions options={o.questions || []} />
+          <Questions
+            options={o.questions || []}
+            labels={farmhouse ? t.slice(3, 5) : undefined}
+          />
         </div>
       </div>
     );
@@ -168,6 +180,7 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
         section={s}
         group={group}
         lamai={lamai}
+        farmhouse={farmhouse}
       />
     );
   if (s.name === "Reviews") {
@@ -278,7 +291,9 @@ export function StayPage({ slug }: { slug: string }) {
         className={
           slug === "amani-lamai-luxury-camp"
             ? "new-stay lamai-stay"
-            : "new-stay"
+            : slug === "amani-farmhouse"
+              ? "new-stay farmhouse-stay"
+              : "new-stay"
         }
       >
         <section

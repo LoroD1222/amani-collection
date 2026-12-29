@@ -1,6 +1,6 @@
 "use client";
 import { useState, useRef } from "react";
-import { Photo, Action, Tripadvisor } from "./Media";
+import { CarouselArrow, Photo, Action, Tripadvisor } from "./Media";
 import { Picture } from "./rebuild/Picture";
 const gardenLunch = "763334ffdabc8d99ee7eecb80d68120eee862038";
 const reviews = [
@@ -148,11 +148,11 @@ export default function Reviews() {
         )}
         <div className="row">
           <button aria-label="Previous photo" onClick={() => move(-1)}>
-            ←
+            <CarouselArrow previous />
           </button>
           <p aria-live="polite">{reviews[slide][1]}</p>
           <button aria-label="Next photo" onClick={() => move(1)}>
-            →
+            <CarouselArrow />
           </button>
         </div>
       </dialog>

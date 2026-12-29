@@ -1,0 +1,459 @@
+/* The arrow uses the exported carousel artwork and inherits control contrast. */
+.carousel-arrow {
+  display: inline-block;
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  vertical-align: middle;
+  background: currentColor;
+  mask: url("/media/arrow-dark.svg") center / contain no-repeat;
+}
+.carousel-arrow[data-previous="true"] {
+  transform: rotate(180deg);
+}
+button:has(> .carousel-arrow:only-child) {
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border-radius: 0.25rem;
+}
+
+.farmhouse-stay {
+  --farm-edge: var(--content-gutter, var(--g));
+  --farm-space: clamp(3.75rem, 7.64vw, 6.875rem);
+}
+.farmhouse-stay #overview .fact-grid div:nth-child(1) {
+  --amenity: url("/media/farmhouse/pool.png");
+}
+.farmhouse-stay #overview .fact-grid div:nth-child(2) {
+  --amenity: url("/media/farmhouse/golf.png");
+}
+.farmhouse-stay #overview .fact-grid div:nth-child(3) {
+  --amenity: url("/media/farmhouse/cycling.png");
+}
+.farmhouse-stay #overview .fact-grid div:nth-child(4) {
+  --amenity: url("/media/farmhouse/meals.png");
+}
+.farmhouse-stay #overview .fact-grid div:nth-child(5) {
+  --amenity: url("/media/farmhouse/palm.png");
+}
+.farmhouse-stay #overview .fact-grid div:nth-child(6) {
+  --amenity: url("/media/farmhouse/fire.png");
+}
+.farmhouse-stay #overview .overview-grid:last-child .fact-grid dd {
+  font: 1rem/1.5 var(--sans);
+}
+.farmhouse-stay .days-wall .excursions {
+  flex-wrap: nowrap;
+}
+.farmhouse-stay .excursions button {
+  min-width: 0;
+}
+.farmhouse-stay .dish-caption small {
+  color: var(--paper);
+}
+.farmhouse-stay .food-feature {
+  background: var(--paper);
+}
+.farmhouse-stay .food-slider {
+  background: var(--ink);
+  color: var(--paper);
+}
+.farmhouse-stay .dish-footer .gallery-control button {
+  color: var(--ink);
+  background: var(--paper);
+}
+.farmhouse-stay #prices {
+  padding-block: 0;
+}
+.farmhouse-stay #prices .stay-pad {
+  padding: var(--farm-space) var(--farm-edge);
+}
+.farmhouse-stay .price-card {
+  min-height: min(44.45vw, 40rem);
+}
+.farmhouse-stay .price-card > div:first-child {
+  padding: clamp(1.5rem, 3.9vw, 3.5rem);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: start;
+  align-items: center;
+  grid-template-rows: auto auto auto auto auto minmax(1rem, 1fr) auto;
+}
+.farmhouse-stay .price-card :is(.choice-row, h2, h3) {
+  grid-column: 1 / -1;
+}
+.farmhouse-stay .price-card .choice-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+.farmhouse-stay .price-card .choice-row:nth-of-type(2) {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0.375rem;
+}
+.farmhouse-stay .price-card .choice-row button {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  text-align: center;
+  padding: 0.5rem 0;
+  min-height: 3.25rem;
+  font: 600 clamp(0.75rem, 1.1vw, 1rem)/1.2 var(--sans);
+  background: var(--paper);
+  color: var(--ink);
+}
+.farmhouse-stay .price-card .choice-row button[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+.farmhouse-stay .price-card > div:first-child > p {
+  grid-row: 7;
+  margin: 0 1rem 0 0;
+  max-width: 38ch;
+  font-size: 1rem;
+}
+.farmhouse-stay .price-card .mobile-rate-contact {
+  display: none;
+}
+.farmhouse-stay .price-card > div:first-child > .cta {
+  grid-row: 7;
+  justify-self: end;
+}
+.farmhouse-stay .rate-picture {
+  align-items: stretch;
+  padding: clamp(1.5rem, 3.33vw, 3rem);
+}
+.farmhouse-stay .rate-picture > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+.farmhouse-stay .rate-picture :is(h2, h3, p) {
+  margin: 0;
+}
+.farmhouse-stay .rate-picture h2 {
+  font-size: clamp(5rem, 10.5vw, 9.45rem);
+}
+.farmhouse-stay .rate-picture h3 {
+  margin-top: auto;
+}
+.farmhouse-stay .rate-picture:after {
+  background: linear-gradient(#27242166, transparent 48%, #272421dd);
+}
+
+.farm-review-photo {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  aspect-ratio: 1440/820;
+  color: white;
+}
+.farm-review-photo img,
+.farm-map-art {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.farm-review-photo:after {
+  position: absolute;
+  content: "";
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(transparent 55%, #272421bf);
+}
+.farm-review-photo h2 {
+  padding: 0 var(--farm-edge) 0.45em;
+  font-size: min(7.6vw, 7rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+.farm-reviews {
+  padding: 2.5rem var(--farm-edge) 4rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2.5rem 1rem;
+  align-items: center;
+}
+.farm-rating {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 1rem;
+}
+.farm-rating img {
+  width: 12rem;
+  height: auto;
+}
+.farm-rating .review-circles {
+  color: var(--clay);
+  font-size: 1.4rem;
+}
+.farm-quotes {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem;
+}
+.farm-quotes figure {
+  margin: 0;
+  border-top: 0.0625rem solid var(--line);
+  padding-top: 1.5rem;
+}
+.farm-quotes blockquote {
+  margin: 0 0 1.25rem;
+  font: clamp(1.4rem, 2vw, 1.875rem)/1.18 var(--serif);
+}
+.farm-quotes figcaption {
+  font-size: 1rem;
+}
+
+.farmhouse-stay .arrival-map {
+  position: relative;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1440/760;
+  padding: 0;
+}
+.farm-map-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.farmhouse-stay .arrival-map:after {
+  background: linear-gradient(var(--cream, #f0ebe1), transparent 44%);
+}
+.farmhouse-stay .arrival-map h2 {
+  position: absolute;
+  inset: 7.5% var(--farm-edge) auto;
+  margin: 0;
+  font-size: min(7vw, 6.32rem);
+  line-height: 1.02;
+}
+.farmhouse-stay #getting-here .feature-strip {
+  padding: 1.5rem var(--farm-edge);
+}
+.farmhouse-stay #getting-here .feature-strip button {
+  text-align: left;
+}
+.farmhouse-stay .mobile-rate-contact img,
+.farmhouse-stay .section-link .cta img {
+  filter: brightness(0) invert(1);
+}
+.farmhouse-stay .section-link {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem var(--farm-edge) 4rem;
+}
+.farmhouse-stay .faq-split {
+  position: relative;
+  isolation: isolate;
+  padding: var(--farm-space) var(--farm-edge) min(32vw, 29rem);
+  grid-template-columns: 0.63fr 1fr;
+}
+.faq-garden {
+  position: absolute;
+  inset-inline: 0;
+  z-index: -1;
+  bottom: 0;
+  width: 100%;
+  height: min(42vw, 38rem);
+  object-position: center 56%;
+  mask-image: linear-gradient(transparent, #000 60%);
+}
+.farmhouse-stay .faq-split h2 {
+  max-width: 7ch;
+  line-height: 1.02;
+}
+.farmhouse-stay .faq-split > div:first-of-type p {
+  max-width: 31ch;
+  margin: 1.5rem 0;
+}
+.farmhouse-stay .faq-split .choice-row {
+  display: flex;
+  gap: 0;
+  margin-bottom: 0;
+}
+.farmhouse-stay .faq-split .choice-row button {
+  flex: 1;
+  text-align: left;
+  color: inherit;
+  background: transparent;
+  border-radius: 0;
+  border-bottom: 0.125rem solid var(--line);
+  padding: 0.75rem 0;
+}
+.farmhouse-stay .faq-split .choice-row button[aria-pressed="true"] {
+  border-color: var(--clay);
+}
+.farmhouse-stay .faq-split summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  list-style: none;
+}
+.farmhouse-stay .faq-split summary::-webkit-details-marker {
+  display: none;
+}
+.farmhouse-stay .faq-split summary:after {
+  content: "+";
+  font: 1.5rem var(--sans);
+}
+.farmhouse-stay .faq-split details[open] summary:after {
+  content: "−";
+}
+.farmhouse-stay .faq-split details p {
+  margin-top: 0.75rem;
+}
+.farmhouse-stay .related-grid a {
+  --tile-inset: clamp(1rem, 1.95vw, 1.75rem);
+}
+.farmhouse-stay #other-stays h2 {
+  font-size: min(9.65vw, 8.7rem);
+}
+@media (min-width: 43.8125rem) {
+  .farmhouse-stay .excursions button:not([aria-pressed="true"]) p {
+    display: none;
+  }
+  .farmhouse-stay .excursions button[aria-pressed="true"] {
+    flex: 2.9;
+  }
+  .farmhouse-stay .food-slider .dish-caption small {
+    color: var(--paper);
+  }
+}
+@media (min-width: 43.8125rem) and (max-width: 66rem) {
+  .farmhouse-stay .price-card .choice-row:nth-of-type(2) {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.25rem;
+  }
+}
+@media (max-width: 43.75rem) {
+  .farmhouse-stay #overview .overview-grid:last-child .fact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .farmhouse-stay #overview .overview-grid:last-child .fact-grid div {
+    padding: 3.2rem 0 0;
+    background-position: left top;
+    background-size: 2.75rem;
+  }
+  .farmhouse-stay .price-card,
+  .farmhouse-stay .price-card > div:first-child {
+    display: contents;
+  }
+  .farmhouse-stay #prices .stay-pad {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .farmhouse-stay .price-card .choice-row:nth-of-type(2) {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.375rem;
+  }
+  .farmhouse-stay .price-card > div:first-child > p {
+    order: 2;
+    margin: 1.25rem 0;
+  }
+  .farmhouse-stay .price-card > div:first-child > .cta {
+    display: none;
+  }
+  .farmhouse-stay .price-card .mobile-rate-contact {
+    display: block;
+    order: 3;
+  }
+  .farmhouse-stay .mobile-rate-contact .cta {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .farmhouse-stay .rate-picture {
+    margin-top: 1.5rem;
+    min-height: 19rem;
+    border-radius: 0.375rem;
+  }
+  .farm-review-photo {
+    aspect-ratio: 390/470;
+  }
+  .farm-review-photo h2 {
+    padding-bottom: 1.5rem;
+    font-size: clamp(2.4rem, 10.5vw, 4rem);
+  }
+  .farm-reviews {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.25rem;
+  }
+  .farm-reviews > .cta {
+    order: 1;
+  }
+  .farm-rating img {
+    width: 9rem;
+  }
+  .farm-quotes {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+  .farm-quotes figure {
+    flex: 0 0 87%;
+    scroll-snap-align: start;
+    border: 0;
+    background: #efeae1;
+    padding: 1.25rem;
+  }
+  .farmhouse-stay .arrival-map {
+    aspect-ratio: 390/430;
+  }
+  .farmhouse-stay .arrival-map:has(img[src$="crater.webp"]),
+  .farmhouse-stay .arrival-map:has(img[src$="serengeti.webp"]) {
+    aspect-ratio: 1.4;
+  }
+  .farmhouse-stay .arrival-map h2 {
+    font-size: clamp(2.25rem, 10.4vw, 3.5rem);
+  }
+  .farm-map-art img {
+    object-fit: fill;
+  }
+  .farmhouse-stay #getting-here .feature-strip {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .farmhouse-stay .section-link {
+    display: block;
+  }
+  .farmhouse-stay .section-link p {
+    display: none;
+  }
+  .farmhouse-stay .faq-split {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding-bottom: 3.5rem;
+  }
+  .farmhouse-stay .faq-split {
+    padding-bottom: 19rem;
+  }
+  .farmhouse-stay .faq-garden {
+    height: 18.75rem;
+    object-position: center 55%;
+  }
+  .farmhouse-stay .faq-split > div:first-of-type {
+    display: contents;
+  }
+  .farmhouse-stay .faq-split > div:first-of-type :is(p, a) {
+    order: 1;
+    margin: 0;
+  }
+  .farmhouse-stay #other-stays h2 {
+    font-size: clamp(2.75rem, 12vw, 4rem);
+  }
+}
