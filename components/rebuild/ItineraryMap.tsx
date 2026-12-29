@@ -34,7 +34,7 @@ export function ItineraryMap({
   route,
   day,
   onDay,
-  enquiryUrl = whatsApp,
+  enquiryUrl,
 }: {
   route: number;
   day: number;
@@ -254,9 +254,10 @@ export function ItineraryMap({
           ))}
         </div>
         <div className="route-price">
+          {enquiryUrl && <small className="safari-quote-label">Price on request</small>}
           <h3>{stop.direction}</h3>
-          <p>Need it shorter, longer or slower? We’ll change it for you.</p>
-          <Action href={enquiryUrl} chat>
+          <p>{enquiryUrl ? "Shorter, longer or slower?" : "Need it shorter, longer or slower?"} We’ll change it for you.</p>
+          <Action href={enquiryUrl ?? whatsApp} chat={!enquiryUrl}>
             Get a price
           </Action>
           <Action tone="light" href={fullItinerary(trip)}>

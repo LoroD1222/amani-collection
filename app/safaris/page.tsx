@@ -1,7 +1,6 @@
 import Image from "next/image";
-import Link from "next/link";
-import { Action, Icon, SafariLogo } from "@/components/Media";
-import { whatsApp } from "@/components/content";
+import { Menu, QuickActions } from "@/components/Hero";
+import { SafariFinder } from "./SafariFinder";
 import { details } from "@/components/routes";
 import { SafariRoutes } from "./SafariRoutes";
 import "../activities/activities.css";
@@ -49,6 +48,7 @@ export default async function Page({ searchParams }: PageProps<"/safaris">) {
         Skip to safaris
       </a>
       <section className="safari-cover" aria-labelledby="safari-title">
+        <Menu detail />
         <div className="safari-scene">
           <div className="safari-canvas">
             <picture>
@@ -80,53 +80,10 @@ export default async function Page({ searchParams }: PageProps<"/safaris">) {
             Private safaris in northern Tanzania, with your own guide and 4×4.
           </p>
         </div>
-        <header className="safari-header">
-          <nav aria-label="Safari navigation">
-            <a href="#itineraries">Safaris</a>
-            <a href="#safari-month">When to go</a>
-            <Link href="/#stays">Lodges</Link>
-            <a href="/our-story">Our story</a>
-          </nav>
-          <a
-            className="safari-brand"
-            href="/safaris"
-            aria-label="Amani Safaris home"
-          >
-            <SafariLogo />
-            <span aria-hidden="true">SAFARIS</span>
-          </a>
-          <Action href={whatsApp}>Plan your safari</Action>
-        </header>
-        <form
-          className="safari-finder"
-          method="get"
-          action="/safaris#itineraries"
-          aria-label="Find a safari"
-        >
-          {fields.map(({ name, label, options, value }) => (
-            <label key={name}>
-              <span id={"label-" + name}>{label}</span>
-              <select
-                aria-labelledby={"label-" + name}
-                id={"safari-" + name}
-                name={name}
-                defaultValue={value}
-              >
-                {options.map((option) => (
-                  <option key={option}>{option}</option>
-                ))}
-              </select>
-            </label>
-          ))}
-          <button type="submit" className="cta clay">
-            <span>Show the safaris</span>
-            <i>
-              <Icon name="arrow" size={22} />
-            </i>
-          </button>
-        </form>
+        <SafariFinder fields={fields} />
       </section>
       <SafariRoutes key={length} length={length} month={month} level={level} />
+      <QuickActions />
     </main>
   );
 }
