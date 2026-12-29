@@ -1,3 +1,4 @@
+import "./story.css";
 import { Detail } from "@/components/Detail";
 import { Action } from "@/components/Media";
 import { Menu } from "@/components/Hero";
@@ -11,38 +12,46 @@ export default function Story() {
   return (
     <Detail id="our-story">
       <section className="stay-hero ink story-cover" data-audit-section="hero">
-        <Picture photo={hero.photos[0]} priority />
+        <Picture
+          photo={hero.photos[0]}
+          sizes="(max-width: 700px) 266vw, 100vw"
+          priority
+        />
         <Menu detail />
         <h1 id="content">Peace</h1>
         <Picture
           className="story-house"
-          photo={{ ...hero.photos[1], image: "" }}
+          photo={hero.photos[1]}
+          sizes="(max-width: 700px) 266vw, 100vw"
+          decorative
+          priority
         />
       </section>
-      <section className="stay-pad" data-audit-section="meaning">
+      <section className="story-meaning" data-audit-section="meaning">
         <h2 className="story-lead">{meaning.text[0]}</h2>
         <p>{meaning.text[1]}</p>
       </section>
-      <section className="big-scene" data-audit-section="founders">
-        <Picture photo={founders.photos[0]} />
-        <div>
-          <h2>{founders.text[0]}</h2>
-        </div>
+      <section className="story-founders" data-audit-section="founders">
+        <Picture
+          photo={founders.photos[0]}
+          sizes="(max-width: 700px) 148vw, 100vw"
+        />
+        <h2>{founders.text[0]}</h2>
       </section>
       <Years />
-      <section className="stay-pad faq-split" data-audit-section="values">
+      <section className="story-values" data-audit-section="values">
         <Picture photo={words.photos[0]} />
-        <div>
+        <div className="story-words">
           {[0, 2, 4].map((i) => (
             <div key={i}>
               <h2>{words.text[i]}</h2>
               <p>{words.text[i + 1]}</p>
             </div>
           ))}
-          <div className="story-desktop-cta">
-            <p>{words.text[7]}</p>
-            <Action href="/plan-your-trip">Plan your trip</Action>
-          </div>
+        </div>
+        <div className="story-desktop-cta">
+          <p>{words.text[7]}</p>
+          <Action href="/plan-your-trip">Plan your trip</Action>
         </div>
       </section>
       <section className="story-evening" data-audit-section="evening-drinks">
