@@ -657,7 +657,7 @@ header .glass-navigation a[aria-current] {
 
 /* Stays */
 .stays h2 {
-  font-size: 7.89583vw;
+  font-size: min(7.89583vw, 7.106rem);
   white-space: nowrap;
 }
 .filters {
@@ -1003,7 +1003,7 @@ header .glass-navigation a[aria-current] {
   z-index: -2;
 }
 .story h2 {
-  font-size: 9.72222vw;
+  font-size: min(9.72222vw, 8.75rem);
   line-height: 1;
   letter-spacing: -0.03em;
 }
@@ -1162,7 +1162,7 @@ header .glass-navigation a[aria-current] {
   padding-block: 6.875rem;
 }
 .safaris h2 {
-  font-size: 8.61111vw;
+  font-size: min(8.61111vw, 7.75rem);
   white-space: nowrap;
 }
 .safari-grid {
@@ -1288,7 +1288,7 @@ header .glass-navigation a[aria-current] {
   left: 0;
   width: 100%;
   text-align: center;
-  font-size: 14.86111vw;
+  font-size: min(14.86111vw, 13.375rem);
   letter-spacing: -0.03em;
   line-height: 1;
   z-index: -2;
@@ -1329,7 +1329,7 @@ header .glass-navigation a[aria-current] {
   color: var(--deep);
 }
 .restaurants h3 {
-  font-size: 2.5vw;
+  font-size: min(2.5vw, 2.25rem);
   letter-spacing: -0.005em;
   line-height: 1.16;
   margin: 0.875rem 0;

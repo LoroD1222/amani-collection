@@ -1,0 +1,194 @@
+/* Keep the lead story, location and booking actions in the same viewport. */
+@media (min-width: 43.8125rem) {
+  .collection-home .stage {
+    height: min(68.05556vw, calc(100svh - 7rem), 56rem);
+    min-height: min(38rem, 84svh);
+  }
+  .collection-home .headline {
+    font-size: min(var(--title), 6.5rem, 13svh);
+    top: max(7.25rem, var(--top));
+  }
+  .new-stay .stay-hero[data-stay] {
+    max-height: min(100svh, 59rem);
+  }
+
+  .collection-home .scene.lamai {
+    --pos: center 6.9%;
+  }
+  .collection-home .scene.lodge {
+    --pos: 63.55% 98.66%;
+  }
+  .collection-home .scene.estate {
+    --pos: 47.34% 104.88%;
+  }
+}
+@media (max-width: 43.75rem) {
+  .collection-home .hero,
+  .collection-home .stage {
+    height: clamp(
+      30rem,
+      calc(100svh - 5.25rem - env(safe-area-inset-bottom)),
+      47.5rem
+    );
+  }
+  .new-stay .stay-hero[data-stay] {
+    max-height: max(
+      30rem,
+      calc(100svh - 5.25rem - env(safe-area-inset-bottom))
+    );
+  }
+  .collection-home .hero .picker {
+    top: auto;
+    bottom: 1.25rem;
+  }
+}
+@media (min-width: 43.8125rem) and (max-height: 35rem) {
+  .collection-home .stage {
+    height: max(100svh, 23rem);
+    min-height: 0;
+  }
+  .collection-home .hero-bottom {
+    flex-direction: row;
+    align-items: flex-end;
+    bottom: 1rem;
+    gap: 1rem;
+  }
+  .collection-home .hero-bottom .place {
+    min-width: 0;
+  }
+  .collection-home .place > img {
+    display: none;
+  }
+  .collection-home .hero-bottom p {
+    font-size: 0.9375rem;
+  }
+  .collection-home .hero-bottom .actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .new-stay .stay-hero[data-stay] {
+    max-height: max(100svh, 26rem);
+  }
+}
+
+/* Photography can bleed to the edges. Content grids stop at the desktop frame. */
+@media (min-width: 90rem) {
+  :root {
+    --content-gutter: max(var(--g), calc((100% - 85rem) / 2));
+  }
+  .collection-home :is(.padded, .picker, .restaurants),
+  .new-stay
+    :is(.stay-pad, .feature-strip, .days-wall, .guest-reviews, .copy-columns),
+  .catalog-page :is(.stay-pad, .restaurant-hours),
+  .catalog-wall[data-audit-section="activities"] {
+    padding-inline: var(--content-gutter);
+  }
+  .collection-home .hero-bottom,
+  .new-stay .stay-booking-row {
+    inset-inline: var(--content-gutter);
+  }
+  .collection-home .stage header,
+  footer :is(.columns, .legal) {
+    margin-inline: var(--content-gutter);
+  }
+  .new-stay .stay-hero header {
+    padding-inline: var(--content-gutter);
+  }
+  .collection-home .mosaic:not(.filtered) {
+    grid-template-rows: 41.25rem 35rem 38.75rem;
+  }
+  .collection-home .story {
+    min-height: min(100svh, 59rem);
+  }
+  .collection-home .feature {
+    height: min(90svh, 56.25rem);
+    min-height: 34rem;
+  }
+  .collection-home .rooms {
+    min-height: 50rem;
+  }
+}
+.table-contact .cta {
+  align-items: stretch;
+}
+.table-contact .cta span {
+  min-width: 0;
+  min-height: 3.375rem;
+  height: auto;
+  padding-block: 0.65rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.table-contact .cta i {
+  flex: none;
+  align-self: center;
+}
+.catalog-page .activity-grid h2 {
+  font-size: clamp(1.5rem, 2.6vw, 2.34rem);
+}
+@media (min-width: 60.0625rem) {
+  .detail .cover,
+  .page-our-story .story-cover {
+    max-height: max(40rem, min(100svh, 56rem));
+  }
+  .detail .cover h1 {
+    font-size: min(var(--size), 46svh);
+  }
+  .page-our-story .story-cover h1 {
+    font-size: min(36.282vw, 60svh);
+  }
+}
+@media (min-width: 64.0625rem) {
+  .excursions button {
+    min-width: min-content;
+  }
+}
+@media (min-width: 47.5625rem) and (max-width: 64rem) {
+  .excursions {
+    flex-wrap: wrap;
+  }
+  .excursions button {
+    flex: 1 1 9rem;
+    min-width: min(100%, 10rem);
+    height: 23rem;
+    padding: 1rem;
+  }
+  .excursions button[aria-pressed="true"] {
+    flex: 2 1 15rem;
+  }
+  .food-slider:has(> .collection-photo) {
+    height: auto;
+    min-height: 28rem;
+  }
+  .food-slider:has(> .collection-photo) > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .food-slider:has(> .collection-photo) :is(.gallery-control, h4, small) {
+    position: static;
+  }
+  .food-slider:has(> .collection-photo) .gallery-control {
+    order: 1;
+    padding: 0.75rem 0 0;
+  }
+  .food-slider:has(> .collection-photo) h4 {
+    margin-top: auto;
+    padding-top: 1.25rem;
+    font-size: 1.375rem;
+  }
+  .dish-link .cta :is(span, i) {
+    height: auto;
+  }
+  .dish-link .cta {
+    min-height: 2.75rem;
+    font-size: 0.875rem;
+  }
+}
+@media (max-width: 23rem) {
+  .activity-grid[data-complete="true"] > button:nth-child(n) {
+    flex: 1 1 100%;
+    min-height: 13rem;
+    height: auto;
+  }
+}

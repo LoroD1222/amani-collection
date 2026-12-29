@@ -9,10 +9,10 @@
 }
 .stay-hero[data-stay="eserian-ngorongoro"] h1 {
   left: 3.9236%;
-  top: 23.4474%;
+  top: max(7.25rem, 23.4474%);
   width: 92.1528%;
   height: 14.3478%;
-  font-size: 9.16667vw;
+  font-size: min(9.16667vw, 8.25rem);
   width: auto;
   height: auto;
 }
@@ -27,10 +27,10 @@
 }
 .stay-hero[data-stay="amani-safari-lodge"] h1 {
   left: 2.7223%;
-  top: 12.1875%;
+  top: max(7.25rem, 12.1875%);
   width: 94.6528%;
   height: 13.8542%;
-  font-size: 9.2423vw;
+  font-size: min(9.2423vw, 8.318rem);
   width: auto;
   height: auto;
 }
@@ -51,10 +51,10 @@
 }
 .stay-hero[data-stay="amani-lamai-luxury-camp"] h1 {
   left: 2.5076%;
-  top: 12.0998%;
+  top: max(7.25rem, 12.0998%);
   width: 95%;
   height: 12.5%;
-  font-size: 9.00752vw;
+  font-size: min(9.00752vw, 8.107rem);
   width: auto;
   height: auto;
 }
@@ -75,10 +75,10 @@
 }
 .stay-hero[data-stay="amani-farmhouse"] h1 {
   left: 2.7173%;
-  top: 12.8042%;
+  top: max(7.25rem, 12.8042%);
   width: 94.6528%;
   height: 14.5%;
-  font-size: 10.07306vw;
+  font-size: min(10.07306vw, 9.066rem);
   width: auto;
   height: auto;
 }
@@ -99,10 +99,10 @@
 }
 .stay-hero[data-stay="lobo-luxury-lodge"] h1 {
   left: 2.4811%;
-  top: 11.624%;
+  top: max(7.25rem, 11.624%);
   width: 94.8611%;
   height: 13.6538%;
-  font-size: 9.88624vw;
+  font-size: min(9.88624vw, 8.898rem);
   width: auto;
   height: auto;
 }
@@ -123,10 +123,10 @@
 }
 .stay-hero[data-stay="lobo-camp"] h1 {
   left: 2.4829%;
-  top: 17.5581%;
+  top: max(7.25rem, 17.5581%);
   width: 95.0694%;
   height: 16.5116%;
-  font-size: 9.82867vw;
+  font-size: min(9.82867vw, 8.846rem);
   width: auto;
   height: auto;
 }
@@ -148,7 +148,7 @@
   }
   .stay-hero[data-stay="eserian-ngorongoro"] h1 {
     left: 4.7621%;
-    top: 12.1073%;
+    top: max(5rem, 12.1073%);
     width: 71.5385%;
     height: 12.6316%;
     font-size: 12.20513vw;
@@ -172,7 +172,7 @@
   }
   .stay-hero[data-stay="amani-safari-lodge"] h1 {
     left: 5.055%;
-    top: 12.1073%;
+    top: max(5rem, 12.1073%);
     width: 79.7436%;
     height: 12.6316%;
     font-size: 12.20513vw;
@@ -196,7 +196,7 @@
   }
   .stay-hero[data-stay="amani-lamai-luxury-camp"] h1 {
     left: 4.7621%;
-    top: 12.1086%;
+    top: max(5rem, 12.1086%);
     width: 85.641%;
     height: 12.6316%;
     font-size: 12.20513vw;
@@ -220,7 +220,7 @@
   }
   .stay-hero[data-stay="amani-farmhouse"] h1 {
     left: 5.055%;
-    top: 12.0438%;
+    top: max(5rem, 12.0438%);
     width: 69.2308%;
     height: 12.6316%;
     font-size: 12.20513vw;
@@ -244,7 +244,7 @@
   }
   .stay-hero[data-stay="lobo-luxury-lodge"] h1 {
     left: 4.762%;
-    top: 12.1073%;
+    top: max(5rem, 12.1073%);
     width: 78.2051%;
     height: 12.6316%;
     font-size: 12.20513vw;
@@ -268,7 +268,7 @@
   }
   .stay-hero[data-stay="lobo-camp"] h1 {
     left: 4.762%;
-    top: 12.1027%;
+    top: max(5rem, 12.1027%);
     width: 78.2051%;
     height: 12.6316%;
     font-size: 12.20513vw;

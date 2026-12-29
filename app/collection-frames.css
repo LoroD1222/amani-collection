@@ -1994,7 +1994,7 @@
     padding: 6.1vw 2.5vw;
   }
   .food-feature .big-scene h2 {
-    font-size: 9.3vw;
+    font-size: min(9.3vw, 8.37rem);
     line-height: 1;
     letter-spacing: -0.04em;
   }
@@ -2014,13 +2014,13 @@
     min-width: 0;
   }
   .food-slider h3 {
-    font-size: 3.55vw;
+    font-size: min(3.55vw, 3.195rem);
   }
   .food-slider h4 {
     position: absolute;
     bottom: 5.6vw;
     left: 3.89vw;
-    font-size: 1.9vw;
+    font-size: min(1.9vw, 1.71rem);
     margin: 0;
   }
   .food-slider small {

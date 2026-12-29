@@ -1815,7 +1815,7 @@ html:has(.reserve) {
     line-height: 2.375rem;
   }
   .detail .nightly span {
-    font-size: 4.7222vw;
+    font-size: min(4.7222vw, 4.25rem);
     line-height: 1.12;
   }
   .detail .spread.write {
