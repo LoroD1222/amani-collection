@@ -33,7 +33,7 @@ function Story() {
         />
       </div>
       <Logo />
-      <div>
+      <div className="story-caption depth-layer">
         <h2 data-audit="story-title">Amani means peace</h2>
         <div className="row">
           <p>
@@ -50,7 +50,7 @@ function Story() {
 function Dining() {
   return (
     <section className="dining" id="dining" data-audit-section="dining">
-      <div className="feature ink">
+      <div className="feature ink depth-track">
         <CollectionPhoto
           className="garden-back depth-layer"
           photo={{
@@ -58,7 +58,7 @@ function Dining() {
             image: "Lunch laid out on a garden table at Safari Lodge",
           }}
         />
-        <h2>Come hungry</h2>
+        <h2 className="depth-layer">Come hungry</h2>
         <CollectionPhoto
           className="garden-flowers depth-layer"
           photo={{
@@ -85,8 +85,9 @@ function Dining() {
             key={photo}
             href={i ? "/restaurants#farmhouse" : "/restaurants#olduvai"}
           >
-            <div>
+            <div className="depth-track">
               <CollectionPhoto
+                className="depth-photo"
                 photo={{
                   hash: photo,
                   image: i

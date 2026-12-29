@@ -114,7 +114,7 @@ export function Stays() {
             return filter && p.region !== filter - 1 ? null : (
               <a
                 key={p.id}
-                className={"tile " + p.id}
+                className={"tile depth-track " + p.id}
                 data-audit={"stay-" + p.id}
                 href={stayUrl(i)}
                 onClick={() => choose(p.name)}
@@ -166,7 +166,7 @@ export function Activities() {
       <div className="panels" role="group" aria-label="Safari activities">
         {activities.map(([time, name, photo, copy, where, cost], i) => (
           <button
-            className="activity"
+            className="activity depth-track"
             key={name}
             aria-pressed={active === i}
             onClick={() => setActive(i)}
@@ -227,6 +227,7 @@ export function Safaris() {
         {safaris.map(([title, days, photo, copy, slug]) => (
           <a
             key={slug}
+            className="depth-track"
             href={"https://amanisafari.com/" + slug + "/"}
             onClick={() => choose(title)}
             target="_blank"
@@ -270,7 +271,7 @@ export function Rooms() {
       data-audit-section="find-your-room"
     >
       <h2 className="depth-layer">Find your room</h2>
-      <div className="photo room-art" key={room.hash}>
+      <div className="photo room-art depth-track" key={room.hash}>
         <Picture
           className="photo depth-photo"
           photo={{ hash: room.hash, image: room.title + " at " + room.stay }}

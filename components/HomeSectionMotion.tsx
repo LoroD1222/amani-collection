@@ -4,10 +4,22 @@ import { useEffect } from "react";
 
 export function HomeSectionMotion() {
   useEffect(() => {
-    if (CSS.supports("animation-timeline: view()")) return;
+    if (
+      CSS.supports("animation-timeline: view()") &&
+      CSS.supports("animation-range: cover 23% cover 77%")
+    ) {
+      return;
+    }
 
     const sections = document.querySelectorAll<HTMLElement>(
       ".collection-home > section:not(.hero), .collection-home + footer .karibu",
+    );
+    // Live collections follow filtered lodge cards and replacement room photos.
+    const tracks = new Map(
+      Array.from(sections, (section) => [
+        section,
+        section.getElementsByClassName("depth-track") as HTMLCollectionOf<HTMLElement>,
+      ] as const),
     );
     const motion = matchMedia("(prefers-reduced-motion: no-preference)");
     const visible = new Set<HTMLElement>();
@@ -16,17 +28,22 @@ export function HomeSectionMotion() {
     const paint = () => {
       frame = 0;
       const viewport = document.documentElement.clientHeight;
-      const offsets = Array.from(visible, (section) => {
-        const { top, height } = section.getBoundingClientRect();
+      const targets = Array.from(visible).flatMap((section) => [
+        section, ...(tracks.get(section) ?? []),
+      ]);
+      const offsets = targets.map((target) => {
+        const { top, height } = target.getBoundingClientRect();
         const travel = (viewport - top) / (viewport + height);
         const progress = Math.max(
           0,
-          Math.min(1, (travel - 0.15) / 0.70),
+          Math.min(1, (travel - 0.23) / 0.54),
         );
-        return { section, progress };
+        return { target, progress: progress.toFixed(4) };
       });
-      for (const { section, progress } of offsets) {
-        section.style.setProperty("--depth-progress", progress.toFixed(4));
+      for (const { target, progress } of offsets) {
+        if (target.style.getPropertyValue("--depth-progress") !== progress) {
+          target.style.setProperty("--depth-progress", progress);
+        }
       }
     };
     const schedule = () => {
@@ -41,21 +58,29 @@ export function HomeSectionMotion() {
       schedule();
     });
 
+    const changes = new MutationObserver(schedule);
     const stop = () => {
+      changes.disconnect();
       observer.disconnect();
       visible.clear();
       cancelAnimationFrame(frame);
       frame = 0;
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
-      sections.forEach((section) =>
-        section.style.removeProperty("--depth-progress"),
-      );
+      tracks.forEach((children, section) => {
+        section.style.removeProperty("--depth-progress");
+        for (const child of children) {
+          child.style.removeProperty("--depth-progress");
+        }
+      });
     };
     const sync = () => {
       stop();
       if (!motion.matches) return;
-      sections.forEach((section) => observer.observe(section));
+      sections.forEach((section) => {
+        observer.observe(section);
+        changes.observe(section, { childList: true, subtree: true });
+      });
       window.addEventListener("scroll", schedule, { passive: true });
       window.addEventListener("resize", schedule);
     };

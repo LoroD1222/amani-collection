@@ -176,7 +176,7 @@ export default function Planner() {
     >
       <div className="planner-card">
         <div className="preview ink">
-          <span className="preview-picture">
+          <span className="preview-picture depth-track">
             <Photo
               name="river"
               className="depth-photo"
@@ -199,6 +199,7 @@ export default function Planner() {
               {(["lodge", "sunset", "lamai"] as const).map((photo, i) => (
                 <button
                   key={photo}
+                  className="depth-track"
                   aria-pressed={stops.includes(i)}
                   onClick={() => toggle(i)}
                 >

@@ -66,7 +66,7 @@ export default function Reviews() {
         </Action>
       </div>
       <div className="review-grid">
-        <figure>
+        <figure className="depth-track">
           <Photo
             name="guests"
             className="wide-only depth-photo"
@@ -90,6 +90,7 @@ export default function Reviews() {
         {reviews.map(([photo, alt, title, quote, person, date], i) => (
           <article key={photo}>
             <button
+              className="depth-track"
               aria-label={"View photo · " + alt}
               onClick={() => {
                 setSlide(i);

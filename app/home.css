@@ -49,18 +49,6 @@
     }
   }
 
-  @supports (animation-timeline: view()) and
-    (animation-range: exit 0% exit 100%) {
-    .collection-home .dining > .feature {
-      view-timeline-name: --home-dining;
-    }
-
-    .collection-home .dining > .feature > h2 {
-      animation: home-heading-parallax auto linear;
-      animation-timeline: --home-dining;
-      animation-range: entry 0% exit 100%;
-    }
-  }
 }
 
 /* The camera settles with enough overscan for the pointer pan. */
@@ -88,16 +76,7 @@
     transform: translateY(0);
   }
   to {
-    transform: translateY(-18cqh);
-  }
-}
-
-@keyframes home-heading-parallax {
-  from {
-    transform: translateY(0);
-  }
-  to {
-    transform: translateY(min(8vw, 6rem));
+    transform: translateY(-26cqh);
   }
 }
 
@@ -522,6 +501,9 @@
     --depth-end: 14%;
     scale: 1.30;
   }
+  .collection-home .restaurants a:first-child .depth-photo {
+    scale: 1;
+  }
   .collection-home :is(.tile, .review-grid button):hover > .depth-photo {
     scale: 1.34;
   }
@@ -535,8 +517,8 @@
     --depth-end: 0rem;
   }
   .collection-home .map-panel.depth-layer {
-    --depth-start: -0.5rem;
-    --depth-end: 0.5rem;
+    --depth-start: -1.75rem;
+    --depth-end: 1.75rem;
   }
   .collection-home .day-number.depth-layer,
   .collection-home + footer .karibu .depth-layer {
@@ -546,9 +528,13 @@
 
   /* The original artwork already includes the crop needed for scroll travel. */
   .collection-home .story-image > .depth-photo {
-    --depth-start: -3%;
-    --depth-end: 3%;
+    --depth-start: -4%;
+    --depth-end: 4%;
     scale: 1;
+  }
+  .collection-home :is(.story-caption, .feature h2).depth-layer {
+    --depth-start: clamp(1rem, 3vw, 2.5rem);
+    --depth-end: calc(-1 * var(--depth-start));
   }
   .collection-home .questions {
     overflow: clip;
@@ -558,19 +544,26 @@
     translate: 0 calc(var(--depth-start) + (var(--depth-end) - var(--depth-start)) * var(--depth-progress, .5));
   }
 
-  @supports (animation-timeline: view()) {
+  @supports (animation-timeline: view()) and (animation-range: cover 23% cover 77%) {
     .collection-home > section:not(.hero),
+    .collection-home .depth-track,
     .collection-home + footer .karibu {
       view-timeline-name: --section-depth;
     }
-    .collection-home .dining > .feature {
-      view-timeline-name: --home-dining, --section-depth;
+    @media (max-width: 43.75rem) {
+      /* The horizontal galleries themselves move through the page's vertical scrollport. */
+      .collection-home :is(.mosaic, .safari-grid, .review-grid) {
+        view-timeline-name: --section-depth;
+      }
+      .collection-home :is(.mosaic, .safari-grid, .review-grid) .depth-track {
+        view-timeline-name: none;
+      }
     }
     .collection-home :is(.depth-photo, .depth-layer),
     .collection-home + footer .depth-layer {
       animation: section-parallax auto linear both;
       animation-timeline: --section-depth;
-      animation-range: cover 15% cover 85%;
+      animation-range: cover 23% cover 77%;
     }
   }
 }

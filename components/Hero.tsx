@@ -413,7 +413,7 @@ export default function Hero() {
       scenery.style.transform = `translateY(${distance * 0.68}px)`;
       scenery.style.setProperty(
         "--title-drift",
-        `${-Math.min(distance * 0.36, height * 0.18)}px`,
+        `${-Math.min(distance * 0.52, height * 0.26)}px`,
       );
     };
     const schedule = () => {
