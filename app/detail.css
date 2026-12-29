@@ -1426,9 +1426,6 @@ html:has(.reserve) {
     display: block;
     min-height: 48px;
   }
-  .detail .cover .brand {
-    left: 12px;
-  }
   .detail .cover-copy nav {
     margin-top: 12px;
     flex-wrap: wrap;

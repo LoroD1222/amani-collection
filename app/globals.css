@@ -439,6 +439,11 @@ header .glass-navigation a[aria-current] {
   left: 50%;
   transform: translateX(-50%);
 }
+@media (min-width: 701px) and (max-width: 1176px) {
+  header > .brand .logo {
+    width: clamp(118px, calc(25vw - 112px), 182px);
+  }
+}
 .logo {
   height: auto;
 }
