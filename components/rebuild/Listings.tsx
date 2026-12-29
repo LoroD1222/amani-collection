@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Menu } from "../Hero";
-import { Action, Photo } from "../Media";
+import { Action, Icon, Photo } from "../Media";
 import { whatsApp } from "../content";
 import { Picture } from "./Picture";
 import { Overlay } from "./Overlay";
@@ -227,6 +227,7 @@ export function Dining() {
                     priority={i === 0}
                   />
                   <small>{c.text[0]}</small>
+                  <Icon name="open" size={52} />
                   <div className="restaurant-card-copy">
                     <p>{c.text[1]}</p>
                     <h2>{c.text[2]}</h2>

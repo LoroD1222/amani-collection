@@ -465,6 +465,14 @@
   align-self: start;
   z-index: 1;
 }
+.restaurant-grid > button > .media-icon {
+  position: absolute;
+  inset-block-start: var(--card-inset);
+  inset-inline-end: var(--card-inset);
+  width: clamp(2rem, 3.61vw, 3.25rem);
+  height: auto;
+  pointer-events: none;
+}
 .restaurant-card-copy {
   position: relative;
   isolation: isolate;

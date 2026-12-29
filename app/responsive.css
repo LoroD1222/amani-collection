@@ -71,10 +71,47 @@
   }
 }
 
-/* Photography can bleed to the edges. Content grids stop at the desktop frame. */
+/* Keep the Figma frame's gutters at 90rem, then grow the reading area
+   and its margins together as more horizontal space becomes available. */
 @media (min-width: 90rem) {
   :root {
-    --content-gutter: max(var(--g), calc((100% - 85rem) / 2));
+    --content-gutter: max(
+      calc(2.5rem + (100vw - 90rem) * 0.16),
+      calc((100% - 110rem) / 2)
+    );
+  }
+  .detail {
+    --edge: var(--content-gutter);
+  }
+  .page-restaurants .catalog-wall,
+  .page-restaurants .catalog-page > header {
+    max-width: none;
+  }
+  .detail .catalog-page > header,
+  .trip-builder > header,
+  .page-our-story .story-cover > header,
+  .page-restaurants .catalog-wall,
+  .new-stay .section-tabs {
+    padding-inline: var(--content-gutter);
+  }
+  .detail .cover > header {
+    margin-inline: var(--content-gutter);
+  }
+  .page-restaurants .catalog-wall h1 {
+    font-size: clamp(5.5rem, calc(6.925rem - (100vw - 90rem) * 0.045), 6.925rem);
+    margin-inline: 0;
+  }
+  .catalog-wall[data-audit-section="activities"] h1 {
+    font-size: 7.605rem;
+  }
+  .page-restaurants .catalog-wall {
+    padding-top: clamp(2.5rem, calc(3.8125rem - (100vw - 90rem) * 0.04), 3.8125rem);
+  }
+  .restaurant-grid[data-complete="true"] > button:nth-child(-n + 2) {
+    min-height: clamp(29rem, calc(41.25rem - (100vw - 90rem) * 0.32), 41.25rem);
+  }
+  .restaurant-grid[data-complete="true"] > button:nth-child(n + 3) {
+    min-height: clamp(27rem, calc(35rem - (100vw - 90rem) * 0.2), 35rem);
   }
   .collection-home :is(.padded, .picker, .restaurants),
   .new-stay
