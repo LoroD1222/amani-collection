@@ -176,3 +176,166 @@
     font-size: 1.75rem;
   }
 }
+
+.safari-lodge-stay .price-card .choice-row button[data-in-season="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.safari-lodge-stay .farm-review-photo {
+  overflow: hidden;
+  display: block;
+  aspect-ratio: 1440/880;
+  background: var(--ink);
+}
+.safari-lodge-stay .farm-review-photo .collection-photo {
+  width: 100%;
+  height: 218.18%;
+  inset: -47.95% auto auto 0;
+  max-width: none;
+}
+.safari-lodge-stay .farm-review-photo::after {
+  background: linear-gradient(
+    #272421c7,
+    #27242173 40%,
+    #2724211a 85%,
+    transparent
+  );
+}
+.safari-lodge-stay .farm-review-photo h2 {
+  position: absolute;
+  inset: 7.57% var(--farm-edge) auto;
+  padding: 0;
+  font-size: min(9.77vw, 10rem);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.safari-lodge-stay .farm-review-photo .review-foreground {
+  z-index: 1;
+  pointer-events: none;
+}
+.safari-lodge-stay .farm-rating img {
+  mix-blend-mode: multiply;
+}
+.safari-lodge-stay .farm-rating .lamai-rating {
+  font-size: 1.125rem;
+}
+.safari-lodge-stay .arrival-map::after {
+  display: none;
+}
+.safari-lodge-stay .arrival-map h2 {
+  font-size: min(7.57vw, 7.5rem);
+  letter-spacing: 0;
+  line-height: 1;
+}
+.safari-lodge-stay .faq-garden {
+  object-position: center 60%;
+  object-fit: cover;
+  mask-image: linear-gradient(
+    transparent,
+    #0000000f 10%,
+    #0008 28%,
+    #000000f2 50%,
+    black 60%
+  );
+}
+@media (min-width: 43.8125rem) {
+  .safari-lodge-stay .arrival-map h2 {
+    max-width: none;
+  }
+  .safari-lodge-stay #prices .price-card {
+    grid-template-columns: minmax(0, 840fr) minmax(0, 520fr);
+  }
+  .safari-lodge-stay .price-card > div:first-child {
+    padding: min(3.89vw, 3.5rem);
+  }
+  .safari-lodge-stay .price-card > div:first-child h3 {
+    margin: min(2.64vw, 2.375rem) 0 min(1.11vw, 1rem);
+  }
+  .safari-lodge-stay .price-card .choice-row:nth-of-type(2) {
+    gap: 0;
+    overflow: hidden;
+    border-radius: 0.25rem;
+  }
+  .safari-lodge-stay .choice-row[aria-label="Travel month"] button {
+    border-radius: 0;
+  }
+  .safari-lodge-stay .rate-picture > div {
+    width: 100%;
+  }
+  .safari-lodge-stay .rate-picture h2 {
+    font-size: min(9.72vw, 8.75rem);
+    line-height: 1;
+    margin-top: 0.5rem;
+  }
+  .safari-lodge-stay .rate-picture h3 {
+    margin-top: auto;
+  }
+  .safari-lodge-stay #other-stays h2 {
+    font-size: min(6.64vw, 6.5rem);
+  }
+  .safari-lodge-stay #other-stays .related-grid a {
+    aspect-ratio: 672/560;
+  }
+  .safari-lodge-stay #getting-here .feature-strip h3 {
+    font-size: clamp(1.45rem, 2.22vw, 2rem);
+  }
+  .safari-lodge-stay .faq-split {
+    grid-template-columns: minmax(0, 0.65fr) minmax(0, 1fr);
+  }
+  .safari-lodge-stay .faq-split h2 {
+    font-size: min(4.44vw, 4rem);
+    max-width: 9ch;
+  }
+  .safari-lodge-stay .faq-split details {
+    padding-block: clamp(1.1rem, 1.8vw, 1.625rem);
+  }
+  .safari-lodge-stay .faq-split summary {
+    font-size: clamp(1.25rem, 1.81vw, 1.625rem);
+  }
+}
+@media (max-width: 43.75rem) {
+  .safari-lodge-stay .farm-review-photo {
+    aspect-ratio: 390/580;
+  }
+  .safari-lodge-stay .farm-review-photo .collection-photo {
+    inset: -4.66% auto auto -22.56%;
+    width: 155.13%;
+    height: 138.97%;
+  }
+  .safari-lodge-stay .farm-review-photo h2 {
+    top: 9.8%;
+    font-size: 17.6vw;
+    max-width: 90vw;
+    letter-spacing: 0;
+  }
+  .safari-lodge-stay .farm-rating p {
+    flex-basis: 100%;
+  }
+  .safari-lodge-stay .farm-reviews > .cta {
+    align-self: stretch;
+    justify-content: space-between;
+  }
+  .safari-lodge-stay .arrival-map h2 {
+    top: 12%;
+    font-size: clamp(1.8rem, 8.2vw, 2.75rem);
+    max-width: 7em;
+    line-height: 1.1;
+  }
+  .safari-lodge-stay .price-card .choice-row button {
+    min-height: 3rem;
+  }
+  .safari-lodge-stay .rate-picture {
+    min-height: 0;
+    aspect-ratio: 350/340;
+    padding: 1.25rem;
+  }
+  .safari-lodge-stay .rate-picture > div {
+    align-self: stretch;
+  }
+  .safari-lodge-stay .rate-picture h2 {
+    font-size: clamp(4.5rem, 24.6vw, 7rem);
+  }
+  .safari-lodge-stay .rate-picture h3 {
+    margin-top: auto;
+  }
+}

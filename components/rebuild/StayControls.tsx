@@ -323,10 +323,12 @@ export function Rooms({
 }
 export function Prices({
   illustrated = false,
+  seasonalMonths = false,
   options,
   section,
 }: {
   illustrated?: boolean;
+  seasonalMonths?: boolean;
   options: Option[];
   section: Section;
 }) {
@@ -358,6 +360,9 @@ export function Prices({
           {months.map((m, i) => (
             <button
               key={m}
+              data-in-season={
+                (seasonalMonths && season(i) === season(b.month)) || undefined
+              }
               aria-pressed={i === b.month}
               onClick={() => b.setMonth(i)}
             >
@@ -503,7 +508,8 @@ export function FeatureOptions({
   options,
   section,
   group,
-  illustratedDays,
+  illustratedStay,
+  safariLodge,
   lamai = false,
   farmhouse = false,
   eserian = false,
@@ -511,7 +517,8 @@ export function FeatureOptions({
   options: Option[];
   section: Section;
   group: string;
-  illustratedDays: boolean;
+  illustratedStay: boolean;
+  safariLodge: boolean;
   lamai?: boolean;
   farmhouse?: boolean;
   eserian?: boolean;
@@ -552,7 +559,7 @@ export function FeatureOptions({
                 <small>{v.text[at - 1]}</small>
                 <div>
                   <h3>{name}</h3>
-                  {(illustratedDays || selected === i) && (
+                  {(illustratedStay || selected === i) && (
                     <p>{v.text[at + 1]}</p>
                   )}
                 </div>
@@ -560,7 +567,7 @@ export function FeatureOptions({
             );
           })}
         </div>
-        {!illustratedDays && (
+        {!illustratedStay && (
           <Action tone="light" href="/activities">
             Explore activities
           </Action>
@@ -607,6 +614,7 @@ export function FeatureOptions({
         </div>
       </div>
     );
+  const regionalMap = safariLodge ? "safari-lodge" : "farmhouse";
   const map = group === "map",
     heading = map
       ? active.text.find((t) =>
@@ -624,17 +632,17 @@ export function FeatureOptions({
       >
         {map && eserian ? (
           <EserianMap route={selected} />
-        ) : map && farmhouse ? (
+        ) : map && (farmhouse || safariLodge) ? (
           <picture className="farm-map-art" key={selected}>
             {selected === 0 && (
               <source
                 media="(max-width:43.75rem)"
-                srcSet="/media/farmhouse/map-airport-mobile.webp"
+                srcSet={`/media/${regionalMap}/map-airport-mobile.webp`}
               />
             )}
             <img
               src={
-                "/media/farmhouse/map-" +
+                `/media/${regionalMap}/map-` +
                 ["airport", "crater", "serengeti"][selected] +
                 ".webp"
               }
@@ -680,7 +688,7 @@ export function FeatureOptions({
           />
         )}
         <h2>{heading}</h2>
-        {map && !lamai && !farmhouse && !eserian && (
+        {map && !illustratedStay && (
           <div className="arrival-stops">
             {active.text.slice(0, active.text.indexOf(heading)).map((s, i) => (
               <span key={i}>{s}</span>
@@ -706,13 +714,11 @@ export function FeatureOptions({
         </p>
       )}
       {map && (
-        <div className={eserian ? "transfer-row" : "section-link"}>
-          {(lamai || farmhouse || eserian) && <p>{section.text.at(-2)}</p>}
-          <Action
-            tone="dark"
-            href={whatsApp}
-            chat={lamai || farmhouse || eserian}
-          >
+        <div
+          className={eserian || safariLodge ? "transfer-row" : "section-link"}
+        >
+          {illustratedStay && <p>{section.text.at(-2)}</p>}
+          <Action tone="dark" href={whatsApp} chat={illustratedStay}>
             Ask about transfers
           </Action>
         </div>

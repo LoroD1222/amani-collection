@@ -48,9 +48,9 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
   const lamai = stay === stays["amani-lamai-luxury-camp"];
   const farmhouse = stay === stays["amani-farmhouse"];
   const eserian = stay === stays["eserian-ngorongoro"];
-  const lodgeFeatures = farmhouse || eserian;
   const safariLodge = stay === stays["amani-safari-lodge"];
-  const illustrated = lamai || lodgeFeatures || safariLodge;
+  const lodgeFeatures = farmhouse || eserian || safariLodge;
+  const illustrated = lamai || lodgeFeatures;
   if (safariLodge && s.name === "Lunch in the garden")
     return <StayDishes property="Safari Lodge" section={s} options={o.food} />;
   if (lodgeFeatures && /Stay for dinner|Lunch at Olduvai/.test(s.name))
@@ -62,7 +62,9 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
       />
     );
   if (lodgeFeatures && s.name === "Reviews")
-    return <LodgeReviews section={s} eserian={eserian} />;
+    return (
+      <LodgeReviews section={s} eserian={eserian} safariLodge={safariLodge} />
+    );
   if (lodgeFeatures && s.name === "Other stays")
     return <RelatedStays section={s} />;
   if (lamai) {
@@ -146,13 +148,16 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
           options={o.prices || []}
           section={s}
           illustrated={lodgeFeatures}
+          seasonalMonths={safariLodge}
         />
       </div>
     );
   if (s.name === "Questions")
     return (
       <div className="stay-pad faq-split">
-        {farmhouse && <Picture photo={s.photos[0]} className="faq-garden" />}
+        {(farmhouse || safariLodge) && (
+          <Picture photo={s.photos[0]} className="faq-garden" />
+        )}
         <div>
           <h2>{t[0]}</h2>
           <p>{t[1]}</p>
@@ -216,7 +221,8 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
         options={o[group]}
         section={s}
         group={group}
-        illustratedDays={illustrated}
+        illustratedStay={illustrated}
+        safariLodge={safariLodge}
         lamai={lamai}
         farmhouse={farmhouse}
         eserian={eserian}
@@ -342,7 +348,7 @@ export function StayPage({ slug }: { slug: string }) {
               : slug === "eserian-ngorongoro"
                 ? "new-stay illustrated-stay lodge-features eserian-stay"
                 : slug === "amani-safari-lodge"
-                  ? "new-stay safari-lodge-stay"
+                  ? "new-stay illustrated-stay lodge-features safari-lodge-stay"
                   : "new-stay"
         }
       >
@@ -399,12 +405,6 @@ export function StayPage({ slug }: { slug: string }) {
         </SectionTabs>
         {sections.map((s) => (
           <section
-            className={
-              slug === "amani-safari-lodge" &&
-              ["Things to do", "Lunch in the garden"].includes(s.name)
-                ? "illustrated-stay lodge-features"
-                : undefined
-            }
             id={anchor(s.name)}
             data-audit-section={anchor(s.name)}
             key={s.id}

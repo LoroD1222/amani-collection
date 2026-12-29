@@ -5,9 +5,11 @@ import type { Section } from "./model";
 export function LodgeReviews({
   section,
   eserian,
+  safariLodge,
 }: {
   section: Section;
   eserian: boolean;
+  safariLodge: boolean;
 }) {
   const [title, byline] = section.text;
   const [rating, summary, action, ...reviews] = section.text.slice(
@@ -21,6 +23,13 @@ export function LodgeReviews({
           <h2>{title}</h2>
           {eserian && <p>{byline}</p>}
         </div>
+        {safariLodge && (
+          <Picture
+            photo={section.photos[1]}
+            decorative
+            className="review-foreground"
+          />
+        )}
       </div>
       <div className="farm-reviews">
         <div className="farm-rating">
@@ -38,6 +47,14 @@ export function LodgeReviews({
                 alt=""
               />
             </picture>
+          ) : safariLodge ? (
+            <span className="lamai-rating" data-half="true" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+              <i />
+              <i />
+            </span>
           ) : (
             <span className="review-circles" aria-hidden="true">
               ●●●●●
@@ -60,7 +77,9 @@ export function LodgeReviews({
           href={
             eserian
               ? "https://www.tripadvisor.com/Hotel_Review-g317085-d28648121-Reviews-Amani_Eserian_Ngorongoro-Ngorongoro_Conservation_Area_Arusha_Region.html#REVIEWS"
-              : "https://www.tripadvisor.com/Hotel_Review-g28094353-d28643291-Reviews-Amani_Farm_House_Cottages-Maroroni_Arusha_Region.html#REVIEWS"
+              : safariLodge
+                ? "https://www.tripadvisor.com/Hotel_Review-g23352548-d20183642-Reviews-Amani_Safari_Lodge-Olorieni_Arusha_Arusha_Region.html#REVIEWS"
+                : "https://www.tripadvisor.com/Hotel_Review-g28094353-d28643291-Reviews-Amani_Farm_House_Cottages-Maroroni_Arusha_Region.html#REVIEWS"
           }
         >
           {action}
