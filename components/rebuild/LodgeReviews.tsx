@@ -25,10 +25,34 @@ export function LodgeReviews({
       <div className="farm-reviews">
         <div className="farm-rating">
           <Tripadvisor />
-          <span className="review-circles" aria-hidden="true">
-            ●●●●●
-          </span>
-          <strong>{rating}</strong>
+          {eserian ? (
+            <picture className="rating-art">
+              <source
+                media="(max-width: 43.75rem)"
+                srcSet="/media/eserian/rating-mobile.svg"
+              />
+              <img
+                src="/media/eserian/rating.svg"
+                width="106"
+                height="18"
+                alt=""
+              />
+            </picture>
+          ) : (
+            <span className="review-circles" aria-hidden="true">
+              ●●●●●
+            </span>
+          )}
+          <strong>
+            {eserian ? (
+              <>
+                {rating.split(" ")[0]}
+                <span className="rating-scale"> out of 5</span>
+              </>
+            ) : (
+              rating
+            )}
+          </strong>
           <p>{summary}</p>
         </div>
         <Action

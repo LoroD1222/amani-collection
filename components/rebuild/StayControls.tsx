@@ -711,7 +711,12 @@ export function FeatureOptions({
       {map && (
         <div className="section-link">
           {(lamai || farmhouse || eserian) && <p>{section.text.at(-2)}</p>}
-          <Action tone="dark" href={whatsApp} chat={farmhouse || eserian}>
+          <Action
+            tone="dark"
+            href={whatsApp}
+            chat={farmhouse}
+            icon={eserian ? "whatsapp-light" : undefined}
+          >
             Ask about transfers
           </Action>
         </div>

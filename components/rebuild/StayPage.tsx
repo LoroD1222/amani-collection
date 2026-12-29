@@ -142,9 +142,7 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
   if (s.name === "Questions")
     return (
       <div className="stay-pad faq-split">
-        {lodgeFeatures && (
-          <Picture photo={s.photos[0]} className="faq-garden" />
-        )}
+        {farmhouse && <Picture photo={s.photos[0]} className="faq-garden" />}
         <div>
           <h2>{t[0]}</h2>
           <p>{t[1]}</p>
@@ -156,6 +154,13 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
             labels={lodgeFeatures ? t.slice(3, 5) : undefined}
           />
         </div>
+        {eserian && (
+          <Picture
+            photo={s.photos[0]}
+            className="faq-wildlife"
+            loading="eager"
+          />
+        )}
       </div>
     );
   if (s.name === "Other stays") {

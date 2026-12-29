@@ -3,11 +3,13 @@ export function Picture({
   photo,
   priority = false,
   sizes = "100vw",
+  loading = "lazy",
   className = "",
 }: {
   photo?: PhotoSlot;
   priority?: boolean;
   sizes?: string;
+  loading?: "eager" | "lazy";
   className?: string;
 }) {
   if (!photo) return null;
@@ -23,7 +25,7 @@ export function Picture({
       src={file + "-1440.webp"}
       srcSet={file + "-480.webp 480w, " + file + "-1440.webp 1440w"}
       sizes={sizes}
-      loading={priority ? "eager" : "lazy"}
+      loading={priority ? "eager" : loading}
       fetchPriority={priority ? "high" : undefined}
       decoding="async"
     />
