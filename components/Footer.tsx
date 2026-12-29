@@ -38,7 +38,7 @@ export function Footer({
         </nav>
         <nav aria-label="Explore">
           <h3>Explore</h3>
-          <a href={detail ? "/#ready-made-safaris" : "#ready-made-safaris"}>
+          <a href="/safaris">
             Safaris
           </a>
           {navigation.slice(1).map(([name, id]) => (

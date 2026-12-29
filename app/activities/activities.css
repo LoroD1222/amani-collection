@@ -63,7 +63,7 @@
 .route-price .cta.light {
   display: none;
 }
-.page-activities #itineraries .route-cards {
+#itineraries.safari-itineraries .route-cards {
   margin: 0;
   padding: 0 var(--edge);
   gap: 0.56vw;
@@ -176,7 +176,7 @@
   left: 1.94vw;
   z-index: 3;
 }
-.page-activities .route-preview {
+.safari-itineraries .route-preview {
   color: var(--paper);
   background:
     linear-gradient(transparent 36%, #2724218c 68%, var(--ink)),
@@ -192,7 +192,7 @@
   opacity: 0.78;
   font-size: 1.04vw;
 }
-.page-activities .route-pin {
+.safari-itineraries .route-pin {
   left: var(--box-left);
   top: var(--box-top);
   width: var(--box-width);
@@ -200,21 +200,21 @@
   background: white;
   border-radius: 2px;
 }
-.page-activities .route-pin[data-active="true"] {
+.safari-itineraries .route-pin[data-active="true"] {
   background: var(--clay);
   color: white;
 }
-.page-activities .route-pin[data-active="true"] small {
+.safari-itineraries .route-pin[data-active="true"] small {
   color: white;
 }
-.page-activities .route-pin[data-active="true"]::after {
+.safari-itineraries .route-pin[data-active="true"]::after {
   box-shadow: 0 0 0 0.68vw #b5622a55;
 }
-.page-activities .route-day-info {
+.safari-itineraries .route-day-info {
   padding: 0.83vw var(--edge) 0;
   gap: 5.55vw;
 }
-.page-activities .route-day-info article {
+.safari-itineraries .route-day-info article {
   color: var(--ink);
   border-radius: 4px;
   overflow: hidden;
@@ -222,37 +222,37 @@
   min-height: 17.22vw;
   align-self: stretch;
 }
-.page-activities .day-photo {
+.safari-itineraries .day-photo {
   height: 0;
   min-height: 100%;
   object-position: center;
 }
-.page-activities .day-reading {
+.safari-itineraries .day-reading {
   display: flex;
   flex-direction: column;
   padding: 1.25vw 1.65vw 1.39vw 1.94vw;
 }
-.page-activities .day-picker {
+.safari-itineraries .day-picker {
   gap: 0;
   margin: 0 0 0.6vw;
   align-items: start;
 }
-.page-activities .day-picker button {
+.safari-itineraries .day-picker button {
   background: transparent;
   min-width: clamp(1.25rem, 2.08vw, 2.5rem);
   min-height: clamp(1.25rem, 2.08vw, 2.5rem);
   font-size: clamp(0.8rem, 1.04vw, 1.1rem);
 }
-.page-activities .day-picker button[aria-pressed="true"] {
+.safari-itineraries .day-picker button[aria-pressed="true"] {
   background: var(--clay);
 }
-.page-activities :is(.day-reading, .route-price) h3 {
+.safari-itineraries :is(.day-reading, .route-price) h3 {
   font-size: clamp(1.25rem, 1.81vw, 2.25rem);
   line-height: 1.24;
   margin: 0;
   letter-spacing: -0.005em;
 }
-.page-activities :is(.day-reading, .route-price) p {
+.safari-itineraries :is(.day-reading, .route-price) p {
   font-size: clamp(0.92rem, 1.18vw, 1.35rem);
   line-height: 1.55;
   margin: 0.35em 0 0;
@@ -266,21 +266,21 @@
   margin-top: auto;
   padding-top: 0.75rem;
 }
-.page-activities .day-reading strong {
+.safari-itineraries .day-reading strong {
   font-size: clamp(0.78rem, 1.04vw, 1.1rem);
   font-weight: 500;
   opacity: 0.72;
   padding: 0 0 0.2em;
 }
-.page-activities .day-arrows {
+.safari-itineraries .day-arrows {
   margin: 0 0 0 auto;
 }
-.page-activities .day-arrows button {
+.safari-itineraries .day-arrows button {
   width: clamp(2rem, 3.61vw, 3.75rem);
   height: clamp(2rem, 3.61vw, 3.75rem);
   background: var(--paper);
 }
-.page-activities .route-price .cta {
+.safari-itineraries .route-price .cta {
   margin-top: 1.4vw;
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -377,7 +377,7 @@
   .mobile-instruction {
     display: inline;
   }
-  .page-activities #itineraries .route-cards {
+  #itineraries.safari-itineraries .route-cards {
     gap: 6px;
     scrollbar-width: none;
   }
@@ -428,25 +428,25 @@
   .mobile-trip-card .trip-copy small {
     font-size: 1rem;
   }
-  .page-activities .route-preview {
+  .safari-itineraries .route-preview {
     background: var(--ink);
     padding: 0 0 4rem;
   }
-  .page-activities .route-terrain {
+  .safari-itineraries .route-terrain {
     height: 14.844rem;
     background: var(--cream);
   }
-  .page-activities .route-map-canvas {
+  .safari-itineraries .route-map-canvas {
     min-height: 100%;
     background:
       linear-gradient(transparent 35%, var(--ink)),
       var(--terrain) center -8.25rem/100% auto no-repeat,
       var(--cream);
   }
-  .page-activities .terrain-summit {
+  .safari-itineraries .terrain-summit {
     display: none;
   }
-  .page-activities .route-preview[data-route-selected="0"] .route-terrain {
+  .safari-itineraries .route-preview[data-route-selected="0"] .route-terrain {
     height: clamp(12rem, 58.72vw, 20rem);
     overflow: clip;
     isolation: isolate;
@@ -455,7 +455,7 @@
       var(--terrain) right -23vw/125.82% auto no-repeat,
       var(--cream);
   }
-  .page-activities [data-route-selected="0"] .route-map-canvas {
+  .safari-itineraries [data-route-selected="0"] .route-map-canvas {
     position: absolute;
     left: -25.82%;
     top: -1vw;
@@ -464,10 +464,10 @@
     min-height: 0;
     background: none;
   }
-  .page-activities [data-route-selected="0"] .route-map-canvas svg {
+  .safari-itineraries [data-route-selected="0"] .route-map-canvas svg {
     min-width: 0;
   }
-  .page-activities [data-route-selected="0"] .route-pin {
+  .safari-itineraries [data-route-selected="0"] .route-pin {
     left: var(--pin-x);
     top: var(--pin-y);
     width: auto;
@@ -478,32 +478,32 @@
     white-space: nowrap;
     padding: 0.15em 0.45em;
   }
-  .page-activities [data-route-selected="0"] .route-pin::before {
+  .safari-itineraries [data-route-selected="0"] .route-pin::before {
     left: 50%;
     top: 100%;
     height: 0.55rem;
   }
-  .page-activities [data-route-selected="0"] .route-pin::after {
+  .safari-itineraries [data-route-selected="0"] .route-pin::after {
     left: 50%;
     top: calc(100% + 0.55rem);
     width: 5px;
     height: 5px;
   }
-  .page-activities [data-route-selected="0"] .route-pin small {
+  .safari-itineraries [data-route-selected="0"] .route-pin small {
     display: none;
   }
-  .page-activities [data-route-selected="0"] .airport-name {
+  .safari-itineraries [data-route-selected="0"] .airport-name {
     font-size: 0;
   }
-  .page-activities [data-route-selected="0"] .airport-name::after {
+  .safari-itineraries [data-route-selected="0"] .airport-name::after {
     content: "Airport";
     font-size: clamp(0.63rem, 3.05vw, 0.85rem);
   }
-  .page-activities .route-day-info {
+  .safari-itineraries .route-day-info {
     display: block;
     padding: 0;
   }
-  .page-activities .route-day-info article {
+  .safari-itineraries .route-day-info article {
     display: none;
   }
   .mobile-day-rail {
@@ -551,21 +551,21 @@
     font-size: 1rem;
     margin-bottom: 0.5rem;
   }
-  .page-activities .route-price {
+  .safari-itineraries .route-price {
     padding: 1.75rem var(--edge) 0;
   }
-  .page-activities .route-price h3 {
+  .safari-itineraries .route-price h3 {
     font-size: 1.6rem;
   }
-  .page-activities .route-price p {
+  .safari-itineraries .route-price p {
     font-size: 1.06rem;
   }
-  .page-activities .route-price .cta {
+  .safari-itineraries .route-price .cta {
     display: flex;
     width: 100%;
     margin: 1rem 0 0;
   }
-  .page-activities .route-price .cta.light {
+  .safari-itineraries .route-price .cta.light {
     margin-top: 0.625rem;
   }
 }

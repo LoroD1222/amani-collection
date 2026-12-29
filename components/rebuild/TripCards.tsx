@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { Action, SafariLogo } from "../Media";
+import { Action } from "../Media";
 import trips from "./itineraries.json";
 import { Picture } from "./Picture";
 
@@ -42,59 +42,52 @@ function TripCopy({ trip }: { trip: Trip }) {
 export function TripCards({
   route,
   select,
+  visibleRoutes,
 }: {
+  visibleRoutes?: number[];
   route: number;
   select: (index: number) => void;
 }) {
   const active = trips[route];
   return (
     <>
-      <div className="safari-credit-row">
-        <SafariLogo />
-        <p>
-          Nine trips from Amani Safaris.{" "}
-          <span className="desktop-instruction">Open one</span>
-          <span className="mobile-instruction">Tap an animal</span> to see the
-          route, day by day.
-        </p>
-        <Action tone="dark" href="https://amanisafari.com/">
-          Visit Amani Safaris
-        </Action>
-      </div>
       <div className="route-cards" role="group" aria-label="Choose a safari">
-        {trips.map((trip, i) => (
-          <div
-            key={trip.id}
-            className="trip-card"
-            data-open={i === route}
-            style={
-              {
-                "--focus": trip.focus + "%",
-                "--thumb-x": trip.thumbX + "px",
-                "--thumb-y": trip.thumbY + "px",
-              } as CSSProperties
-            }
-          >
-            <TripArt trip={trip} />
-            <button
-              type="button"
-              data-route-option={i}
-              aria-label={trip.days.length + " days, " + trip.name}
-              aria-pressed={i === route}
-              onClick={() => select(i)}
-            />
-            {i === route ? (
-              <>
-                <TripCopy trip={trip} />
-                <Action href={fullItinerary(trip)}>
-                  Check the full itinerary
-                </Action>
-              </>
-            ) : (
-              <span className="trip-name">{trip.name}</span>
-            )}
-          </div>
-        ))}
+        {trips.map(
+          (trip, i) =>
+            (!visibleRoutes || visibleRoutes.includes(i)) && (
+              <div
+                key={trip.id}
+                className="trip-card"
+                data-open={i === route}
+                style={
+                  {
+                    "--focus": trip.focus + "%",
+                    "--thumb-x": trip.thumbX + "px",
+                    "--thumb-y": trip.thumbY + "px",
+                  } as CSSProperties
+                }
+              >
+                <TripArt trip={trip} />
+                <button
+                  type="button"
+                  data-route-option={i}
+                  aria-label={trip.days.length + " days, " + trip.name}
+                  aria-pressed={i === route}
+                  onClick={() => select(i)}
+                />
+                {i === route ? (
+                  <>
+                    <TripCopy trip={trip} />
+                    <Action href={fullItinerary(trip)}>
+                      Check the full itinerary
+                    </Action>
+                  </>
+                ) : (
+                  <span className="trip-name">{trip.name}</span>
+                )}
+              </div>
+            ),
+        )}
       </div>
       <div className="mobile-trip-card">
         <TripArt trip={active} />

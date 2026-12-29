@@ -6,6 +6,11 @@ export const pages = {
     "Explore Eserian’s rooms, full-board rates and included game drives near Ngorongoro Crater in the Makarot Hills.",
     "eserianHouse",
   ],
+  safaris: [
+    "Amani Safaris",
+    "Explore nine private Tanzania safaris from three to fifteen days. Choose your dates and follow every stop on the itinerary map.",
+    "safari-track",
+  ],
   activities: [
     "Tanzania Safari Activities",
     "Discover Serengeti balloon safaris, Ngorongoro Crater game drives and coffee estate walks in Arusha.",

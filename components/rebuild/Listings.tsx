@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Menu } from "../Hero";
-import { CarouselArrow, Action, Icon, Photo } from "../Media";
+import { CarouselArrow, Action, Icon, Photo, SafariLogo } from "../Media";
 import { whatsApp } from "../content";
 import { Picture } from "./Picture";
 import { Overlay } from "./Overlay";
@@ -80,11 +80,23 @@ export function Activities() {
       <section
         id="itineraries"
         data-audit-section="itineraries"
-        className="stay-pad sand"
+        className="stay-pad sand safari-itineraries"
       >
         <h2>
           Safaris from <span>3 to 15 days</span>
         </h2>
+        <div className="safari-credit-row">
+          <SafariLogo />
+          <p>
+            Nine trips from Amani Safaris.{" "}
+            <span className="desktop-instruction">Open one</span>
+            <span className="mobile-instruction">Tap an animal</span> to see the
+            route, day by day.
+          </p>
+          <Action tone="dark" href="/safaris">
+            Visit Amani Safaris
+          </Action>
+        </div>
         <TripCards
           route={route}
           select={(index) => {
@@ -163,7 +175,7 @@ export function Activities() {
             </Action>
             <a
               className="itinerary-link"
-              href="/activities#itineraries"
+              href="/safaris#itineraries"
               onClick={() => setItem(null)}
             >
               Trips on Amani Safaris <span aria-hidden>→</span>

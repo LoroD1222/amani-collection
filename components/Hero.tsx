@@ -289,10 +289,7 @@ export function Menu({
               Find your way
             </a>
             <a
-              href={detail ? "/#ready-made-safaris" : "#ready-made-safaris"}
-              aria-current={
-                hash === "#ready-made-safaris" ? "location" : undefined
-              }
+              href="/safaris"
             >
               Safaris
             </a>

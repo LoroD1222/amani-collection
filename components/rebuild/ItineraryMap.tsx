@@ -34,10 +34,12 @@ export function ItineraryMap({
   route,
   day,
   onDay,
+  enquiryUrl = whatsApp,
 }: {
   route: number;
   day: number;
   onDay: (index: number) => void;
+  enquiryUrl?: string;
 }) {
   const trip = itineraries[route];
   const map = mapsById[trip.id];
@@ -254,7 +256,7 @@ export function ItineraryMap({
         <div className="route-price">
           <h3>{stop.direction}</h3>
           <p>Need it shorter, longer or slower? We’ll change it for you.</p>
-          <Action href={whatsApp} chat>
+          <Action href={enquiryUrl} chat>
             Get a price
           </Action>
           <Action tone="light" href={fullItinerary(trip)}>

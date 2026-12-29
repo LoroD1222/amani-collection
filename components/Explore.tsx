@@ -254,7 +254,7 @@ export function Safaris() {
           <SafariLogo />
           <p>See the rest on the Amani Safaris site.</p>
         </div>
-        <Action href="https://amanisafari.com/">More on Amani Safaris</Action>
+        <Action href="/safaris">More on Amani Safaris</Action>
       </div>
     </section>
   );
