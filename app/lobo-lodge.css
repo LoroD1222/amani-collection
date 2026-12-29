@@ -207,9 +207,9 @@
     right: 0;
     bottom: -2em;
   }
-  .lobo-stay
+  .lobo-stay:not(.lobo-camp-stay)
     #whats-included
-    .scene-feature:has(+ .feature-strip button:first-child[aria-pressed="true"])
+    .scene-feature[data-option="0"]
     img {
     inset: -48.57% auto auto -8.33%;
     width: 108.33%;

@@ -78,7 +78,9 @@ export function StayDishes({
           <p>{active.text[1]}</p>
           <Action
             tone={
-              property === "Lamai" || property === "Lobo Lodge"
+              property === "Lamai" ||
+              property === "Lobo Lodge" ||
+              property === "Lobo Camp"
                 ? "dark"
                 : "light"
             }

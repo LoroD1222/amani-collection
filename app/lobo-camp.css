@@ -1,0 +1,284 @@
+.lobo-camp-stay .illustrated-amenities .fact-grid > :nth-child(5) {
+  --amenity: url("/media/lobo-lodge/bar.svg");
+}
+.lobo-camp-stay .illustrated-amenities .fact-grid > :nth-child(6) {
+  --amenity: url("/media/lobo-camp/sunset-deck.svg");
+}
+.lobo-camp-stay .days-wall {
+  background: #f0ebe1;
+  color: var(--ink);
+}
+.lobo-camp-stay .excursions button {
+  background-color: var(--ink);
+  color: var(--paper);
+}
+.lobo-camp-stay #whats-included .scene-feature {
+  color: var(--ink);
+}
+.lobo-camp-stay #whats-included .scene-feature::after {
+  background: linear-gradient(
+    var(--paper),
+    #faf8f4f7 16%,
+    #faf8f4d6 34%,
+    #faf8f480 50%,
+    #faf8f426 66%,
+    transparent 80%
+  );
+}
+.lobo-camp-stay #lions-for-neighbours {
+  background: var(--ink);
+  color: var(--paper);
+}
+.lobo-camp-stay #lions-for-neighbours .scene-feature {
+  aspect-ratio: 1440 / 790;
+}
+.lobo-camp-stay #lions-for-neighbours .scene-feature h2 {
+  top: 12%;
+  font-size: 9.7vw;
+  letter-spacing: -0.03em;
+}
+.lobo-camp-stay #lions-for-neighbours [data-option="0"] > img:first-child {
+  inset: -88.6% auto auto -6.95%;
+  width: 113.9%;
+  height: 264.2%;
+  max-width: none;
+  filter: blur(3vw);
+}
+.lobo-camp-stay #lions-for-neighbours .camp-lioness {
+  z-index: 1;
+  inset: -20.5% auto auto 21.53%;
+  width: 62.5%;
+  height: 145%;
+  max-width: none;
+  pointer-events: none;
+}
+.lobo-camp-stay #lions-for-neighbours .scene-feature::after {
+  background: linear-gradient(#27242180, transparent 58%);
+}
+.lobo-camp-stay #lions-for-neighbours .scene-feature::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 60% 0 0;
+  background: linear-gradient(transparent, var(--ink));
+  pointer-events: none;
+}
+.lobo-camp-stay #lions-for-neighbours .feature-strip {
+  background: var(--ink);
+  color: var(--paper);
+}
+.lobo-camp-stay .camp-opening {
+  position: relative;
+  background: var(--ink);
+  color: var(--paper);
+}
+.lobo-camp-stay .camp-opening .big-scene {
+  aspect-ratio: 1440 / 1080;
+  min-height: 0;
+  align-items: flex-start;
+  padding: 7.2vw var(--farm-edge) 0;
+}
+.lobo-camp-stay .camp-opening .big-scene img {
+  height: 200%;
+  top: -67.6%;
+}
+.lobo-camp-stay .camp-opening .big-scene::after {
+  background:
+    linear-gradient(
+      var(--ink),
+      #272421f2 6%,
+      #272421cc 16%,
+      #2724218c 29%,
+      #27242138 45%,
+      transparent 65%
+    ),
+    linear-gradient(transparent 59%, #27242173 76%, var(--ink));
+}
+.lobo-camp-stay .camp-opening h2 {
+  margin: 0;
+  font-size: 11.68vw;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.camp-opening-copy {
+  position: absolute;
+  bottom: 6.85%;
+  inset-inline: var(--farm-edge);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.67vw;
+}
+.camp-opening-copy > p {
+  max-width: 32ch;
+  font: 400 clamp(1.25rem, 1.8vw, 2rem)/1.24 var(--serif);
+}
+.camp-opening-copy .cta {
+  margin-top: 1rem;
+}
+.lobo-camp-stay .dish-caption {
+  min-width: 0;
+}
+@media (min-width: 43.8125rem) {
+  .lobo-camp-stay .stay-hero[data-stay]::after {
+    background:
+      linear-gradient(
+        #28364ea8,
+        #28364e80 14%,
+        #28364e70 32%,
+        #28364e24 46%,
+        transparent 58%
+      ),
+      linear-gradient(to top, #272421de, transparent 38%);
+  }
+  .lobo-camp-stay #overview h2 {
+    font-size: 6.54vw;
+    white-space: nowrap;
+    letter-spacing: -0.02em;
+  }
+  .lobo-camp-stay #lions-for-neighbours .scene-feature h2,
+  .lobo-camp-stay .camp-opening h2 {
+    white-space: nowrap;
+  }
+  .lobo-camp-stay .camp-opening h2 {
+    font-size: 11.5vw;
+  }
+  .lobo-camp-stay .overview-photos button:first-child img {
+    object-position: 50% 73%;
+  }
+  .lobo-camp-stay .overview-photos button:nth-child(2) img {
+    object-position: 50% 84%;
+  }
+  .lobo-camp-stay #other-stays h2 {
+    font-size: 8.15vw;
+  }
+  .lobo-camp-stay #whats-included .scene-feature[data-option="0"] img {
+    inset: -171.7% auto auto 0;
+    width: 100%;
+    height: 308.57%;
+  }
+  .lobo-camp-stay #whats-included .scene-feature h2 {
+    top: 11%;
+  }
+  .lobo-camp-stay .food-feature .big-scene h2 {
+    font-size: 10.15vw;
+  }
+}
+@media (max-width: 43.75rem) {
+  .lobo-camp-stay #whats-included .scene-feature {
+    aspect-ratio: 390/600;
+  }
+  .lobo-camp-stay #whats-included [data-option="0"] > img {
+    inset: -30% auto auto -19.23%;
+    width: 133.33%;
+    max-width: none;
+    height: 130%;
+  }
+  .lobo-camp-stay #lions-for-neighbours .scene-feature {
+    aspect-ratio: 390/560;
+  }
+  .lobo-camp-stay #lions-for-neighbours .scene-feature h2 {
+    top: 10%;
+    font-size: 16.28vw;
+  }
+  .lobo-camp-stay #lions-for-neighbours [data-option="0"] > img:first-child {
+    inset: -56.25% auto auto -52.56%;
+    width: 231.28%;
+    height: 205%;
+  }
+  .lobo-camp-stay #lions-for-neighbours .camp-lioness {
+    inset: -3.41% auto auto 5.26%;
+    width: 126.92%;
+    height: 112.5%;
+  }
+  .lobo-camp-stay #lions-for-neighbours .feature-strip {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 0.75rem var(--g) 2.75rem;
+  }
+  .lobo-camp-stay .camp-opening .big-scene {
+    aspect-ratio: 390/600;
+    padding: 15vw var(--g) 0;
+  }
+  .lobo-camp-stay .camp-opening .big-scene img {
+    inset: -73% auto auto -59%;
+    width: 221.54%;
+    height: 216%;
+    max-width: none;
+  }
+  .lobo-camp-stay .camp-opening .big-scene::after {
+    background:
+      linear-gradient(var(--paper), #faf8f4a6 19%, transparent 47%),
+      linear-gradient(transparent 60%, var(--ink));
+  }
+  .lobo-camp-stay .camp-opening h2 {
+    color: var(--ink);
+    font-size: 18.46vw;
+    max-width: 8ch;
+  }
+  .camp-opening-copy {
+    position: static;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    padding: 1.25rem var(--g) 3.5rem;
+  }
+  .camp-opening-copy > p {
+    max-width: none;
+    font: inherit;
+  }
+  .camp-opening-copy .cta {
+    width: 100%;
+  }
+}
+
+.camp-photo-note {
+  display: none;
+}
+@media (max-width: 43.75rem) {
+  .camp-photo-note {
+    display: block;
+    margin: 0.625rem 0 2.5rem;
+  }
+  .lobo-camp-stay #overview h2 {
+    font-size: 11.35vw;
+    line-height: 1.02;
+    letter-spacing: -0.012em;
+  }
+  .lobo-camp-stay .overview-photos picture {
+    display: contents;
+  }
+  .lobo-camp-stay .overview-photos button:nth-child(2) img {
+    object-position: center bottom;
+  }
+  .lobo-camp-stay .stay-hero header > .brand {
+    left: var(--g);
+    transform: none;
+  }
+  .lobo-camp-stay :is(#lions-for-neighbours, #whats-included) .feature-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1rem;
+    padding: 1rem var(--g) 0;
+  }
+  .lobo-camp-stay #lions-for-neighbours .feature-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .lobo-camp-stay
+    :is(#lions-for-neighbours, #whats-included)
+    .feature-strip
+    button {
+    border-top-width: 3px;
+    padding: 0.5rem 0;
+  }
+  .lobo-camp-stay
+    :is(#lions-for-neighbours, #whats-included)
+    .feature-strip
+    h3 {
+    font-size: 1.125rem;
+  }
+  .lobo-camp-stay :is(#lions-for-neighbours, #whats-included) .feature-strip p {
+    display: none;
+  }
+}

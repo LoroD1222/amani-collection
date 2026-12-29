@@ -403,10 +403,12 @@ export function Photos({
   photos,
   all,
   mobileAlternate,
+  mobileCover,
   artCaption,
 }: {
   artCaption?: string;
   mobileAlternate?: PhotoSlot;
+  mobileCover?: PhotoSlot;
   photos: PhotoSlot[];
   all: PhotoSlot[];
 }) {
@@ -444,12 +446,14 @@ export function Photos({
                   : "Open gallery: " + p.image
             }
           >
-            {i === 2 && mobileAlternate ? (
+            {(i === 2 && mobileAlternate) || (i === 0 && mobileCover) ? (
               <picture>
                 <source
                   media="(max-width:43.75rem)"
                   srcSet={
-                    "/media/collection/" + mobileAlternate.hash + "-480.webp"
+                    "/media/collection/" +
+                    (i === 0 ? mobileCover : mobileAlternate)?.hash +
+                    "-480.webp"
                   }
                 />
                 <Picture photo={p} sizes="65vw" />
@@ -519,7 +523,7 @@ export function FeatureOptions({
   group,
   illustratedStay,
   safariLodge,
-  lobo = false,
+  lobo,
   lamai = false,
   farmhouse = false,
   eserian = false,
@@ -529,7 +533,7 @@ export function FeatureOptions({
   group: string;
   illustratedStay: boolean;
   safariLodge: boolean;
-  lobo?: boolean;
+  lobo?: "camp" | "lodge";
   lamai?: boolean;
   farmhouse?: boolean;
   eserian?: boolean;
@@ -627,7 +631,9 @@ export function FeatureOptions({
       </div>
     );
   const regionalMap = lobo
-    ? "lobo-lodge"
+    ? lobo === "camp"
+      ? "lobo-camp"
+      : "lobo-lodge"
     : safariLodge
       ? "safari-lodge"
       : "farmhouse";
@@ -640,13 +646,18 @@ export function FeatureOptions({
           /the road to|getting to|how to get|getting here|way to/i.test(t),
         ) || "Getting here"
       : section.text[0];
+  const campIncluded = lobo === "camp" && group === "included";
+  const firstOption = campIncluded ? active.text.indexOf(label(options[0])) : 1;
   const blocks = map
     ? active.text.slice(active.text.findIndex((t) => t === heading) + 1)
-    : active.text.slice(1).filter((line) => line !== "Artist’s impression");
+    : active.text
+        .slice(firstOption)
+        .filter((line) => line !== "Artist’s impression");
   return (
     <>
       <div
         className={"big-scene scene-feature " + (map ? "arrival-map" : "")}
+        data-option={selected}
         {...swipe}
       >
         {map && eserian ? (
@@ -705,6 +716,16 @@ export function FeatureOptions({
           />
         )}
         <h2>{heading}</h2>
+        {lobo === "camp" && group === "wildlife" && active.photos[1] && (
+          <Picture
+            photo={active.photos[1]}
+            className="camp-lioness"
+            decorative
+          />
+        )}
+        {campIncluded && firstOption > 1 && (
+          <small className="art-caption">{active.text[1]}</small>
+        )}
         {lobo && active.text.includes("Artist’s impression") && (
           <small className="art-caption">Artist’s impression</small>
         )}
@@ -728,7 +749,9 @@ export function FeatureOptions({
           </button>
         ))}
       </div>
-      {lamai && group === "included" && (
+      {((lamai && group === "included") ||
+        (lobo === "camp" &&
+          (group === "included" || group === "wildlife"))) && (
         <p className="included-caption" aria-live="polite">
           {blocks[selected * 2 + 1]}
         </p>

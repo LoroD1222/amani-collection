@@ -50,7 +50,26 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
   const eserian = stay === stays["eserian-ngorongoro"];
   const safariLodge = stay === stays["amani-safari-lodge"];
   const lobo = stay === stays["lobo-luxury-lodge"];
-  const lodgeFeatures = farmhouse || eserian || safariLodge || lobo;
+  const camp = stay === stays["lobo-camp"];
+  const lodgeFeatures = farmhouse || eserian || safariLodge || lobo || camp;
+  if (camp && s.name === "Dinner in the bush")
+    return <StayDishes property="Lobo Camp" section={s} options={o.food} />;
+  if (camp && s.name === "Be one of the first")
+    return (
+      <div className="camp-opening">
+        <div className="big-scene">
+          <Picture photo={s.photos[0]} />
+          <h2>{t[0]}</h2>
+        </div>
+        <div className="camp-opening-copy">
+          <p>{t[1]}</p>
+          <div>
+            <p>{t[2]}</p>
+            <Book label={t[3]} />
+          </div>
+        </div>
+      </div>
+    );
   if (lobo && s.name === "Dinner on the plains")
     return <StayDishes property="Lobo Lodge" section={s} options={o.food} />;
   if (lobo && s.name === "The view is ready")
@@ -128,10 +147,12 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
           photos={s.photos}
           artCaption={lobo ? "Artist’s impression" : undefined}
           all={gallery}
+          mobileCover={camp ? gallery[0] : undefined}
           mobileAlternate={
             eserian ? gallery.find((p) => p.image === "The balcony") : undefined
           }
         />
+        {camp && <small className="camp-photo-note">This is Lobo today</small>}
         {at >= 0 && (
           <div
             className={
@@ -177,7 +198,7 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
           options={o.prices || []}
           section={s}
           illustrated={lodgeFeatures}
-          seasonalMonths={safariLodge || lobo}
+          seasonalMonths={safariLodge || lobo || camp}
         />
       </div>
     );
@@ -252,7 +273,7 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
         group={group}
         illustratedStay={illustrated}
         safariLodge={safariLodge}
-        lobo={lobo}
+        lobo={camp ? "camp" : lobo ? "lodge" : undefined}
         lamai={lamai}
         farmhouse={farmhouse}
         eserian={eserian}
@@ -381,7 +402,9 @@ export function StayPage({ slug }: { slug: string }) {
                   ? "new-stay illustrated-stay lodge-features safari-lodge-stay"
                   : slug === "lobo-luxury-lodge"
                     ? "new-stay illustrated-stay lodge-features lobo-stay"
-                    : "new-stay"
+                    : slug === "lobo-camp"
+                      ? "new-stay illustrated-stay lodge-features lobo-stay lobo-camp-stay"
+                      : "new-stay"
         }
       >
         <section
@@ -454,7 +477,7 @@ export function StayPage({ slug }: { slug: string }) {
         bookingLabel={
           slug === "amani-lamai-luxury-camp"
             ? "Ask for a price"
-            : slug === "lobo-luxury-lodge"
+            : slug === "lobo-luxury-lodge" || slug === "lobo-camp"
               ? "Ask about dates"
               : undefined
         }
