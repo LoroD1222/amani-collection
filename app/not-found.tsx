@@ -7,7 +7,10 @@ export default function Missing() {
   return (
     <Detail id="not-found">
       <Cover title="Lost?" cutout="gnu-cut">
-        <p className="lead">This page has wandered off</p>
+        <p className="lead">
+          <span className="error-status">404 · Page not found</span>
+          This page has wandered off
+        </p>
         <div className="duo">
           <Action href="/">Back to the home page</Action>
           <Action href={whatsApp} chat tone="light">

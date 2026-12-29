@@ -430,6 +430,44 @@ export default function Hero() {
       scenery.style.removeProperty("--title-drift");
     };
   }, [visible, play]);
+  useEffect(() => {
+    if (!visible || !play || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    const stage = sceneryRef.current?.parentElement;
+    const scene = stage?.querySelector<HTMLElement>(".scene.current");
+    const title = scene?.querySelector<HTMLElement>(".headline");
+    if (!stage || !scene || !title) return;
+
+    let frame = 0;
+    let x = 0;
+    let y = 0;
+    const pan = () => {
+      frame = 0;
+      const bounds = stage.getBoundingClientRect();
+      const across = (x - bounds.left) / bounds.width - 0.5;
+      const down = (y - bounds.top) / bounds.height - 0.5;
+      scene.style.translate = `${across * 2.6}% ${down * 2.6}%`;
+      title.style.translate = `${-across * 5}% ${-down * 32}px`;
+    };
+    const move = (event: PointerEvent) => {
+      if (event.pointerType === "touch") return;
+      x = event.clientX;
+      y = event.clientY;
+      if (!frame) frame = requestAnimationFrame(pan);
+    };
+    const reset = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      scene.style.removeProperty("translate");
+      title.style.removeProperty("translate");
+    };
+    stage.addEventListener("pointermove", move, { passive: true });
+    stage.addEventListener("pointerleave", reset);
+    return () => {
+      stage.removeEventListener("pointermove", move);
+      stage.removeEventListener("pointerleave", reset);
+      reset();
+    };
+  }, [active, visible, play]);
   function select(i: number) {
     setActive(i);
     setManual(true);
@@ -476,17 +514,19 @@ export default function Hero() {
               <div className="grade" />
               {i === active ? (
                 <h1 data-audit="hero-title" className="headline">
-                  {i === 0 ? (
-                    <>
-                      Wake up <span className="hero-line">by the Mara</span>
-                    </>
-                  ) : i === 3 ? (
-                    <>
-                      Wake up <span className="hero-line">on the estate</span>
-                    </>
-                  ) : (
-                    title
-                  )}
+                  <span className="hero-title-reveal">
+                    {i === 0 ? (
+                      <>
+                        Wake up <span className="hero-line">by the Mara</span>
+                      </>
+                    ) : i === 3 ? (
+                      <>
+                        Wake up <span className="hero-line">on the estate</span>
+                      </>
+                    ) : (
+                      title
+                    )}
+                  </span>
                 </h1>
               ) : (
                 <div className="headline">{title}</div>

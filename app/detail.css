@@ -236,6 +236,12 @@
 .page-not-found .lead {
   width: 27.78vw;
 }
+.page-not-found .error-status {
+  display: block;
+  margin-bottom: 0.5rem;
+  font: 600 1rem/1.3 var(--sans);
+  letter-spacing: normal;
+}
 .page-contact {
   --height: 56.944vw;
   --top: 10.306vw;
