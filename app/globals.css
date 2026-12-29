@@ -1592,7 +1592,9 @@ figcaption small {
   overflow: clip;
   background: white;
 }
-.preview > .photo {
+.preview-picture {
+  display: block;
+  overflow: clip;
   height: 20rem;
 }
 .preview > div {
@@ -1867,7 +1869,7 @@ footer :is(.columns nav, .columns > div:last-child, .legal) a:focus-visible::aft
   .room-picker img {
     height: 6.11vw;
   }
-  .preview > .photo {
+  .preview-picture {
     height: 22.5rem;
   }
 }
@@ -2315,7 +2317,7 @@ footer :is(.columns nav, .columns > div:last-child, .legal) a:focus-visible::aft
   .planner-card {
     grid-template-columns: 100%;
   }
-  .preview > .photo {
+  .preview-picture {
     height: 17.5rem;
   }
   .preview h2 {
@@ -2549,7 +2551,7 @@ footer :is(.columns nav, .columns > div:last-child, .legal) a:focus-visible::aft
 .faq-image > .photo {
   filter: sepia(0.15) saturate(0.72);
 }
-.preview > .photo {
+.preview-picture > .photo {
   filter: saturate(0.88);
 }
 .karibu img {

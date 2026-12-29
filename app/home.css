@@ -79,7 +79,7 @@
     transform: translateY(0);
   }
   to {
-    transform: translateY(34%);
+    transform: translateY(68%);
   }
 }
 
@@ -88,7 +88,7 @@
     transform: translateY(0);
   }
   to {
-    transform: translateY(16cqh);
+    transform: translateY(-18cqh);
   }
 }
 
@@ -430,7 +430,7 @@
   .collection-home .planner-card {
     grid-template-columns: 39.765% minmax(0, 1fr);
   }
-  .collection-home .preview > .photo {
+  .collection-home .preview-picture {
     height: 22.222vw;
   }
   .collection-home .preview > div {
@@ -511,12 +511,12 @@
 /* Keep interactive elements stationary while their imagery scrolls. */
 @media (prefers-reduced-motion: no-preference) {
   .collection-home .depth-photo {
-    --depth-start: -8%;
-    --depth-end: 8%;
-    scale: 1.18;
+    --depth-start: -14%;
+    --depth-end: 14%;
+    scale: 1.30;
   }
   .collection-home :is(.tile, .review-grid button):hover > .depth-photo {
-    scale: 1.22;
+    scale: 1.34;
   }
   .collection-home .depth-layer,
   .collection-home + footer .depth-layer {
@@ -526,6 +526,43 @@
   .collection-home :is(.compact-map, .map-panel, .rooms) h2.depth-layer {
     --depth-start: -1.25rem;
     --depth-end: 0rem;
+  }
+  .collection-home .day-number.depth-layer,
+  .collection-home + footer .karibu .depth-layer {
+    --depth-start: -14%;
+    --depth-end: 14%;
+  }
+
+  /* The image holds its place while the story and its link scroll past it. */
+  .collection-home #our-story {
+    display: grid;
+    grid-template-areas: "story";
+    min-height: 145svh;
+    padding: 0;
+  }
+  .collection-home .story > div {
+    grid-area: story;
+  }
+  .collection-home .story-image {
+    position: sticky;
+    inset: 0 auto auto;
+    align-self: start;
+    height: 100svh;
+  }
+  .collection-home .story-image > .photo {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 42% center;
+  }
+  .collection-home .story::before {
+    background: linear-gradient(to bottom, #27242166, transparent 25%, #27242122 50%, #272421ed 100%);
+  }
+  .collection-home .story > .story-copy {
+    align-self: end;
+    margin-top: 65svh;
+    padding: 0 var(--g) clamp(3rem, 9svh, 7rem);
   }
   .collection-home .questions {
     overflow: clip;
@@ -547,6 +584,7 @@
     .collection-home + footer .depth-layer {
       animation: section-parallax auto linear both;
       animation-timeline: --section-depth;
+      animation-range: cover 15% cover 85%;
     }
   }
 }

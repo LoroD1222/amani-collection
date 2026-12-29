@@ -176,12 +176,14 @@ export default function Planner() {
     >
       <div className="planner-card">
         <div className="preview ink">
-          <Photo
-            name="river"
-            className="depth-photo"
-            alt="Wildebeest crossing the Mara River"
-            sizes="(max-width:61.25rem) 100vw, 45vw"
-          />
+          <span className="preview-picture">
+            <Photo
+              name="river"
+              className="depth-photo"
+              alt="Wildebeest crossing the Mara River"
+              sizes="(max-width:61.25rem) 100vw, 45vw"
+            />
+          </span>
           <div>
             <h2 data-audit="trip-title">Plan your trip</h2>
             {routeList}

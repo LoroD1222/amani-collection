@@ -18,9 +18,10 @@ export function HomeSectionMotion() {
       const viewport = document.documentElement.clientHeight;
       const offsets = Array.from(visible, (section) => {
         const { top, height } = section.getBoundingClientRect();
+        const travel = (viewport - top) / (viewport + height);
         const progress = Math.max(
           0,
-          Math.min(1, (viewport - top) / (viewport + height)),
+          Math.min(1, (travel - 0.15) / 0.70),
         );
         return { section, progress };
       });

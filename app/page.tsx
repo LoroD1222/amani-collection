@@ -33,7 +33,7 @@ function Story() {
         />
       </div>
       <Logo />
-      <div>
+      <div className="story-copy">
         <h2 data-audit="story-title">Amani means peace</h2>
         <div className="row">
           <p>
