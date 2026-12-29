@@ -1,3 +1,11 @@
+import {
+  LamaiSeason,
+  LamaiSunset,
+  LamaiFire,
+  LamaiReviews,
+  LamaiRelated,
+} from "./LamaiSections";
+import { LamaiDishes } from "./LamaiDishes";
 import { getArt, StayArt } from "./StayArt";
 import { notFound } from "next/navigation";
 import { Menu, QuickActions } from "../Hero";
@@ -35,6 +43,23 @@ function Facts({ lines }: { lines: string[] }) {
 function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
   const o = stay.options,
     t = s.text;
+  const lamai = stay === stays["amani-lamai-luxury-camp"];
+  if (lamai) {
+    switch (s.name) {
+      case "Lunch with a view":
+        return <LamaiDishes section={s} options={o.food} />;
+      case "The crossing":
+        return <LamaiSeason section={s} />;
+      case "Sundowners":
+        return <LamaiSunset section={s} />;
+      case "By the fire, call to action":
+        return <LamaiFire section={s} />;
+      case "Reviews":
+        return <LamaiReviews section={s} />;
+      case "Other stays":
+        return <LamaiRelated section={s} />;
+    }
+  }
   if (s.name === "Overview") {
     const stop = t.indexOf("See all photos");
     const at = t.findIndex((v, i) => i > stop && /^At the /.test(v));
@@ -71,6 +96,7 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
     return (
       <Rooms
         options={o.rooms || []}
+        mobileBookLabel={lamai ? "Ask about the tents" : undefined}
         heading={
           s.name === "The tents"
             ? "Step inside your tent"
@@ -135,7 +161,14 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
               ? "wildlife"
               : "";
   if (group && o[group]?.length)
-    return <FeatureOptions options={o[group]} section={s} group={group} />;
+    return (
+      <FeatureOptions
+        options={o[group]}
+        section={s}
+        group={group}
+        lamai={lamai}
+      />
+    );
   if (s.name === "Reviews") {
     const quote = t.findIndex((v) => v.includes("“"));
     return (
@@ -239,7 +272,14 @@ export function StayPage({ slug }: { slug: string }) {
       <a className="skip" href="#content">
         Skip to content
       </a>
-      <main id="content" className="new-stay">
+      <main
+        id="content"
+        className={
+          slug === "amani-lamai-luxury-camp"
+            ? "new-stay lamai-stay"
+            : "new-stay"
+        }
+      >
         <section
           className="stay-hero ink"
           data-stay={slug}
@@ -258,7 +298,14 @@ export function StayPage({ slug }: { slug: string }) {
               <p>{hero.text[loc + 1]}</p>
             </div>
             <div>
-              <Book label={hero.text[loc + 2]} />
+              <Book
+                label={hero.text[loc + 2]}
+                mobileLabel={
+                  slug === "amani-lamai-luxury-camp"
+                    ? "Ask for a price"
+                    : undefined
+                }
+              />
               <Action tone="light" href={whatsApp} chat>
                 Chat on WhatsApp
               </Action>
@@ -295,7 +342,12 @@ export function StayPage({ slug }: { slug: string }) {
         ))}
       </main>
       <Footer detail />
-      <QuickActions booking />
+      <QuickActions
+        booking
+        bookingLabel={
+          slug === "amani-lamai-luxury-camp" ? "Ask for a price" : undefined
+        }
+      />
     </StayControls>
   );
 }

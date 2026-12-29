@@ -246,7 +246,13 @@ export function StayControls({
     </Booking.Provider>
   );
 }
-export function Book({ label = "Check dates" }: { label?: string }) {
+export function Book({
+  label = "Check dates",
+  mobileLabel,
+}: {
+  label?: string;
+  mobileLabel?: string;
+}) {
   const book = useContext(Booking);
   return (
     <Action
@@ -255,16 +261,25 @@ export function Book({ label = "Check dates" }: { label?: string }) {
         book.open();
       }}
     >
-      {label}
+      {mobileLabel ? (
+        <>
+          <b className="booking-desktop-label">{label}</b>
+          <b className="booking-mobile-label">{mobileLabel}</b>
+        </>
+      ) : (
+        label
+      )}
     </Action>
   );
 }
 export function Rooms({
   options,
   heading,
+  mobileBookLabel,
 }: {
   options: Option[];
   heading: string;
+  mobileBookLabel?: string;
 }) {
   const b = useContext(Booking);
   const r = options[b.room];
@@ -285,7 +300,7 @@ export function Rooms({
         <small>{r.text[4 + 2 * b.room]}</small>
         <h2>{r.text[0]}</h2>
         <p>{r.text[1]}</p>
-        <Book />
+        <Book mobileLabel={mobileBookLabel} />
       </div>
       <div className="room-tabs">
         {options.map((v, i) => (
@@ -434,10 +449,12 @@ export function FeatureOptions({
   options,
   section,
   group,
+  lamai = false,
 }: {
   options: Option[];
   section: Section;
   group: string;
+  lamai?: boolean;
 }) {
   const [selected, setSelected] = useState(0),
     active = options[selected],
@@ -475,15 +492,17 @@ export function FeatureOptions({
                 <small>{v.text[at - 1]}</small>
                 <div>
                   <h3>{name}</h3>
-                  {selected === i && <p>{v.text[at + 1]}</p>}
+                  {(lamai || selected === i) && <p>{v.text[at + 1]}</p>}
                 </div>
               </button>
             );
           })}
         </div>
-        <Action tone="light" href="/activities">
-          Explore activities
-        </Action>
+        {!lamai && (
+          <Action tone="light" href="/activities">
+            Explore activities
+          </Action>
+        )}
       </div>
     );
   if (group === "food")
@@ -541,9 +560,40 @@ export function FeatureOptions({
         className={"big-scene scene-feature " + (map ? "arrival-map" : "")}
         {...swipe}
       >
-        <Picture key={selected} photo={active.photos[0] || section.photos[0]} />
+        {map && lamai ? (
+          <picture>
+            {selected === 0 && (
+              <source
+                media="(max-width:700px)"
+                srcSet="/media/lamai/map-plane-phone.webp"
+              />
+            )}
+            <img
+              data-mode={selected === 0 ? "plane" : "road"}
+              className="lamai-map-art"
+              src={
+                "/media/lamai/map-" +
+                ["plane", "road", "eserian"][selected] +
+                ".webp"
+              }
+              alt={
+                label(active) +
+                ": " +
+                active.text.slice(0, active.text.indexOf(heading)).join(", ")
+              }
+              width={1440}
+              height={685}
+              loading="lazy"
+            />
+          </picture>
+        ) : (
+          <Picture
+            key={selected}
+            photo={active.photos[0] || section.photos[0]}
+          />
+        )}
         <h2>{heading}</h2>
-        {map && (
+        {map && !lamai && (
           <div className="arrival-stops">
             {active.text.slice(0, active.text.indexOf(heading)).map((s, i) => (
               <span key={i}>{s}</span>
@@ -563,8 +613,14 @@ export function FeatureOptions({
           </button>
         ))}
       </div>
+      {lamai && group === "included" && (
+        <p className="included-caption" aria-live="polite">
+          {blocks[selected * 2 + 1]}
+        </p>
+      )}
       {map && (
         <div className="section-link">
+          {lamai && <p>{section.text.at(-2)}</p>}
           <Action tone="dark" href={whatsApp}>
             Ask about transfers
           </Action>

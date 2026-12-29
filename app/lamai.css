@@ -1,0 +1,992 @@
+.lamai-stay {
+  --scene-shade: linear-gradient(
+    to bottom,
+    #272421ba,
+    #27242155 26%,
+    transparent 58%
+  );
+}
+.lamai-stay .stay-hero::after {
+  background: linear-gradient(
+    to bottom,
+    #27242190,
+    #2724215c 28%,
+    transparent 55%,
+    transparent 62%,
+    #272421e0
+  );
+}
+.lamai-stay .lamai-scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.lamai-scene > .collection-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.lamai-scene > h2,
+.lamai-stay .arrival-map h2 {
+  position: relative;
+  margin: 0;
+  line-height: 1;
+}
+.crossing-scene,
+.fire-scene {
+  color: var(--paper);
+  background: var(--ink);
+}
+.crossing-scene::before,
+.fire-scene::before {
+  position: absolute;
+  content: "";
+  inset: 0;
+  z-index: -1;
+  background: var(--scene-shade);
+}
+.fire-scene::before {
+  background: linear-gradient(
+    to bottom,
+    var(--ink),
+    transparent 60%,
+    #272421f2
+  );
+}
+.sunset-scene {
+  background: var(--paper);
+  color: var(--clay);
+}
+.sunset-scene > .collection-photo {
+  z-index: 1;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.crossing-season ol,
+.review-cards {
+  display: grid;
+  gap: 8px;
+}
+.crossing-season ol {
+  padding: 0;
+  list-style: none;
+  margin: 2.2vw 0 0;
+  grid-template-columns: repeat(12, 1fr);
+}
+.crossing-season li {
+  padding: 12px 0;
+  text-align: center;
+  border-radius: 3px;
+  background: #f0ebe1;
+}
+.crossing-season [data-peak="true"] {
+  background: var(--button);
+  color: white;
+}
+.review-cards figure,
+.sunset-notes > div {
+  min-width: 0;
+  padding-top: 1.25em;
+  border-top: 1px solid var(--line);
+}
+.review-cards small {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-block: 0.6em 1.2em;
+}
+.review-circles {
+  color: var(--button);
+  letter-spacing: 0.1em;
+}
+.review-cards h3,
+.review-cards figcaption {
+  font: 600 1em/1.4 var(--sans);
+}
+.review-cards blockquote {
+  font-size: clamp(21px, 1.8056vw, 32px);
+  line-height: 1.24;
+  margin-bottom: 0.5em;
+}
+.review-cards figcaption {
+  font-weight: 400;
+}
+.lamai-stay .arrival-map {
+  position: relative;
+  background: #f0ebe1;
+  padding: 0;
+  min-height: 0;
+  aspect-ratio: 1440/900;
+}
+.lamai-stay .arrival-map::after {
+  display: none;
+}
+.lamai-map-art {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+}
+.lamai-stay .arrival-map h2 {
+  margin: 4.23vw var(--g);
+  font-size: 10.19vw;
+}
+.lamai-stay .section-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.lamai-stay .feature-strip h3,
+.sunset-notes h3 {
+  font-size: clamp(22px, 2.22vw, 40px);
+}
+.lamai-stay .related-grid a {
+  border-radius: 6px;
+}
+.lamai-stay .related-grid :is(small, strong) {
+  display: block;
+}
+.lamai-stay .related-grid strong {
+  margin-top: 0.6em;
+}
+.stay-status,
+.stay-arrow {
+  position: absolute;
+  top: var(--tile-inset);
+  background: var(--paper);
+  color: var(--ink);
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+.stay-status {
+  left: var(--tile-inset);
+}
+.stay-arrow {
+  right: var(--tile-inset);
+  font-size: 1.4em;
+  line-height: 1.25;
+}
+.lamai-stay .related-grid a {
+  --tile-inset: clamp(16px, 1.945vw, 32px);
+}
+.lamai-stay .related-grid a::after {
+  background: linear-gradient(transparent 30%, #272421bb 65%, #272421f5);
+}
+.lamai-stay #overview .overview-grid:last-child .fact-grid div {
+  background: var(--amenity) left center / clamp(30px, 3.9vw, 56px) auto
+    no-repeat;
+  padding: 0 0 0 clamp(42px, 5.28vw, 76px);
+  border: 0;
+}
+.lamai-stay #overview .overview-grid:last-child dt {
+  font: 400 clamp(20px, 1.67vw, 28px)/1.2 var(--serif);
+}
+.lamai-stay #overview .overview-grid:last-child dd {
+  font: inherit;
+}
+.lamai-stay #overview .overview-grid:last-child .fact-grid div:nth-child(1) {
+  --amenity: url("/media/lamai/fireplace.svg");
+}
+.lamai-stay #overview .overview-grid:last-child .fact-grid div:nth-child(2) {
+  --amenity: url("/media/lamai/bathtub.svg");
+}
+.lamai-stay #overview .overview-grid:last-child .fact-grid div:nth-child(3) {
+  --amenity: url("/media/lamai/shower.svg");
+}
+.lamai-stay #overview .overview-grid:last-child .fact-grid div:nth-child(4) {
+  --amenity: url("/media/lamai/veranda.svg");
+}
+.lamai-stay #overview .overview-grid:last-child .fact-grid div:nth-child(5) {
+  --amenity: url("/media/lamai/meals.svg");
+}
+.lamai-stay #overview .overview-grid:last-child .fact-grid div:nth-child(6) {
+  --amenity: url("/media/lamai/walking.svg");
+}
+.dish-progress {
+  display: flex;
+  gap: 8px;
+}
+.dish-progress button {
+  flex: 1;
+  min-height: 24px;
+  background: linear-gradient(var(--line), var(--line)) center / 100% 3px
+    no-repeat;
+}
+.dish-progress [aria-pressed="true"] {
+  background-image: linear-gradient(var(--clay), var(--clay));
+}
+
+@media (min-width: 701px) {
+  .lamai-stay {
+    font-size: clamp(14px, 1.18vw, 20px);
+  }
+  .lamai-stay .stay-hero .art-bg img {
+    height: 207.69%;
+    transform: translateY(-33.333%);
+  }
+  .lamai-stay .stay-booking-row > div:first-child {
+    padding-left: 9.58vw;
+    background: url("/media/lamai-map.svg") left center / 7.78vw auto no-repeat;
+    min-height: 7.63vw;
+    display: grid;
+    align-content: center;
+  }
+  .lamai-stay .stay-booking-row p {
+    max-width: 25.7vw;
+  }
+  .lamai-stay .section-tabs {
+    font-size: clamp(14px, 1.11vw, 17px);
+    padding-block: 1.53vw;
+  }
+  .lamai-stay .stay-pad {
+    padding-block: 7.64vw;
+  }
+  .lamai-stay #overview h2 {
+    font-size: 7.98vw;
+    line-height: 1.08;
+    margin: 0;
+  }
+  .lamai-stay .overview-grid {
+    gap: 1.67vw;
+    margin: 3.33vw 0;
+  }
+  .lamai-stay .overview-grid:first-of-type > div p {
+    font-size: clamp(16px, 1.458vw, 24px);
+    max-width: 38.89vw;
+    line-height: 1.52;
+  }
+  .lamai-stay .overview-photos {
+    height: 45vw;
+    gap: 1.11vw;
+    grid-template-columns: 892fr 452fr;
+  }
+  .lamai-stay .overview-grid:last-child {
+    grid-template-columns: 322fr 1014fr;
+    margin: 4.44vw 0 0;
+  }
+  .lamai-stay .overview-grid:last-child p {
+    max-width: 18vw;
+    margin-top: 10px;
+  }
+  .lamai-stay .overview-grid:last-child .fact-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5vw 1.67vw;
+  }
+  .lamai-stay .room-description {
+    padding-bottom: 2.22vw;
+  }
+  .lamai-stay .room-description h2 {
+    font-size: 9.72vw;
+  }
+  .lamai-stay .room-description p {
+    font-size: clamp(16px, 1.46vw, 24px);
+    max-width: 39vw;
+  }
+  .lamai-stay .room-tabs {
+    gap: 1.67vw;
+    padding: 1.39vw var(--g) 2.5vw;
+  }
+  .lamai-stay .room-tabs button {
+    gap: 1.11vw;
+    padding: 1.39vw 0 0;
+  }
+  .lamai-stay .room-tabs img {
+    width: 5.83vw;
+    height: 4.17vw;
+    object-fit: cover;
+  }
+  .lamai-stay #whats-included .scene-feature {
+    min-height: 0;
+    height: 48.61vw;
+    padding-top: 5.38vw;
+  }
+  .lamai-stay #whats-included .scene-feature h2 {
+    font-size: 11.27vw;
+    line-height: 1;
+  }
+  .lamai-stay #whats-included .scene-feature:after {
+    background: linear-gradient(var(--ink), transparent 65%);
+  }
+  .lamai-stay
+    #whats-included:has(.feature-strip button:first-child[aria-pressed="true"])
+    .scene-feature
+    img {
+    object-position: center 61.83%;
+  }
+  .lamai-stay .feature-strip {
+    gap: 1.67vw;
+    padding: 1.67vw var(--g) 6.67vw;
+  }
+  .lamai-stay .feature-strip button {
+    padding-top: 1.67vw;
+  }
+  .lamai-stay .days-wall {
+    padding: 7.64vw var(--g) 6.94vw;
+  }
+  .lamai-stay .days-wall .catalog-intro {
+    margin: 0 0 3.05vw;
+  }
+  .lamai-stay .days-wall h2 {
+    font-size: 4.44vw;
+  }
+  .lamai-stay .days-wall .catalog-intro p {
+    max-width: 30.56vw;
+    font-size: clamp(16px, 1.46vw, 24px);
+  }
+  .lamai-stay .excursions {
+    gap: 0.83vw;
+    margin: 0;
+  }
+  .lamai-stay .excursions button {
+    height: 38.89vw;
+    padding: 1.53vw 1.25vw 1.94vw;
+    min-width: 0;
+  }
+  .lamai-stay .excursions button[aria-pressed="true"] {
+    padding-inline: 2.22vw;
+  }
+  .lamai-stay .excursions h3 {
+    font-size: clamp(17px, 1.6vw, 28px);
+  }
+  .lamai-stay .excursions [aria-pressed="true"] h3 {
+    font-size: 3.61vw;
+  }
+  .lamai-stay .excursions [aria-pressed="true"] p {
+    font-size: clamp(15px, 1.46vw, 24px);
+  }
+  .lamai-stay .excursions button::after {
+    background: linear-gradient(
+      #27242199,
+      transparent 32%,
+      #27242133 52%,
+      var(--ink) 96%
+    );
+  }
+  .lamai-stay .excursions [aria-pressed="false"] small::after {
+    content: "+";
+    float: right;
+    margin-left: 0.5em;
+  }
+  .crossing-scene {
+    height: 51.39vw;
+  }
+  .crossing-scene img {
+    height: 59.72vw;
+  }
+  .crossing-scene h2 {
+    padding: 7.22vw var(--g) 0;
+    font-size: 10.78vw;
+  }
+  .crossing-season {
+    padding: 2.78vw var(--g) 6.1vw;
+  }
+  .crossing-season > div,
+  .sunset-notes {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1.67vw;
+  }
+  .crossing-season h3 {
+    max-width: 54.17vw;
+    font-size: clamp(22px, 1.81vw, 32px);
+  }
+  .sunset-scene {
+    height: 65.28vw;
+  }
+  .sunset-scene h2 {
+    font-size: 15.8vw;
+    letter-spacing: -0.03em;
+    padding: 6.29vw 2.46vw 0;
+  }
+  .sunset-scene > .collection-photo {
+    height: 150vw;
+    top: -56.94vw;
+  }
+  .sunset-notes {
+    align-items: start;
+    padding: 1.67vw var(--g) 4.44vw;
+  }
+  .sunset-notes > div {
+    flex: 1;
+  }
+  .lamai-stay .food-feature .big-scene h2 {
+    font-size: 10.26vw;
+  }
+  .lamai-stay .food-feature .big-scene .collection-photo {
+    object-position: center 59.9%;
+  }
+  .lamai-stay .food-feature .big-scene:after {
+    background: linear-gradient(#27242188, transparent 60%, var(--ink));
+  }
+  .lamai-stay .dish-progress {
+    position: absolute;
+    bottom: 7.94vw;
+    left: 3.89vw;
+    right: 3.89vw;
+  }
+  .lamai-stay .food-slider h4 {
+    max-width: 62%;
+    font-size: 1.8vw;
+    bottom: 5vw;
+  }
+  .lamai-stay .food-slider {
+    border-radius: 6px;
+  }
+  .fire-scene {
+    min-height: 72.22vw;
+  }
+  .fire-scene img {
+    object-position: center 66.07%;
+  }
+  .fire-scene h2 {
+    font-size: 9.15vw;
+    padding: 7.22vw 2.59vw;
+  }
+  .fire-booking {
+    margin: 37.8vw 0 6.67vw 50.83vw;
+    max-width: 36.11vw;
+  }
+  .fire-booking p {
+    font-size: clamp(16px, 1.46vw, 24px);
+    margin-bottom: 1.8vw;
+  }
+  .lamai-reviews {
+    padding: 6.32vw var(--g) 8.33vw;
+  }
+  .lamai-reviews h2 {
+    font-size: 7.78vw;
+    line-height: 1;
+  }
+  .lamai-reviews > p {
+    margin: 2.57vw 0;
+  }
+  .review-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.67vw;
+  }
+  .lamai-stay #getting-here .feature-strip {
+    padding-bottom: 2.5vw;
+  }
+  .lamai-stay .section-link {
+    padding: 0 var(--g) 6.67vw;
+  }
+  .lamai-stay #other-stays h2 {
+    font-size: 8.3vw;
+    margin: 0;
+  }
+  .lamai-stay #other-stays .stay-pad > p {
+    font-size: clamp(16px, 1.46vw, 24px);
+  }
+  .lamai-stay .related-grid {
+    gap: 1.11vw;
+    margin-top: 2.78vw;
+  }
+  .lamai-stay .related-grid a {
+    min-height: 38.89vw;
+    padding: var(--tile-inset);
+  }
+  .lamai-stay .related-grid h3 {
+    font-size: 3.61vw;
+  }
+}
+
+@media (max-width: 700px) {
+  .lamai-stay .stay-hero::after {
+    background: linear-gradient(
+      #27242199,
+      transparent 43%,
+      transparent 49%,
+      var(--ink) 92%
+    );
+  }
+  .lamai-stay #overview .overview-grid:last-child {
+    margin-block: 36px 0;
+  }
+  .lamai-stay #overview .overview-grid:last-child .fact-grid div {
+    background-position: left top;
+    background-size: 44px 42px;
+    padding: 49px 0 0;
+  }
+  .lamai-stay .feature-strip {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-block: 12px 32px;
+  }
+  .lamai-stay .feature-strip button {
+    padding: 16px 0;
+    border-top-width: 1px;
+  }
+  .lamai-stay #whats-included .scene-feature,
+  .sunset-scene {
+    height: 115.38vw;
+  }
+  .lamai-stay #whats-included .scene-feature h2,
+  .crossing-scene h2,
+  .fire-scene h2,
+  .lamai-stay .food-feature .big-scene h2 {
+    font-size: clamp(44px, 15vw, 82px);
+    max-width: 9em;
+    line-height: 1;
+  }
+  .lamai-stay #whats-included .scene-feature:after {
+    background: linear-gradient(var(--ink), transparent 48%);
+  }
+  .lamai-stay #whats-included .scene-feature,
+  .crossing-scene h2,
+  .fire-scene h2,
+  .sunset-scene h2 {
+    padding: 15.38vw var(--g) 0;
+  }
+  .crossing-scene {
+    height: 115.38vw;
+  }
+  .crossing-season,
+  .sunset-notes {
+    padding: 20px var(--g) 44px;
+  }
+  .crossing-season h3 {
+    font-size: 24px;
+  }
+  .crossing-season p,
+  .sunset-notes p {
+    margin-top: 8px;
+  }
+  .crossing-season ol {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    margin-top: 16px;
+  }
+  .sunset-notes > div {
+    padding: 18px 0;
+  }
+  .sunset-scene h2 {
+    font-size: 14.2vw;
+  }
+  .sunset-scene > .collection-photo {
+    top: -130.35vw;
+    left: -23.85vw;
+    height: 343.38vw;
+    width: 228.92vw;
+    max-width: none;
+  }
+  .lamai-stay .food-feature .big-scene {
+    min-height: 143.59vw;
+    padding-top: 15.38vw;
+  }
+  .lamai-stay .dish-progress {
+    display: none;
+  }
+  .fire-scene > .collection-photo {
+    height: 332.31vw;
+    width: 221.54vw;
+    max-width: none;
+    top: -113.85vw;
+  }
+  .fire-scene h2 {
+    min-height: 153.85vw;
+  }
+  .fire-scene::before {
+    background: linear-gradient(
+      #2724219e,
+      transparent 40%,
+      transparent 51%,
+      var(--ink) 74%
+    );
+  }
+  .fire-booking {
+    padding: 20px var(--g) 56px;
+  }
+  .fire-booking p {
+    margin-bottom: 18px;
+  }
+  .lamai-reviews {
+    padding: 60px 0;
+  }
+  .lamai-reviews > :is(h2, p) {
+    margin-inline: var(--g);
+  }
+  .lamai-reviews h2 {
+    font-size: clamp(44px, 13.6vw, 70px);
+    line-height: 1;
+  }
+  .lamai-reviews > p {
+    margin-block: 18px 24px;
+  }
+  .review-cards,
+  .lamai-stay .related-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-inline: var(--g);
+    gap: 12px;
+  }
+  .review-cards figure {
+    min-height: 283px;
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 82%;
+    padding: 20px;
+    background: #f0ebe1;
+    scroll-snap-align: center;
+  }
+  .lamai-stay .arrival-map {
+    aspect-ratio: 390/600;
+    overflow: hidden;
+  }
+  .lamai-stay .arrival-map h2 {
+    margin: 50px var(--g) 0;
+    font-size: 14vw;
+    max-width: 7em;
+  }
+  .lamai-map-art {
+    width: auto;
+    max-width: none;
+    height: 72%;
+    left: -30%;
+  }
+  .lamai-stay .section-link {
+    padding: 0 var(--g) 40px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .lamai-stay .related-grid {
+    margin-inline: calc(0px - var(--g));
+  }
+  .lamai-stay .related-grid a {
+    flex: 0 0 88%;
+    min-height: 480px;
+    scroll-snap-align: center;
+  }
+}
+
+.booking-mobile-label {
+  display: none;
+}
+.booking-desktop-label,
+.booking-mobile-label {
+  font-weight: inherit;
+}
+.lamai-stay .food-slider .dish-rail {
+  position: relative;
+  display: flex;
+  padding: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.dish-rail figure {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+.dish-rail figcaption {
+  display: none;
+}
+.lamai-map-art {
+  mask-image: linear-gradient(transparent, black 5%);
+}
+@media (min-width: 701px) {
+  .lamai-stay .stay-hero[data-stay] h1 {
+    letter-spacing: 0;
+  }
+  .lamai-stay .room-scene {
+    height: 59.72vw;
+  }
+  .lamai-stay .room-scene::after {
+    background: linear-gradient(
+      #2724211f,
+      transparent 32%,
+      #27242120 46%,
+      #272421cc 80%,
+      #272421f7
+    );
+  }
+  .lamai-stay .room-photos > div:first-child img {
+    object-position: center 47%;
+  }
+  .lamai-stay .room-description {
+    padding-bottom: 3.61vw;
+  }
+  .lamai-stay .room-description .cta {
+    bottom: calc(100% - 59.72vw + 3.61vw);
+  }
+  .lamai-stay .room-tabs {
+    padding-top: 0;
+  }
+  .lamai-stay .overview-photos button:first-child img {
+    object-position: center 53.3%;
+  }
+  .lamai-stay .overview-photos button:nth-child(2) img {
+    object-position: center 77.5%;
+  }
+  .lamai-stay .overview-photos button:nth-child(3) img {
+    object-position: center 63%;
+  }
+  .crossing-scene h2,
+  .fire-scene h2,
+  .lamai-reviews h2 {
+    letter-spacing: -0.033em;
+  }
+  .fire-scene {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .fire-booking {
+    margin: 0 0 6.67vw 50.83vw;
+  }
+  .lamai-stay .food-slider .dish-rail img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+  }
+  .lamai-stay .food-slider .gallery-control {
+    width: auto;
+    left: auto;
+  }
+  .lamai-stay .food-slider h4 {
+    bottom: 5vw;
+    line-height: 1;
+  }
+  .lamai-stay .food-slider small {
+    bottom: 3.6vw;
+  }
+  .lamai-stay .food-feature .big-scene h2,
+  .lamai-stay #whats-included .scene-feature h2 {
+    letter-spacing: 0;
+  }
+}
+@media (max-width: 700px) {
+  .booking-mobile-label {
+    display: inline;
+  }
+  .booking-desktop-label {
+    display: none;
+  }
+  .lamai-stay #overview .overview-photos {
+    height: 139.5vw;
+    grid-template-rows: 1.85fr 1fr;
+    gap: 8px;
+  }
+  .lamai-stay .room-scene {
+    height: 120.51vw;
+  }
+  .lamai-stay .room-photos {
+    position: absolute;
+    inset: 30.77vw 0 0;
+  }
+  .lamai-stay .room-scene img {
+    margin: 0;
+    aspect-ratio: auto;
+    height: 100%;
+  }
+  .lamai-stay .room-scene::after {
+    display: block;
+    inset: 30.5vw 0 auto;
+    height: 38.46vw;
+    background: linear-gradient(var(--ink), transparent);
+  }
+  .lamai-stay .room-intro {
+    padding-top: 15.38vw;
+    max-width: 100%;
+    font-size: 15.2vw;
+  }
+  .lamai-stay
+    #whats-included:has(.feature-strip button:first-child[aria-pressed="true"])
+    .scene-feature
+    img {
+    max-width: none;
+    width: 133.33vw;
+    height: 237vw;
+    top: -84.6vw;
+    left: -15.38vw;
+  }
+  .lamai-stay .excursions button,
+  .lamai-stay .excursions button[aria-pressed="true"] {
+    flex: 0 0 74.36vw;
+    height: 102.56vw;
+    justify-content: flex-end;
+    gap: 5px;
+  }
+  .lamai-stay .days-wall .excursions {
+    scroll-snap-type: x proximity;
+  }
+  .lamai-stay .excursions button {
+    scroll-snap-align: center;
+  }
+  .lamai-stay .fire-scene h2 {
+    max-width: 6.6em;
+  }
+  .lamai-stay .food-feature .big-scene img {
+    max-width: none;
+    width: 133.33vw;
+    height: 237vw;
+    top: -64.1vw;
+    left: -16.67vw;
+  }
+  .lamai-stay .food-slider {
+    display: flex;
+    position: relative;
+    padding-bottom: 66px;
+  }
+  .lamai-stay .food-slider .dish-copy {
+    position: static;
+    padding: 32px var(--g) 24px;
+  }
+  .lamai-stay .food-slider .dish-copy > .cta,
+  .lamai-stay .food-slider .dish-caption {
+    display: none;
+  }
+  .lamai-stay .food-slider .dish-rail {
+    padding: 0 var(--g);
+    gap: 12px;
+    scroll-padding-left: var(--g);
+  }
+  .dish-rail figure {
+    flex-basis: min(74.36vw, 400px);
+  }
+  .dish-rail::after {
+    content: "";
+    flex: 0 0 calc(100% - min(74.36vw, 400px) - 12px);
+  }
+  .dish-rail figcaption {
+    display: block;
+    padding: 10px 0;
+  }
+  .lamai-stay .dish-rail .collection-photo {
+    aspect-ratio: 290/226;
+    height: auto;
+    min-height: 0;
+    border-radius: 4px;
+  }
+  .lamai-stay .dish-rail h4 {
+    font-size: 22px;
+  }
+  .lamai-stay .food-slider .gallery-control {
+    position: absolute;
+    bottom: 12px;
+    right: var(--g);
+  }
+  .lamai-stay .lamai-map-art[data-mode="plane"] {
+    width: 100%;
+    height: auto;
+    left: 0;
+  }
+}
+
+.included-caption {
+  display: none;
+}
+@media (min-width: 701px) {
+  .lamai-stay .section-tabs {
+    line-height: 1.35;
+  }
+  .lamai-stay .excursions [aria-pressed="false"] p {
+    display: none;
+  }
+  .lamai-stay .sunset-notes {
+    min-height: 13.89vw;
+  }
+  .lamai-reviews {
+    min-height: 44.24vw;
+  }
+  .lamai-stay #other-stays .stay-pad {
+    padding-bottom: 8.33vw;
+  }
+}
+@media (max-width: 700px) {
+  .lamai-stay #whats-included .scene-feature {
+    height: 112.82vw;
+    min-height: 0;
+  }
+  .lamai-stay #whats-included .feature-strip {
+    grid-template-columns: 1fr 1fr;
+    gap: 0 16px;
+    padding: 16px var(--g) 0;
+  }
+  .lamai-stay #whats-included .feature-strip button {
+    border-top-width: 3px;
+    padding: 10px 0 16px;
+  }
+  .lamai-stay #whats-included .feature-strip p {
+    display: none;
+  }
+  .included-caption {
+    display: block;
+    min-height: 5em;
+    padding: 6px var(--g) 40px;
+  }
+  .lamai-stay .days-wall {
+    padding-block: 15.38vw;
+  }
+  .lamai-stay .days-wall .catalog-intro {
+    margin: 0;
+  }
+  .lamai-stay .days-wall h2 {
+    font-size: 14.33vw;
+  }
+  .lamai-stay .days-wall .excursions {
+    margin-bottom: 0;
+  }
+  .lamai-stay .sunset-notes {
+    padding-bottom: 18px;
+  }
+  .fire-booking {
+    position: relative;
+    color: var(--paper);
+    background: var(--ink);
+  }
+}
+
+@media (max-width: 700px) {
+  .lamai-stay .section-tabs {
+    min-height: 56px;
+    align-items: center;
+  }
+  .lamai-stay #overview .stay-pad,
+  .lamai-stay #other-stays .stay-pad {
+    padding-block: 60px;
+  }
+  .lamai-stay #overview .overview-grid p,
+  .lamai-stay .room-description p,
+  .fire-booking p {
+    font-size: 18px;
+    line-height: 1.5;
+  }
+  .lamai-stay #overview .overview-grid:last-child .fact-grid {
+    row-gap: 24px;
+  }
+  .lamai-stay .room-tabs button {
+    padding-top: 8px;
+  }
+  .lamai-stay .room-description p {
+    margin: 12px 0 20px;
+  }
+  .lamai-stay .rooms-feature {
+    padding-bottom: 56px;
+  }
+  .crossing-season {
+    padding-block: 28px 60px;
+  }
+  .crossing-season ol {
+    margin-top: 24px;
+  }
+  .sunset-notes p {
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  .review-cards figure blockquote {
+    margin-block: auto 16px;
+  }
+  .review-cards figcaption {
+    font-weight: 600;
+  }
+  .lamai-stay .food-slider {
+    padding-bottom: 54px;
+  }
+}

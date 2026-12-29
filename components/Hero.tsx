@@ -326,10 +326,13 @@ export function Menu({
   );
 }
 
-export function QuickActions({ booking = false }: { booking?: boolean } = {}) {
+export function QuickActions({
+  booking = false,
+  bookingLabel,
+}: { booking?: boolean; bookingLabel?: string } = {}) {
   return (
     <nav aria-label="Quick actions" className="bottom-bar phone-only">
-      {booking ? <Book /> : <PlanLink />}
+      {booking ? <Book label={bookingLabel} /> : <PlanLink />}
       <a href={whatsApp} aria-label="Chat on WhatsApp">
         <Icon name="chat" />
       </a>

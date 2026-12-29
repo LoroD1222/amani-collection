@@ -110,7 +110,7 @@
    composition while allowing text and touch targets to set a minimum size. */
 @media (min-width: 961px) and (max-width: 1280px) {
   .collection-home,
-  .collection-home + footer {
+  :is(.collection-home, .lamai-stay) + footer {
     font-size: clamp(14px, 1.181vw, 17px);
   }
   .collection-home .padded {
@@ -146,7 +146,7 @@
   .collection-home .subtitle,
   .collection-home .faq h3,
   .collection-home .controls h3,
-  .collection-home + footer .columns h3 {
+  :is(.collection-home, .lamai-stay) + footer .columns h3 {
     font-size: 1.806vw;
   }
   .collection-home .mosaic {
@@ -373,30 +373,30 @@
   .collection-home .months button {
     font-size: max(12px, 1.111vw);
   }
-  .collection-home + footer .columns > div,
-  .collection-home + footer .columns nav {
+  :is(.collection-home, .lamai-stay) + footer .columns > div,
+  :is(.collection-home, .lamai-stay) + footer .columns nav {
     gap: 0.695vw;
   }
-  .collection-home + footer .columns > div:first-child {
+  :is(.collection-home, .lamai-stay) + footer .columns > div:first-child {
     gap: 1.806vw;
   }
-  .collection-home + footer .columns p {
+  :is(.collection-home, .lamai-stay) + footer .columns p {
     font-size: 1.458vw;
   }
-  .collection-home + footer .legal {
+  :is(.collection-home, .lamai-stay) + footer .legal {
     margin-top: 3.056vw;
     padding-block: 1.528vw 2.083vw;
   }
-  .collection-home + footer .columns {
+  :is(.collection-home, .lamai-stay) + footer .columns {
     gap: 2vw;
   }
-  .collection-home + footer .columns > div:first-child {
+  :is(.collection-home, .lamai-stay) + footer .columns > div:first-child {
     max-width: 22.917vw;
   }
-  .collection-home + footer .columns .logo {
+  :is(.collection-home, .lamai-stay) + footer .columns .logo {
     width: 13.611vw;
   }
-  .collection-home + footer .columns a:not(.cta) {
+  :is(.collection-home, .lamai-stay) + footer .columns a:not(.cta) {
     font-size: inherit;
   }
 }
