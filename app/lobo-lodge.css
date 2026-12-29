@@ -177,6 +177,21 @@
 }
 
 @media (min-width: 43.8125rem) {
+  .lobo-stay #who-lives-here .scene-feature,
+  .lobo-stay .arrival-map {
+    container-type: inline-size;
+  }
+  .lobo-stay #who-lives-here .scene-feature h2 {
+    top: 7.58%;
+    font-size: min(13.5cqw, 13rem);
+    white-space: nowrap;
+  }
+  .lobo-stay #getting-here .arrival-map h2 {
+    top: 6.72%;
+    font-size: min(11.327cqw, 11rem);
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
   .lobo-stay .stay-booking-row > div:first-child {
     padding-left: min(9.6vw, 8.625rem);
     min-height: min(7.64vw, 6.875rem);
