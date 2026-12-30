@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Action, Icon, Photo, SafariLogo } from "./Media";
 import {
   activities,
@@ -61,6 +61,8 @@ export function Stays() {
   );
   const order = phone ? [1, 0, 3, 2, 4, 5] : [0, 1, 2, 3, 4, 5];
   const [filter, setFilter] = useState(0);
+  const mosaic = useRef<HTMLDivElement>(null);
+  const seenStays = useRef(new Set<string>());
   const { choose } = useSelection();
   useEffect(() => {
     const update = () => setFilter(currentFilter());
@@ -68,6 +70,24 @@ export function Stays() {
     window.addEventListener("popstate", update);
     return () => window.removeEventListener("popstate", update);
   }, []);
+  useEffect(() => {
+    if (!mosaic.current || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.intersectionRatio < 0.25) continue;
+        const card = entry.target as HTMLAnchorElement;
+        card.dataset.reveal = "entered";
+        seenStays.current.add(card.pathname);
+        observer.unobserve(card);
+      }
+    }, { threshold: 0.25 });
+    for (const card of mosaic.current.querySelectorAll<HTMLAnchorElement>(".tile")) {
+      if (seenStays.current.has(card.pathname)) continue;
+      card.dataset.reveal = "pending";
+      observer.observe(card);
+    }
+    return () => observer.disconnect();
+  }, [filter]);
   function change(i: number) {
     if (filter === i) return;
     const url = new URL(location.href);
@@ -106,6 +126,7 @@ export function Stays() {
         </div>
         <div
           key={filter}
+          ref={mosaic}
           className={"mosaic" + (filter ? " filtered" : "")}
           aria-live="polite"
         >

@@ -496,6 +496,25 @@
 
 /* Keep interactive elements stationary while their imagery scrolls. */
 @media (prefers-reduced-motion: no-preference) {
+  /* Lift a translucent veil between the photograph and the card lettering. */
+  .collection-home .mosaic .tile[data-reveal]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background: linear-gradient(to bottom, #29251fc9 85%, #29251f00);
+    transform: translateY(-100%);
+  }
+  .collection-home .mosaic .tile[data-reveal="pending"]::after {
+    transform: translateY(0);
+  }
+  .collection-home .mosaic .tile[data-reveal="entered"]::after {
+    animation: stay-photo-reveal 560ms cubic-bezier(.4, 0, .2, 1);
+  }
+  .collection-home .mosaic .tile:focus-visible::after {
+    visibility: hidden;
+  }
   .collection-home .depth-photo {
     --depth-start: -20%;
     --depth-end: 20%;
@@ -566,6 +585,10 @@
       animation-range: cover 27% cover 73%;
     }
   }
+}
+@keyframes stay-photo-reveal {
+  from { transform: translateY(0); }
+  to { transform: translateY(-100%); }
 }
 @keyframes section-parallax {
   from { translate: 0 var(--depth-start); }
