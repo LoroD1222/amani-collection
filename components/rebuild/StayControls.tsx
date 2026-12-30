@@ -1,4 +1,5 @@
 "use client";
+import { RotatingCards } from "../RotatingCards";
 import { EserianMap } from "./EserianMap";
 import {
   createContext,
@@ -568,7 +569,7 @@ export function FeatureOptions({
           <h2>{section.text[0]}</h2>
           <p>{section.text[1]}</p>
         </div>
-        <div className="excursions">
+        <RotatingCards className="excursions" label={section.text[0]} count={options.length} advance={() => step(1)}>
           {options.map((v, i) => {
             const name =
                 lobo && label(v) === "Birdwatching" ? "Birds" : label(v),
@@ -579,7 +580,13 @@ export function FeatureOptions({
                 aria-pressed={selected === i}
                 onClick={() => setSelected(i)}
               >
-                <Picture photo={v.photos[i]} />
+                <Picture
+                  photo={v.photos[i]}
+                  autoSizes={lobo !== "lodge"}
+                  sizes={lobo === "lodge"
+                    ? `(max-width: 47.5rem) 100vw, ${i === 0 ? "min(92vw, 95rem)" : "min(62vw, 64rem)"}`
+                    : undefined}
+                />
                 <small>{v.text[at - 1]}</small>
                 <div>
                   <h3>{name}</h3>
@@ -590,7 +597,7 @@ export function FeatureOptions({
               </button>
             );
           })}
-        </div>
+        </RotatingCards>
         {!illustratedStay && (
           <Action tone="light" href="/activities">
             Explore activities

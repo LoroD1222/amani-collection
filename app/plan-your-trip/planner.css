@@ -32,17 +32,17 @@
 .map-serengeti {
   left: 2.5%;
   top: 55%;
-  font-size: 2.22vw;
+  font-size: calc(2.22 * var(--type-vw));
 }
 .map-crater {
   left: 26.25%;
   top: 72%;
-  font-size: 1.53vw;
+  font-size: calc(1.53 * var(--type-vw));
 }
 .map-arusha {
   left: 49%;
   top: 74%;
-  font-size: 2.64vw;
+  font-size: calc(2.64 * var(--type-vw));
 }
 .trip-planner :is(.trip-step-1, .trip-step-5) .trip-map::after {
   content: "";
@@ -90,7 +90,7 @@
 }
 .trip-planner .lodge-nights strong {
   display: block;
-  font-size: clamp(1.1rem, 1.55vw, 1.4rem);
+  font-size: clamp(1.1rem, 1.55 * var(--type-vw), 1.4rem);
   line-height: 1.15;
 }
 .trip-planner .lodge-nights small {
@@ -117,7 +117,7 @@
   font-size: 1.375rem;
 }
 .trip-planner .planner-total {
-  font-size: clamp(1.65rem, 2.2vw, 2rem);
+  font-size: clamp(1.65rem, 2.2 * var(--type-vw), 2rem);
   margin: 0.5em 0 0;
 }
 .trip-planner .builder-actions > button.planner-forward {
@@ -151,11 +151,11 @@
   padding: clamp(3rem, 5.85vw, 5.25rem) var(--g);
 }
 .trip-planner .ask-us h2 {
-  font-size: clamp(2.7rem, 4.45vw, 4rem);
+  font-size: clamp(2.7rem, 4.45 * var(--type-vw), 4rem);
   line-height: 1.08;
 }
 .trip-planner .ask-us p {
-  font-size: clamp(1.1rem, 1.46vw, 1.3125rem);
+  font-size: clamp(1.1rem, 1.46 * var(--type-vw), 1.3125rem);
   max-width: 29.375rem;
   margin: 0.875rem 0 1.875rem;
 }
@@ -193,7 +193,7 @@
 .trip-planner .contact-rows dd {
   min-width: 0;
   overflow-wrap: anywhere;
-  font: 400 clamp(1.2rem, 1.6vw, 1.45rem)/1.25 var(--serif);
+  font: 400 clamp(1.2rem, 1.6 * var(--type-vw), 1.45rem)/1.25 var(--serif);
 }
 .trip-planner + footer .karibu img {
   filter: none;
@@ -211,7 +211,7 @@
 
 @media (min-width: 60.0625rem) {
   .trip-builder > header > .chat {
-    font-size: clamp(0.875rem, 1.11111vw, 1rem);
+    font-size: clamp(0.875rem, 1.11111 * var(--type-vw), 1rem);
     position: absolute;
     top: 1.75em;
     right: var(--content-gutter, var(--g));
@@ -230,7 +230,7 @@
     height: 1.25em;
   }
   .trip-planner + footer {
-    font-size: clamp(0.84rem, 1.11111vw, 1rem);
+    font-size: clamp(0.84rem, 1.11111 * var(--type-vw), 1rem);
   }
   .trip-planner + footer .columns > * {
     gap: 0.625em;
@@ -304,7 +304,7 @@
     z-index: -1;
   }
   .trip-planner .trip-step-1 .builder-main h1 {
-    font-size: clamp(3.7rem, 6.39vw, 7rem);
+    font-size: clamp(3.7rem, 6.39 * var(--type-vw), 7rem);
     padding: 2vw var(--g) 0;
     margin: 0;
     line-height: 1;
@@ -312,7 +312,7 @@
   .trip-planner .trip-step-1 .builder-main > p {
     padding: 3vw var(--g) 0 0;
     margin: 0;
-    font-size: clamp(1rem, 1.46vw, 1.4rem);
+    font-size: clamp(1rem, 1.46 * var(--type-vw), 1.4rem);
   }
   .trip-planner .trip-step-1 .lodge-nights {
     grid-row: 2;
@@ -329,7 +329,7 @@
     height: clamp(2.5rem, 3.75vw, 3.5rem);
   }
   .trip-planner :is(.trip-step-1, .trip-step-5) .map-stops button {
-    font-size: clamp(0.75rem, 1.18vw, 1.2rem);
+    font-size: clamp(0.75rem, 1.18 * var(--type-vw), 1.2rem);
     min-height: 2.4em;
   }
   .trip-planner :is(.trip-step-1, .trip-step-5) .map-stops .photo {
@@ -429,7 +429,7 @@
     max-width: 10ch;
     padding: 0.35rem 0 0;
     margin-left: 1.25rem;
-    font-size: clamp(3rem, 14.87vw, 4.5rem);
+    font-size: clamp(3rem, 14.87 * var(--type-vw), 4.5rem);
     line-height: 1;
   }
   .trip-planner :is(.trip-step-1, .trip-step-5) .trip-map {
@@ -453,7 +453,7 @@
     background: linear-gradient(var(--planner-cream), transparent);
   }
   .trip-planner :is(.trip-step-1, .trip-step-5) .map-stops button {
-    font-size: clamp(0.8125rem, 3.7vw, 1rem);
+    font-size: clamp(0.8125rem, 3.7 * var(--type-vw), 1rem);
     font-weight: 500;
     min-height: 2.45em;
     padding: 0.2em 0.4em;
@@ -514,7 +514,7 @@
     height: clamp(2.5rem, 14.35vw, 3.5rem);
   }
   .trip-planner .lodge-nights strong {
-    font-size: clamp(1rem, 5vw, 1.25rem);
+    font-size: clamp(1rem, 5 * var(--type-vw), 1.25rem);
   }
   .trip-planner .lodge-nights .step-counter button {
     width: 2.75rem;
@@ -716,7 +716,7 @@
 .trip-planner .people-picks output {
   min-width: 2em;
   text-align: center;
-  font: 400 clamp(1.4rem, 2vw, 1.875rem)/1 var(--serif);
+  font: 400 clamp(1.4rem, 2 * var(--type-vw), 1.875rem)/1 var(--serif);
 }
 .trip-planner .wish-grid button {
   color: var(--ink);
@@ -741,7 +741,7 @@
   padding: 0.45em 0.45em 0.45em 0.75em;
   border-radius: 0.2rem;
   background: white;
-  font: 400 clamp(1rem, 1.53vw, 1.6rem)/1.12 var(--serif);
+  font: 400 clamp(1rem, 1.53 * var(--type-vw), 1.6rem)/1.12 var(--serif);
   text-align: left;
 }
 .trip-planner .wish-grid span::after {
@@ -771,7 +771,7 @@
 }
 .trip-planner .planner-details h2 {
   margin: 0;
-  font-size: clamp(1.6rem, 2vw, 2rem);
+  font-size: clamp(1.6rem, 2 * var(--type-vw), 2rem);
 }
 .trip-planner .planner-details ul {
   display: flex;
@@ -825,13 +825,13 @@
   }
   .trip-planner .trip-builder:not(.trip-step-1) .builder-main h1 {
     margin: 0;
-    font-size: 6.39vw;
+    font-size: calc(6.39 * var(--type-vw));
     line-height: 1;
     letter-spacing: -0.03em;
   }
   .trip-planner .builder-main > h1 + p {
     align-self: center;
-    font-size: clamp(1rem, 1.46vw, 1.5rem);
+    font-size: clamp(1rem, 1.46 * var(--type-vw), 1.5rem);
     line-height: 1.52;
     margin: 0;
   }
@@ -841,7 +841,7 @@
     align-self: start;
   }
   .trip-planner .trip-step-2.trip-builder .builder-main h1 {
-    font-size: 7.2vw;
+    font-size: calc(7.2 * var(--type-vw));
     margin-top: 0.7vw;
   }
   .trip-planner .trip-step-2 .month-grid {
@@ -893,13 +893,13 @@
   }
   .trip-planner .season-description h2 {
     margin: 0;
-    font-size: 4.44vw;
+    font-size: calc(4.44 * var(--type-vw));
   }
   .trip-planner .season-description p {
-    font-size: 1.46vw;
+    font-size: calc(1.46 * var(--type-vw));
   }
   .trip-planner .trip-step-3.trip-builder .builder-main h1 {
-    font-size: 12.88vw;
+    font-size: calc(12.88 * var(--type-vw));
     margin-top: 1.3vw;
     color: var(--paper);
   }
@@ -927,7 +927,7 @@
     min-height: 6.94vw;
   }
   .trip-planner .people-picks h2 {
-    font-size: 2.22vw;
+    font-size: calc(2.22 * var(--type-vw));
   }
   .trip-planner .trip-step-4 .wish-grid {
     grid-column: 1/-1;
@@ -964,7 +964,7 @@
   .trip-planner .trip-builder:not(.trip-step-1) .builder-main h1 {
     margin: 0;
     padding: 0 1.25rem 1rem;
-    font-size: clamp(2.55rem, 12.64vw, 4.375rem);
+    font-size: clamp(2.55rem, 12.64 * var(--type-vw), 4.375rem);
     line-height: 1;
     text-wrap: pretty;
   }
@@ -1040,7 +1040,7 @@
     aspect-ratio: 1;
   }
   .trip-planner .trip-step-4 .wish-grid span {
-    font: 600 clamp(0.78rem, 3.55vw, 1rem)/1.15 var(--sans);
+    font: 600 clamp(0.78rem, 3.55 * var(--type-vw), 1rem)/1.15 var(--sans);
   }
   .trip-planner .trip-step-5 .planner-details {
     order: 2;
@@ -1079,7 +1079,7 @@
     width: 57.29%;
   }
   .trip-planner .trip-step-3 .builder-main h1 {
-    font-size: 12.8vw;
+    font-size: calc(12.8 * var(--type-vw));
     white-space: nowrap;
     padding-top: 1.5rem;
   }

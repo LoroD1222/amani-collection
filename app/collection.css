@@ -56,7 +56,7 @@
   margin: clamp(6rem, 8vw, 10.625rem) auto 0;
   text-align: center;
   letter-spacing: -0.048em;
-  font-size: clamp(3.875rem, 8.5vw, 11.25rem);
+  font-size: clamp(3.875rem, 8.5 * var(--type-vw), 11.25rem);
   line-height: 1;
 }
 
@@ -73,7 +73,7 @@
 }
 
 .feature-options h3 {
-  font-size: clamp(1.5rem, 2.4vw, 2.75rem);
+  font-size: clamp(1.5rem, 2.4 * var(--type-vw), 2.75rem);
 }
 .section-tabs {
   position: sticky;
@@ -162,7 +162,7 @@
 }
 .fact-grid dd {
   font:
-    400 clamp(1.375rem, 2vw, 2rem)/1.2 var(--serif),
+    400 clamp(1.375rem, 2 * var(--type-vw), 2rem)/1.2 var(--serif),
     serif;
   margin: 0.25rem 0 0;
 }
@@ -221,7 +221,7 @@
   width: 100%;
 }
 .big-scene h2 {
-  font-size: clamp(4rem, 8.3vw, 9.6875rem);
+  font-size: clamp(4rem, 8.3 * var(--type-vw), 9.6875rem);
 }
 .big-scene p {
   max-width: 45ch;
@@ -301,7 +301,7 @@
 .price-card h2,
 .panel-copy h2,
 .faq-split h2 {
-  font-size: clamp(2.75rem, 4.5vw, 5rem);
+  font-size: clamp(2.75rem, 4.5 * var(--type-vw), 5rem);
 }
 .price-card h3 {
   font-size: 1.5625rem;
@@ -317,7 +317,7 @@
   align-items: center;
 }
 .rate-picture h2 {
-  font-size: clamp(4.375rem, 8vw, 9.6875rem);
+  font-size: clamp(4.375rem, 8 * var(--type-vw), 9.6875rem);
 }
 .faq-split details {
   border-bottom: 0.0625rem solid var(--line);
@@ -496,7 +496,7 @@
   padding: 2.5rem var(--g);
 }
 .builder-main h1 {
-  font-size: clamp(3.5rem, 6.6vw, 6.75rem);
+  font-size: clamp(3.5rem, 6.6 * var(--type-vw), 6.75rem);
   margin: 0 0 1rem;
 }
 .builder-main h2 {
@@ -637,7 +637,7 @@
     min-height: 38.75rem;
   }
   .stay-hero h1 {
-    font-size: clamp(3.25rem, 14vw, 5.875rem);
+    font-size: clamp(3.25rem, 14 * var(--type-vw), 5.875rem);
     margin-top: 6.5625rem;
   }
 
@@ -704,7 +704,7 @@
     min-height: 28.75rem;
   }
   .big-scene h2 {
-    font-size: clamp(3rem, 13vw, 5.75rem);
+    font-size: clamp(3rem, 13 * var(--type-vw), 5.75rem);
   }
   .big-scene .cta {
     float: none;
@@ -745,7 +745,7 @@
   padding: 2.5rem var(--g) 5.9375rem;
 }
 .catalog-page h1 {
-  font-size: clamp(3.375rem, 8.2vw, 10rem);
+  font-size: clamp(3.375rem, 8.2 * var(--type-vw), 10rem);
   letter-spacing: -0.05em;
 }
 .catalog-intro {
@@ -808,7 +808,7 @@
   background: linear-gradient(0deg, #201c19e8, transparent 72%);
 }
 .catalog-page .activity-grid h2 {
-  font-size: clamp(1.5rem, 2.6vw, 3.375rem);
+  font-size: clamp(1.5rem, 2.6 * var(--type-vw), 3.375rem);
 }
 .restaurant-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -822,7 +822,7 @@
   grid-column: span 2;
 }
 .restaurant-grid h2 {
-  font-size: clamp(2.375rem, 4.6vw, 4.875rem);
+  font-size: clamp(2.375rem, 4.6 * var(--type-vw), 4.875rem);
 }
 .restaurant-grid > button > small {
   background: var(--paper);
@@ -873,7 +873,7 @@
   margin: auto;
 }
 .dish-show h2 {
-  font-size: clamp(4rem, 12vw, 11.875rem);
+  font-size: clamp(4rem, 12 * var(--type-vw), 11.875rem);
 }
 .collection-panel > .collection-photo {
   height: min(38dvh, 23.125rem);
@@ -921,10 +921,10 @@
   }
 }
 .story-cover h1 {
-  font-size: clamp(6.875rem, 25vw, 25rem);
+  font-size: clamp(6.875rem, 25 * var(--type-vw), 25rem);
 }
 .story-lead {
-  font-size: clamp(2.25rem, 4.4vw, 4.75rem);
+  font-size: clamp(2.25rem, 4.4 * var(--type-vw), 4.75rem);
   max-width: 29ch;
 }
 .story-lead + p {
@@ -1067,7 +1067,7 @@
   background: var(--paper);
   color: var(--ink);
   border-radius: 0.1875rem;
-  font-size: clamp(0.75rem, 1.1vw, 1rem);
+  font-size: clamp(0.75rem, 1.1 * var(--type-vw), 1rem);
   padding: 0.1875rem 0.375rem;
 }
 .map-stops button:has(b) {
@@ -1135,7 +1135,7 @@
 }
 .trip-step-1 h1 {
   padding: 1.375rem var(--g);
-  font-size: clamp(3.75rem, 6vw, 6.5rem);
+  font-size: clamp(3.75rem, 6 * var(--type-vw), 6.5rem);
 }
 .trip-step-1 .builder-main > p {
   align-self: center;
@@ -1276,7 +1276,7 @@
 }
 .feature-strip h3,
 .guest-reviews blockquote {
-  font: 400 clamp(1.3125rem, 2vw, 2.125rem)/1.2 var(--serif);
+  font: 400 clamp(1.3125rem, 2 * var(--type-vw), 2.125rem)/1.2 var(--serif);
 }
 .feature-strip p {
   margin-top: 0.5rem;
@@ -1286,7 +1286,7 @@
   padding: clamp(2.5rem, 6vw, 6.25rem) var(--g);
 }
 .days-wall h2 {
-  font-size: clamp(3rem, 5vw, 5.625rem);
+  font-size: clamp(3rem, 5 * var(--type-vw), 5.625rem);
 }
 .days-wall .catalog-intro p {
   max-width: 36ch;
@@ -1316,7 +1316,7 @@
   flex: 3;
 }
 .excursions h3 {
-  font-size: clamp(1.375rem, 2.3vw, 2.5rem);
+  font-size: clamp(1.375rem, 2.3 * var(--type-vw), 2.5rem);
 }
 .excursions .collection-photo {
   position: absolute;
@@ -1355,7 +1355,7 @@
 }
 .food-slider h3,
 .food-slider h4 {
-  font: 400 clamp(1.5rem, 3.3vw, 3.5rem)/1.1 var(--serif);
+  font: 400 clamp(1.5rem, 3.3 * var(--type-vw), 3.5rem)/1.1 var(--serif);
   margin: 0;
 }
 .food-slider p {
@@ -1660,7 +1660,7 @@
 }
 .gallery-caption {
   margin: 0;
-  font-size: clamp(1.75rem, 3.8vw, 4rem);
+  font-size: clamp(1.75rem, 3.8 * var(--type-vw), 4rem);
 }
 .gallery-stage .gallery-control {
   padding: 0;
@@ -1725,7 +1725,7 @@
   color: white;
 }
 .season-description h2 {
-  font-size: clamp(2rem, 3.5vw, 3.625rem);
+  font-size: clamp(2rem, 3.5 * var(--type-vw), 3.625rem);
   margin-bottom: 0.75rem;
 }
 .planner-submit {
@@ -1774,7 +1774,7 @@
     display: contents;
   }
   .trip-builder:not(.trip-step-1) .builder-main h1 {
-    font-size: clamp(2.625rem, 12.64vw, 4.375rem);
+    font-size: clamp(2.625rem, 12.64 * var(--type-vw), 4.375rem);
     margin: 0;
     padding: 0.375rem 1.25rem 0.75rem;
     line-height: 1;
@@ -1834,7 +1834,7 @@
   .trip-step-3 .builder-main h1 {
     color: white;
     padding-top: 1.5rem !important;
-    font-size: clamp(4.25rem, 21.65vw, 6.75rem) !important;
+    font-size: clamp(4.25rem, 21.65 * var(--type-vw), 6.75rem) !important;
   }
   .trip-step-3 .people-picks {
     background: white;
@@ -1973,7 +1973,7 @@
   background: var(--paper);
 }
 .booking-grid .panel-copy h2 {
-  font-size: clamp(1.625rem, 3.3vw, 3.25rem);
+  font-size: clamp(1.625rem, 3.3 * var(--type-vw), 3.25rem);
   line-height: 1;
 }
 .collection-form button:disabled {

@@ -1,4 +1,5 @@
 "use client";
+import { RotatingCards } from "./RotatingCards";
 import { PhotoSweep } from "./PhotoSweep";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { Action, Icon, Photo, SafariLogo } from "./Media";
@@ -151,7 +152,6 @@ export function Stays() {
 }
 export function Activities() {
   const [active, setActive] = useState(1);
-
   return (
     <section
       id="activities"
@@ -165,7 +165,12 @@ export function Activities() {
           out until the stars.
         </p>
       </div>
-      <div className="panels" role="group" aria-label="Safari activities">
+      <RotatingCards
+        className="panels"
+        label="Safari activities"
+        count={activities.length}
+        advance={() => setActive((i) => (i + 1) % activities.length)}
+      >
         {activities.map(([time, name, photo, copy, where, cost], i) => (
           <button
             className="activity depth-track"
@@ -203,7 +208,7 @@ export function Activities() {
             </span>
           </button>
         ))}
-      </div>
+      </RotatingCards>
       <div className="row end-row">
         <p>Can’t choose? Tell us what you love and we’ll plan the days.</p>
         <div className="actions">

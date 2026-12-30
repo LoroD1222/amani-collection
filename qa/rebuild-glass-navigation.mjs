@@ -28,7 +28,7 @@ for (const engine of ["chromium", "webkit"]) {
           width: parseFloat(style.width),
           duration: style.transitionDuration,
           fill: style.backgroundImage,
-          blur: getComputedStyle(el, "::before").getPropertyValue(
+          blur: style.getPropertyValue(
             "backdrop-filter",
           ),
         };
@@ -53,9 +53,17 @@ for (const engine of ["chromium", "webkit"]) {
       );
       receipt.checks.push(name);
     };
+    async function checkClear(name) {
+      await page.waitForFunction(() => {
+        const indicator = document.querySelector(".glass-indicator");
+        return indicator && getComputedStyle(indicator).opacity === "0";
+      });
+      receipt.checks.push(name);
+    }
     await page.goto(base + "/restaurants");
     await page.evaluate(() => document.fonts.ready);
-    await checkSelected(link("Dining"), "Current restaurant route");
+    await checkClear("Current route has no resting highlight");
+    assert.equal(await nav.evaluate((el) => getComputedStyle(el, "::before").content), "none");
     await nav.locator("..").screenshot({ path: folder + "/header-1038.png" });
     const padding = await link("Dining").evaluate((el) => ({
       inline: parseFloat(getComputedStyle(el).paddingInlineStart),
@@ -66,6 +74,8 @@ for (const engine of ["chromium", "webkit"]) {
       padding.inline >= 13 && padding.block >= 10 && padding.shell >= 58,
     );
     receipt.padding = padding;
+    await link("Dining").hover();
+    await checkSelected(link("Dining"), "Dining hover");
     const start = await measure();
     assert.match(start.blur, /blur/);
     await nav.evaluate((el) => {
@@ -103,7 +113,7 @@ for (const engine of ["chromium", "webkit"]) {
       "Rapid pointer reversal",
     );
     await page.mouse.move(550, 180);
-    await checkSelected(link("Dining"), "Pointer leave restores current route");
+    await checkClear("Pointer leave clears the highlight");
     await link("Activities").focus();
     const nextLink = engine === "webkit" ? "Alt+Tab" : "Tab";
     await page.keyboard.press(nextLink);
@@ -111,9 +121,10 @@ for (const engine of ["chromium", "webkit"]) {
       await link("Dining").evaluate((el) => el === document.activeElement),
       true,
     );
-    await checkSelected(link("Dining"), "Keyboard focus follows " + nextLink);
+    assert.ok(await link("Dining").evaluate(el => el.matches(":focus-visible")));
+    await checkClear("Keyboard focus uses its outline");
     await page.keyboard.press(nextLink);
-    await checkSelected(link("Our story"), "Keyboard focus reaches Our story");
+    assert.ok(await link("Our story").evaluate(el => el.matches(":focus-visible")));
     await page.evaluate(() => {
       window.menuRouteSamples = [];
       const start = performance.now();
@@ -174,7 +185,8 @@ for (const engine of ["chromium", "webkit"]) {
       Promise.all(el.getAnimations().map((animation) => animation.finished)),
     );
     const trigger = nav.getByRole("button", { name: "Stays", exact: true });
-    await checkSelected(trigger, "Open Stays keeps the glass highlight");
+    await page.mouse.move(550, 180);
+    await checkClear("Open Stays has no persistent glass");
     const popBounds = await popover.boundingBox(),
       triggerBounds = await trigger.boundingBox();
     assert.ok(Math.abs(popBounds.x - triggerBounds.x) < 2);
@@ -192,8 +204,8 @@ for (const engine of ["chromium", "webkit"]) {
     );
     receipt.checks.push("Stays dialog and focus return");
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await link("Activities").focus();
-    await checkSelected(link("Activities"), "Reduced-motion destination");
+    await link("Activities").hover();
+    await checkSelected(link("Activities"), "Reduced-motion hover");
     assert.ok(
       (await measure()).duration.split(",").every((v) => parseFloat(v) === 0),
     );

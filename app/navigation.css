@@ -229,9 +229,12 @@ button[aria-expanded="true"] > .nav-chevron {
     transform: none;
   }
   #site-menu {
+    inset: 0 0 auto;
     width: 100%;
+    height: auto;
+    max-height: 100dvh;
     border: 0;
-    border-radius: 0;
+    border-radius: 0 0 1rem 1rem;
     background: var(--ink);
     color: var(--paper);
     padding: max(0.75rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left));
@@ -248,13 +251,19 @@ button[aria-expanded="true"] > .nav-chevron {
   #site-menu .drawer-top .logo { width: 7.375rem; filter: none; }
   #site-menu .drawer-close { background: transparent; color: inherit; font-size: 2rem; }
   #site-menu nav { margin-top: .75rem; }
+  #site-menu nav > .cta {
+    width: 100%;
+    padding: 0;
+    margin: 0;
+  }
+  #site-menu nav > .cta > span { flex: 1; }
   #site-menu .drawer-primary > a,
   #site-menu .drawer-stays > button,
   #site-menu .drawer-secondary > a {
     padding: 0;
     min-height: 3.25rem;
     color: inherit;
-    font: 400 clamp(1.5rem, 6.5vw, 1.875rem)/1.2 var(--serif);
+    font: 400 clamp(1.5rem, 6.5 * var(--type-vw), 1.875rem)/1.2 var(--serif);
     border-radius: 0;
     border-bottom: 1px solid #ffffff2e;
   }

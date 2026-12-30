@@ -101,7 +101,7 @@ button:has(> .carousel-arrow:only-child) {
   text-align: center;
   padding: 0.5rem 0;
   min-height: 3.25rem;
-  font: 600 clamp(0.75rem, 1.1vw, 1rem)/1.2 var(--sans);
+  font: 600 clamp(0.75rem, 1.1 * var(--type-vw), 1rem)/1.2 var(--sans);
   background: var(--paper);
   color: var(--ink);
 }
@@ -135,7 +135,7 @@ button:has(> .carousel-arrow:only-child) {
   margin: 0;
 }
 .lodge-features .rate-picture h2 {
-  font-size: clamp(5rem, 10.5vw, 9.45rem);
+  font-size: clamp(5rem, 10.5 * var(--type-vw), 9.45rem);
 }
 .lodge-features .rate-picture h3 {
   margin-top: auto;
@@ -167,7 +167,7 @@ button:has(> .carousel-arrow:only-child) {
 }
 .farm-review-photo h2 {
   padding: 0 var(--farm-edge) 0.45em;
-  font-size: min(7.6vw, 7rem);
+  font-size: min(7.6 * var(--type-vw), 7rem);
   line-height: 1.04;
   letter-spacing: -0.035em;
 }
@@ -206,7 +206,7 @@ button:has(> .carousel-arrow:only-child) {
 }
 .farm-quotes blockquote {
   margin: 0 0 1.25rem;
-  font: clamp(1.4rem, 2vw, 1.875rem)/1.18 var(--serif);
+  font: clamp(1.4rem, 2 * var(--type-vw), 1.875rem)/1.18 var(--serif);
 }
 .farm-quotes figcaption {
   font-size: 1rem;
@@ -231,7 +231,7 @@ button:has(> .carousel-arrow:only-child) {
   position: absolute;
   inset: 7.5% var(--farm-edge) auto;
   margin: 0;
-  font-size: min(7vw, 6.32rem);
+  font-size: min(7 * var(--type-vw), 6.32rem);
   line-height: 1.02;
 }
 .lodge-features #getting-here .feature-strip {
@@ -316,7 +316,7 @@ button:has(> .carousel-arrow:only-child) {
   --tile-inset: clamp(1rem, 1.95vw, 1.75rem);
 }
 .lodge-features #other-stays h2 {
-  font-size: min(9.65vw, 8.7rem);
+  font-size: min(9.65 * var(--type-vw), 8.7rem);
 }
 @media (min-width: 43.8125rem) {
   .lodge-features .excursions button:not([aria-pressed="true"]) p {
@@ -439,7 +439,7 @@ button:has(> .carousel-arrow:only-child) {
   }
   .farm-review-photo h2 {
     padding-bottom: 1.5rem;
-    font-size: clamp(2.4rem, 10.5vw, 4rem);
+    font-size: clamp(2.4rem, 10.5 * var(--type-vw), 4rem);
   }
   .farm-reviews {
     display: flex;
@@ -474,7 +474,7 @@ button:has(> .carousel-arrow:only-child) {
     aspect-ratio: 1.4;
   }
   .lodge-features .arrival-map h2 {
-    font-size: clamp(2.25rem, 10.4vw, 3.5rem);
+    font-size: clamp(2.25rem, 10.4 * var(--type-vw), 3.5rem);
   }
   .farm-map-art img {
     object-fit: fill;
@@ -510,7 +510,7 @@ button:has(> .carousel-arrow:only-child) {
     margin: 0;
   }
   .lodge-features #other-stays h2 {
-    font-size: clamp(2.75rem, 12vw, 4rem);
+    font-size: clamp(2.75rem, 12 * var(--type-vw), 4rem);
   }
 }
 
@@ -527,7 +527,7 @@ button:has(> .carousel-arrow:only-child) {
   .lodge-features:not(.lobo-stay) #whats-included .scene-feature h2 {
     margin: 15.38cqw 1.25rem 0;
     max-width: 5.3em;
-    font-size: clamp(3.5rem, 18.46cqw, 5rem);
+    font-size: clamp(3.5rem, 18.46 * var(--type-cqw), 5rem);
     line-height: 1;
   }
   .lodge-features:not(.lobo-stay) #whats-included .scene-feature::after {

@@ -34,7 +34,7 @@
 }
 .lobo-camp-stay #lions-for-neighbours .scene-feature h2 {
   top: 12%;
-  font-size: 9.7vw;
+  font-size: calc(9.7 * var(--type-vw));
   letter-spacing: -0.03em;
 }
 .lobo-camp-stay #lions-for-neighbours [data-option="0"] > img:first-child {
@@ -96,7 +96,7 @@
 }
 .lobo-camp-stay .camp-opening h2 {
   margin: 0;
-  font-size: 11.68vw;
+  font-size: calc(11.68 * var(--type-vw));
   line-height: 1;
   letter-spacing: -0.03em;
 }
@@ -110,7 +110,7 @@
 }
 .camp-opening-copy > p {
   max-width: 32ch;
-  font: 400 clamp(1.25rem, 1.8vw, 2rem)/1.24 var(--serif);
+  font: 400 clamp(1.25rem, 1.8 * var(--type-vw), 2rem)/1.24 var(--serif);
 }
 .camp-opening-copy .cta {
   margin-top: 1rem;
@@ -131,16 +131,11 @@
       linear-gradient(to top, #272421de, transparent 38%);
   }
   .lobo-camp-stay #overview h2 {
-    font-size: 6.54vw;
-    white-space: nowrap;
+    font-size: calc(6.54 * var(--type-vw));
     letter-spacing: -0.02em;
   }
-  .lobo-camp-stay #lions-for-neighbours .scene-feature h2,
   .lobo-camp-stay .camp-opening h2 {
-    white-space: nowrap;
-  }
-  .lobo-camp-stay .camp-opening h2 {
-    font-size: 11.5vw;
+    font-size: calc(11.5 * var(--type-vw));
   }
   .lobo-camp-stay .overview-photos button:first-child img {
     object-position: 50% 73%;
@@ -149,7 +144,7 @@
     object-position: 50% 84%;
   }
   .lobo-camp-stay #other-stays h2 {
-    font-size: 8.15vw;
+    font-size: calc(8.15 * var(--type-vw));
   }
   .lobo-camp-stay #whats-included .scene-feature[data-option="0"] img {
     inset: -171.7% auto auto 0;
@@ -160,7 +155,7 @@
     top: 11%;
   }
   .lobo-camp-stay .food-feature .big-scene h2 {
-    font-size: 10.15vw;
+    font-size: calc(10.15 * var(--type-vw));
   }
 }
 @media (max-width: 43.75rem) {
@@ -178,7 +173,7 @@
   }
   .lobo-camp-stay #lions-for-neighbours .scene-feature h2 {
     top: 10%;
-    font-size: 16.28vw;
+    font-size: calc(16.28 * var(--type-vw));
   }
   .lobo-camp-stay #lions-for-neighbours [data-option="0"] > img:first-child {
     inset: -56.25% auto auto -52.56%;
@@ -213,7 +208,7 @@
   }
   .lobo-camp-stay .camp-opening h2 {
     color: var(--ink);
-    font-size: 18.46vw;
+    font-size: calc(18.46 * var(--type-vw));
     max-width: 8ch;
   }
   .camp-opening-copy {
@@ -241,7 +236,7 @@
     margin: 0.625rem 0 2.5rem;
   }
   .lobo-camp-stay #overview h2 {
-    font-size: 11.35vw;
+    font-size: calc(11.35 * var(--type-vw));
     line-height: 1.02;
     letter-spacing: -0.012em;
   }

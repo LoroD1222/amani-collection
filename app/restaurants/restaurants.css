@@ -2,10 +2,10 @@
   padding-block: 4.445vw 8.333vw;
 }
 .page-restaurants .catalog-wall h1 {
-  font-size: 7.65vw;
+  font-size: calc(7.65 * var(--type-vw));
   line-height: 1.04;
   letter-spacing: -0.03em;
-  white-space: nowrap;
+  white-space: normal;
 }
 .page-restaurants .catalog-intro {
   margin-block: 2.222vw;
@@ -16,7 +16,7 @@
 }
 .page-restaurants .catalog-intro button {
   padding: 0.75em 1.25em;
-  font-size: clamp(0.875rem, 1.111vw, 1.125rem);
+  font-size: clamp(0.875rem, 1.111 * var(--type-vw), 1.125rem);
   font-weight: 600;
 }
 .page-restaurants .catalog-intro button[aria-pressed="true"] {
@@ -24,7 +24,7 @@
   color: white;
 }
 .page-restaurants .catalog-intro p {
-  font-size: clamp(1rem, 1.18vw, 1.25rem);
+  font-size: clamp(1rem, 1.18 * var(--type-vw), 1.25rem);
   opacity: 0.8;
 }
 .page-restaurants .restaurant-grid {
@@ -55,18 +55,18 @@
   gap: clamp(0.375rem, 0.694vw, 0.75rem);
 }
 .page-restaurants .restaurant-card-copy h2 {
-  font-size: clamp(1.75rem, 3.611vw, 4rem);
+  font-size: clamp(1.75rem, 3.611 * var(--type-vw), 4rem);
   line-height: 1.06;
   letter-spacing: -0.015em;
 }
 .page-restaurants .restaurant-card-copy p:first-child,
 .page-restaurants .restaurant-card-copy small,
 .page-restaurants .restaurant-grid > button > small {
-  font-size: clamp(0.8125rem, 1.042vw, 1.0625rem);
+  font-size: clamp(0.8125rem, 1.042 * var(--type-vw), 1.0625rem);
   font-weight: 500;
 }
 .page-restaurants .restaurant-card-copy p:nth-of-type(2) {
-  font-size: clamp(0.9375rem, 1.18vw, 1.25rem);
+  font-size: clamp(0.9375rem, 1.18 * var(--type-vw), 1.25rem);
   line-height: 1.55;
 }
 .page-restaurants .restaurant-grid > button > small {
@@ -99,7 +99,7 @@
   );
 }
 .page-restaurants .reservations-picture h2 {
-  font-size: 9.722vw;
+  font-size: calc(9.722 * var(--type-vw));
   letter-spacing: -0.03em;
 }
 .page-restaurants .table-contact p {
@@ -179,7 +179,7 @@
     top: 7.9167%;
   }
   .page-restaurants .table-contact .cta {
-    font-size: clamp(0.8125rem, 1.111vw, 1.125rem);
+    font-size: clamp(0.8125rem, 1.111 * var(--type-vw), 1.125rem);
   }
   .page-restaurants .dining-reservations dl {
     top: 87.083%;
@@ -192,7 +192,7 @@
     padding: 1.25rem 1.25rem 4.5rem;
   }
   .page-restaurants .catalog-wall h1 {
-    font-size: clamp(2.5rem, 11.693vw, 4rem);
+    font-size: clamp(2.5rem, 11.693 * var(--type-vw), 4rem);
     line-height: 1;
     letter-spacing: 0;
     max-width: none;
@@ -269,7 +269,7 @@
     max-width: none;
   }
   .page-restaurants .reservations-picture h2 {
-    font-size: 21.54vw;
+    font-size: calc(21.54 * var(--type-vw));
     letter-spacing: 0;
   }
   .page-restaurants .reservations-picture::before {

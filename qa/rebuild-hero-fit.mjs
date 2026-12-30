@@ -12,11 +12,14 @@ for (const engine of ["chromium", "webkit"]) {
   try {
     for (const [width, height] of [
       [320, 568],
+      [360, 800],
       [390, 844],
+      [430, 932],
       [768, 1024],
       [844, 390],
       [1024, 768],
       [1440, 800],
+      [1440, 1097],
       [1728, 990],
       [1792, 1008],
       [2048, 1168],
@@ -35,6 +38,26 @@ for (const engine of ["chromium", "webkit"]) {
         ).status(),
         200,
       );
+      async function checkRoof() {
+        const roof = await page.locator(".scene.current .front").evaluateAll(([front]) => {
+          if (!front) return null;
+          const style = getComputedStyle(front);
+          const photo = getComputedStyle(front.querySelector(".land"));
+          const [maskX, maskY] = style.maskPosition.split(" ");
+          const scale = parseFloat(photo.width) / 1440;
+          const width = parseFloat(style.maskSize);
+          const x = maskX.endsWith("%")
+            ? (front.clientWidth - width) * parseFloat(maskX) / 100
+            : parseFloat(maskX);
+          return {
+            visible: front.clientHeight > 0 && style.maskImage !== "none",
+            x: (x - parseFloat(photo.left)) / scale,
+            y: (parseFloat(maskY) - parseFloat(photo.top)) / scale,
+            width: width / scale,
+          };
+        });
+        return roof;
+      }
       async function check(route, slide) {
         await page.evaluate(() => document.fonts.ready);
         const metrics = await page.evaluate(() => {
@@ -51,7 +74,8 @@ for (const engine of ["chromium", "webkit"]) {
             headGap: headline.top - header.bottom,
             copyGap: controls.top - headline.bottom,
             bottomGap: limit - controls.bottom,
-            thumbGap: limit - (rect(".hero .picker")?.bottom ?? 0),
+            heroHeight: rect("#home")?.height,
+            pickerGap: (rect(".hero .picker")?.top ?? 0) - controls.bottom,
           };
         });
         function expectFit(ok, message) {
@@ -66,14 +90,14 @@ for (const engine of ["chromium", "webkit"]) {
           metrics.copyGap >= -1,
           id + " headline/copy " + metrics.copyGap,
         );
-        // In a very short landscape window, a stay masthead can scroll slightly.
-        if (height >= 568 || route === "/")
+        if (route === "/") {
+          expectFit(metrics.heroHeight > height, id + " hero height " + metrics.heroHeight);
+          expectFit(metrics.pickerGap >= 0, id + " picker overlaps controls");
+        } else if (height >= 568)
           expectFit(
             metrics.bottomGap >= -1,
             id + " action " + metrics.bottomGap,
           );
-        if (route === "/" && width <= 700)
-          expectFit(metrics.thumbGap >= -1, id + " picker " + metrics.thumbGap);
         receipts.push({ engine, width, height, route, slide, ...metrics });
       }
       for (let i = 0; i < 4; i++) {
@@ -81,8 +105,37 @@ for (const engine of ["chromium", "webkit"]) {
           .locator(".picker button")
           .nth(i)
           .evaluate((el) => el.click());
+        // Cutout bounds measured in the original 1440-wide photos.
+        const expected = [[0, 656, 1440], null, [380, 145, 842], [445, 268, 500]][i];
+        const roof = await checkRoof();
+        if (expected) {
+          assert.ok(roof?.visible, engine + " missing roof at " + width);
+          for (const [j, key] of ["x", "y", "width"].entries()) {
+            assert.ok(Math.abs(roof[key] - expected[j]) < 1,
+              [engine, width, i, key, roof[key], expected[j]].join(" "));
+          }
+        }
+        if (i === 0 && (width === 390 || (width === 1440 && height === 1097))) {
+          const frame = await page.locator(".scene.current").evaluate((scene) => {
+            const photo = scene.querySelector(".land").getBoundingClientRect();
+            const title = scene.querySelector("h1");
+            return [photo.left, photo.top, title.offsetTop, parseFloat(getComputedStyle(title).fontSize)];
+          });
+          // Approved Lamai hero instances 120:1788 (phone) and 29:751 (desktop).
+          const design = width === 390 ? [-79, -168, 95.59, 55.325] : [0, -630, 230, 131];
+          frame.forEach((value, j) => assert.ok(Math.abs(value - design[j]) < 1,
+            engine + " " + width + " Lamai frame " + frame + " expected " + design));
+        }
         await check("/", i);
       }
+      const picker = page.getByRole("group", { name: "Featured stays" });
+      await picker.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
+      const eserian = picker.locator("button").nth(1);
+      await eserian.click();
+      await page.waitForFunction(() => document.querySelector(".scene.current")?.classList.contains("eserian"));
+      assert.equal(await eserian.getAttribute("aria-pressed"), "true");
+      await page.getByRole("link", { name: "See the stays", exact: true }).first().click();
+      await page.waitForURL("**/#stays");
       for (const slug of Object.keys(stays)) {
         const route = "/properties/" + slug;
         await page.goto(base + route);

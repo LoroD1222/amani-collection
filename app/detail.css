@@ -17,7 +17,7 @@
   --edge: var(--g);
   --space: clamp(4.25rem, 8.33333vw, 8.75rem);
   --sub: clamp(2rem, 4.44445vw, 4.875rem);
-  --intro: clamp(1.125rem, 1.45833vw, 1.5rem);
+  --intro: clamp(1.125rem, 1.45833 * var(--type-vw), 1.5rem);
 }
 .detail .cream {
   background: var(--cream);
@@ -76,7 +76,7 @@
 }
 .detail .lead,
 .days h3 {
-  font: 400 clamp(1.75rem, 2.916667vw, 3.125rem)/1.24 var(--serif);
+  font: 400 clamp(1.75rem, 2.916667 * var(--type-vw), 3.125rem)/1.24 var(--serif);
   letter-spacing: -0.01em;
 }
 .detail .duo {
@@ -111,7 +111,7 @@
   --height: 62.5vw;
   --top: 7.635vw;
   --left: 3.16vw;
-  --size: 23.75vw;
+  --size: calc(23.75 * var(--type-vw));
   --base: 3vw;
   --tall: 108.89%;
   --mask: url(/media/sub-PhotoEserian1.svg);
@@ -137,7 +137,7 @@
   --width: 135%;
   --tall: 127.15%;
   --top: 7.9vw;
-  --size: 21.7361vw;
+  --size: calc(21.7361 * var(--type-vw));
   --base: 3.333vw;
   --mask: url(/media/sub-PhotoBalloon1.svg);
   --mask-size: 24.28125vw 30.75vw;
@@ -161,7 +161,7 @@
   margin-top: 1.75rem;
   display: flex;
   gap: clamp(0.875rem, 2.5vw, 2.25rem);
-  font: clamp(1.25rem, 1.80556vw, 2rem)/1.24 var(--serif);
+  font: clamp(1.25rem, 1.80556 * var(--type-vw), 2rem)/1.24 var(--serif);
 }
 .page-activities .cover-copy a {
   display: flex;
@@ -172,7 +172,7 @@
 }
 .page-restaurants {
   --top: 9.45833vw;
-  --size: 16.25vw;
+  --size: calc(16.25 * var(--type-vw));
   --base: 3.333vw;
   --shift: -17.442%;
   --tall: 125.58%;
@@ -192,7 +192,7 @@
 .page-our-story {
   --height: 62.5vw;
   --top: 6.667vw;
-  --size: 34.16667vw;
+  --size: calc(34.16667 * var(--type-vw));
   --tall: 106.778%;
   --mask: url(/media/sub-PhotoTheLawnAtSafariLodge1.svg);
   --mask-size: 20.139vw 20.694vw;
@@ -213,7 +213,7 @@
 .page-thank-you {
   --top: 7.95139vw;
   --height: 62.5vw;
-  --size: 27.08333vw;
+  --size: calc(27.08333 * var(--type-vw));
   --wash: linear-gradient(#272421cc, #27242180 40%, #2724216b 65%, #272421f0);
 }
 .page-thank-you .lead + p {
@@ -222,7 +222,7 @@
 .page-not-found {
   --height: 62.5vw;
   --top: 8.144vw;
-  --size: 34.79vw;
+  --size: calc(34.79 * var(--type-vw));
   --x: 44.444vw;
   --y: 1.389vw;
   --w: 55.556vw;
@@ -263,7 +263,7 @@
 .page-contact {
   --height: 56.944vw;
   --top: 10.306vw;
-  --size: 20.69444vw;
+  --size: calc(20.69444 * var(--type-vw));
   --x: 34.028vw;
   --y: -3.125vw;
   --w: 47.22vw;
@@ -271,7 +271,7 @@
 }
 .page-your-route {
   --top: 11.65vw;
-  --size: 14.65vw;
+  --size: calc(14.65 * var(--type-vw));
   --x: 23.61vw;
   --y: -4.167vw;
   --w: 52.78vw;
@@ -303,7 +303,7 @@
 }
 .page-privacy-policy {
   --top: 13.61vw;
-  --size: 9.722vw;
+  --size: calc(9.722 * var(--type-vw));
   --left: 2.36vw;
   --base: 2.64vw;
 }
@@ -384,7 +384,7 @@
   border-bottom: none;
 }
 .editorial-list h3 {
-  font-size: clamp(1.625rem, 2.222vw, 2.375rem);
+  font-size: clamp(1.625rem, 2.222 * var(--type-vw), 2.375rem);
   line-height: 1.24;
   letter-spacing: -0.01em;
   margin-bottom: 0.375rem;
@@ -446,7 +446,7 @@
 }
 .detail .scene-card h3,
 .policy article h2 {
-  font-size: clamp(1.75rem, 3.05556vw, 3.25rem);
+  font-size: clamp(1.75rem, 3.05556 * var(--type-vw), 3.25rem);
   line-height: 1.08;
 }
 #serengeti .scene-card:first-child,
@@ -462,7 +462,7 @@
 .more-days .scene-card h3,
 .policy article h2,
 .page-our-story .editorial-list h3 {
-  font-size: clamp(1.625rem, 2.36111vw, 2.625rem);
+  font-size: clamp(1.625rem, 2.36111 * var(--type-vw), 2.625rem);
   line-height: 1.24;
   letter-spacing: -0.01em;
 }
@@ -517,7 +517,7 @@
 .policy nav h2,
 .terms h3,
 .evenings h3 {
-  font: 400 clamp(1.375rem, 1.80556vw, 2rem)/1.24 var(--serif);
+  font: 400 clamp(1.375rem, 1.80556 * var(--type-vw), 2rem)/1.24 var(--serif);
   letter-spacing: -0.005em;
   margin: 0;
 }
@@ -793,11 +793,11 @@
     0 0 0.4375rem #faf7f2;
 }
 .park-name {
-  font: 2.917cqw/1.24 var(--serif);
+  font: calc(2.917 * var(--type-cqw))/1.24 var(--serif);
   letter-spacing: -0.01em;
 }
 .place-name {
-  font: 500 1.042cqw/1.45 var(--sans);
+  font: 500 calc(1.042 * var(--type-cqw))/1.45 var(--sans);
 }
 .route-landscape > small {
   left: 1%;
@@ -916,7 +916,7 @@
   padding: 1.125rem 0;
   display: block;
   width: 100%;
-  font: 400 clamp(1.75rem, 2.91667vw, 3.25rem)/1.24 var(--serif);
+  font: 400 clamp(1.75rem, 2.91667 * var(--type-vw), 3.25rem)/1.24 var(--serif);
   color: #72685e;
   letter-spacing: -0.01em;
   transition: color 0.2s;
@@ -938,7 +938,7 @@
 }
 .crater {
   --height: 59.028vw;
-  --size: 20.486vw;
+  --size: calc(20.486 * var(--type-vw));
   --top: 6.111vw;
   --x: 20.833vw;
   --y: -9.236vw;
@@ -1018,7 +1018,7 @@
 }
 .tariff button span {
   display: block;
-  font: clamp(1.625rem, 2.2222vw, 2.375rem)/1.24 var(--serif);
+  font: clamp(1.625rem, 2.2222 * var(--type-vw), 2.375rem)/1.24 var(--serif);
   margin-bottom: 0.125rem;
 }
 .nightly {
@@ -1068,7 +1068,7 @@
   border-radius: 0.25rem;
 }
 .stay-heading {
-  font: clamp(2.25rem, 3.611vw, 3.875rem)/1.06 var(--serif);
+  font: clamp(2.25rem, 3.611 * var(--type-vw), 3.875rem)/1.06 var(--serif);
   letter-spacing: -0.015em;
 }
 .reserve {
@@ -1491,7 +1491,7 @@ html:has(.reserve) {
     min-height: 18.125rem;
   }
   .page-privacy-policy .cover h1 {
-    font-size: 23vw;
+    font-size: calc(23 * var(--type-vw));
     left: 1rem;
     transform: none;
   }
@@ -1516,7 +1516,7 @@ html:has(.reserve) {
     padding-block: 3.75rem;
   }
   .detail .spread h2:not(.lead):not(.policy h2) {
-    font-size: clamp(2.125rem, 10.4vw, 3.375rem);
+    font-size: clamp(2.125rem, 10.4 * var(--type-vw), 3.375rem);
     line-height: 1.08;
   }
   .detail .mosaic-days,
@@ -1631,7 +1631,7 @@ html:has(.reserve) {
     font-size: 0.9375rem;
   }
   .nightly span {
-    font-size: clamp(1.75rem, 7.8vw, 2.625rem);
+    font-size: clamp(1.75rem, 7.8 * var(--type-vw), 2.625rem);
   }
   .detail .next-stays .scene-card {
     min-height: 30.625rem;
@@ -1665,7 +1665,7 @@ html:has(.reserve) {
   }
 }
 .detail .directions h2 {
-  font-size: clamp(2.25rem, 3.6111vw, 3.875rem);
+  font-size: clamp(2.25rem, 3.6111 * var(--type-vw), 3.875rem);
   line-height: 1.06;
   letter-spacing: -0.015em;
 }
@@ -1792,7 +1792,7 @@ html:has(.reserve) {
     font-size: calc(var(--size) * 0.94);
   }
   .detail.page-privacy-policy .cover h1 {
-    font-size: 23vw;
+    font-size: calc(23 * var(--type-vw));
   }
   .detail .cover .cover-copy .lead {
     margin-bottom: 0.875rem;
@@ -1840,7 +1840,7 @@ html:has(.reserve) {
     line-height: 2.375rem;
   }
   .detail .nightly span {
-    font-size: min(4.7222vw, 4.25rem);
+    font-size: min(4.7222 * var(--type-vw), 4.25rem);
     line-height: 1.12;
   }
   .detail .spread.write {

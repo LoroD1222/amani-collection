@@ -1,0 +1,55 @@
+/* Move the image inside its frame so the label and hit area stay steady. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .panels > .activity,
+  .excursions > button,
+  .route-cards > .trip-card,
+  :is(.activity-grid, .restaurant-grid, .overview-photos, .gallery-thumbs, .wish-grid) > button,
+  .nav-stay-list a {
+    & > :is(.photo, .collection-photo),
+    & > picture > .collection-photo {
+      transition: transform 360ms ease-out, object-position 400ms ease-in-out;
+    }
+    &:hover > :is(.photo, .collection-photo),
+    &:hover > picture > .collection-photo {
+      transform: scale(1.045);
+    }
+  }
+
+  .activity .time .media-icon {
+    transition: rotate 280ms ease-out;
+  }
+  .activity:hover .time .media-icon {
+    rotate: 90deg;
+  }
+
+  .cta > span,
+  :is(.choice-row, .step-counter, .month-grid, .gallery-control) button,
+  .solid-action,
+  .panel-close {
+    transition: box-shadow 180ms ease-out, background-color 180ms ease-out;
+  }
+  .cta:not(:disabled):hover > span,
+  :is(.choice-row, .step-counter, .month-grid, .gallery-control) button:enabled:hover,
+  .solid-action:not(:disabled):hover,
+  .panel-close:hover {
+    box-shadow: inset 0 0 0 0.125rem currentColor;
+  }
+
+  :is(.request, .collection-form) :is(input, textarea) {
+    transition: border-color 180ms ease-out, box-shadow 180ms ease-out;
+    &:enabled:hover:not(:focus) {
+      border-color: var(--clay);
+      box-shadow: inset 0 0 0 0.0625rem var(--clay);
+    }
+  }
+
+  :is(.channels, .policy nav, .contact-rows) a {
+    text-decoration: underline solid transparent;
+    text-underline-offset: 0.22em;
+    transition: text-decoration-color 180ms ease-out, text-underline-offset 180ms ease-out;
+    &:hover {
+      text-decoration-color: currentColor;
+      text-underline-offset: 0.32em;
+    }
+  }
+}

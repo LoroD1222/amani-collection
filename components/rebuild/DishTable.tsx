@@ -125,10 +125,10 @@ export function DishTable({
             "--label-x": unit(Math.sign(slot) * 12),
             "--title-x": unit(p.title[0]),
             "--title-y": unit(p.title[1]),
-            "--size": unit(p.title[2]),
+            "--size": `calc(${p.title[2]} * var(--type-cqw))`,
             "--mt-x": unit(p.phoneTitle[0]),
             "--mt-y": unit(p.phoneTitle[1]),
-            "--mt-size": unit(p.phoneTitle[2]),
+            "--mt-size": `calc(${p.phoneTitle[2]} * var(--type-cqw))`,
           } as CSSProperties;
           return (
             <div

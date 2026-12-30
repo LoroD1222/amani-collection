@@ -452,7 +452,6 @@ export default function Hero() {
   const [manual, setManual] = useState(false);
   const { choose } = useSelection();
   const heroRef = useRef<HTMLElement>(null);
-  const sceneryRef = useRef<HTMLDivElement>(null);
   const [atHeroTop, setAtHeroTop] = useState(true);
   useEffect(() => {
     const header = heroRef.current?.querySelector("header");
@@ -488,44 +487,6 @@ export default function Hero() {
       clearTimeout(advance);
     };
   }, [play, manual, active, atHeroTop]);
-  useEffect(() => {
-    if (!atHeroTop || !play || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    const stage = sceneryRef.current?.parentElement;
-    const scene = stage?.querySelector<HTMLElement>(".scene.current");
-    const title = scene?.querySelector<HTMLElement>(".headline");
-    if (!stage || !scene || !title) return;
-
-    let frame = 0;
-    let x = 0;
-    let y = 0;
-    const pan = () => {
-      frame = 0;
-      const bounds = stage.getBoundingClientRect();
-      const across = (x - bounds.left) / bounds.width - 0.5;
-      const down = (y - bounds.top) / bounds.height - 0.5;
-      scene.style.translate = `${across * 2.6}% ${down * 2.6}%`;
-      title.style.translate = `${-across * 5}% ${-down * 32}px`;
-    };
-    const move = (event: PointerEvent) => {
-      if (event.pointerType === "touch") return;
-      x = event.clientX;
-      y = event.clientY;
-      if (!frame) frame = requestAnimationFrame(pan);
-    };
-    const reset = () => {
-      cancelAnimationFrame(frame);
-      frame = 0;
-      scene.style.removeProperty("translate");
-      title.style.removeProperty("translate");
-    };
-    stage.addEventListener("pointermove", move, { passive: true });
-    stage.addEventListener("pointerleave", reset);
-    return () => {
-      stage.removeEventListener("pointermove", move);
-      stage.removeEventListener("pointerleave", reset);
-      reset();
-    };
-  }, [active, atHeroTop, play]);
   function select(i: number) {
     prepare(i);
     setActive(i);
@@ -542,7 +503,7 @@ export default function Hero() {
     >
       <div className={"stage" + (manual ? " paused" : "")}>
         <Menu property={property} />
-        <div className="hero-scenery" ref={sceneryRef}>
+        <div className="hero-scenery">
           {scenes.map(({ photo, title }, i) => (active === i || prepared.includes(i)) && (
             <div
               aria-hidden={i !== active}

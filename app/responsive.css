@@ -1,35 +1,46 @@
-/* Keep the lead story, location and booking actions in the same viewport. */
+/* Keep the art at its design proportions and let the stay picker follow it in flow. */
 @media (min-width: 43.8125rem) {
   .collection-home .stage {
-    height: min(68.05556vw, calc(100svh - 7rem), 56rem);
-    min-height: min(38rem, 84svh);
+    height: min(68.05556vw, 61.25rem);
+    min-height: max(38rem, calc(100lvh - 3rem));
   }
   .collection-home .headline {
-    font-size: min(var(--title), 6.5rem, 13svh);
+    font-size: min(var(--title), 6.5rem, 13 * var(--type-svh));
     top: max(7.25rem, var(--top));
+  }
+  .collection-home .scene.lamai .headline {
+    font-size: var(--headline-size);
+    top: var(--headline-top);
+    left: 0;
+  }
+  /* Fill tall desktop stages and keep the roof mask tied to the same photo. */
+  .collection-home .scene.estate {
+    --w: max(100cqw, 142cqh);
+    --x: calc((100cqw - var(--w)) / 2);
+    --estate-title-size: min(var(--title), 6.5rem, 13 * var(--type-svh));
+    --y: max(5.51cqh, calc(7.25rem + var(--estate-title-size) - var(--w) * 268 / 1440));
+  }
+  .collection-home .scene.estate :is(.land, .sky) {
+    width: var(--w);
+    left: var(--x);
+  }
+  .collection-home .scene.estate .headline {
+    top: min(var(--top), calc(var(--y) + var(--w) * 268 / 1440 - var(--estate-title-size)));
+    --lettering-exit-distance: 0.08em;
   }
   .new-stay .stay-hero[data-stay] {
     max-height: min(100svh, 59rem);
   }
-
-  .collection-home .scene.lamai {
-    --pos: center 6.9%;
-  }
-  .collection-home .scene.lodge {
-    --pos: 63.55% 98.66%;
-  }
-  .collection-home .scene.estate {
-    --pos: 47.34% 104.88%;
-  }
 }
 @media (max-width: 43.75rem) {
-  .collection-home .hero,
+  .collection-home .hero {
+    height: auto;
+  }
   .collection-home .stage {
-    height: clamp(
-      30rem,
-      calc(100svh - 5.25rem - env(safe-area-inset-bottom)),
-      47.5rem
-    );
+    height: max(41rem, calc(100lvh - 2.5rem));
+  }
+  .collection-home .hero-bottom {
+    bottom: 1.5rem;
   }
   .new-stay .stay-hero[data-stay] {
     max-height: max(
@@ -38,15 +49,12 @@
     );
   }
   .collection-home .hero .picker {
-    top: auto;
-    bottom: 1.25rem;
+    position: relative;
+    inset: auto;
+    padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
   }
 }
 @media (min-width: 43.8125rem) and (max-height: 35rem) {
-  .collection-home .stage {
-    height: max(100svh, 23rem);
-    min-height: 0;
-  }
   .collection-home .hero-bottom {
     flex-direction: row;
     align-items: flex-end;
@@ -76,6 +84,7 @@
 @media (min-width: 90rem) {
   :root {
     --content-gutter: max(
+      var(--g),
       calc(2.5rem + (100vw - 90rem) * 0.16),
       calc((100% - 110rem) / 2)
     );
@@ -98,7 +107,7 @@
     margin-inline: var(--content-gutter);
   }
   .page-restaurants .catalog-wall h1 {
-    font-size: clamp(5.5rem, calc(6.925rem - (100vw - 90rem) * 0.045), 6.925rem);
+    font-size: clamp(5.5rem, calc(6.925rem - (100 * var(--type-vw) - 90rem) * 0.045), 6.925rem);
     margin-inline: 0;
   }
   .catalog-wall[data-audit-section="activities"] h1 {
@@ -158,7 +167,7 @@
   align-self: center;
 }
 .catalog-page .activity-grid h2 {
-  font-size: clamp(1.5rem, 2.6vw, 2.34rem);
+  font-size: clamp(1.5rem, 2.6 * var(--type-vw), 2.34rem);
 }
 /* Keep the full-width story within a single screen on large desktops. */
 @media (width > 90rem) {
@@ -178,10 +187,10 @@
     max-height: max(40rem, min(100svh, 56rem));
   }
   .detail .cover h1 {
-    font-size: min(var(--size), 46svh);
+    font-size: min(var(--size), 46 * var(--type-svh));
   }
   .page-our-story .story-cover h1 {
-    font-size: min(36.282vw, 60svh);
+    font-size: min(36.282 * var(--type-vw), 60 * var(--type-svh));
   }
 }
 @media (min-width: 64.0625rem) {
@@ -292,7 +301,7 @@
     display: none;
   }
   .new-stay:is(.eserian-stay,.farmhouse-stay,.safari-lodge-stay) #questions h2 {
-    font-size: clamp(3rem,16.92vw,4.125rem);
+    font-size: clamp(3rem,16.92 * var(--type-vw),4.125rem);
     line-height: 1;
     max-width: 8ch;
   }

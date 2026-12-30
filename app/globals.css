@@ -8,6 +8,21 @@
   --button: #ab5723;
   --radius: 0.375rem;
 }
+/* The approved layouts use a 16px reference root. Express fluid type
+   in rem so changing the reader's font preference scales it too.
+   Keep spatial units local to each text box, especially on maps. */
+:root {
+  --type-vw: 1vw;
+  --type-cqw: 1cqw;
+  --type-svh: 1svh;
+}
+@supports (font-size: calc(1rem * (1vw / 16px))) {
+  :root {
+    --type-vw: calc(1rem * (1vw / 16px));
+    --type-cqw: calc(1rem * (1cqw / 16px));
+    --type-svh: calc(1rem * (1svh / 16px));
+  }
+}
 * {
   box-sizing: border-box;
 }
@@ -88,12 +103,12 @@ blockquote {
   letter-spacing: -0.025em;
 }
 h2 {
-  font-size: clamp(2.75rem, 6.66667vw, 7.0625rem);
+  font-size: clamp(2.75rem, 6.66667 * var(--type-vw), 7.0625rem);
 }
 h3,
 .map-panel h2,
 .activity-name {
-  font-size: clamp(2.25rem, 3.61111vw, 3.875rem);
+  font-size: clamp(2.25rem, 3.61111 * var(--type-vw), 3.875rem);
   line-height: 1.06;
   letter-spacing: -0.015em;
 }
@@ -398,26 +413,15 @@ header .glass-navigation {
 }
 @media (min-width: 60.0625rem) and (max-width: 80rem) {
   header {
-    font-size: clamp(0.875rem, 1.181vw, 1.0625rem);
+    font-size: clamp(0.875rem, 1.181 * var(--type-vw), 1.0625rem);
   }
 }
-.glass-navigation::before,
 .glass-navigation > .glass-indicator {
-  content: "";
   position: absolute;
   pointer-events: none;
   border-radius: inherit;
-}
-.glass-navigation::before {
-  inset: 0;
-  z-index: -2;
-  background: linear-gradient(160deg, #ffffff30, #b3a59514 70%, #ffffff21);
-  border: 0.0625rem solid color-mix(in srgb, currentColor 17%, transparent);
-  box-shadow: inset 0 0.0625rem 0 #ffffff61, 0 0.1875rem 0.625rem #30251912;
   -webkit-backdrop-filter: blur(1rem) saturate(125%);
   backdrop-filter: blur(1rem) saturate(125%);
-}
-.glass-navigation > .glass-indicator {
   z-index: -1;
   inset: 0.4375rem auto 0.4375rem 0;
   width: var(--glass-width);
@@ -427,14 +431,8 @@ header .glass-navigation {
   box-shadow: inset 0 0.0625rem 0.0625rem #fff9, inset 0 -0.0625rem 0.0625rem #4f341b25, 0 0.125rem 0.3125rem #33211124;
   transition: transform 580ms cubic-bezier(.42,0,.22,1), width 480ms cubic-bezier(.42,0,.22,1), opacity 200ms ease-out;
 }
-.glass-navigation[data-selected] > .glass-indicator {
+.glass-navigation[data-hovered] > .glass-indicator {
   opacity: 1;
-}
-.glass-navigation[data-initial] > .glass-indicator {
-  transition: none;
-}
-:is(.hero, .stay-hero, .story-cover, .cover) .glass-navigation::before {
-  background: linear-gradient(145deg, #25252157, #201e1b73);
 }
 :is(.hero, .stay-hero, .story-cover, .cover) .glass-navigation > .glass-indicator {
   background: linear-gradient(145deg, #fff8e83d, #ddcdb22b 60%, #ffffff45);
@@ -539,7 +537,7 @@ header .glass-navigation a[aria-current] {
   --x: -4.16667%;
   --w: 111.1111%;
   --h: 102.04082%;
-  --title: 9.09722vw;
+  --title: calc(9.09722 * var(--type-vw));
   --top: 23.46939%;
   --mask: url(/media/lamai-mask.svg);
   --size: 72.63889% 67.04082%;
@@ -553,7 +551,7 @@ header .glass-navigation a[aria-current] {
   --w: 100%;
   --y: 0;
   --h: 100%;
-  --title: 7.70833vw;
+  --title: calc(7.70833 * var(--type-vw));
   --top: 26.32653%;
 }
 .scene.eserian .land {
@@ -578,7 +576,7 @@ header .glass-navigation a[aria-current] {
   --w: 100%;
   --y: 16.53061%;
   --h: 97.95918%;
-  --title: 7.98611vw;
+  --title: calc(7.98611 * var(--type-vw));
   --top: 25.05102%;
   --mask: url(/media/lodge-mask.svg);
   --size: 58.47222% 68.67347%;
@@ -589,7 +587,7 @@ header .glass-navigation a[aria-current] {
   --w: 100%;
   --y: 5.5102%;
   --h: 97.95918%;
-  --title: 8.95833vw;
+  --title: calc(8.95833 * var(--type-vw));
   --top: 23.57143%;
   --mask: url(/media/estate-mask.svg);
   --size: 34.72222% 68.36735%;
@@ -637,7 +635,6 @@ header .glass-navigation a[aria-current] {
   text-align: center;
   letter-spacing: -0.03em;
   line-height: 1;
-  white-space: nowrap;
 }
 .hero-bottom {
   position: absolute;
@@ -696,8 +693,7 @@ header .glass-navigation a[aria-current] {
 
 /* Stays */
 .stays h2 {
-  font-size: min(7.89583vw, 7.106rem);
-  white-space: nowrap;
+  font-size: min(7.89583 * var(--type-vw), 7.106rem);
 }
 .filters {
   gap: 0.5rem;
@@ -905,6 +901,7 @@ header .glass-navigation a[aria-current] {
 .activity[aria-pressed="true"] .photo {
   object-position: var(--full) center;
 }
+
 .activity:first-child:before {
   background: linear-gradient(
     #32456ebf,
@@ -958,7 +955,7 @@ header .glass-navigation a[aria-current] {
   animation: reveal 0.4s;
 }
 .activity[aria-pressed="false"] .activity-name {
-  font-size: clamp(1.125rem, 1.59722vw, 1.75rem);
+  font-size: clamp(1.125rem, 1.59722 * var(--type-vw), 1.75rem);
   letter-spacing: -0.005em;
   line-height: 1.24;
 }
@@ -1042,7 +1039,7 @@ header .glass-navigation a[aria-current] {
   z-index: -2;
 }
 .story h2 {
-  font-size: min(9.72222vw, 8.75rem);
+  font-size: min(9.72222 * var(--type-vw), 8.75rem);
   line-height: 1;
   letter-spacing: -0.03em;
 }
@@ -1085,7 +1082,7 @@ header .glass-navigation a[aria-current] {
   position: absolute;
 }
 .terrain > span {
-  font-size: 1.04167cqw;
+  font-size: calc(1.04167 * var(--type-cqw));
   font-weight: 500;
   line-height: 1.45;
   text-shadow:
@@ -1093,20 +1090,20 @@ header .glass-navigation a[aria-current] {
     0 0 0.4375rem var(--paper);
 }
 .terrain .major {
-  font: 2.91667cqw/1.24 var(--serif);
+  font: calc(2.91667 * var(--type-cqw))/1.24 var(--serif);
   letter-spacing: -0.01em;
 }
 .terrain .credit {
   bottom: 1.95%;
   left: 1.66667%;
-  font-size: max(0.6875rem, 0.76389cqw);
+  font-size: max(0.6875rem, 0.76389 * var(--type-cqw));
   font-weight: 500;
 }
 .pin {
   display: flex;
   align-items: center;
   gap: 0.69444cqw;
-  font: 600 1.11111cqw/1.4 var(--sans);
+  font: 600 calc(1.11111 * var(--type-cqw))/1.4 var(--sans);
   padding: 0.34722cqw 0.97222cqw 0.34722cqw 0.34722cqw;
   border-radius: 0.3125rem;
   background: #faf8f4e6;
@@ -1201,8 +1198,7 @@ header .glass-navigation a[aria-current] {
   padding-block: 6.875rem;
 }
 .safaris h2 {
-  font-size: min(8.61111vw, 7.75rem);
-  white-space: nowrap;
+  font-size: min(8.61111 * var(--type-vw), 7.75rem);
 }
 .safari-grid {
   display: grid;
@@ -1226,7 +1222,7 @@ header .glass-navigation a[aria-current] {
   width: 100%;
   height: 109.09cqw;
   letter-spacing: -0.03em;
-  font: 68.18182cqw/1.2 var(--serif);
+  font: calc(68.18182 * var(--type-cqw))/1.2 var(--serif);
   text-align: center;
   background: linear-gradient(#ffffffb3 10%, #ffffff61 75%);
   background-clip: text;
@@ -1262,7 +1258,7 @@ header .glass-navigation a[aria-current] {
   background: linear-gradient(transparent, #2724218c 55%, #272421e0);
 }
 .safari-grid h3 {
-  font-size: 6.81818cqw;
+  font-size: calc(6.81818 * var(--type-cqw));
   line-height: 1.26667;
   letter-spacing: -0.005em;
 }
@@ -1272,10 +1268,10 @@ header .glass-navigation a[aria-current] {
   flex-direction: column;
 }
 .safari-grid strong {
-  font-size: max(0.875rem, 3.63636cqw);
+  font-size: max(0.875rem, 3.63636 * var(--type-cqw));
 }
 .safari-grid p {
-  font-size: max(0.875rem, 3.86364cqw);
+  font-size: max(0.875rem, 3.86364 * var(--type-cqw));
   margin-top: 0.375rem;
 }
 .safari-credit {
@@ -1327,7 +1323,7 @@ header .glass-navigation a[aria-current] {
   left: 0;
   width: 100%;
   text-align: center;
-  font-size: min(14.86111vw, 13.375rem);
+  font-size: min(14.86111 * var(--type-vw), 13.375rem);
   letter-spacing: -0.03em;
   line-height: 1;
   z-index: -2;
@@ -1368,7 +1364,7 @@ header .glass-navigation a[aria-current] {
   color: var(--deep);
 }
 .restaurants h3 {
-  font-size: min(2.5vw, 2.25rem);
+  font-size: min(2.5 * var(--type-vw), 2.25rem);
   letter-spacing: -0.005em;
   line-height: 1.16;
   margin: 0.875rem 0;
@@ -1492,7 +1488,7 @@ header .glass-navigation a[aria-current] {
   );
 }
 blockquote {
-  font-size: clamp(1.875rem, 2.91667vw, 3.125rem);
+  font-size: clamp(1.875rem, 2.91667 * var(--type-vw), 3.125rem);
   line-height: 1.24;
   letter-spacing: -0.01em;
   margin: 1.25rem 0;
@@ -1770,7 +1766,7 @@ figcaption small {
   overflow: clip;
 }
 .karibu h2 {
-  font-size: 28.61111vw;
+  font-size: calc(28.61111 * var(--type-vw));
   letter-spacing: -0.03em;
   line-height: 1;
   text-align: center;
@@ -1947,7 +1943,7 @@ footer :is(.columns nav, .columns > div:last-child, .legal) a:focus-visible::aft
     padding-inline: 1.625rem;
   }
   .preview h2 {
-    font-size: 5vw;
+    font-size: calc(5 * var(--type-vw));
   }
   .score {
     gap: 0.75rem;
@@ -1968,7 +1964,7 @@ footer :is(.columns nav, .columns > div:last-child, .legal) a:focus-visible::aft
     min-height: 45rem;
   }
   .questions h2 {
-    font-size: 5vw;
+    font-size: calc(5 * var(--type-vw));
   }
 }
 @media (max-width: 68.75rem) {
@@ -2093,7 +2089,7 @@ footer :is(.columns nav, .columns > div:last-child, .legal) a:focus-visible::aft
     grid-template-columns: 35% 1fr;
   }
   .preview h2 {
-    font-size: 4.15vw;
+    font-size: calc(4.15 * var(--type-vw));
   }
   .regions button,
   .regions button[aria-pressed="true"] {
@@ -2132,9 +2128,6 @@ footer :is(.columns nav, .columns > div:last-child, .legal) a:focus-visible::aft
   }
   .stage {
     min-height: 42.5rem;
-  }
-  .front {
-    display: none;
   }
   .hero-bottom {
     flex-direction: column;

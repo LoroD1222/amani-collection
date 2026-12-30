@@ -9,7 +9,7 @@
 }
 .page-activities .catalog-wall .choice-row button {
   padding: 0.78em 1.38em;
-  font-size: clamp(0.9375rem, 1.11vw, 1.125rem);
+  font-size: clamp(0.9375rem, 1.11 * var(--type-vw), 1.125rem);
   font-weight: 600;
 }
 .page-activities .activity-grid button {
@@ -17,12 +17,12 @@
   text-align: left;
 }
 .page-activities .activity-grid h2 {
-  font-size: clamp(1.2rem, 1.81vw, 2rem);
+  font-size: clamp(1.2rem, 1.81 * var(--type-vw), 2rem);
   line-height: 1.18;
   letter-spacing: -0.005em;
 }
 .page-activities .activity-grid small {
-  font-size: clamp(0.8125rem, 1.04vw, 1.1rem);
+  font-size: clamp(0.8125rem, 1.04 * var(--type-vw), 1.1rem);
 }
 .page-activities .activity-grid button::after {
   background: linear-gradient(transparent 50%, #27242180 84%, #272421d1);
@@ -32,7 +32,7 @@
   background: var(--cream);
 }
 .page-activities #itineraries > h2 {
-  font-size: 8.08vw;
+  font-size: calc(8.08 * var(--type-vw));
   letter-spacing: -0.032em;
   line-height: 1;
   margin: 0 var(--edge);
@@ -48,7 +48,7 @@
   height: auto;
 }
 .safari-credit-row p {
-  font-size: clamp(1rem, 1.46vw, 1.5rem);
+  font-size: clamp(1rem, 1.46 * var(--type-vw), 1.5rem);
   border-left: 1px solid #d4c4a8;
   padding-left: 1.67vw;
   color: #272421cc;
@@ -134,13 +134,13 @@
   left: 0;
   width: 100%;
   text-align: center;
-  font: 400 6.1vw/1.1 var(--serif);
+  font: 400 calc(6.1 * var(--type-vw))/1.1 var(--serif);
   letter-spacing: -0.03em;
   color: #fffffff0;
 }
 #itineraries .trip-card[data-open="true"] .trip-number,
 .mobile-trip-card .trip-number {
-  font-size: 23.06vw;
+  font-size: calc(23.06 * var(--type-vw));
   top: -10%;
   color: #ffffff9c;
 }
@@ -153,13 +153,13 @@
   pointer-events: none;
 }
 .trip-name {
-  font: 400 clamp(0.75rem, 1.11vw, 1.2rem)/1.24 var(--serif);
+  font: 400 clamp(0.75rem, 1.11 * var(--type-vw), 1.2rem)/1.24 var(--serif);
 }
 .trip-card .trip-copy {
   inset: auto 1.95vw 7.4vw;
 }
 .trip-copy h3 {
-  font-size: clamp(1.45rem, 2.64vw, 3rem);
+  font-size: clamp(1.45rem, 2.64 * var(--type-vw), 3rem);
   margin: 0.28em 0 0.18em;
   line-height: 1.12;
 }
@@ -168,7 +168,7 @@
 }
 .trip-copy p,
 .trip-copy small {
-  font-size: clamp(0.875rem, 1.18vw, 1.25rem);
+  font-size: clamp(0.875rem, 1.18 * var(--type-vw), 1.25rem);
 }
 .trip-card .cta {
   position: absolute;
@@ -190,7 +190,7 @@
   top: 7.5%;
   color: var(--ink);
   opacity: 0.78;
-  font-size: 1.04vw;
+  font-size: calc(1.04 * var(--type-vw));
 }
 .safari-itineraries .route-pin {
   left: var(--box-left);
@@ -241,19 +241,19 @@
   background: transparent;
   min-width: clamp(1.25rem, 2.08vw, 2.5rem);
   min-height: clamp(1.25rem, 2.08vw, 2.5rem);
-  font-size: clamp(0.8rem, 1.04vw, 1.1rem);
+  font-size: clamp(0.8rem, 1.04 * var(--type-vw), 1.1rem);
 }
 .safari-itineraries .day-picker button[aria-pressed="true"] {
   background: var(--clay);
 }
 .safari-itineraries :is(.day-reading, .route-price) h3 {
-  font-size: clamp(1.25rem, 1.81vw, 2.25rem);
+  font-size: clamp(1.25rem, 1.81 * var(--type-vw), 2.25rem);
   line-height: 1.24;
   margin: 0;
   letter-spacing: -0.005em;
 }
 .safari-itineraries :is(.day-reading, .route-price) p {
-  font-size: clamp(0.92rem, 1.18vw, 1.35rem);
+  font-size: clamp(0.92rem, 1.18 * var(--type-vw), 1.35rem);
   line-height: 1.55;
   margin: 0.35em 0 0;
   opacity: 0.85;
@@ -267,7 +267,7 @@
   padding-top: 0.75rem;
 }
 .safari-itineraries .day-reading strong {
-  font-size: clamp(0.78rem, 1.04vw, 1.1rem);
+  font-size: clamp(0.78rem, 1.04 * var(--type-vw), 1.1rem);
   font-weight: 500;
   opacity: 0.72;
   padding: 0 0 0.2em;
@@ -293,7 +293,7 @@
     padding: 4vw var(--edge) 8.33vw;
   }
   .page-activities .catalog-wall h1 {
-    font-size: 8.72vw;
+    font-size: calc(8.72 * var(--type-vw));
     line-height: 1.04;
     letter-spacing: -0.026em;
     margin: 0;
@@ -302,7 +302,7 @@
     margin: 1.6vw 0 2.5vw;
   }
   .page-activities .catalog-wall .catalog-intro p {
-    font-size: clamp(0.94rem, 1.18vw, 1.35rem);
+    font-size: clamp(0.94rem, 1.18 * var(--type-vw), 1.35rem);
   }
   .page-activities .activity-grid[data-complete="true"] button img {
     max-width: none;
@@ -313,7 +313,7 @@
     padding: 1.25rem var(--edge) 4.5rem;
   }
   .page-activities .catalog-wall h1 {
-    font-size: clamp(2.6rem, 13.68vw, 4.5rem);
+    font-size: clamp(2.6rem, 13.68 * var(--type-vw), 4.5rem);
     max-width: none;
     line-height: 1;
     margin: 0;
@@ -353,7 +353,7 @@
     min-height: 55vw;
   }
   .page-activities #itineraries > h2 {
-    font-size: clamp(2.5rem, 12.79vw, 4.5rem);
+    font-size: clamp(2.5rem, 12.79 * var(--type-vw), 4.5rem);
     max-width: none;
   }
   .safari-credit-row {
@@ -416,7 +416,7 @@
     margin: 10px var(--edge) 0;
   }
   .mobile-trip-card .trip-number {
-    font-size: 62vw;
+    font-size: calc(62 * var(--type-vw));
   }
   .mobile-trip-card .trip-copy {
     inset: auto 1.25rem 1.25rem;
@@ -474,7 +474,7 @@
     height: auto;
     min-height: 1.2rem;
     transform: translate(-50%, calc(-100% - 0.55rem));
-    font-size: clamp(0.63rem, 3.05vw, 0.85rem);
+    font-size: clamp(0.63rem, 3.05 * var(--type-vw), 0.85rem);
     white-space: nowrap;
     padding: 0.15em 0.45em;
   }
@@ -497,7 +497,7 @@
   }
   .safari-itineraries [data-route-selected="0"] .airport-name::after {
     content: "Airport";
-    font-size: clamp(0.63rem, 3.05vw, 0.85rem);
+    font-size: clamp(0.63rem, 3.05 * var(--type-vw), 0.85rem);
   }
   .safari-itineraries .route-day-info {
     display: block;

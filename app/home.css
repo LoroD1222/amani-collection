@@ -6,12 +6,6 @@
 
 @media (prefers-reduced-motion: no-preference) {
 
-  /* Both sides of a slideshow crossfade keep the same photo registration.
-     Only scrolling changes the camera distance. */
-  .collection-home .scene {
-    scale: 1.035;
-  }
-
   .collection-home .hero-title-reveal {
     display: block;
   }
@@ -20,15 +14,6 @@
     animation: hero-lettering-arrival 1.25s cubic-bezier(.2, .65, .25, 1) both;
   }
 
-  @media (hover: hover) and (pointer: fine) {
-    .collection-home .scene,
-    .collection-home .stage.paused .scene {
-      transition-property: opacity, translate;
-    }
-    .collection-home .scene .headline {
-      transition: translate 180ms ease-out;
-    }
-  }
 }
 
 @keyframes hero-lettering-arrival {
@@ -36,19 +21,51 @@
   to { transform: translateY(0); }
 }
 
-/* The foreground uses the same crop as the background so the roof crosses the title. */
+/* The Lamai master is 1440 × 2160. Its 1440 × 600 cutout starts
+   at source row 656, and the roof peaks near row 953. Keep both
+   layers on that same scale even when the stage height is capped. */
 .collection-home .scene.lamai {
-  --x: 0%;
-  --y: -64.2857%;
-  --w: 100%;
-  --h: 220.4082%;
+  container-type: size;
+  --w: 100cqw;
+  --h: calc(var(--w) * 1.5);
+  --x: calc((100cqw - var(--w)) / 2);
+  --headline-size: min(var(--title), 8.1875rem, 16.5 * var(--type-svh));
+  --headline-top: clamp(7.25rem, 23.46939cqh, 14.375rem);
+  --roofline: calc(var(--headline-top) + var(--headline-size) * 93 / 131);
+  --y: calc(var(--roofline) - var(--w) * 953 / 1440);
   --mask: url("/media/lamai-roof-mask.webp");
-  --pos: center 1.82292vw;
-  --size: 100% 61.22449%;
+  --pos: var(--x) calc(var(--y) + var(--w) * 656.25 / 1440);
+  --size: var(--w) auto;
+}
+/* Lodge and Farmhouse use roof outlines from a 1440 × 960 image.
+   Position the mask from the photo origin at both desktop and phone crops. */
+.collection-home .scene:is(.lodge, .estate) {
+  container-type: size;
+  --w: 100cqw;
+  --h: calc(var(--w) * 2 / 3);
+  --x: 0px;
+  --pos: calc(var(--x) + var(--w) * var(--roof-x) / 1440)
+    calc(var(--y) + var(--w) * var(--roof-y) / 1440);
+  --size: calc(var(--w) * var(--roof-width) / 1440) auto;
+}
+.collection-home .scene.lodge {
+  --mask: url(/media/lodge-mask.svg);
+  --y: 16.53cqh;
+  --roof-x: 380;
+  --roof-y: 145;
+  --roof-width: 842;
+}
+.collection-home .scene.estate {
+  --mask: url(/media/estate-mask.svg);
+  --y: 5.51cqh;
+  --roof-x: 445;
+  --roof-y: 268;
+  --roof-width: 500;
 }
 .collection-home .picker img.collection-photo {
   flex-shrink: 0;
   object-fit: cover;
+  object-position: center bottom;
 }
 .collection-home .map-panel .map-stay img.photo {
   flex-shrink: 0;
@@ -95,9 +112,6 @@
   top: -50.8%;
 }
 @media (min-width: 43.8125rem) {
-  .collection-home .scene.lamai .front {
-    display: block;
-  }
   .collection-home .mosaic .tile.eserian > .photo {
     width: 139%;
     height: 142.8%;
@@ -115,15 +129,20 @@
   }
 }
 @media (max-width: 43.75rem) {
-  .collection-home .scene.lamai {
-    --x: calc(50% - 17.125rem);
-    --y: -10.5rem;
-    --w: 35rem;
-    --h: 52.5rem;
-    --size: 35rem 14.583125rem;
+  .collection-home .scene.lodge {
+    --x: calc(50cqw - 31.0625rem);
+    --y: 6.0275rem;
+    --w: 55.8rem;
+  }
+  .collection-home .scene.estate {
+    --x: calc(50cqw - 31.25rem);
+    --y: -0.5075rem;
+    --w: 64.8rem;
   }
   .collection-home .scene.lamai {
-    --pos: calc(50% + 0.375rem) 5.4375rem;
+    --w: max(35rem, 100cqw);
+    --x: calc((100cqw - var(--w)) / 2 + .375rem);
+    --roofline: calc(5.975rem + 107 * var(--s));
     --mask: url("/media/lamai-roof-mask-512.webp");
   }
   .collection-home .mosaic .tile.eserian > .photo {
@@ -155,7 +174,7 @@
 @media (min-width: 60.0625rem) and (max-width: 80rem) {
   .collection-home,
   :is(.collection-home, .lamai-stay) + footer {
-    font-size: clamp(0.875rem, 1.181vw, 1.0625rem);
+    font-size: clamp(0.875rem, 1.181 * var(--type-vw), 1.0625rem);
   }
   .collection-home .padded {
     padding-block: 8.3333vw;
@@ -168,14 +187,14 @@
   .collection-home .picker > * {
     gap: 0.83vw;
     padding-top: 1.25vw;
-    font-size: max(0.8125rem, 1.111vw);
+    font-size: max(0.8125rem, 1.111 * var(--type-vw));
   }
   .collection-home .picker img {
     width: 4.1667vw;
     height: 4.1667vw;
   }
   .collection-home .picker small {
-    font-size: max(0.75rem, 1.042vw);
+    font-size: max(0.75rem, 1.042 * var(--type-vw));
   }
   .collection-home .hero-bottom {
     bottom: 2.7778vw;
@@ -191,7 +210,7 @@
   .collection-home .faq h3,
   .collection-home .controls h3,
   :is(.collection-home, .lamai-stay) + footer .columns h3 {
-    font-size: 1.806vw;
+    font-size: calc(1.806 * var(--type-vw));
   }
   .collection-home .mosaic {
     gap: 1.111vw;
@@ -209,7 +228,7 @@
     padding-bottom: 2.15vw;
   }
   .collection-home .activities .row:first-child p {
-    font-size: 2.083vw;
+    font-size: calc(2.083 * var(--type-vw));
   }
   .collection-home .panels {
     margin: 3.889vw 0 2.5vw;
@@ -222,11 +241,11 @@
   .collection-home .end-row p,
   .collection-home .room-copy p,
   .collection-home .questions > div > p {
-    font-size: max(1rem, 1.458vw);
+    font-size: max(1rem, 1.458 * var(--type-vw));
   }
   .collection-home .story p {
     max-width: 48.61vw;
-    font-size: max(1.0625rem, 1.667vw);
+    font-size: max(1.0625rem, 1.667 * var(--type-vw));
   }
   .collection-home .story .row {
     margin-top: 1.806vw;
@@ -257,7 +276,7 @@
     min-width: 0;
   }
   .collection-home .restaurants h3 {
-    font-size: 2.5vw;
+    font-size: calc(2.5 * var(--type-vw));
     margin: 0.972vw 0;
   }
   .collection-home .restaurants h3 br {
@@ -301,7 +320,7 @@
     object-fit: fill;
   }
   .collection-home .review-grid figure blockquote {
-    font-size: 2.917vw;
+    font-size: calc(2.917 * var(--type-vw));
   }
   .collection-home .review-grid article button {
     height: 20.139vw;
@@ -311,11 +330,11 @@
     gap: 0.972vw;
   }
   .collection-home .review-grid article h3 {
-    font-size: max(1.0625rem, 1.528vw);
+    font-size: max(1.0625rem, 1.528 * var(--type-vw));
     line-height: 1.24;
   }
   .collection-home .review-grid article p {
-    font-size: max(0.8125rem, 1.042vw);
+    font-size: max(0.8125rem, 1.042 * var(--type-vw));
     line-height: 1.47;
   }
   .collection-home .review-grid article small {
@@ -323,7 +342,7 @@
   }
   .collection-home .questions h2,
   .collection-home .preview h2 {
-    font-size: 4.444vw;
+    font-size: calc(4.444 * var(--type-vw));
   }
   .collection-home .faq button {
     padding-block: 1.806vw;
@@ -343,7 +362,7 @@
   }
   .collection-home .preview li {
     padding-left: 2.361vw;
-    font-size: 1.806vw;
+    font-size: calc(1.806 * var(--type-vw));
   }
   .collection-home .party button {
     width: max(2rem, 3.056vw);
@@ -368,14 +387,14 @@
   }
   .collection-home .regions button {
     height: 11.944vw;
-    font-size: 1.806vw;
+    font-size: calc(1.806 * var(--type-vw));
   }
   .collection-home .months {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: 0.25rem;
   }
   .collection-home .months button {
-    font-size: max(0.75rem, 1.111vw);
+    font-size: max(0.75rem, 1.111 * var(--type-vw));
   }
   :is(.collection-home, .lamai-stay) + footer .columns > div,
   :is(.collection-home, .lamai-stay) + footer .columns nav {
@@ -385,7 +404,7 @@
     gap: 1.806vw;
   }
   :is(.collection-home, .lamai-stay) + footer .columns p {
-    font-size: 1.458vw;
+    font-size: calc(1.458 * var(--type-vw));
   }
   :is(.collection-home, .lamai-stay) + footer .legal {
     margin-top: 3.056vw;
@@ -416,11 +435,11 @@
     box-shadow: 0 0.556vw 0.972vw #26242129;
   }
   .collection-home .map-panel h2 {
-    font-size: 3.611vw;
+    font-size: calc(3.611 * var(--type-vw));
     line-height: 1.058;
   }
   .collection-home .map-panel p {
-    font-size: max(0.8125rem, 1.181vw);
+    font-size: max(0.8125rem, 1.181 * var(--type-vw));
     max-width: 29.167vw;
     line-height: 1.53;
     margin: 0.972vw 0 1.528vw;
@@ -428,11 +447,11 @@
   .collection-home .map-stay button {
     min-height: calc(6.59722vw - 0.0625rem);
     gap: 1.25vw;
-    font-size: 1.806vw;
+    font-size: calc(1.806 * var(--type-vw));
     line-height: 1.24;
   }
   .collection-home .map-stay small {
-    font-size: max(0.75rem, 1.042vw);
+    font-size: max(0.75rem, 1.042 * var(--type-vw));
   }
   .collection-home .map-stay .photo {
     width: 5.833vw;

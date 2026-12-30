@@ -25,7 +25,7 @@
   bottom: 17.4%;
   max-width: 73%;
   line-height: 1.06;
-  font-size: clamp(1.75rem, 3.611vw, 4.125rem);
+  font-size: clamp(1.75rem, 3.611 * var(--type-vw), 4.125rem);
   letter-spacing: -0.015em;
 }
 .gallery-stage .gallery-control {
@@ -224,7 +224,7 @@
   top: 15%;
   color: #faf8f4;
   z-index: 2;
-  font-size: clamp(2.75rem, 5.87vw, 5.3125rem);
+  font-size: clamp(2.75rem, 5.87 * var(--type-vw), 5.3125rem);
   line-height: 1.06;
   letter-spacing: -0.015em;
 }
@@ -297,7 +297,7 @@
   .activity-scene h2 {
     left: 4.6%;
     top: 19.44%;
-    font-size: clamp(2.625rem, 14.81vw, 4.625rem);
+    font-size: clamp(2.625rem, 14.81 * var(--type-vw), 4.625rem);
   }
   .activity-switch {
     top: 1rem;
@@ -338,7 +338,7 @@
   padding: 2.75rem;
 }
 [data-audit-overlay$="-sent"] h2 {
-  font-size: clamp(3.375rem, 5.8vw, 5.25rem);
+  font-size: clamp(3.375rem, 5.8 * var(--type-vw), 5.25rem);
   line-height: 1.06;
 }
 [data-audit-overlay$="-sent"] .panel-copy ul {
@@ -375,12 +375,12 @@
   padding-inline: clamp(1.25rem, 2.778vw, 4.375rem);
 }
 .catalog-wall[data-audit-section="activities"] h1 {
-  font-size: clamp(3.25rem, 8.79vw, 10rem);
+  font-size: clamp(3.25rem, 8.79 * var(--type-vw), 10rem);
   letter-spacing: -0.025em;
   line-height: 1.04;
 }
 .catalog-wall[data-audit-section="restaurants"] h1 {
-  font-size: clamp(2.875rem, 7.695vw, 8.75rem);
+  font-size: clamp(2.875rem, 7.695 * var(--type-vw), 8.75rem);
   letter-spacing: -0.025em;
   line-height: 1.04;
 }
@@ -449,7 +449,7 @@
     min-height: 38.89vw;
   }
   .restaurant-grid h2 {
-    font-size: clamp(2.25rem, 4.2vw, 4.75rem);
+    font-size: clamp(2.25rem, 4.2 * var(--type-vw), 4.75rem);
   }
 }
 .restaurant-grid > button {
@@ -512,7 +512,7 @@
     padding-top: 3.8125rem;
   }
   .catalog-wall[data-audit-section="restaurants"] h1 {
-    font-size: min(7.695vw, 6.925rem);
+    font-size: min(7.695 * var(--type-vw), 6.925rem);
     margin-inline: -0.1875rem;
   }
   .page-restaurants .catalog-intro {
@@ -539,7 +539,7 @@
     min-height: min(38.8889vw, 35rem);
   }
   .restaurant-grid h2 {
-    font-size: min(3.6111vw, 3.25rem);
+    font-size: min(3.6111 * var(--type-vw), 3.25rem);
   }
 }
 .restaurant-hours {
@@ -552,7 +552,7 @@
   gap: 1.25rem;
 }
 .restaurant-hours dt {
-  font: clamp(1.375rem, 2.4vw, 2.25rem)/1.2 var(--serif);
+  font: clamp(1.375rem, 2.4 * var(--type-vw), 2.25rem)/1.2 var(--serif);
 }
 .restaurant-hours dd {
   margin: 0.625rem 0;
@@ -566,13 +566,13 @@
 @media (max-width: 47.5rem) {
   .catalog-wall[data-audit-section="activities"] h1,
   .catalog-wall[data-audit-section="restaurants"] h1 {
-    font-size: clamp(2.625rem, 12.79vw, 4.0625rem);
+    font-size: clamp(2.625rem, 12.79 * var(--type-vw), 4.0625rem);
     letter-spacing: -0.018em;
     line-height: 1;
     max-width: 10em;
   }
   .catalog-wall[data-audit-section="restaurants"] h1 {
-    font-size: clamp(2.5rem, 11.69vw, 4.0625rem);
+    font-size: clamp(2.5rem, 11.69 * var(--type-vw), 4.0625rem);
     max-width: 7.8em;
   }
   .catalog-wall .catalog-intro {
@@ -635,7 +635,7 @@
   top: 9.69%;
   margin: 0;
   line-height: 1;
-  font-size: 36.282vw;
+  font-size: calc(36.282 * var(--type-vw));
   letter-spacing: -0.03em;
   color: #faf8f4;
   z-index: 1;
@@ -673,7 +673,7 @@
   .page-our-story .story-cover h1 {
     left: 4.14%;
     top: 36.07%;
-    font-size: 32.96vw;
+    font-size: calc(32.96 * var(--type-vw));
     letter-spacing: 0;
   }
 }
@@ -800,7 +800,7 @@
   color: white;
 }
 .room-description h2 {
-  font-size: clamp(3.25rem, 8.2vw, 8.625rem);
+  font-size: clamp(3.25rem, 8.2 * var(--type-vw), 8.625rem);
   line-height: 1.02;
   letter-spacing: -0.035em;
 }
@@ -858,7 +858,7 @@
     display: block;
     max-width: 7em;
     line-height: 0.98;
-    font-size: clamp(3.375rem, 15.4vw, 5.125rem);
+    font-size: clamp(3.375rem, 15.4 * var(--type-vw), 5.125rem);
     letter-spacing: -0.02em;
     margin: 0;
     padding: 2.5rem 1.25rem 0;
@@ -951,7 +951,7 @@
 .dish-show h2.dish-heading {
   left: 2.778%;
   top: 6.34%;
-  font-size: clamp(1.0625rem, 1.806cqw, 2.25rem);
+  font-size: clamp(1.0625rem, 1.806 * var(--type-cqw), 2.25rem);
   letter-spacing: -0.005em;
   z-index: 3;
 }
@@ -971,7 +971,7 @@
   border-radius: 0.25rem;
   padding: 0.9cqw 1.389cqw;
   min-height: 0;
-  font: 600 clamp(0.6875rem, 1.111cqw, 1.4375rem)/1.4 var(--sans);
+  font: 600 clamp(0.6875rem, 1.111 * var(--type-cqw), 1.4375rem)/1.4 var(--sans);
   background: #faf8f424;
   color: #faf8f4;
 }
@@ -1058,11 +1058,11 @@
   max-width: 50%;
 }
 .dish-description strong {
-  font: 400 1.806cqw/1.24 var(--serif);
+  font: 400 calc(1.806 * var(--type-cqw))/1.24 var(--serif);
 }
 .dish-description p {
   margin: 0.42cqw 0 0;
-  font-size: 1.18cqw;
+  font-size: calc(1.18 * var(--type-cqw));
   line-height: 1.5;
   opacity: 0.8;
 }
@@ -1086,7 +1086,7 @@
 }
 .dish-link .cta {
   height: 3.75cqw;
-  font-size: 1.111cqw;
+  font-size: calc(1.111 * var(--type-cqw));
 }
 .dish-link .cta span {
   padding-inline: 1.8cqw;
@@ -1471,7 +1471,7 @@
   margin-inline: var(--g);
 }
 #itineraries > h2 {
-  font-size: clamp(3rem, 7.8vw, 8.4375rem);
+  font-size: clamp(3rem, 7.8 * var(--type-vw), 8.4375rem);
   line-height: 1.05;
 }
 #itineraries .route-cards {
@@ -1499,11 +1499,11 @@
   display: block;
 }
 #itineraries .route-cards strong {
-  font-size: clamp(3rem, 6vw, 6.75rem);
+  font-size: clamp(3rem, 6 * var(--type-vw), 6.75rem);
   line-height: 1;
 }
 #itineraries .route-cards [aria-pressed="true"] strong {
-  font-size: clamp(6.25rem, 16vw, 20rem);
+  font-size: clamp(6.25rem, 16 * var(--type-vw), 20rem);
 }
 .route-preview {
   position: relative;
@@ -1560,7 +1560,7 @@
   border-radius: 0.25rem;
   color: var(--ink);
   padding: 0.35em 0.55em;
-  font: 600 clamp(0.625rem, 1.08vw, 1.125rem) var(--sans);
+  font: 600 clamp(0.625rem, 1.08 * var(--type-vw), 1.125rem) var(--sans);
 }
 .route-pin::after,
 .route-pin::before {
@@ -1628,18 +1628,18 @@
 }
 .day-reading h3,
 .route-price h3 {
-  font: clamp(1.375rem, 2.1vw, 2.375rem)/1.08 var(--serif);
+  font: clamp(1.375rem, 2.1 * var(--type-vw), 2.375rem)/1.08 var(--serif);
   margin: 0.5rem 0;
 }
 .day-reading p,
 .route-price p {
-  font: clamp(0.9375rem, 1.14vw, 1.3125rem)/1.45 var(--sans);
+  font: clamp(0.9375rem, 1.14 * var(--type-vw), 1.3125rem)/1.45 var(--sans);
   margin: 0.5rem 0;
 }
 .day-reading strong {
   display: block;
   padding: 0.75rem 4.25rem 0 0;
-  font-size: clamp(0.8125rem, 1vw, 1.125rem);
+  font-size: clamp(0.8125rem, 1 * var(--type-vw), 1.125rem);
 }
 .route-preview .day-picker {
   display: flex;
@@ -1794,7 +1794,7 @@
   position: absolute;
   left: 2.5%;
   top: 7.5%;
-  font: clamp(4.25rem, 9.72vw, 11.875rem)/1 var(--serif);
+  font: clamp(4.25rem, 9.72 * var(--type-vw), 11.875rem)/1 var(--serif);
   letter-spacing: -0.045em;
   color: var(--ink);
 }
@@ -1820,7 +1820,7 @@
 }
 .table-contact p {
   max-width: 23ch;
-  font: clamp(1.0625rem, 1.46vw, 1.625rem)/1.42 var(--sans);
+  font: clamp(1.0625rem, 1.46 * var(--type-vw), 1.625rem)/1.42 var(--sans);
   margin: 0 0 1.25rem;
 }
 .table-contact .cta {
@@ -1840,7 +1840,7 @@
   gap: 2vw;
 }
 .dining-reservations dt {
-  font-size: clamp(1.25rem, 2.1vw, 2.375rem);
+  font-size: clamp(1.25rem, 2.1 * var(--type-vw), 2.375rem);
 }
 .dining-reservations dd {
   margin: 0.375rem 0 0;
@@ -1884,7 +1884,7 @@
   position: absolute;
   inset: -4.03vw 0 auto;
   text-align: center;
-  font: 42.9vw/1 var(--serif);
+  font: calc(42.9 * var(--type-vw))/1 var(--serif);
   letter-spacing: -0.065em;
 }
 .year-scene .year-foreground {
@@ -1906,7 +1906,7 @@
 }
 .year-caption p {
   max-width: 32ch;
-  font: clamp(1.125rem, 1.8vw, 2rem)/1.25 var(--serif);
+  font: clamp(1.125rem, 1.8 * var(--type-vw), 2rem)/1.25 var(--serif);
 }
 .year-controls {
   display: grid;
@@ -1932,17 +1932,17 @@
   display: block;
 }
 .year-controls strong {
-  font: clamp(1.25rem, 1.8vw, 1.875rem) var(--serif);
+  font: clamp(1.25rem, 1.8 * var(--type-vw), 1.875rem) var(--serif);
 }
 @media (min-width: 47.5625rem) {
   .catalog-wall[data-audit-section="activities"] h1 {
     width: 100%;
     max-width: none;
-    font-size: min(8.45vw, 10.5625rem);
+    font-size: min(8.45 * var(--type-vw), 10.5625rem);
     letter-spacing: -0.04em;
   }
   [data-audit-overlay="restaurant-details"] .panel-copy h2 {
-    font: clamp(2.125rem, 3.2vw, 3.375rem)/1.08 var(--serif);
+    font: clamp(2.125rem, 3.2 * var(--type-vw), 3.375rem)/1.08 var(--serif);
   }
 }
 @media (max-width: 47.5rem) {
@@ -1952,7 +1952,7 @@
   .reservations-picture h2 {
     top: 7.4%;
     left: 4.6%;
-    font-size: 21.54vw;
+    font-size: calc(21.54 * var(--type-vw));
   }
   .reservation-field {
     top: 24%;
@@ -2003,7 +2003,7 @@
   }
   .year-scene h2 {
     top: 28.7vw;
-    font-size: 41.34vw;
+    font-size: calc(41.34 * var(--type-vw));
   }
   .year-controls {
     order: 1;
@@ -2046,7 +2046,7 @@
     padding: 6.1vw 2.5vw;
   }
   .food-feature .big-scene h2 {
-    font-size: min(9.3vw, 8.37rem);
+    font-size: min(9.3 * var(--type-vw), 8.37rem);
     line-height: 1;
     letter-spacing: -0.04em;
   }
@@ -2066,13 +2066,13 @@
     min-width: 0;
   }
   .food-slider h3 {
-    font-size: min(3.55vw, 3.195rem);
+    font-size: min(3.55 * var(--type-vw), 3.195rem);
   }
   .food-slider h4 {
     position: absolute;
     bottom: 5.6vw;
     left: 3.89vw;
-    font-size: min(1.9vw, 1.71rem);
+    font-size: min(1.9 * var(--type-vw), 1.71rem);
     margin: 0;
   }
   .food-slider small {
@@ -2120,7 +2120,7 @@
     filter: brightness(0);
   }
   .room-description h2 {
-    font-size: clamp(3.75rem, 9.4vw, 10.375rem);
+    font-size: clamp(3.75rem, 9.4 * var(--type-vw), 10.375rem);
   }
 }
 @media (max-width: 47.5rem) {
@@ -2133,7 +2133,7 @@
     padding: 15vw var(--g) 0;
   }
   .food-feature .big-scene h2 {
-    font-size: clamp(2.75rem, 12vw, 4.625rem);
+    font-size: clamp(2.75rem, 12 * var(--type-vw), 4.625rem);
     line-height: 1;
   }
   .food-slider {

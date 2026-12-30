@@ -65,7 +65,7 @@
   stroke-linejoin: round;
 }
 .eserian-stay .arrival-map h2 {
-  font-size: clamp(3rem, 9.53vw, 8.58rem);
+  font-size: clamp(3rem, 9.53 * var(--type-vw), 8.58rem);
 }
 .eserian-stay .stay-closing {
   background: var(--ink);
@@ -111,7 +111,7 @@
 }
 .eserian-stay .food-feature .big-scene h2 {
   max-width: none;
-  font-size: clamp(3rem, 9.56vw, 8.61rem);
+  font-size: clamp(3rem, 9.56 * var(--type-vw), 8.61rem);
   line-height: 1;
   letter-spacing: 0;
 }
@@ -143,7 +143,7 @@
       auto no-repeat;
   }
   .eserian-stay #overview h2 {
-    font-size: clamp(2.75rem, 5.84vw, 5.263rem);
+    font-size: clamp(2.75rem, 5.84 * var(--type-vw), 5.263rem);
     line-height: 1.08;
   }
   .eserian-stay #overview .overview-photos {
@@ -159,13 +159,13 @@
   }
 
   .eserian-stay #other-stays h2 {
-    font-size: clamp(3.5rem, 7vw, 6.313rem);
+    font-size: clamp(3.5rem, 7 * var(--type-vw), 6.313rem);
   }
 }
 
 @media (max-width: 43.75rem) {
   .eserian-stay .arrival-map h2 {
-    font-size: clamp(2.25rem, 10.4vw, 3.5rem);
+    font-size: clamp(2.25rem, 10.4 * var(--type-vw), 3.5rem);
   }
   .eserian-map[data-route="airport"] .wide-map {
     display: none;
@@ -196,7 +196,7 @@
   }
   .eserian-stay .food-feature .big-scene h2 {
     max-width: 8ch;
-    font-size: clamp(3.25rem, 18.46vw, 5.25rem);
+    font-size: clamp(3.25rem, 18.46 * var(--type-vw), 5.25rem);
   }
   .eserian-stay .food-slider {
     background: var(--paper);
@@ -220,7 +220,7 @@
   }
   .eserian-stay .stay-closing h2 {
     padding: 61.54vw var(--g) 8%;
-    font-size: clamp(3rem, 14.9vw, 4.7rem);
+    font-size: clamp(3rem, 14.9 * var(--type-vw), 4.7rem);
     max-width: 10ch;
   }
   .eserian-stay .closing-row {
@@ -280,7 +280,7 @@
   .eserian-stay .closing-row p {
     margin: 0;
     max-width: 38rem;
-    font-size: clamp(1rem, 1.46vw, 1.3125rem);
+    font-size: clamp(1rem, 1.46 * var(--type-vw), 1.3125rem);
     line-height: 1.52;
   }
   .eserian-stay .excursions button:first-child img {
@@ -288,7 +288,7 @@
     object-position: 24% bottom;
   }
   .eserian-stay .excursions button[aria-pressed="true"] h3 {
-    font-size: clamp(1.875rem, 3.35vw, 3rem);
+    font-size: clamp(1.875rem, 3.35 * var(--type-vw), 3rem);
   }
   .eserian-stay .overview-photos button:first-child img {
     object-position: bottom;
@@ -296,7 +296,7 @@
 }
 @media (max-width: 43.75rem) {
   .eserian-stay #overview h2 {
-    font-size: clamp(2.25rem, 11.6vw, 3.25rem);
+    font-size: clamp(2.25rem, 11.6 * var(--type-vw), 3.25rem);
     line-height: 1.02;
   }
   .eserian-stay #overview .overview-photos {
@@ -343,7 +343,7 @@
     aspect-ratio: 350 / 340;
   }
   .eserian-stay .rate-picture h2 {
-    font-size: clamp(4.5rem, 24vw, 6.5rem);
+    font-size: clamp(4.5rem, 24 * var(--type-vw), 6.5rem);
     line-height: 1.1;
   }
   .eserian-stay .rate-picture .rate-foreground {
@@ -356,7 +356,7 @@
     height: 177.78%;
   }
   .eserian-stay .arrival-map h2 {
-    font-size: clamp(1.75rem, 8vw, 2.75rem);
+    font-size: clamp(1.75rem, 8 * var(--type-vw), 2.75rem);
     line-height: 1.1;
   }
   .eserian-stay #getting-here .feature-strip {
@@ -382,7 +382,7 @@
   }
   .eserian-stay .faq-split h2 {
     max-width: 9ch;
-    font-size: clamp(3rem, 16.1vw, 4rem);
+    font-size: clamp(3rem, 16.1 * var(--type-vw), 4rem);
   }
   .eserian-stay .faq-split {
     padding-bottom: 0;
@@ -428,7 +428,7 @@
 }
 .transfer-row p {
   margin: 0;
-  font-size: clamp(1rem, 1.46vw, 1.3125rem);
+  font-size: clamp(1rem, 1.46 * var(--type-vw), 1.3125rem);
   line-height: 1.52;
 }
 .transfer-row .cta {
@@ -473,7 +473,7 @@
     width: clamp(5rem, 7.36vw, 6.625rem);
   }
   .eserian-stay .farm-quotes blockquote {
-    font-size: clamp(1.375rem, 1.81vw, 1.625rem);
+    font-size: clamp(1.375rem, 1.81 * var(--type-vw), 1.625rem);
     letter-spacing: -0.005em;
     line-height: 1.24;
   }

@@ -11,77 +11,42 @@ export function GlassNavigation({ children }: { children: ReactNode }) {
   useLayoutEffect(() => {
     const nav = navigation.current;
     if (!nav) return;
-    let hovered: HTMLElement | null = null;
-    const item = (target: EventTarget | null) =>
-      target instanceof HTMLElement &&
-      target.parentElement === nav &&
-      target.matches("a,button")
-        ? target
-        : null;
+    const items = [...nav.querySelectorAll<HTMLElement>(":scope > :is(a,button)")];
+    let hovered = matchMedia("(hover: hover)").matches
+      ? items.find((item) => item.matches(":hover")) ?? null
+      : null;
+
     function position() {
       if (!nav) return;
-      const selected =
-        nav.querySelector<HTMLElement>('[aria-expanded="true"]') ??
-        hovered ??
-        item(document.activeElement) ??
-        nav.querySelector<HTMLElement>("[aria-current]");
-      if (selected && nav.offsetWidth) {
+      if (hovered) {
         const root = rootFontSize();
-        nav.style.setProperty(
-          "--glass-x",
-          measuredRem(selected.offsetLeft, root),
-        );
-        nav.style.setProperty(
-          "--glass-width",
-          measuredRem(selected.offsetWidth, root),
-        );
+        nav.style.setProperty("--glass-x", measuredRem(hovered.offsetLeft, root));
+        nav.style.setProperty("--glass-width", measuredRem(hovered.offsetWidth, root));
       }
-      nav.toggleAttribute("data-selected", !!selected);
+      nav.toggleAttribute("data-hovered", !!hovered);
     }
     function point(event: PointerEvent) {
-      const target = item(event.target);
-      if (target) {
-        hovered = target;
-        position();
-      }
+      hovered = event.pointerType !== "touch"
+        ? items.find((item) => event.target instanceof Node && item.contains(event.target)) ?? null
+        : null;
+      position();
     }
     function leave() {
       hovered = null;
       position();
     }
-    function focus() {
-      hovered = null;
-      position();
-    }
-    function blur() {
-      queueMicrotask(position);
-    }
-    nav.setAttribute("data-initial", "");
     position();
-    nav.querySelector(".glass-indicator")?.getBoundingClientRect();
-    nav.removeAttribute("data-initial");
     const observer = new ResizeObserver(position);
     observer.observe(nav);
-    for (const child of nav.querySelectorAll("a,button"))
-      observer.observe(child);
-    const current = new MutationObserver(position);
-    current.observe(nav, {
-      subtree: true,
-      attributes: true,
-      attributeFilter: ["aria-current", "aria-expanded"],
-    });
+    items.forEach((item) => observer.observe(item));
     nav.addEventListener("pointerover", point);
     nav.addEventListener("pointerleave", leave);
-    nav.addEventListener("focusin", focus);
-    nav.addEventListener("focusout", blur);
-    position();
+    nav.addEventListener("pointercancel", leave);
     return () => {
       observer.disconnect();
-      current.disconnect();
       nav.removeEventListener("pointerover", point);
       nav.removeEventListener("pointerleave", leave);
-      nav.removeEventListener("focusin", focus);
-      nav.removeEventListener("focusout", blur);
+      nav.removeEventListener("pointercancel", leave);
     };
   }, []);
 

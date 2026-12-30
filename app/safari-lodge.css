@@ -20,7 +20,7 @@
   --amenity: url("/media/safari-lodge/arrival.png");
 }
 .safari-lodge-stay #overview .illustrated-amenities dd {
-  font: 400 clamp(0.9375rem, 1.18vw, 1.125rem)/1.5 var(--sans);
+  font: 400 clamp(0.9375rem, 1.18 * var(--type-vw), 1.125rem)/1.5 var(--sans);
   margin-top: 0.25rem;
 }
 .safari-lodge-stay .excursions button {
@@ -50,7 +50,7 @@
   width: auto;
 }
 .safari-lodge-stay .food-feature .big-scene h2 {
-  font-size: min(9.52vw, 9rem);
+  font-size: min(9.52 * var(--type-vw), 9rem);
   letter-spacing: 0;
   line-height: 1;
 }
@@ -79,9 +79,6 @@
         #27242180 45%,
         transparent
       );
-  }
-  .safari-lodge-stay .stay-hero[data-stay] h1 {
-    top: max(6.4rem, 12.19%);
   }
   .safari-lodge-stay .stay-booking-row > div:first-child {
     display: grid;
@@ -122,7 +119,7 @@
   }
   .safari-lodge-stay .dish-copy h3 {
     white-space: pre;
-    font-size: min(3.61vw, 3.25rem);
+    font-size: min(3.61 * var(--type-vw), 3.25rem);
   }
   .safari-lodge-stay .dish-progress {
     --line: rgb(250 248 244 / 28%);
@@ -141,7 +138,7 @@
       );
   }
   .safari-lodge-stay .stay-hero[data-stay] h1 {
-    font-size: 12.82vw;
+    font-size: calc(12.82 * var(--type-vw));
   }
   .safari-lodge-stay #overview .illustrated-amenities .fact-grid {
     display: grid;
@@ -161,7 +158,7 @@
   }
   .safari-lodge-stay .food-feature .big-scene h2 {
     max-width: 90vw;
-    font-size: 17.11vw;
+    font-size: calc(17.11 * var(--type-vw));
   }
   .safari-lodge-stay .food-feature .big-scene > .garden-foreground {
     inset: 25.2% auto auto 2.36%;
@@ -205,7 +202,7 @@
   position: absolute;
   inset: 7.57% var(--farm-edge) auto;
   padding: 0;
-  font-size: min(9.77vw, 10rem);
+  font-size: min(9.77 * var(--type-vw), 10rem);
   letter-spacing: -0.03em;
   line-height: 1;
 }
@@ -223,7 +220,7 @@
   display: none;
 }
 .safari-lodge-stay .arrival-map h2 {
-  font-size: min(7.57vw, 7.5rem);
+  font-size: min(7.57 * var(--type-vw), 7.5rem);
   letter-spacing: 0;
   line-height: 1;
 }
@@ -263,7 +260,7 @@
     width: 100%;
   }
   .safari-lodge-stay .rate-picture h2 {
-    font-size: min(9.72vw, 8.75rem);
+    font-size: min(9.72 * var(--type-vw), 8.75rem);
     line-height: 1;
     margin-top: 0.5rem;
   }
@@ -271,26 +268,26 @@
     margin-top: auto;
   }
   .safari-lodge-stay #other-stays h2 {
-    font-size: min(6.64vw, 6.5rem);
+    font-size: min(6.64 * var(--type-vw), 6.5rem);
   }
   .safari-lodge-stay #other-stays .related-grid a {
     aspect-ratio: 672/560;
   }
   .safari-lodge-stay #getting-here .feature-strip h3 {
-    font-size: clamp(1.45rem, 2.22vw, 2rem);
+    font-size: clamp(1.45rem, 2.22 * var(--type-vw), 2rem);
   }
   .safari-lodge-stay .faq-split {
     grid-template-columns: minmax(0, 0.65fr) minmax(0, 1fr);
   }
   .safari-lodge-stay .faq-split h2 {
-    font-size: min(4.44vw, 4rem);
+    font-size: min(4.44 * var(--type-vw), 4rem);
     max-width: 9ch;
   }
   .safari-lodge-stay .faq-split details {
     padding-block: clamp(1.1rem, 1.8vw, 1.625rem);
   }
   .safari-lodge-stay .faq-split summary {
-    font-size: clamp(1.25rem, 1.81vw, 1.625rem);
+    font-size: clamp(1.25rem, 1.81 * var(--type-vw), 1.625rem);
   }
 }
 @media (max-width: 43.75rem) {
@@ -304,7 +301,7 @@
   }
   .safari-lodge-stay .farm-review-photo h2 {
     top: 13.33%;
-    font-size: 16.15vw;
+    font-size: calc(16.15 * var(--type-vw));
     max-width: 90vw;
     letter-spacing: 0;
   }
@@ -317,7 +314,7 @@
   }
   .safari-lodge-stay .arrival-map h2 {
     top: 12%;
-    font-size: clamp(1.8rem, 8.2vw, 2.75rem);
+    font-size: clamp(1.8rem, 8.2 * var(--type-vw), 2.75rem);
     max-width: 7em;
     line-height: 1.1;
   }
@@ -333,7 +330,7 @@
     align-self: stretch;
   }
   .safari-lodge-stay .rate-picture h2 {
-    font-size: clamp(4.5rem, 24.6vw, 7rem);
+    font-size: clamp(4.5rem, 24.6 * var(--type-vw), 7rem);
   }
   .safari-lodge-stay .rate-picture h3 {
     margin-top: auto;

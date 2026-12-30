@@ -18,13 +18,13 @@
   padding: 3.056vw 3.472vw 2.5vw 2.778vw;
 }
 .story-meaning .story-lead {
-  font: 400 clamp(1.35rem, 2.361vw, 3rem)/1.28 var(--serif);
+  font: 400 clamp(1.35rem, 2.361 * var(--type-vw), 3rem)/1.28 var(--serif);
   letter-spacing: -0.005em;
   max-width: none;
 }
 .story-meaning > p {
   margin: 0.417vw 0 0;
-  font-size: clamp(1rem, 1.458vw, 1.85rem);
+  font-size: clamp(1rem, 1.458 * var(--type-vw), 1.85rem);
   line-height: 1.52;
 }
 .story-founders,
@@ -70,12 +70,12 @@
   position: absolute;
   top: 11.75%;
   left: 2.476%;
-  font: 400 10.069vw/1 var(--serif);
+  font: 400 calc(10.069 * var(--type-vw))/1 var(--serif);
   letter-spacing: -0.03em;
 }
 .page-our-story .year-scene h2 {
   inset: -4.037vw auto auto 4.058vw;
-  font: 400 42.917vw/1 var(--serif);
+  font: 400 calc(42.917 * var(--type-vw))/1 var(--serif);
   letter-spacing: -0.03em;
   color: var(--paper);
 }
@@ -116,7 +116,7 @@
 }
 .year-caption p {
   max-width: 32.639vw;
-  font-size: clamp(1rem, 1.806vw, 2.5rem);
+  font-size: clamp(1rem, 1.806 * var(--type-vw), 2.5rem);
   line-height: 1.24;
   letter-spacing: -0.005em;
   color: var(--paper);
@@ -138,10 +138,10 @@
   color: var(--paper);
 }
 .year-controls strong {
-  font: 400 clamp(1.25rem, 1.806vw, 2.5rem)/1.24 var(--serif);
+  font: 400 clamp(1.25rem, 1.806 * var(--type-vw), 2.5rem)/1.24 var(--serif);
 }
 .year-controls span {
-  font: 500 clamp(0.8125rem, 1.042vw, 1.25rem)/1.45 var(--sans);
+  font: 500 clamp(0.8125rem, 1.042 * var(--type-vw), 1.25rem)/1.45 var(--sans);
   margin-top: 0.28vw;
 }
 .story-values {
@@ -177,13 +177,13 @@
   grid-template-columns: 42% 34.1% 23.9%;
 }
 .story-words h2 {
-  font: 400 6.789vw/1 var(--serif);
+  font: 400 calc(6.789 * var(--type-vw))/1 var(--serif);
   letter-spacing: -0.03em;
   margin-left: -0.03em;
 }
 .story-words p,
 .story-desktop-cta p {
-  font-size: clamp(1rem, 1.458vw, 1.875rem);
+  font-size: clamp(1rem, 1.458 * var(--type-vw), 1.875rem);
   line-height: 1.52;
 }
 .story-words p {
@@ -200,14 +200,14 @@
 }
 @media (min-width: 43.8125rem) {
   .page-our-story .story-cover h1 {
-    font-size: 36.282vw;
+    font-size: calc(36.282 * var(--type-vw));
   }
 }
 @media (max-width: 47.5rem) {
   .page-our-story .year-scene h2 {
     top: 28.744vw;
     left: 3.887vw;
-    font-size: min(41.338vw, 20rem);
+    font-size: min(41.338 * var(--type-vw), 20rem);
     letter-spacing: 0;
   }
   .year-scene::before {
@@ -231,7 +231,7 @@
     padding: 0.75rem 0 0.875rem;
   }
   .year-controls strong {
-    font-size: clamp(1.05rem, 5.64vw, 1.5rem);
+    font-size: clamp(1.05rem, 5.64 * var(--type-vw), 1.5rem);
     line-height: 1.2;
   }
   .page-our-story .year-caption {
@@ -297,7 +297,7 @@
     top: 3.34%;
     left: 4.75%;
     max-width: 6.7em;
-    font-size: 14.09vw;
+    font-size: calc(14.09 * var(--type-vw));
     letter-spacing: 0;
   }
   .story-values {
@@ -315,7 +315,7 @@
     gap: 1.625rem;
   }
   .story-words h2 {
-    font-size: clamp(2.75rem, 13.846vw, 3.375rem);
+    font-size: clamp(2.75rem, 13.846 * var(--type-vw), 3.375rem);
     line-height: 1.08;
     letter-spacing: 0;
     margin: 0;
@@ -364,7 +364,7 @@
   .story-meaning h2.story-phone {
     margin-top: 3.625rem;
     max-width: 20.8125rem;
-    font: 400 clamp(2.75rem,14.1vw,3.4375rem)/1 var(--serif);
+    font: 400 clamp(2.75rem,14.1 * var(--type-vw),3.4375rem)/1 var(--serif);
   }
   .story-meaning p.story-phone { font: 400 1.625rem/1.27 var(--serif); opacity: 1; }
   .story-founders { aspect-ratio: 390 / 448; }

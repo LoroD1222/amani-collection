@@ -8,6 +8,7 @@ export function Picture({
   decorative = false,
   priority = false,
   sizes = "100vw",
+  autoSizes = true,
   loading = "lazy",
   className = "",
 }: {
@@ -15,6 +16,7 @@ export function Picture({
   decorative?: boolean;
   priority?: boolean;
   sizes?: string;
+  autoSizes?: boolean;
   loading?: "eager" | "lazy";
   className?: string;
 }) {
@@ -45,7 +47,7 @@ export function Picture({
           : file + "-480.webp 480w, " + file + "-1440.webp 1440w"
       }
       sizes={
-        !priority && loading === "lazy" && !sizes.startsWith("auto")
+        autoSizes && !priority && loading === "lazy" && !sizes.startsWith("auto")
           ? "auto, " + sizes
           : sizes
       }

@@ -15,6 +15,7 @@ import "./parallax.css";
 import "./lamai.css";
 import "./responsive.css";
 import "./farmhouse.css";
+import "./hover.css";
 const sans = localFont({
   src: "./fonts/instrument-sans.woff2",
   weight: "400 700",

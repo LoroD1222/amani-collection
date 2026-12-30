@@ -57,7 +57,7 @@
   aspect-ratio: 1440/700;
 }
 .lobo-stay #whats-included h2 {
-  font-size: min(11.32vw, 11rem);
+  font-size: min(11.32 * var(--type-vw), 11rem);
 }
 .lobo-stay #whats-included .scene-feature::after {
   background: linear-gradient(var(--ink), #27242188 32%, transparent 62%);
@@ -68,7 +68,7 @@
   aspect-ratio: 1440/765;
 }
 .lobo-stay #who-lives-here h2 {
-  font-size: min(13.5vw, 13rem);
+  font-size: min(13.5 * var(--type-vw), 13rem);
   letter-spacing: -0.03em;
 }
 .lobo-stay #who-lives-here .scene-feature img {
@@ -111,7 +111,7 @@
   background: linear-gradient(#272421b3, transparent 53%);
 }
 .lobo-stay .food-feature .big-scene h2 {
-  font-size: min(9.45vw, 9rem);
+  font-size: min(9.45 * var(--type-vw), 9rem);
 }
 .lobo-stay .food-slider,
 .lobo-stay .food-slider .dish-copy {
@@ -128,7 +128,7 @@
   aspect-ratio: 1440/740;
 }
 .lobo-stay .lobo-view h2 {
-  font-size: min(11.05vw, 10.8rem);
+  font-size: min(11.05 * var(--type-vw), 10.8rem);
   letter-spacing: -0.03em;
 }
 .lobo-stay .lobo-view .cta {
@@ -147,7 +147,7 @@
   padding-top: 1.3rem;
 }
 .lobo-opening h3 {
-  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-size: clamp(1.5rem, 2.2 * var(--type-vw), 2rem);
 }
 .lobo-opening p {
   margin-top: 0.5rem;
@@ -169,10 +169,10 @@
 }
 .lobo-stay .arrival-map h2 {
   top: 5%;
-  font-size: min(11.65vw, 11rem);
+  font-size: min(11.65 * var(--type-vw), 11rem);
 }
 .lobo-stay #other-stays h2 {
-  font-size: min(7.37vw, 6.75rem);
+  font-size: min(7.37 * var(--type-vw), 6.75rem);
   letter-spacing: -0.025em;
 }
 
@@ -183,12 +183,12 @@
   }
   .lobo-stay #who-lives-here .scene-feature h2 {
     top: 7.58%;
-    font-size: min(13.5cqw, 13rem);
+    font-size: min(13.5 * var(--type-cqw), 13rem);
     white-space: nowrap;
   }
   .lobo-stay #getting-here .arrival-map h2 {
     top: 6.72%;
-    font-size: min(11.327cqw, 11rem);
+    font-size: min(11.327 * var(--type-cqw), 11rem);
     letter-spacing: 0;
     white-space: nowrap;
   }
@@ -229,13 +229,13 @@
     text-align: left;
   }
   .lobo-stay .room-description h2 {
-    font-size: min(9.72vw, 9rem);
+    font-size: min(9.72 * var(--type-vw), 9rem);
   }
   .lobo-stay .food-feature .big-scene .art-caption {
     bottom: 17%;
   }
   .lobo-stay .dish-copy h3 {
-    font-size: min(3.61vw, 3.25rem);
+    font-size: min(3.61 * var(--type-vw), 3.25rem);
   }
   .lobo-stay #other-stays .related-grid a {
     aspect-ratio: 672/560;
@@ -263,7 +263,7 @@
       .arrival-map
     )
     h2 {
-    font-size: clamp(3.1rem, 17.9vw, 5.25rem);
+    font-size: clamp(3.1rem, 17.9 * var(--type-vw), 5.25rem);
     max-width: 8ch;
   }
   .lobo-stay
@@ -293,7 +293,7 @@
     display: block;
   }
   .lobo-stay .food-feature .big-scene h2 {
-    font-size: clamp(2.75rem, 16.8vw, 5.5rem);
+    font-size: clamp(2.75rem, 16.8 * var(--type-vw), 5.5rem);
     max-width: none;
     letter-spacing: -0.03em;
   }
@@ -340,7 +340,7 @@
     object-position: bottom;
   }
   .lobo-stay #other-stays h2 {
-    font-size: clamp(2.7rem, 11.7vw, 4rem);
+    font-size: clamp(2.7rem, 11.7 * var(--type-vw), 4rem);
   }
 }
 
@@ -358,4 +358,61 @@
   }
   .lobo-stay:not(.lobo-camp-stay) :is(#whats-included, #who-lives-here) .feature-strip h3 { font-size: 1.125rem; }
   .lobo-stay:not(.lobo-camp-stay) :is(#whats-included, #who-lives-here) .feature-strip p { display: none; }
+}
+
+/* The desktop excursion strip has one 552-wide card and four 190-wide cards. */
+@media (min-width: 47.5625rem) {
+  .lobo-stay:not(.lobo-camp-stay) #things-to-do {
+    .excursions {
+      --gap: min(0.833333vw, 0.75rem);
+      gap: var(--gap);
+      flex-wrap: nowrap;
+    }
+    .excursions button {
+      --share: 190;
+      --photo-end: 89.286%;
+      flex: 0 0 calc((100% - 4 * var(--gap)) * var(--share) / 1312);
+      min-width: 0;
+      min-height: 21rem;
+      height: min(38.88889vw, 40rem);
+      padding: min(1.528vw, 1.375rem) min(1.25vw, 1.125rem) min(1.944vw, 1.75rem);
+      transition-property: flex-basis;
+    }
+    .excursions button[aria-pressed="true"] {
+      --share: 552;
+      --photo-end: 78.571%;
+      padding-inline: min(2.222vw, 2rem);
+    }
+    .excursions button > .collection-photo {
+      width: 100%;
+      height: var(--photo-end);
+      object-fit: cover;
+      object-position: var(--subject, 50%) center;
+    }
+    .excursions button:first-child { --subject: 38.33%; }
+    .excursions button:first-child[aria-pressed="true"] { --subject: 31%; }
+    .excursions button:nth-child(2) { --subject: 40%; }
+    .excursions button:nth-child(4) { --subject: 62.72%; }
+    .excursions button::after {
+      background: linear-gradient(to bottom, #27242199, #27242142 15%, #27242105 32%,
+        #2724211a calc(var(--photo-end) - 26%), #272421b8 calc(var(--photo-end) - 10%), var(--ink) var(--photo-end));
+    }
+    .excursions small {
+      width: 100%;
+      font: 600 clamp(0.75rem, 1.111 * var(--type-vw), 1rem)/1.4 var(--sans);
+    }
+    .excursions [aria-pressed="false"] small::after {
+      content: "";
+      width: 1.25rem;
+      height: 1.25rem;
+      margin: 0;
+      background: url("/media/plus.svg") center / contain no-repeat;
+    }
+    .excursions h3 { line-height: 1.26; }
+    .excursions [aria-pressed="true"] h3 { line-height: 1.06; }
+    .excursions [aria-pressed="true"] p {
+      margin-top: min(0.83333vw, 0.75rem);
+      line-height: 1.52;
+    }
+  }
 }

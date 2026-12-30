@@ -5,7 +5,7 @@
   :root {
     --g: 1.25rem;
     --bar: calc(5.25rem + env(safe-area-inset-bottom));
-    --s: min(0.0625rem, calc((100vw - 2.5rem) / 350));
+    --s: min(0.0625rem, calc((100 * var(--type-vw) - 2.5rem) / 350));
     scroll-padding-bottom: calc(var(--bar) + 0.75rem);
   }
   body {
@@ -256,9 +256,6 @@
       var(--ink) 82%
     );
   }
-  .front {
-    display: block;
-  }
   .headline {
     left: 1.25rem;
     top: 5.875rem;
@@ -311,7 +308,7 @@
   .hero-bottom .cta :is(span, i) {
     background: transparent;
   }
-  .hero-bottom .cta i img {
+  .hero-bottom .cta.clay:not(.chat) i img {
     content: url(/media/phone-dark.svg);
   }
   .hero .picker {
@@ -682,20 +679,20 @@
     white-space: nowrap;
   }
   .map-art span {
-    font: 500 3.077cqw/3.846cqw var(--sans);
+    font: 500 calc(3.077 * var(--type-cqw))/calc(3.846 * var(--type-cqw)) var(--sans);
   }
   .map-art .major {
-    font: 6.66667cqw/8.33333cqw var(--serif);
+    font: calc(6.66667 * var(--type-cqw))/calc(8.33333 * var(--type-cqw)) var(--serif);
   }
   .map-art .major:nth-of-type(3) {
-    font-size: 6.15385cqw;
+    font-size: calc(6.15385 * var(--type-cqw));
   }
   .map-art .credit {
     inset: 0.375rem 0.75rem auto auto;
-    font: 400 2.564cqw/3.59cqw var(--sans);
+    font: 400 calc(2.564 * var(--type-cqw))/calc(3.59 * var(--type-cqw)) var(--sans);
   }
   .mobile-pin {
-    font: 600 3.59cqw/5.128cqw var(--sans);
+    font: 600 calc(3.59 * var(--type-cqw))/calc(5.128 * var(--type-cqw)) var(--sans);
     padding: 1.282cqw 2.564cqw;
     border-radius: 0.25rem;
     background: #faf8f4f5;
@@ -1436,10 +1433,13 @@
     padding-bottom: var(--bar);
   }
   .scene.lamai .headline {
+    font-size: calc(55.325 * var(--s));
+    top: 5.975rem;
     text-wrap: balance;
-  }
-  .scene.lamai .headline {
     width: min(21.875rem, 100% - 2.5rem);
+  }
+  .hero-bottom .place {
+    margin-inline: min(1rem, max(0rem, (100vw - 22.5rem) / 2));
   }
   .hero .picker img {
     height: clamp(2.625rem, 13.23vw, 3.5rem);
@@ -1502,7 +1502,6 @@
 @media (max-width: 43.75rem) {
   .hero-line {
     display: block;
-    white-space: nowrap;
   }
   .mosaic,
   .review-grid,

@@ -42,7 +42,7 @@
   top: 37.83%;
   left: 2.65%;
   color: var(--paper);
-  font-size: 13.62vw;
+  font-size: calc(13.62 * var(--type-vw));
   line-height: 1;
   letter-spacing: -0.01em;
 }
@@ -67,7 +67,7 @@
   left: 66.67%;
   top: 64.45%;
   width: 28%;
-  font-size: clamp(1rem, 1.46vw, 1.5rem);
+  font-size: clamp(1rem, 1.46 * var(--type-vw), 1.5rem);
   font-weight: 600;
   line-height: 1.45;
   color: white;
@@ -102,12 +102,12 @@
   padding: 7.18vw var(--edge) 3.12vw;
 }
 .safari-routes-intro h2 {
-  font-size: 7.23vw;
+  font-size: calc(7.23 * var(--type-vw));
   line-height: 1.05;
 }
 .safari-routes-intro p {
   max-width: min(48.61vw, 50rem);
-  font-size: clamp(1rem, 1.46vw, 1.45rem);
+  font-size: clamp(1rem, 1.46 * var(--type-vw), 1.45rem);
   line-height: 1.5;
   margin-top: 0.85vw;
   color: #5c4a3a;
@@ -136,7 +136,7 @@
   .safari-canvas h1 {
     left: calc(13vw + var(--edge));
     top: 39%;
-    font-size: 13.6vw;
+    font-size: calc(13.6 * var(--type-vw));
   }
   .safari-intro {
     top: auto;
@@ -164,7 +164,7 @@
     padding: 3.5rem var(--edge) 1.5rem;
   }
   .safari-routes-intro h2 {
-    font-size: clamp(2.6rem, 10vw, 4.7rem);
+    font-size: clamp(2.6rem, 10 * var(--type-vw), 4.7rem);
   }
   .safari-routes-intro p {
     max-width: none;
@@ -197,10 +197,10 @@
 }
 .safari-field summary span {
   color: #5c4a3a;
-  font-size: clamp(0.8rem, 1.04vw, 1.05rem);
+  font-size: clamp(0.8rem, 1.04 * var(--type-vw), 1.05rem);
 }
 .safari-field summary strong {
-  font-size: clamp(1rem, 1.46vw, 1.5rem);
+  font-size: clamp(1rem, 1.46 * var(--type-vw), 1.5rem);
 }
 .safari-field summary i {
   position: absolute;
@@ -246,7 +246,7 @@
   align-items: center;
 }
 .safari-landing .safari-quote-label {
-  font: 600 clamp(0.9rem, 1.18vw, 1.25rem)/1.55 var(--sans);
+  font: 600 clamp(0.9rem, 1.18 * var(--type-vw), 1.25rem)/1.55 var(--sans);
   color: var(--button);
 }
 

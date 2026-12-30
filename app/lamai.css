@@ -102,7 +102,7 @@
   display: inline-flex;
   flex: none;
   gap: 0.22em;
-  font-size: clamp(0.75rem, 1.11vw, 1rem);
+  font-size: clamp(0.75rem, 1.11 * var(--type-vw), 1rem);
 }
 .lamai-rating i {
   width: 1em;
@@ -122,7 +122,7 @@
   font: 600 1em/1.4 var(--sans);
 }
 .review-cards blockquote {
-  font-size: clamp(1.3125rem, 1.8056vw, 2rem);
+  font-size: clamp(1.3125rem, 1.8056 * var(--type-vw), 2rem);
   line-height: 1.24;
   margin-bottom: 0.5em;
 }
@@ -147,7 +147,7 @@
 }
 .lamai-stay .arrival-map h2 {
   margin: 4.23vw var(--g);
-  font-size: min(10.19vw, 9.171rem);
+  font-size: min(10.19 * var(--type-vw), 9.171rem);
 }
 .lamai-stay .section-link {
   display: flex;
@@ -157,7 +157,7 @@
 }
 .lamai-stay .feature-strip h3,
 .sunset-notes h3 {
-  font-size: clamp(1.375rem, 2.22vw, 2.5rem);
+  font-size: clamp(1.375rem, 2.22 * var(--type-vw), 2.5rem);
 }
 .illustrated-stay .related-grid a {
   border-radius: 0.375rem;
@@ -203,7 +203,7 @@
   border: 0;
 }
 #overview .illustrated-amenities dt {
-  font: 400 clamp(1.25rem, 1.67vw, 1.75rem)/1.2 var(--serif);
+  font: 400 clamp(1.25rem, 1.67 * var(--type-vw), 1.75rem)/1.2 var(--serif);
 }
 #overview .illustrated-amenities dd {
   font: inherit;
@@ -246,7 +246,7 @@
 
 @media (min-width: 43.8125rem) {
   .lamai-stay {
-    font-size: clamp(0.875rem, 1.18vw, 1.25rem);
+    font-size: clamp(0.875rem, 1.18 * var(--type-vw), 1.25rem);
   }
   .lamai-stay .stay-hero .art-bg img {
     height: 207.69%;
@@ -263,14 +263,14 @@
     max-width: 25.7vw;
   }
   .lamai-stay .section-tabs {
-    font-size: clamp(0.875rem, 1.11vw, 1.0625rem);
+    font-size: clamp(0.875rem, 1.11 * var(--type-vw), 1.0625rem);
     padding-block: 1.53vw;
   }
   .lamai-stay .stay-pad {
     padding-block: 7.64vw;
   }
   .lamai-stay #overview h2 {
-    font-size: min(7.98vw, 7.182rem);
+    font-size: min(7.98 * var(--type-vw), 7.182rem);
     line-height: 1.08;
     margin: 0;
   }
@@ -279,7 +279,7 @@
     margin: 3.33vw 0;
   }
   .lamai-stay .overview-grid:first-of-type > div p {
-    font-size: clamp(1rem, 1.458vw, 1.5rem);
+    font-size: clamp(1rem, 1.458 * var(--type-vw), 1.5rem);
     max-width: 38.89vw;
     line-height: 1.52;
   }
@@ -304,10 +304,10 @@
     padding-bottom: 2.22vw;
   }
   .lamai-stay .room-description h2 {
-    font-size: min(9.72vw, 8.748rem);
+    font-size: min(9.72 * var(--type-vw), 8.748rem);
   }
   .lamai-stay .room-description p {
-    font-size: clamp(1rem, 1.46vw, 1.5rem);
+    font-size: clamp(1rem, 1.46 * var(--type-vw), 1.5rem);
     max-width: 39vw;
   }
   .lamai-stay .room-tabs {
@@ -357,11 +357,11 @@
     margin: 0 0 3.05vw;
   }
   .illustrated-stay .days-wall h2 {
-    font-size: min(4.44vw, 3.996rem);
+    font-size: min(4.44 * var(--type-vw), 3.996rem);
   }
   .illustrated-stay .days-wall .catalog-intro p {
     max-width: 30.56vw;
-    font-size: clamp(1rem, 1.46vw, 1.5rem);
+    font-size: clamp(1rem, 1.46 * var(--type-vw), 1.5rem);
   }
   .illustrated-stay .excursions {
     gap: 0.83vw;
@@ -376,13 +376,13 @@
     padding-inline: 2.22vw;
   }
   .illustrated-stay .excursions h3 {
-    font-size: clamp(1.0625rem, 1.6vw, 1.75rem);
+    font-size: clamp(1.0625rem, 1.6 * var(--type-vw), 1.75rem);
   }
   .illustrated-stay .excursions [aria-pressed="true"] h3 {
-    font-size: min(3.61vw, 3.249rem);
+    font-size: min(3.61 * var(--type-vw), 3.249rem);
   }
   .illustrated-stay .excursions [aria-pressed="true"] p {
-    font-size: clamp(0.9375rem, 1.46vw, 1.5rem);
+    font-size: clamp(0.9375rem, 1.46 * var(--type-vw), 1.5rem);
   }
   .illustrated-stay .excursions button::after {
     background: linear-gradient(
@@ -473,7 +473,7 @@
     border-radius: 0.25rem;
   }
   .crossing-season p, .lamai-stay .section-link p {
-    font-size: clamp(1rem, 1.46vw, 1.3125rem);
+    font-size: clamp(1rem, 1.46 * var(--type-vw), 1.3125rem);
     line-height: 1.52;
   }
   .crossing-season > div,
@@ -486,7 +486,7 @@
   .crossing-season h3 {
     max-width: 54.17vw;
     line-height: 1.24;
-    font-size: clamp(1.375rem, 1.81vw, 2rem);
+    font-size: clamp(1.375rem, 1.81 * var(--type-vw), 2rem);
   }
   .sunset-scene {
     height: 65.28vw;
@@ -539,13 +539,13 @@
     padding: 3.61vw 3.89vw;
   }
   .illustrated-stay .dish-copy h3 {
-    font-size: clamp(1.875rem, 3.61vw, 4rem);
+    font-size: clamp(1.875rem, 3.61 * var(--type-vw), 4rem);
     line-height: 1.06;
     letter-spacing: -0.015em;
   }
   .illustrated-stay .dish-copy p {
     margin: clamp(0.75rem, 1.39vw, 1.5rem) 0 clamp(1.125rem, 2.22vw, 2.25rem);
-    font-size: clamp(1rem, 1.46vw, 1.5rem);
+    font-size: clamp(1rem, 1.46 * var(--type-vw), 1.5rem);
     line-height: 1.52;
   }
   .illustrated-stay .dish-footer {
@@ -566,11 +566,11 @@
     margin: 0;
   }
   .illustrated-stay .dish-caption h4 {
-    font-size: clamp(1.25rem, 1.806vw, 2rem);
+    font-size: clamp(1.25rem, 1.806 * var(--type-vw), 2rem);
     line-height: 1.24;
   }
   .illustrated-stay .dish-caption small {
-    font-size: clamp(0.875rem, 1.04vw, 1.125rem);
+    font-size: clamp(0.875rem, 1.04 * var(--type-vw), 1.125rem);
     font-weight: 500;
     line-height: 1.45;
     color: rgb(39 36 33 / 80%);
@@ -594,7 +594,7 @@
     object-position: center 66.07%;
   }
   .fire-scene h2 {
-    font-size: min(9.15vw, 8.235rem);
+    font-size: min(9.15 * var(--type-vw), 8.235rem);
     padding: 7.22vw 2.59vw;
   }
   .fire-booking {
@@ -602,7 +602,7 @@
     max-width: 36.11vw;
   }
   .fire-booking p {
-    font-size: clamp(1rem, 1.46vw, 1.5rem);
+    font-size: clamp(1rem, 1.46 * var(--type-vw), 1.5rem);
     margin-bottom: 1.8vw;
   }
   .lamai-stay .arrival-map {
@@ -645,11 +645,11 @@
     padding: 0 var(--g) 6.67vw;
   }
   .illustrated-stay #other-stays h2 {
-    font-size: min(8.3vw, 7.47rem);
+    font-size: min(8.3 * var(--type-vw), 7.47rem);
     margin: 0;
   }
   .illustrated-stay #other-stays .stay-pad > p {
-    font-size: clamp(1rem, 1.46vw, 1.5rem);
+    font-size: clamp(1rem, 1.46 * var(--type-vw), 1.5rem);
   }
   .illustrated-stay .related-grid {
     gap: 1.11vw;
@@ -660,7 +660,7 @@
     padding: var(--tile-inset);
   }
   .illustrated-stay .related-grid h3 {
-    font-size: min(3.61vw, 3.249rem);
+    font-size: min(3.61 * var(--type-vw), 3.249rem);
   }
 }
 
@@ -699,7 +699,7 @@
   .crossing-scene h2,
   .fire-scene h2,
   .lamai-stay .food-feature .big-scene h2 {
-    font-size: clamp(2.75rem, 15vw, 5.125rem);
+    font-size: clamp(2.75rem, 15 * var(--type-vw), 5.125rem);
     max-width: 9em;
     line-height: 1;
   }
@@ -722,7 +722,7 @@
     padding: 1.25rem var(--g) 2.75rem;
   }
   .lamai-stay #whats-included .scene-feature h2, .crossing-scene h2 {
-    font-size: clamp(3rem, 18.46vw, 4.5rem);
+    font-size: clamp(3rem, 18.46 * var(--type-vw), 4.5rem);
     letter-spacing: 0;
   }
   .crossing-scene > .collection-photo {
@@ -748,7 +748,7 @@
     padding: 1.125rem 0;
   }
   .sunset-scene h2 {
-    font-size: 14.2vw;
+    font-size: calc(14.2 * var(--type-vw));
   }
   .sunset-scene > .collection-photo {
     top: -130.35vw;
@@ -797,7 +797,7 @@
     margin-inline: var(--g);
   }
   .lamai-reviews h2 {
-    font-size: clamp(2.75rem, 13.6vw, 4.375rem);
+    font-size: clamp(2.75rem, 13.6 * var(--type-vw), 4.375rem);
     line-height: 1;
   }
   .lamai-reviews > p {
@@ -829,7 +829,7 @@
   }
   .lamai-stay .arrival-map h2 {
     margin: min(15.38vw, 3.75rem) var(--g) 0;
-    font-size: clamp(3rem, 16.92vw, 4.125rem);
+    font-size: clamp(3rem, 16.92 * var(--type-vw), 4.125rem);
     max-width: 5.1em;
   }
   .lamai-map-art {
@@ -999,7 +999,7 @@
   .lamai-stay .room-intro {
     padding-top: 15.38vw;
     max-width: 100%;
-    font-size: 15.2vw;
+    font-size: calc(15.2 * var(--type-vw));
   }
   .lamai-stay
     #whats-included:has(.feature-strip button:first-child[aria-pressed="true"])
@@ -1145,7 +1145,7 @@
     margin: 0;
   }
   .illustrated-stay .days-wall h2 {
-    font-size: 14.33vw;
+    font-size: calc(14.33 * var(--type-vw));
   }
   .illustrated-stay .days-wall .excursions {
     margin-bottom: 0;

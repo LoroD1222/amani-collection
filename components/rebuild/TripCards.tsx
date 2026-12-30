@@ -1,3 +1,4 @@
+import { RotatingCards } from "../RotatingCards";
 import { PhotoSweep } from "../PhotoSweep";
 import type { CSSProperties } from "react";
 import { Action } from "../Media";
@@ -51,9 +52,15 @@ export function TripCards({
   select: (index: number) => void;
 }) {
   const active = trips[route];
+  const routes = visibleRoutes ?? trips.map((_, i) => i);
   return (
     <>
-      <div className="route-cards" role="group" aria-label="Choose a safari">
+      <RotatingCards
+        className="route-cards"
+        label="Choose a safari"
+        count={routes.length}
+        advance={() => select(routes[(routes.indexOf(route) + 1) % routes.length])}
+      >
         {trips.map(
           (trip, i) =>
             (!visibleRoutes || visibleRoutes.includes(i)) && (
@@ -94,7 +101,7 @@ export function TripCards({
               </div>
             ),
         )}
-      </div>
+      </RotatingCards>
       <div className="mobile-trip-card">
         <TripArt trip={active} />
         <TripCopy trip={active} />
