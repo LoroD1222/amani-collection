@@ -67,7 +67,7 @@
     transform: translateY(0);
   }
   to {
-    transform: translateY(68%);
+    transform: translateY(90%);
   }
 }
 
@@ -76,7 +76,7 @@
     transform: translateY(0);
   }
   to {
-    transform: translateY(-26cqh);
+    transform: translateY(-45cqh);
   }
 }
 
@@ -497,20 +497,20 @@
 /* Keep interactive elements stationary while their imagery scrolls. */
 @media (prefers-reduced-motion: no-preference) {
   .collection-home .depth-photo {
-    --depth-start: -14%;
-    --depth-end: 14%;
-    scale: 1.30;
+    --depth-start: -20%;
+    --depth-end: 20%;
+    scale: 1.42;
   }
   .collection-home .restaurants a:first-child .depth-photo {
     scale: 1;
   }
   .collection-home :is(.tile, .review-grid button):hover > .depth-photo {
-    scale: 1.34;
+    scale: 1.46;
   }
   .collection-home .depth-layer,
   .collection-home + footer .depth-layer {
-    --depth-start: -7%;
-    --depth-end: 7%;
+    --depth-start: -9%;
+    --depth-end: 9%;
   }
   .collection-home :is(.compact-map, .rooms) h2.depth-layer {
     --depth-start: -1.25rem;
@@ -522,18 +522,18 @@
   }
   .collection-home .day-number.depth-layer,
   .collection-home + footer .karibu .depth-layer {
-    --depth-start: -14%;
-    --depth-end: 14%;
+    --depth-start: -20%;
+    --depth-end: 20%;
   }
 
-  /* The original artwork already includes the crop needed for scroll travel. */
+  /* A little overscan keeps the story frame filled at both ends of the pan. */
   .collection-home .story-image > .depth-photo {
-    --depth-start: -4%;
-    --depth-end: 4%;
-    scale: 1;
+    --depth-start: -8%;
+    --depth-end: 8%;
+    scale: 1.10;
   }
   .collection-home :is(.story-caption, .feature h2).depth-layer {
-    --depth-start: clamp(1rem, 3vw, 2.5rem);
+    --depth-start: clamp(1.5rem, 4vw, 3.5rem);
     --depth-end: calc(-1 * var(--depth-start));
   }
   .collection-home .questions {
@@ -544,7 +544,7 @@
     translate: 0 calc(var(--depth-start) + (var(--depth-end) - var(--depth-start)) * var(--depth-progress, .5));
   }
 
-  @supports (animation-timeline: view()) and (animation-range: cover 23% cover 77%) {
+  @supports (animation-timeline: view()) and (animation-range: cover 27% cover 73%) {
     .collection-home > section:not(.hero),
     .collection-home .depth-track,
     .collection-home + footer .karibu {
@@ -563,7 +563,7 @@
     .collection-home + footer .depth-layer {
       animation: section-parallax auto linear both;
       animation-timeline: --section-depth;
-      animation-range: cover 23% cover 77%;
+      animation-range: cover 27% cover 73%;
     }
   }
 }

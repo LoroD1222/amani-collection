@@ -454,10 +454,10 @@ export default function Hero() {
       frame = 0;
       const { top, height } = stage.getBoundingClientRect();
       const distance = Math.min(height, Math.max(0, -top));
-      scenery.style.transform = `translateY(${distance * 0.68}px)`;
+      scenery.style.transform = `translateY(${distance * 0.90}px)`;
       scenery.style.setProperty(
         "--title-drift",
-        `${-Math.min(distance * 0.52, height * 0.26)}px`,
+        `${-Math.min(distance * 0.90, height * 0.45)}px`,
       );
     };
     const schedule = () => {

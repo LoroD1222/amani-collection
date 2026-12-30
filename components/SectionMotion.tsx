@@ -31,6 +31,8 @@ export function SectionMotion() {
       ),
     );
     const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+    const rangeStart = pathname === "/" ? 0.27 : 0.23;
+    const rangeLength = 1 - 2 * rangeStart;
     const visible = new Set<HTMLElement>();
     let frame = 0;
 
@@ -50,7 +52,7 @@ export function SectionMotion() {
             1,
             target.hasAttribute("data-drift-hero")
               ? -top / Math.max(1, height)
-              : (travel - 0.23) / 0.54,
+              : (travel - rangeStart) / rangeLength,
           ),
         );
         return { target, progress: progress.toFixed(4) };
