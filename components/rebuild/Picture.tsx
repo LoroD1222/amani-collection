@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import widths from "./photo-widths.json";
 import type { PhotoSlot } from "./model";
 type PhotoSize = { width: number; height: number; candidates: number[][] };
@@ -11,6 +12,7 @@ export function Picture({
   autoSizes = true,
   loading = "lazy",
   className = "",
+  style,
 }: {
   photo?: PhotoSlot;
   decorative?: boolean;
@@ -19,6 +21,7 @@ export function Picture({
   autoSizes?: boolean;
   loading?: "eager" | "lazy";
   className?: string;
+  style?: CSSProperties;
 }) {
   if (!photo) return null;
   const file = "/media/collection/" + photo.hash;
@@ -26,6 +29,7 @@ export function Picture({
   return (
     <img
       className={"collection-photo " + className}
+      style={style}
       alt={
         decorative
           ? ""

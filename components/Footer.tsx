@@ -17,8 +17,12 @@ export function Footer({
     <footer data-audit-section="footer" className="ink" id="footer">
       <SectionMotion />
       <div className={detail ? "karibu drift-scene" : "karibu"}>
-        <h2 className={detail ? "drift-title" : "depth-layer"}>Karibu</h2>
-        <Photo name="giraffes" sizes="(max-width:43.75rem) 44.4375rem,100vw" />
+        <h2 className={detail ? undefined : "depth-layer"}>Karibu</h2>
+        <Photo
+          name="giraffes"
+          className={detail ? "drift-art" : undefined}
+          sizes="(max-width:43.75rem) 44.4375rem,100vw"
+        />
       </div>
       <div className="columns">
         <div>

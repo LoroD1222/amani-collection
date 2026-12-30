@@ -11,22 +11,24 @@ export function fullItinerary(trip: Trip) {
   return `https://amanisafari.com/${trip.slug}/`;
 }
 
-function TripArt({ trip }: { trip: Trip }) {
+function TripArt({ trip, expanded }: { trip: Trip; expanded: boolean }) {
+  const motion = expanded ? "drift-photo" : "";
   return (
     <>
       <Picture
+        className={motion}
         photo={{ hash: trip.photo, image: "" }}
         decorative
         sizes="(max-width: 760px) 90vw, 34vw"
       />
       <PhotoSweep />
-      <strong className="trip-number drift-title" aria-hidden="true">
+      <strong className="trip-number" aria-hidden="true">
         {trip.days.length}
       </strong>
       <Picture
         photo={{ hash: trip.cutout, image: "" }}
         decorative
-        className="trip-cutout"
+        className={["trip-cutout", motion].filter(Boolean).join(" ")}
         sizes="(max-width: 760px) 90vw, 34vw"
       />
     </>
@@ -66,7 +68,7 @@ export function TripCards({
             (!visibleRoutes || visibleRoutes.includes(i)) && (
               <div
                 key={trip.id}
-                className="trip-card"
+                className="trip-card depth-track"
                 data-open={i === route}
                 style={
                   {
@@ -76,7 +78,7 @@ export function TripCards({
                   } as CSSProperties
                 }
               >
-                <TripArt trip={trip} />
+                <TripArt trip={trip} expanded={i === route} />
                 <button
                   type="button"
                   data-route-option={i}
@@ -102,8 +104,8 @@ export function TripCards({
             ),
         )}
       </RotatingCards>
-      <div className="mobile-trip-card">
-        <TripArt trip={active} />
+      <div className="mobile-trip-card depth-track">
+        <TripArt trip={active} expanded />
         <TripCopy trip={active} />
       </div>
     </>

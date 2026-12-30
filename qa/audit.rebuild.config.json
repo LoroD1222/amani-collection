@@ -3960,7 +3960,7 @@
         },
         {
           "action": "click",
-          "selector": "#planner-enquiry button:visible, .planner-submit:visible",
+          "selector": "button[type=submit][form=planner-enquiry]",
           "waitFor": "[data-audit-overlay=\"trip-sent\"]"
         }
       ],

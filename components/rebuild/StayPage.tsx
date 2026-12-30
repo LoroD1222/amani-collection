@@ -423,7 +423,7 @@ export function StayPage({ slug }: { slug: string }) {
         >
           <StayArt art={art} alt={hero.photos[0].image} />
           <Menu detail property={p.name} />
-          <h1 className="drift-title">
+          <h1>
             <span>{art.desktop.title}</span>
             <span>{art.mobile.title}</span>
           </h1>

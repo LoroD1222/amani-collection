@@ -1,5 +1,9 @@
 export const whatsApp = "https://wa.me/255742136679";
 export const contact = "reservations@amanicollections.com";
+export const loboCampPhoto = {
+  hash: "f27e68aa0a66d4546dbf8982ab0c296db10532be",
+  image: "The camp overlooking the Lobo Valley",
+};
 export const navigation = [
   ["Stays", "stays"],
   ["Activities", "activities"],

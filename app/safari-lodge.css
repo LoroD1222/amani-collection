@@ -64,8 +64,8 @@
 @media (min-width: 43.8125rem) {
   .safari-lodge-stay .stay-hero[data-stay]::after {
     background:
-      linear-gradient(#223a5c85, #223a5c66 50%, #223a5c42 80%, transparent)
-        top / 100% 22.3% no-repeat,
+      linear-gradient(#223a5c85, #223a5c75 40%, #223a5c59 68%, transparent)
+        top / 100% max(33%, 14rem) no-repeat,
       radial-gradient(
         ellipse 43% 37.5% at 14% 96%,
         #272421e6,
@@ -236,8 +236,10 @@
   );
 }
 @media (min-width: 43.8125rem) {
-  .safari-lodge-stay .arrival-map h2 {
+  .safari-lodge-stay #getting-here .arrival-map h2 {
     max-width: none;
+    font-size: min(7.22 * var(--type-vw), 7.5rem);
+    letter-spacing: -0.01em;
   }
   .safari-lodge-stay #prices .price-card {
     grid-template-columns: minmax(0, 840fr) minmax(0, 520fr);

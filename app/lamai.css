@@ -768,20 +768,22 @@
     display: none;
   }
   .fire-scene > .collection-photo {
-    height: 160vw;
+    height: min(160vw, 45rem);
     width: 221.54vw;
     max-width: none;
     inset: 0 auto auto 0;
+    object-position: left 66.07%;
   }
   .fire-scene h2 {
-    min-height: 102.56vw;
+    min-height: clamp(29rem, 153.85vw, 43rem);
   }
   .fire-scene::before {
+    height: min(160vw, 45rem);
     background: linear-gradient(
       #2724219e,
       transparent 40%,
-      transparent 51%,
-      var(--ink) 74%
+      transparent 64%,
+      var(--ink) 96%
     );
   }
   .fire-booking {
@@ -923,6 +925,12 @@
   .lamai-stay .room-photos > div:first-child img {
     object-position: center 47%;
   }
+  .lamai-stay .room-scene:has([data-veranda][aria-hidden="false"])::after {
+    background: linear-gradient(to top, #272421cc, transparent 48%);
+  }
+  .lamai-stay .room-photos [data-veranda] img {
+    object-position: center 79%;
+  }
   .lamai-stay .room-description {
     padding-bottom: 3.61vw;
   }
@@ -989,6 +997,9 @@
     margin: 0;
     aspect-ratio: auto;
     height: 100%;
+  }
+  .lamai-stay .room-photos [data-veranda] img {
+    object-position: center 64%;
   }
   .lamai-stay .room-scene::after {
     display: block;

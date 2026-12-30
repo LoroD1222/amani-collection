@@ -96,16 +96,24 @@
     --flower-mask: url("/media/garden-flowers-mask-512.webp");
   }
 }
-.collection-home .restaurants a:first-child .collection-photo {
-  transform: scale(1.72);
-  transform-origin: 44% 76%;
-}
 .collection-home .mosaic .tile > .photo {
   inset: 0;
   width: 100%;
+  max-width: none;
   height: 100%;
   object-fit: cover;
   object-position: center;
+}
+.collection-home .tile-top .media-icon {
+  transition: filter 180ms ease-out;
+}
+.collection-home .tile:is(:focus-visible, :active) .tile-top .media-icon {
+  filter: brightness(0.94) sepia(0.18);
+}
+@media (hover: hover) and (pointer: fine) {
+  .collection-home .tile:hover .tile-top .media-icon {
+    filter: brightness(0.94) sepia(0.18);
+  }
 }
 .collection-home .mosaic .tile.lobo-camp > .photo {
   height: 162.58%;
@@ -482,11 +490,10 @@
     --depth-end: 20%;
     scale: 1.42;
   }
-  .collection-home .restaurants a:first-child .depth-photo {
-    scale: 1;
-  }
-  .collection-home .tile:hover > .depth-photo {
-    scale: 1.46;
+  .collection-home .restaurants .depth-photo {
+    --depth-start: -3%;
+    --depth-end: 3%;
+    scale: 1.08;
   }
   .collection-home .glide-photo {
     --depth-start: -9%;
@@ -528,7 +535,7 @@
     --depth-end: 8%;
     scale: 1.10;
   }
-  .collection-home :is(.story-caption, .feature h2).depth-layer {
+  .collection-home .feature h2.depth-layer {
     --depth-start: clamp(1.5rem, 4vw, 3.5rem);
     --depth-end: calc(-1 * var(--depth-start));
   }
@@ -548,10 +555,10 @@
     }
     @media (max-width: 43.75rem) {
       /* The horizontal galleries themselves move through the page's vertical scrollport. */
-      .collection-home :is(.mosaic, .safari-grid, .review-grid) {
+      .collection-home :is(.safari-grid, .review-grid) {
         view-timeline-name: --section-depth;
       }
-      .collection-home :is(.mosaic, .safari-grid, .review-grid) .depth-track {
+      .collection-home :is(.safari-grid, .review-grid) .depth-track {
         view-timeline-name: none;
       }
     }
@@ -577,36 +584,9 @@
 }
 
 
-.collection-home .feature > picture { display: contents; }
 @media (max-width: 43.75rem) {
-  .collection-home .feature {
-    padding: clamp(24rem, 117.95vw, 32rem) var(--g) 1.75rem;
-    background: radial-gradient(ellipse at 40% 50%, #524336, var(--ink) 60%);
+  .collection-home .feature .depth-layer {
+    --depth-start: -2%;
+    --depth-end: 2%;
   }
-  .collection-home .feature .garden-back,
-  .collection-home .feature::before,
-  .collection-home .feature::after { display: none; }
-  .collection-home .feature .garden-flowers {
-    inset: clamp(10.5rem, 50.26vw, 14rem) auto auto -3.08%;
-    width: min(98.46%, 29rem);
-    height: auto;
-    mask: none;
-  }
-}
-
-
-.party-toggle { display: none; }
-@media (max-width: 43.75rem) {
-  .planner .party-toggle {
-    display: block;
-    justify-self: start;
-    min-height: 2.75rem;
-    padding: 0;
-    margin-block: -1.125rem;
-    color: var(--ink);
-    background: transparent;
-    text-decoration: underline;
-    text-underline-offset: .2em;
-  }
-  .planner .party[data-expanded="false"] { display: none; }
 }

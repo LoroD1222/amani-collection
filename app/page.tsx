@@ -21,7 +21,7 @@ function Story() {
     <section
       id="our-story"
       data-audit-section="our-story"
-      className="story ink handoff-out"
+      className="story ink"
     >
       <div className="story-image">
         <Photo
@@ -32,13 +32,13 @@ function Story() {
         />
       </div>
       <Logo />
-      <div className="story-caption depth-layer">
+      <div className="story-caption">
         <h2 data-audit="story-title">Amani means peace</h2>
         <div className="row">
           <p>
-            It’s the Swahili word Edward and Lilian Mrosso chose for the dream
-            they took up after early retirement, with brothers Charles and
-            Samwel beside them.
+            After retiring early, Edward and Lilian Mrosso opened a lodge near
+            Arusha with Edward’s brothers, Charles and Samwel. They called it
+            Amani, the Swahili word for peace.
           </p>
           <Action href="/our-story">Read our story</Action>
         </div>
@@ -47,27 +47,43 @@ function Story() {
   );
 }
 function Dining() {
+  const restaurants = [
+    {
+      slug: "olduvai",
+      name: "Olduvai",
+      region: "Ngorongoro",
+      copy: "A hot lunch every day, on the road to the Serengeti.",
+      photo: {
+        hash: "3d2e1ef81376fcf60c2e8cb23909156d41c1d260",
+        image: "The covered viewing deck overlooking Olduvai Gorge",
+      },
+    },
+    {
+      slug: "farmhouse",
+      name: "Farmhouse",
+      region: "Arusha",
+      copy: "High tea, buffets and picnics in the garden.",
+      photo: {
+        hash: "bdac6798273a1cb7ef625d50d257c4b82e3c7fc2",
+        image: "Tables set for dinner at Farmhouse Restaurant",
+      },
+    },
+  ];
   return (
     <section className="dining handoff-in handoff-out" id="dining" data-audit-section="dining">
       <div className="feature ink depth-track">
-        <picture>
-          <source media="(max-width: 43.75rem)" srcSet="/media/garden-lunch-mobile.webp" />
-          <CollectionPhoto
-            className="garden-back depth-layer"
-            photo={{
-              hash: "763334ffdabc8d99ee7eecb80d68120eee862038",
-              image: "Lunch laid out on a garden table at Safari Lodge",
-            }}
-          />
-        </picture>
+        <CollectionPhoto
+          className="garden-back depth-layer"
+          photo={{
+            hash: "763334ffdabc8d99ee7eecb80d68120eee862038",
+            image: "Lunch laid out on a garden table at Safari Lodge",
+          }}
+        />
         <h2 className="depth-layer">Come hungry</h2>
-        <picture>
-          <source media="(max-width: 43.75rem)" srcSet="/media/garden-lunch-mobile.webp" />
-          <CollectionPhoto
-            className="garden-flowers depth-layer"
-            photo={{ hash: "763334ffdabc8d99ee7eecb80d68120eee862038", image: "" }}
-          />
-        </picture>
+        <CollectionPhoto
+          className="garden-flowers depth-layer"
+          photo={{ hash: "763334ffdabc8d99ee7eecb80d68120eee862038", image: "" }}
+        />
         <div className="row">
           <div>
             <h3 className="subtitle">Lunch in the garden at Safari Lodge</h3>
@@ -77,40 +93,23 @@ function Dining() {
         </div>
       </div>
       <div className="restaurants">
-        {(
-          [
-            "964604f767d89f0bc5363d9d3f52c4be339e8325",
-            "bfb2a9583a3f149e75b38f455c23e7d7dc737bf7",
-          ] as const
-        ).map((photo, i) => (
-          <a
-            key={photo}
-            href={i ? "/restaurants#farmhouse" : "/restaurants#olduvai"}
-          >
+        {restaurants.map(({ slug, name, region, copy, photo }) => (
+          <a key={slug} href={`/restaurants#${slug}`}>
             <div className="depth-track">
               <CollectionPhoto
                 className="depth-photo"
-                photo={{
-                  hash: photo,
-                  image: i
-                    ? "A garden lunch at Amani Farmhouse"
-                    : "Fresh dishes at Olduvai Restaurant",
-                }}
+                photo={photo}
                 sizes="(max-width:43.75rem) 42vw,25vw"
               />
               <Icon name="open" size={52} />
             </div>
             <div>
-              <b>{i ? "Arusha" : "Ngorongoro"}</b>
+              <b>{region}</b>
               <h3>
-                {i ? "Farmhouse" : "Olduvai"} <br />
+                {name} <br />
                 Restaurant
               </h3>
-              <p>
-                {i
-                  ? "High tea, buffets and picnics in the garden."
-                  : "A hot lunch every day, on the road to the Serengeti."}
-              </p>
+              <p>{copy}</p>
             </div>
           </a>
         ))}

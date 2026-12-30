@@ -2,9 +2,11 @@ import { useEffect, useRef, type CSSProperties } from "react";
 import Image from "next/image";
 import { CarouselArrow, Action } from "../Media";
 import maps from "./route-maps.json";
+import phoneMaps from "./phone-itinerary-maps.json";
 import itineraries from "./itineraries.json";
 import { fullItinerary } from "./TripCards";
 import { whatsApp } from "../content";
+import { Picture } from "./Picture";
 
 type Pin = {
   x: number;
@@ -18,6 +20,7 @@ type Pin = {
 type MapState = {
   node: string;
   active: string;
+  activePin?: { label?: string; box?: number[] };
   legs: string[];
   photo: string;
   localPhoto?: boolean;
@@ -28,7 +31,46 @@ type RouteMap = {
   days: MapState[];
 };
 const mapsById: Record<string, RouteMap> = maps.routes;
-const paths: Record<string, { x: number; y: number; d: string }> = maps.paths;
+const paths: Record<string, { x: number; y: number; d: string; flight?: boolean }> = maps.paths;
+// The phone frames place the terrain, route overlay, and labels independently.
+const phoneMapsById: Record<string, {
+  height: number;
+  terrain: number[];
+  paths: number[];
+  fadeBottom: number;
+  stops: Record<string, number[]>;
+  leaders?: Record<string, number[]>;
+}> = phoneMaps;
+
+const dayPhotoFilters: Record<string, string> = {
+  "890da6eabd5531b8462a4b483dc9ea3fdaeecbb1": "saturate(0.91) brightness(1.16)",
+  "545988d01328ff92acc0a031d93a7c4b1146f4f9": "saturate(0.67) brightness(1.02)",
+  "ac0e5277ccb61447ee76e1f5b6817be6ed228d44": "saturate(0.48) brightness(1.025)",
+};
+
+function DayPhoto({ state, mobile = false }: { state: MapState; mobile?: boolean }) {
+  const className = mobile ? undefined : "day-photo";
+  if (state.localPhoto) {
+    return (
+      <Image
+        unoptimized
+        className={className}
+        src={"/media/itinerary-days/" + state.photo + ".webp"}
+        alt=""
+        width={mobile ? 286 : 300}
+        height={mobile ? 176 : 248}
+      />
+    );
+  }
+  return (
+    <Picture
+      className={className}
+      style={dayPhotoFilters[state.photo] ? { filter: dayPhotoFilters[state.photo] } : undefined}
+      photo={{ hash: state.photo, image: "" }}
+      sizes={mobile ? "min(73.33vw, 24rem)" : "22vw"}
+    />
+  );
+}
 
 export function ItineraryMap({
   route,
@@ -43,13 +85,20 @@ export function ItineraryMap({
 }) {
   const trip = itineraries[route];
   const map = mapsById[trip.id];
+  const phone = phoneMapsById[trip.id];
   const selected = map.days[day];
   const stop = trip.days[day];
-  function dayPhoto(state: MapState) {
-    return state.localPhoto
-      ? "/media/itinerary-days/" + state.photo + ".webp"
-      : "/media/collection/" + state.photo + "-480.webp";
-  }
+  const [artX, artY, artWidth] = phone.terrain;
+  const [pathY, pathHeight] = phone.paths;
+  const phoneLayout = {
+    "--phone-map-height": phone.height,
+    "--phone-art-x": artX,
+    "--phone-art-y": artY,
+    "--phone-art-width": artWidth,
+    "--phone-path-y": pathY,
+    "--phone-path-height": pathHeight,
+    "--phone-fade-bottom": phone.fadeBottom,
+  } as CSSProperties;
   const rail = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const track = rail.current;
@@ -60,26 +109,19 @@ export function ItineraryMap({
     if (Math.abs(track.scrollLeft - target) > card.offsetWidth / 2)
       track.scrollLeft = target;
   }, [route, day]);
-  const terrain = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const area = terrain.current;
-    if (!area || area.scrollWidth <= area.clientWidth) return;
-    const pin = map.stops[selected.active];
-    if (pin)
-      area.scrollLeft =
-        (area.scrollWidth * pin.x) / 1440 - area.clientWidth / 2;
-  }, [map, selected]);
   return (
     <div
       className="route-preview"
       data-route-selected={route}
       data-route-day={day + 1}
       aria-label={trip.name}
+      style={phoneLayout}
     >
-      <div className="route-terrain" ref={terrain}>
+      <div className="route-terrain">
         <div className="route-map-canvas">
           <span className="terrain-summit">Kilimanjaro</span>
           <svg
+            className="route-paths"
             viewBox="0 0 1440 450"
             aria-hidden="true"
             preserveAspectRatio="none"
@@ -87,11 +129,23 @@ export function ItineraryMap({
             {map.legs.map((leg) => {
               const path = paths[leg];
               return (
+                <path
+                  key={leg}
+                  className="map-leg"
+                  data-flight={path.flight}
+                  transform={`translate(${path.x} ${path.y})`}
+                  d={path.d}
+                />
+              );
+            })}
+            {map.legs.map((leg) => {
+              const path = paths[leg];
+              return (
                 <g key={leg} transform={`translate(${path.x} ${path.y})`}>
-                  <path className="map-leg" d={path.d} />
                   <g
                     className="day-leg"
                     data-active={selected.legs.includes(leg)}
+                    data-flight={path.flight}
                   >
                     <path className="day-leg-edge" d={path.d} />
                     <path className="day-leg-color" d={path.d} />
@@ -100,18 +154,36 @@ export function ItineraryMap({
               );
             })}
           </svg>
+          {phone.leaders && (
+            <svg
+              className="phone-map-leaders"
+              viewBox={`0 0 390 ${phone.height}`}
+              aria-hidden="true"
+            >
+              {Object.entries(phone.leaders).map(([place, [x1, y1, x2, y2]]) => (
+                <line key={place} x1={x1} y1={y1} x2={x2} y2={y2} />
+              ))}
+            </svg>
+          )}
           {Object.entries(map.stops).map(([place, pin]) => {
             const active = selected.active === place;
+            const activePin = active ? selected.activePin : undefined;
+            const pinLabel = activePin?.label ?? pin.label;
+            const hint = active ? `Day ${day + 1}` : pin.hint;
             const [left, top, width, height] =
-              active && pin.selectedBox ? pin.selectedBox : pin.box;
+              activePin?.box ?? (active ? pin.selectedBox ?? pin.box : pin.box);
             const dotY = (pin.y - top) / height;
+            const [phoneLabelX, phoneY, phoneDotX, phoneDotY] = phone.stops[place];
+            const phoneX = activePin?.label ? Math.max(phoneLabelX, 68) : phoneLabelX;
             const coords = {
               "--box-left": (left / 1440) * 100 + "%",
               "--box-top": (top / 450) * 100 + "%",
               "--box-width": (width / 1440) * 100 + "%",
               "--box-height": (height / 450) * 100 + "%",
-              "--pin-x": (pin.x / 1440) * 100 + "%",
-              "--pin-y": (pin.y / 450) * 100 + "%",
+              "--phone-label-x": phoneX,
+              "--phone-label-y": phoneY,
+              "--phone-dot-x": phoneDotX - phoneX,
+              "--phone-dot-y": phoneDotY - phoneY,
               "--dot-x": ((pin.x - left) / width) * 100 + "%",
               "--dot-y": dotY * 100 + "%",
               "--stem-top": Math.min(1, dotY) * 100 + "%",
@@ -127,9 +199,9 @@ export function ItineraryMap({
                       : undefined
                   }
                 >
-                  {pin.label}
+                  {pinLabel}
                 </span>{" "}
-                {pin.hint && <small>{pin.hint}</small>}
+                {hint && <small>{hint}</small>}
               </>
             );
             return pin.day ? (
@@ -139,7 +211,7 @@ export function ItineraryMap({
                 className="route-pin"
                 data-active={active}
                 style={coords}
-                aria-label={[pin.label, pin.hint].filter(Boolean).join(" ")}
+                aria-label={[pinLabel, hint].filter(Boolean).join(" ")}
                 aria-pressed={active}
                 onClick={() => {
                   if (pin.day && !active) onDay(pin.day - 1);
@@ -157,14 +229,7 @@ export function ItineraryMap({
       </div>
       <div className="route-day-info">
         <article aria-label={"Day " + (day + 1) + " of " + trip.days.length}>
-          <Image
-            unoptimized
-            className="day-photo"
-            src={dayPhoto(selected)}
-            alt=""
-            width="300"
-            height="248"
-          />
+          <DayPhoto state={selected} />
           <div className="day-reading">
             <div
               className="choice-row day-picker"
@@ -235,13 +300,7 @@ export function ItineraryMap({
         >
           {trip.days.map((reading, i) => (
             <div className="mobile-day" key={i}>
-              <Image
-                unoptimized
-                src={dayPhoto(map.days[i])}
-                alt=""
-                width={286}
-                height={176}
-              />
+              <DayPhoto state={map.days[i]} mobile />
               <div>
                 <small>Day {i + 1}</small>
                 <h3>{reading.title}</h3>

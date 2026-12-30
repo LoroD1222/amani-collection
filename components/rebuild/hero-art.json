@@ -18,12 +18,12 @@
     "desktop": {
       "title": "Amani Safari Lodge",
       "photo": "5c06d692b583d79074d01734169dea9f6c6af978",
-      "foreground": "d7a114577fc697863499592c4b75ea89717e8317"
+      "foreground": ""
     },
     "mobile": {
       "title": "Amani\nSafari Lodge",
       "photo": "545988d01328ff92acc0a031d93a7c4b1146f4f9",
-      "foreground": "f7457165ce602866cb72cca2a87cabe28e259aaf",
+      "foreground": "",
       "photoSize": "250vw",
       "foregroundSize": "100vw",
       "foregroundWidth": 975
@@ -84,7 +84,7 @@
       "title": "Lobo Luxury\nCamp",
       "photo": "f4fafc81531580e2d0fdbe41898c831e53d13fa6",
       "foreground": "e881c8566df8c5c5282b07be4e8d26b698cfc5e2",
-      "photoSize": "129vw",
+      "photoSize": "195vw",
       "foregroundSize": "100vw",
       "foregroundWidth": 975
     }

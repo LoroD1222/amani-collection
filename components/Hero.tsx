@@ -17,18 +17,16 @@ import {
   scenes,
   stayUrl,
   whatsApp,
+  loboCampPhoto,
 } from "./content";
 import { PlanLink, useSelection } from "./Selection";
+
+const headerNavigation = [["Home", "home"], ...navigation];
 
 const lamaiHero = {
   hash: getArt("amani-lamai-luxury-camp").desktop.photo,
   image: "",
 };
-const loboCamp = {
-  hash: "f27e68aa0a66d4546dbf8982ab0c296db10532be",
-  image: "",
-};
-
 const homeHeroPhotos = {
   lamai: lamaiHero.hash,
   eserian: getArt("eserian-ngorongoro").desktop.photo,
@@ -172,11 +170,13 @@ export function Menu({
     () => "",
   );
   function links(inMenu = false) {
-    return navigation.map(([name, id]) => {
-      const href = destination(id, detail);
+    return headerNavigation.map(([name, id]) => {
+      const home = id === "home";
+      const href = home ? (path === "/" ? "#home" : "/") : destination(id, detail);
       const stay = id === "stays" && path.startsWith("/properties/");
+      const currentPage = href === path || (home && path === "/" && hash !== "#stays");
       const current =
-        href === path ? "page" : stay || href === hash ? "location" : undefined;
+        currentPage ? "page" : stay || href === hash ? "location" : undefined;
       if (id === "stays") {
         const label = (
           <>
@@ -604,7 +604,7 @@ export default function Hero() {
             onClick={() => choose(properties[i].name)}
           >
             {i === 5 ? (
-              <Picture photo={loboCamp} className="photo" sizes="3.75rem" />
+              <Picture photo={loboCampPhoto} decorative className="photo" sizes="3.75rem" />
             ) : (
               <Photo name={properties[i].photo} sizes="3.75rem" />
             )}

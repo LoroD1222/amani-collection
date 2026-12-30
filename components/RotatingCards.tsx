@@ -1,16 +1,12 @@
 "use client";
-import { useEffect, useEffectEvent, useRef, type ReactNode } from "react";
+import { useEffect, useEffectEvent, useRef, type ReactNode, type RefObject } from "react";
 
-export function RotatingCards({
-  className, label, count, advance, children,
-}: {
-  className: string;
-  label: string;
-  count: number;
-  advance: () => void;
-  children: ReactNode;
-}) {
-  const group = useRef<HTMLDivElement>(null);
+export function useCardRotation(
+  group: RefObject<HTMLElement | null>,
+  count: number,
+  advance: () => void,
+  selected?: number,
+) {
   const next = useEffectEvent(advance);
 
   useEffect(() => {
@@ -44,8 +40,20 @@ export function RotatingCards({
       document.removeEventListener("visibilitychange", restart);
       motion.removeEventListener("change", restart);
     };
-  }, [count]);
+  }, [count, group, selected]);
+}
 
+export function RotatingCards({
+  className, label, count, advance, children,
+}: {
+  className: string;
+  label: string;
+  count: number;
+  advance: () => void;
+  children: ReactNode;
+}) {
+  const group = useRef<HTMLDivElement>(null);
+  useCardRotation(group, count, advance);
   return (
     <div className={className} ref={group} role="group" aria-label={label}>
       {children}

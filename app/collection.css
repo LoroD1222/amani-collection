@@ -642,6 +642,8 @@
   }
 
   .section-tabs {
+    min-height: 3.5rem;
+    align-items: center;
     padding: 0.75rem 1.25rem;
   }
   .stay-pad,
@@ -1811,7 +1813,6 @@
     isolation: isolate;
     justify-content: space-between;
     padding-bottom: 1rem;
-    min-height: calc(100svh - 11.5rem) !important;
   }
   .trip-step-3 .trip-visual {
     position: absolute;
@@ -1833,8 +1834,6 @@
   }
   .trip-step-3 .builder-main h1 {
     color: white;
-    padding-top: 1.5rem !important;
-    font-size: clamp(4.25rem, 21.65 * var(--type-vw), 6.75rem) !important;
   }
   .trip-step-3 .people-picks {
     background: white;
@@ -1978,6 +1977,15 @@
 }
 .collection-form button:disabled {
   opacity: 0.65;
+}
+@media (max-width: 47.5rem) {
+  .booking-grid .panel-copy > .collection-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .booking-grid .arrival-calendar {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
 }
 @media (min-width: 47.5625rem) {
   [data-audit-overlay="booking-panel"] .collection-panel {

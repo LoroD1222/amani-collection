@@ -97,6 +97,14 @@
 .lobo-stay .arrival-map::after {
   display: none;
 }
+.lobo-stay #who-lives-here .scene-feature[data-option="3"] > img {
+  object-position: center 69%;
+}
+.lobo-stay #who-lives-here .scene-feature[data-option="3"]::after {
+  display: block;
+  z-index: 1;
+  background: linear-gradient(#272421b3, #2724213d 35%, transparent 58%);
+}
 .lobo-stay .excursions button {
   border: 1px solid #ffffff25;
 }

@@ -40,9 +40,9 @@ for (const [engine, width, height] of [
       for (const href of inventory.links) internalLinks.add(href);
       await page.evaluate(() => document.fonts.ready);
       await page.emulateMedia({ reducedMotion: "no-preference" });
-      // Exercise a visible layer in main content, independently of the shared footer.
+      // Verify artwork motion even on pages whose first photographic section is the footer.
       const layer = page
-        .locator("main :is(.drift-title,.drift-photo,.depth-photo):visible")
+        .locator(".cover .drift-art:visible, main :is(.drift-art,.drift-photo,.depth-photo):visible, footer .drift-art:visible")
         .first();
       const center = await layer.evaluate((e) => {
         const section = e.closest(".depth-track, .drift-scene, section");

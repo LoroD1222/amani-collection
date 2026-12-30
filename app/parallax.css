@@ -35,18 +35,33 @@
     --depth-end: calc(-1 * var(--depth-start));
   }
   .drift-photo {
-    --depth-start: -12%;
-    --depth-end: 12%;
-    scale: 1.26;
+    --photo-travel: 12%;
+    --photo-scale: 1.26;
+    --depth-start: calc(-1 * var(--photo-travel));
+    --depth-end: var(--photo-travel);
+    scale: var(--photo-scale);
   }
-  /* Use the same distance for the background and its differently sized cutout. */
+  :is(.room-photos, .lamai-scene, .reservations-picture, .trip-visual, .mobile-trip-card, .trip-card) .drift-photo {
+    --photo-travel: 6%;
+    --photo-scale: 1.13;
+  }
+  /* Keep the background and foreground registered as they leave the viewport. */
   [data-drift-hero] .drift-art {
     --depth-start: 0px;
     --depth-end: min(20svh, 11rem);
   }
-  [data-drift-hero] .drift-title {
-    --depth-start: 0px;
-    --depth-end: max(-10svh, -5rem);
+  .karibu .drift-art {
+    --depth-start: -3%;
+    --depth-end: 3%;
+  }
+  @media (max-width: 43.75rem), (max-height: 30rem) {
+    .drift-scene .drift-photo {
+      --photo-travel: 3.5%;
+      --photo-scale: 1.08;
+    }
+    [data-drift-hero] .drift-art {
+      --depth-end: min(12svh, 5rem);
+    }
   }
   .drift-scene :is(.drift-title, .drift-art, .drift-photo) {
     translate: 0
@@ -71,10 +86,41 @@
       animation-timeline: --page-scene;
       animation-range: cover 23% cover 77%;
     }
-    [data-drift-hero] :is(.drift-title, .drift-art) {
+    [data-drift-hero] .drift-art {
       animation-range: exit-crossing 0% exit-crossing 100%;
     }
+    /* Extend the section tabs' surface over the departing image. */
+    .new-stay > .stay-hero::before {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: clamp(0.875rem, 3svh, 2rem);
+      z-index: 1;
+      background: var(--paper);
+      pointer-events: none;
+      transform-origin: bottom;
+      animation: stay-overview-edge auto linear both;
+      animation-timeline: --page-scene;
+      animation-range: exit-crossing 0% exit-crossing 60%;
+    }
+    @media (max-width: 43.75rem), (max-height: 30rem) {
+      .new-stay > .stay-hero::before {
+        height: 0.875rem;
+      }
+    }
   }
+  @media (max-width: 47.5rem) {
+    /* Keep the small itinerary selectors on their authored crops. */
+    .trip-card .drift-photo {
+      animation: none;
+      translate: none;
+      scale: none;
+    }
+  }
+}
+@keyframes stay-overview-edge {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
 }
 
 /* The arriving section keeps its layout box. Its opaque surface passes over
@@ -83,14 +129,13 @@
   /* Drive the same depth planes with either a native view timeline or
      a paused animation scrubbed by SectionMotion on older browsers. */
   .collection-home .hero-scenery,
-  .collection-home .stage::after,
-  .collection-home .scene .headline {
+  .collection-home .stage::after {
     animation: home-landscape-exit 1s linear both paused;
     animation-delay: calc(-1s * var(--home-exit, 0));
   }
   .collection-home .hero-scenery {
     transform-origin: 50% 48%;
-    animation-timing-function: cubic-bezier(.28, .4, .65, .85);
+    animation-timing-function: cubic-bezier(.3, .51, .64, 1);
   }
   /* The lower edge stays in shadow while the landscape moves behind it. */
   .collection-home .stage::after {
@@ -105,12 +150,10 @@
   .collection-home .hero-bottom {
     z-index: 2;
   }
-  .collection-home .scene .headline {
-    animation-name: home-lettering-exit;
-  }
   @supports (animation-timeline: view()) and (animation-range: exit-crossing 0% exit-crossing 100%) {
     .collection-home > .handoff-out {
-      --handoff-distance: min(24svh, 12rem);
+      /* Keep the overlap within the outgoing section's bottom padding. */
+      --handoff-distance: clamp(1rem, 5svh, 2.75rem);
       animation: section-handoff auto linear both;
       animation-timeline: view(block);
       animation-range: exit-crossing 0% exit-crossing 100%;
@@ -130,8 +173,7 @@
       view-timeline-name: --home-landscape;
     }
     .collection-home .hero-scenery,
-    .collection-home .stage::after,
-    .collection-home .scene .headline {
+    .collection-home .stage::after {
       animation-duration: auto;
       animation-play-state: running;
       animation-timeline: --home-landscape;
@@ -143,15 +185,11 @@
       animation-timeline: view(block);
       animation-range: entry 0% cover 28%;
     }
-    @media (max-width: 43.75rem), (max-height: 30rem) {
-      .collection-home > .handoff-out {
-        --handoff-distance: min(11svh, 4rem);
-      }
+    /* Leave the last row of stay selectors above the arriving surface. */
+    .collection-home > .hero.handoff-out {
+      --handoff-distance: 1rem;
     }
-    /* Keep the overlap inside these sections' bottom padding, clear of the
-       last card, booking link or expanded answer at any viewport size. */
-    .collection-home > .handoff-out:not(.hero, .story) {
-      --handoff-distance: clamp(1rem, 5svh, 2.75rem);
+    .collection-home > .handoff-out:not(.hero) {
       animation-timing-function: cubic-bezier(.28, .4, .65, .85);
     }
   }
@@ -162,13 +200,7 @@
 }
 @keyframes home-landscape-exit {
   from { transform: translateY(0) scale(1); }
-  to { transform: translateY(35%) scale(1.16); }
-}
-@keyframes home-lettering-exit {
-  from { transform: translateY(0); opacity: 1; }
-  7% { opacity: 1; animation-timing-function: ease-in-out; }
-  32% { opacity: 0; }
-  to { transform: translateY(var(--lettering-exit-distance, min(70svh, 36rem))); opacity: 0; }
+  to { transform: translateY(55%) scale(1.12); }
 }
 @keyframes home-stays-arrival {
   from { transform: translateY(clamp(1rem, 4svh, 2.5rem)); }

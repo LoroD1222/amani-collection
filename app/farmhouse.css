@@ -476,6 +476,11 @@ button:has(> .carousel-arrow:only-child) {
   .lodge-features .arrival-map h2 {
     font-size: clamp(2.25rem, 10.4 * var(--type-vw), 3.5rem);
   }
+  .farmhouse-stay .arrival-map h2 {
+    top: 12%;
+    font-size: clamp(1.75rem, 8.2 * var(--type-vw), 2.75rem);
+    line-height: 1.12;
+  }
   .farm-map-art img {
     object-fit: fill;
   }
@@ -516,6 +521,22 @@ button:has(> .carousel-arrow:only-child) {
 
 .coffee-tour-foreground {
   display: none;
+}
+@media (min-width: 43.8125rem) {
+  :is(.farmhouse-stay, .safari-lodge-stay) #whats-included .scene-feature::after {
+    background: linear-gradient(to bottom, var(--ink), #27242180 26%, transparent 56%);
+  }
+  :is(.farmhouse-stay, .safari-lodge-stay) #whats-included .scene-feature h2 {
+    font-size: min(11.32 * var(--type-vw), 10.1875rem);
+  }
+  .farmhouse-stay #whats-included .scene-feature[data-option="0"] > .collection-photo {
+    top: -69.4444vw;
+    height: auto;
+  }
+  .safari-lodge-stay #whats-included .scene-feature[data-option="0"] > .collection-photo {
+    top: -35.0694vw;
+    height: auto;
+  }
 }
 @media (max-width: 43.75rem) {
   .lodge-features:not(.lobo-stay) #whats-included .scene-feature {

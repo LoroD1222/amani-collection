@@ -809,6 +809,10 @@
 }
 
 @media (min-width: 60.0625rem) {
+  .trip-planner .trip-step-3.trip-builder {
+    grid-template-rows: auto 1fr auto;
+    min-height: min(100svh, 52.29vw + 13.125rem);
+  }
   .trip-planner .trip-builder:not(.trip-step-1) .builder-grid {
     position: relative;
     isolation: isolate;
@@ -819,6 +823,9 @@
     min-height: 52.29vw;
     padding: 2vw var(--g);
     gap: 2vw;
+  }
+  .trip-planner .trip-builder.trip-step-3 .builder-grid {
+    min-height: 0;
   }
   .trip-planner .trip-builder:not(.trip-step-1) .builder-main {
     display: contents;
@@ -899,7 +906,7 @@
     font-size: calc(1.46 * var(--type-vw));
   }
   .trip-planner .trip-step-3.trip-builder .builder-main h1 {
-    font-size: calc(12.88 * var(--type-vw));
+    font-size: min(12.91 * var(--type-vw), 20svh);
     margin-top: 1.3vw;
     color: var(--paper);
   }
@@ -928,6 +935,13 @@
   }
   .trip-planner .people-picks h2 {
     font-size: calc(2.22 * var(--type-vw));
+  }
+  .trip-planner .people-picks .step-counter {
+    padding: clamp(0.375rem, 0.5vw, 0.5rem);
+  }
+  .trip-planner .people-picks output {
+    min-width: 2.15em;
+    font-size: clamp(1.4rem, 2.167 * var(--type-vw), 2.15rem);
   }
   .trip-planner .trip-step-4 .wish-grid {
     grid-column: 1/-1;
@@ -996,8 +1010,17 @@
     background: linear-gradient(transparent, var(--ink) 60%);
   }
   .trip-planner .trip-step-3 .builder-grid {
-    min-height: max(32rem, calc(100svh - 12rem)) !important;
     justify-content: space-between;
+  }
+  .trip-planner .trip-step-3.trip-builder {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr auto;
+    min-height: 100svh;
+  }
+  .trip-planner .trip-step-3.trip-builder .step-progress {
+    height: 1.5rem;
+    padding-top: 0.25rem;
   }
   .trip-planner .trip-step-3 .trip-visual {
     position: absolute;
@@ -1009,27 +1032,47 @@
     max-width: none;
     left: -21.54%;
     height: auto;
-    top: -50vw;
+    top: -50.51vw;
   }
   .trip-planner .trip-step-3 .trip-visual::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(#2724219e, transparent 65%);
+    height: 26.25rem;
+    background: linear-gradient(#27242166, #2724216b 60%, transparent);
   }
   .trip-planner .planner-couple {
     width: 94.77%;
     left: 3.23%;
-    top: 58.77vw;
+    top: 58.26vw;
   }
-  .trip-planner .trip-step-3 .builder-main h1 {
-    color: white;
-    padding-top: 1.25rem;
+  .trip-planner .trip-step-3.trip-builder .builder-main h1 {
+    color: var(--paper);
+    padding-top: 2.25rem;
+    font-size: clamp(3.25rem, 20.48 * var(--type-vw), 6.75rem);
+    letter-spacing: 0;
   }
   .trip-planner .people-picks {
-    margin: 1rem 1.25rem;
-    padding: 0.25rem 1rem;
+    margin: 1rem 1.25rem 0;
+    padding: 0.25rem clamp(0.75rem, 4.62vw, 1.125rem);
     z-index: 1;
+  }
+  .trip-planner .people-picks > div {
+    gap: 0.5rem;
+  }
+  .trip-planner .people-picks h2 {
+    font-size: clamp(1.2rem, 6.41 * var(--type-vw), 1.5625rem);
+  }
+  .trip-planner .people-picks .step-counter {
+    padding: 0.4rem;
+  }
+  .trip-planner .people-picks .step-counter button {
+    width: clamp(2.75rem, 12.18vw, 2.97rem);
+    height: clamp(2.75rem, 12.18vw, 2.97rem);
+  }
+  .trip-planner .people-picks output {
+    min-width: 2.15em;
+    font-size: clamp(1.4rem, 7.2 * var(--type-vw), 1.755rem);
   }
   .trip-planner .trip-step-4 .wish-grid {
     margin: 0;
@@ -1065,9 +1108,38 @@
   .trip-planner .trip-builder:not(.trip-step-1) {
     padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
   }
+  .trip-planner .trip-step-3.trip-builder {
+    padding-bottom: 0;
+  }
+  .trip-planner .trip-step-3.trip-builder .builder-actions {
+    position: sticky;
+    grid-template-columns: min(6.25rem, 30%) minmax(0, 1fr);
+  }
+  .trip-planner .trip-step-3 .builder-actions > button {
+    min-height: 3.5rem;
+  }
+  .trip-planner .trip-step-3 .planner-forward span {
+    padding-inline: 1.25rem;
+  }
+  .trip-planner .trip-step-3 .planner-forward i {
+    width: 3.5rem;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 32rem) and (max-width: 60rem) {
+  .trip-planner .trip-builder.trip-step-5 {
+    padding-bottom: 0;
+  }
+  /* Keep the submit button in place as the focused field blurs. */
+  .trip-planner .trip-builder.trip-step-5 .builder-actions {
+    position: static;
+  }
 }
 
 @media (min-width: 43.8125rem) and (max-width: 60rem) {
+  .trip-planner .trip-step-3 .builder-grid {
+    padding-bottom: 1rem;
+  }
   .trip-planner .trip-step-3 .trip-visual img {
     top: -56.94vw;
     left: 0;
@@ -1078,8 +1150,9 @@
     left: 14.97%;
     width: 57.29%;
   }
-  .trip-planner .trip-step-3 .builder-main h1 {
-    font-size: calc(12.8 * var(--type-vw));
+  .trip-planner .trip-step-3.trip-builder .builder-main h1 {
+    font-size: min(12.6 * var(--type-vw), 18svh);
+    letter-spacing: -0.03em;
     white-space: nowrap;
     padding-top: 1.5rem;
   }
@@ -1092,6 +1165,107 @@
   }
   .trip-planner .trip-step-4 .wish-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (orientation: landscape) and (max-height: 35rem) and (max-width: 60rem) {
+  .trip-planner .trip-step-3.trip-builder .builder-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 44%);
+    align-items: start;
+    gap: 0.75rem;
+    padding: 0.75rem 1.25rem;
+  }
+  .trip-planner .trip-step-3.trip-builder .builder-main h1 {
+    font-size: clamp(2.25rem, 7.1 * var(--type-vw), 4.375rem);
+    position: relative;
+    z-index: 1;
+    white-space: normal;
+    padding: 0;
+  }
+  .trip-planner .trip-step-3 .people-picks {
+    align-self: end;
+    width: auto;
+    margin: 0;
+  }
+  .trip-planner .trip-step-3 .people-picks > div {
+    min-height: 4.25rem;
+    height: auto;
+    padding-block: 0.375rem;
+  }
+  .trip-planner .trip-step-3 .trip-visual img {
+    top: -64vw;
+  }
+  .trip-planner .trip-step-3 .planner-couple {
+    top: 1.75vw;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 22.5rem) and (max-width: 60rem) {
+  .trip-planner .trip-step-3 .people-picks {
+    padding-inline: 0.75rem;
+  }
+  .trip-planner .trip-step-3 .people-picks > div {
+    min-height: 3.75rem;
+    padding-block: 0.25rem;
+  }
+  .trip-planner .trip-step-3 .people-picks h2 {
+    font-size: 1.25rem;
+  }
+  .trip-planner .trip-step-3 .people-picks .step-counter {
+    padding: 0.25rem;
+  }
+  .trip-planner .trip-step-3 .people-picks .step-counter button {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .trip-planner .trip-step-3 .people-picks output {
+    min-width: 2rem;
+  }
+  .trip-planner .trip-step-3.trip-builder .builder-actions {
+    height: auto;
+    min-height: 4rem;
+    padding-block: 0.5rem;
+  }
+  .trip-planner .trip-step-3.trip-builder .builder-actions > button {
+    height: 2.75rem;
+    min-height: 2.75rem;
+  }
+}
+
+@media (min-width: 60.0625rem) and (max-height: 40rem) {
+  .trip-planner .trip-builder.trip-step-3 .builder-grid {
+    padding-block: 1rem;
+    row-gap: 1rem;
+  }
+  .trip-planner .trip-step-3.trip-builder .builder-main h1 {
+    font-size: min(12.91 * var(--type-vw), 18svh);
+    margin-top: 0;
+  }
+  .trip-planner .trip-step-3 .people-picks > div {
+    min-height: 4.5rem;
+  }
+}
+
+@media (width < 37.5rem) {
+  .trip-planner .trip-step-5 .builder-main h1 {
+    padding-bottom: 0.625rem;
+    font-size: min(calc((100vw - 2.5rem) / 6.25), 3.5rem);
+  }
+  .trip-planner .trip-step-5 .builder-main > p {
+    position: relative;
+    z-index: 1;
+  }
+  .trip-planner .trip-step-5 .trip-map {
+    /* Keep the phone route and badges at their original scale, cropping only the lower edge. */
+    --recap-map-height: calc(100% * 478 / 444);
+    aspect-ratio: 390 / 444;
+    margin-top: max(-3.25rem, -13.33vw);
+    background-size: 100% var(--recap-map-height);
+    background-position: center top;
+  }
+  .trip-planner .trip-step-5 :is(.planner-terrain, .map-stops) {
+    height: var(--recap-map-height);
   }
 }
 

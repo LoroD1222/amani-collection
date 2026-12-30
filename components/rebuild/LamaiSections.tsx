@@ -8,9 +8,9 @@ export function LamaiSeason({ section }: { section: Section }) {
   const [title, copy, season, ...months] = section.text;
   return (
     <>
-      <div className="lamai-scene crossing-scene">
-        <Picture photo={section.photos[0]} />
-        <h2 className="drift-title">{title}</h2>
+      <div className="lamai-scene crossing-scene depth-track">
+        <Picture photo={section.photos[0]} className="drift-photo" />
+        <h2>{title}</h2>
       </div>
       <div className="crossing-season">
         <div>
@@ -33,9 +33,9 @@ export function LamaiSunset({ section }: { section: Section }) {
   const t = section.text;
   return (
     <>
-      <div className="lamai-scene sunset-scene">
+      <div className="lamai-scene sunset-scene depth-track">
         <h2>{t[0]}</h2>
-        <Picture photo={section.photos[0]} />
+        <Picture photo={section.photos[0]} className="drift-photo" />
       </div>
       <div className="sunset-notes">
         {[1, 3].map((i) => (
@@ -52,9 +52,9 @@ export function LamaiSunset({ section }: { section: Section }) {
 export function LamaiFire({ section }: { section: Section }) {
   const [title, copy, action] = section.text;
   return (
-    <div className="lamai-scene fire-scene">
-      <Picture photo={section.photos[0]} />
-      <h2 className="drift-title">{title}</h2>
+    <div className="lamai-scene fire-scene depth-track">
+      <Picture photo={section.photos[0]} className="drift-photo" />
+      <h2>{title}</h2>
       <div className="fire-booking">
         <p>{copy}</p>
         <Book label={action} />

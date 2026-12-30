@@ -82,7 +82,7 @@ export function Cover({
       {scene}
       <PhotoSweep />
       <Menu detail />
-      <h1 id="content" className="drift-title">{title}</h1>
+      <h1 id="content">{title}</h1>
       {mask && (
         <div className="foreground" aria-hidden>
           {scene}

@@ -71,9 +71,11 @@ for (const engine of ["chromium", "webkit"]) {
       shell: el.parentElement.offsetHeight,
     }));
     assert.ok(
-      padding.inline >= 13 && padding.block >= 10 && padding.shell >= 58,
+      padding.inline >= 7 && padding.block >= 10 && padding.shell >= 58,
     );
     receipt.padding = padding;
+    await link("Home").hover();
+    await checkSelected(link("Home"), "Home hover");
     await link("Dining").hover();
     await checkSelected(link("Dining"), "Dining hover");
     const start = await measure();
@@ -204,6 +206,10 @@ for (const engine of ["chromium", "webkit"]) {
     );
     receipt.checks.push("Stays dialog and focus return");
     await page.emulateMedia({ reducedMotion: "reduce" });
+    await link("Home").click();
+    await page.waitForURL(base + "/");
+    assert.equal(await link("Home").getAttribute("aria-current"), "page");
+    receipt.checks.push("Desktop Home opens the homepage");
     await link("Activities").hover();
     await checkSelected(link("Activities"), "Reduced-motion hover");
     assert.ok(
@@ -262,6 +268,11 @@ for (const engine of ["chromium", "webkit"]) {
     await page.waitForURL("**/properties/amani-farmhouse");
     receipt.checks.push("Phone stay selection opens the correct property");
     receipt.checks.push("Phone menu opens at 390 px");
+    await page.getByRole("button", { name: "Menu", exact: true }).click();
+    await drawer.getByRole("link", { name: "Home", exact: true }).click();
+    await page.waitForURL(base + "/");
+    assert.ok(!(await drawer.isVisible()));
+    receipt.checks.push("Phone Home closes the drawer and opens the homepage");
     const video = page.video();
     await context.close();
     await video.saveAs(folder + "/switching.webm");

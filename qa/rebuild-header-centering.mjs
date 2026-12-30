@@ -45,13 +45,20 @@ for (const engine of ["chromium", "webkit"]) {
           )
             .filter((r) => r.width > 0)
             .map((r) => Math.max(box.left - r.right, r.left - box.right));
-          return { centerOffset, gap: Math.min(...gaps) };
+          return { centerOffset, logoLeft: box.left, gap: Math.min(...gaps) };
         });
         const location = engine + " " + route + " at " + width + "px";
-        assert.ok(
-          Math.abs(measurement.centerOffset) <= 1,
-          location + " center offset " + measurement.centerOffset,
-        );
+        if (width > 700) {
+          assert.ok(
+            Math.abs(measurement.centerOffset) <= 1,
+            location + " center offset " + measurement.centerOffset,
+          );
+        } else {
+          assert.ok(
+            measurement.logoLeft >= 0 && measurement.logoLeft <= width / 4,
+            location + " left logo offset " + measurement.logoLeft,
+          );
+        }
         assert.ok(measurement.gap >= 16, location + " gap " + measurement.gap);
         results.push({ engine, route, width, ...measurement });
         if (route === stay && [390, 1034].includes(width)) {

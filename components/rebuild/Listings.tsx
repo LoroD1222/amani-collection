@@ -1,6 +1,6 @@
 "use client";
 import { PhotoSweep } from "../PhotoSweep";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Menu } from "../Hero";
 import { CarouselArrow, Action, Icon, Photo, SafariLogo } from "../Media";
 import { whatsApp } from "../content";
@@ -26,6 +26,17 @@ export function Activities() {
     [day, setDay] = useState(0);
   const options: Record<string, string[]> = wall.filters;
   const current = item === null ? null : wall.cards[item];
+  const drawerContent = useRef<HTMLDivElement>(null);
+  const available = wall.cards.flatMap((card, index) =>
+    options[filter].includes(card.name) ? [index] : [],
+  );
+
+  function switchActivity(delta: number) {
+    if (item === null) return;
+    const next = (available.indexOf(item) + delta + available.length) % available.length;
+    setItem(available[next]);
+    drawerContent.current?.scrollTo({ top: 0, behavior: "instant" });
+  }
   return (
     <div className="catalog-page">
       <Menu detail />
@@ -35,8 +46,8 @@ export function Activities() {
         </h1>
         <div className="catalog-intro">
           <p>
-            Twelve things to do from our lodges. Pick one to see where it is,
-            when to go and what it costs.
+            Explore what you can do from our lodges, from early game drives to
+            slow afternoons by the pool.
           </p>
           <Action tone="dark" href="#itineraries">
             See the itineraries
@@ -61,6 +72,7 @@ export function Activities() {
                   className="depth-track"
                   data-activity={i}
                   key={c.name}
+                  aria-haspopup="dialog"
                   onClick={(event) => {
                     event.currentTarget.focus({ preventScroll: true });
                     setItem(i);
@@ -118,76 +130,64 @@ export function Activities() {
           title={current.name}
           close={() => setItem(null)}
         >
-          <div className="activity-scene">
-            <Picture
-              photo={photo(
-                item === 0
-                  ? "187818d82193105c262f3403b45df03d63e9ef65"
-                  : current.hash,
-                current.name,
-              )}
-              priority
-            />
-            <h2>{current.name}</h2>
-            {item === 0 && (
-              <Picture
-                className="scene-foreground"
-                photo={photo("b6802994148b11dc9cafc43e8917cea8e9b5e9a6", "")}
-              />
-            )}
-            <div className="activity-switch">
-              {[-1, 1].map((delta) => (
-                <button
-                  key={delta}
-                  aria-label={delta < 0 ? "Previous activity" : "Next activity"}
-                  onClick={() => {
-                    const available = wall.cards
-                      .map((card, i) =>
-                        options[filter].includes(card.name) ? i : -1,
-                      )
-                      .filter((i) => i >= 0);
-                    setItem(
-                      available[
-                        (available.indexOf(item!) + delta + available.length) %
-                          available.length
-                      ],
-                    );
-                  }}
-                >
-                  <CarouselArrow previous={delta < 0} />
-                </button>
-              ))}
-            </div>
+          <div className="activity-switch">
+            {[-1, 1].map((delta) => (
+              <button
+                key={delta}
+                type="button"
+                aria-label={delta < 0 ? "Previous activity" : "Next activity"}
+                onClick={() => switchActivity(delta)}
+              >
+                <CarouselArrow previous={delta < 0} />
+              </button>
+            ))}
           </div>
-          <div className="panel-copy">
-            <p>
-              {item === 0
-                ? "You ride in a private 4x4 with a roof that pops up, so everyone gets a clear view. Your guide knows who was seen where this morning."
-                : current.note}
-            </p>
-            {item === 0 && (
-              <dl className="fact-grid">
-                {gameFacts.map((f, i) => (
-                  <div key={f}>
-                    <dt>{["Where", "When", "Price", "On these trips"][i]}</dt>
-                    <dd>{f}</dd>
-                  </div>
-                ))}
-              </dl>
-            )}
-            <Action href="/plan-your-trip">Plan your trip</Action>{" "}
-            <Action tone="dark" href={whatsApp}>
-              Ask about it
-            </Action>
-            <a
-              className="itinerary-link"
-              href="/safaris#itineraries"
-              onClick={() => setItem(null)}
-            >
-              <span className="wide-trip-link">Trips on Amani Safaris</span>
-              <span className="mobile-trip-link"><SafariLogo /> See the trips</span>
-              <span aria-hidden>→</span>
-            </a>
+          <div className="activity-panel-content" ref={drawerContent}>
+            <div className="activity-scene" data-layered={item === 0 || undefined}>
+              <Picture
+                photo={photo(
+                  item === 0
+                    ? "187818d82193105c262f3403b45df03d63e9ef65"
+                    : current.hash,
+                  "",
+                )}
+                sizes="(max-width: 37.5rem) 100vw, 37.5rem"
+                priority
+              />
+              <h2 aria-live="polite">{current.name}</h2>
+              {item === 0 && (
+                <Picture
+                  className="scene-foreground"
+                  photo={photo("b6802994148b11dc9cafc43e8917cea8e9b5e9a6", "")}
+                  sizes="(max-width: 37.5rem) 100vw, 37.5rem"
+                  loading="eager"
+                />
+              )}
+            </div>
+            <div className="panel-copy">
+              <p>{current.description}</p>
+              {item === 0 && (
+                <dl className="fact-grid">
+                  {gameFacts.map((f, i) => (
+                    <div key={f}>
+                      <dt>{["Where", "When", "Price", "On these trips"][i]}</dt>
+                      <dd>{f}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+              {item !== 0 && <p><strong>{current.note}</strong></p>}
+              <Action href="/plan-your-trip">Plan your trip</Action>{" "}
+              <Action tone="dark" href={whatsApp} chat target="_blank">
+                Ask about it
+              </Action>
+              <a className="itinerary-link" href="/safaris#itineraries">
+                <SafariLogo />
+                <span className="wide-trip-link">See the trips on the Amani Safaris site</span>
+                <span className="mobile-trip-link">See the trips</span>
+                <span aria-hidden>→</span>
+              </a>
+            </div>
           </div>
         </Overlay>
       )}
@@ -269,8 +269,8 @@ export function Dining() {
           className="reservations-picture drift-scene"
           data-audit-section="reservations"
         >
-          <Photo className="reservation-field" name="reservations/field" />
-          <h2 className="drift-title">
+          <Photo className="reservation-field drift-photo" name="reservations/field" />
+          <h2>
             Book a<br />
             table
           </h2>

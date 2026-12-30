@@ -34,12 +34,6 @@
   width: auto;
   height: auto;
 }
-.stay-hero[data-stay="amani-safari-lodge"] .art-cut {
-  left: 0%;
-  top: 20.2698%;
-  width: 100%;
-  height: 14.625%;
-}
 .stay-hero[data-stay="amani-lamai-luxury-camp"] {
   height: 72.2222vw;
 }
@@ -136,13 +130,24 @@
   width: 108.3333%;
   height: 25.0363%;
 }
+@media (min-width: 43.8125rem) {
+  .stay-hero:is([data-stay="lobo-luxury-lodge"], [data-stay="amani-farmhouse"])
+    :is(.art-bg, .art-cut) img {
+    object-position: center top;
+  }
+  .stay-hero:is([data-stay="lobo-luxury-lodge"], [data-stay="amani-farmhouse"])::after {
+    background:
+      linear-gradient(#2724218c, #27242133 22%, transparent 44%),
+      linear-gradient(to top, #272421e0, transparent 38%);
+  }
+}
 @media (max-width: 43.75rem) {
   .stay-hero[data-stay="eserian-ngorongoro"] {
     height: 194.8718vw;
   }
   .stay-hero[data-stay="eserian-ngorongoro"] .art-bg {
     left: -45.6410%;
-    top: -34.3421%;
+    top: -23.6842%;
     width: 169.2308%;
     height: 130.2632%;
   }
@@ -156,17 +161,14 @@
     height: auto;
   }
   .stay-hero[data-stay="eserian-ngorongoro"] .art-cut {
-    left: 0.0000%;
-    top: 20.3947%;
-    width: 100.0000%;
-    height: 17.1053%;
+    display: none;
   }
   .stay-hero[data-stay="amani-safari-lodge"] {
     height: 194.8718vw;
   }
   .stay-hero[data-stay="amani-safari-lodge"] .art-bg {
     left: -128.2051%;
-    top: 8.8158%;
+    top: 14.7368%;
     width: 250.0000%;
     height: 85.5263%;
   }
@@ -178,12 +180,6 @@
     font-size: calc(12.20513 * var(--type-vw));
     width: auto;
     height: auto;
-  }
-  .stay-hero[data-stay="amani-safari-lodge"] .art-cut {
-    left: 0.0000%;
-    top: 19.8684%;
-    width: 100.0000%;
-    height: 17.1053%;
   }
   .stay-hero[data-stay="amani-lamai-luxury-camp"] {
     height: 194.8718vw;
@@ -238,7 +234,7 @@
   }
   .stay-hero[data-stay="lobo-luxury-lodge"] .art-bg {
     left: -84.6154%;
-    top: -0.2632%;
+    top: 7.3684%;
     width: 292.3077%;
     height: 100.0000%;
   }
@@ -252,19 +248,16 @@
     height: auto;
   }
   .stay-hero[data-stay="lobo-luxury-lodge"] .art-cut {
-    left: -84.6154%;
-    top: -0.2632%;
-    width: 292.3077%;
-    height: 46.6570%;
+    display: none;
   }
   .stay-hero[data-stay="lobo-camp"] {
     height: 194.8718vw;
   }
   .stay-hero[data-stay="lobo-camp"] .art-bg {
-    left: -10.2564%;
-    top: -12.5000%;
-    width: 128.2051%;
-    height: 98.6842%;
+    left: -43.5897%;
+    top: -65.7895%;
+    width: 194.8718%;
+    height: 150%;
   }
   .stay-hero[data-stay="lobo-camp"] h1 {
     left: 4.762%;
@@ -276,10 +269,7 @@
     height: auto;
   }
   .stay-hero[data-stay="lobo-camp"] .art-cut {
-    left: 0.0000%;
-    top: 20.9211%;
-    width: 100.0000%;
-    height: 17.1053%;
+    display: none;
   }
   .stay-hero[data-stay="eserian-ngorongoro"]:after {
     background:

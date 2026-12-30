@@ -2,6 +2,7 @@
 import { useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { CarouselArrow, Action } from "../Media";
+import { useCardRotation } from "../RotatingCards";
 import dining from "./dining.json";
 import positions from "./dish-positions.json";
 
@@ -13,16 +14,18 @@ export function DishTable({
 }: {
   openRestaurant: (index: number) => void;
 }) {
-  const [index, setIndex] = useState(0);
-  const [hasSelected, setHasSelected] = useState(false);
+  const [{ index, source }, setSelection] = useState<{
+    index: number;
+    source: "manual" | "auto" | null;
+  }>({ index: 0, source: null });
+  const table = useRef<HTMLElement>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
   const choices = useRef<HTMLDivElement>(null);
   const layout = positions[index];
   const dish = dishes[index];
-  function select(next: number) {
-    setHasSelected(true);
+  function select(next: number, source: "manual" | "auto" = "manual") {
     const i = (next + dishes.length) % dishes.length;
-    setIndex(i);
+    setSelection({ index: i, source });
     const rail = choices.current;
     const button = rail?.children[i] as HTMLElement | undefined;
     if (rail && button && rail.scrollWidth > rail.clientWidth)
@@ -31,12 +34,16 @@ export function DishTable({
         rail.getBoundingClientRect().left -
         (rail.clientWidth - button.offsetWidth) / 2;
   }
+  useCardRotation(table, dishes.length, () => {
+    if (!touch.current) select(index + 1, "auto");
+  }, index);
   return (
     <section
+      ref={table}
       id="dishes"
       className="dish-show ink"
       data-audit-section="dishes"
-      data-interactive={hasSelected}
+      data-interactive={source !== null}
       aria-label="What’s on the table"
       onKeyDown={(event) => {
         if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
@@ -171,7 +178,7 @@ export function DishTable({
           );
         })}
       </div>
-      <div className="dish-description" aria-live="polite">
+      <div className="dish-description" aria-live={source === "manual" ? "polite" : "off"}>
         {dishes.map((d, i) => (
           <div key={d.name} aria-hidden={i !== index}>
             <strong>

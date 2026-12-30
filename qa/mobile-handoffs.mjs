@@ -56,6 +56,16 @@ try {
       }
       const atStart = await measure(0);
       const overlap = await measure(0.65);
+      let heroReadability;
+      if (el.id === "home") {
+        const title = el.querySelector(".scene.current .headline");
+        const staysEdge = el.nextElementSibling.getBoundingClientRect().top;
+        const buttons = Array.from(el.querySelectorAll(".picker button"));
+        heroReadability = {
+          opacity: Number(getComputedStyle(title).opacity),
+          pickerClearance: staysEdge - Math.max(...buttons.map(button => button.getBoundingClientRect().bottom)),
+        };
+      }
       // Restoring focus to a button after a dialog closes must keep the same edge.
       const control = el.querySelector("a.cta, button");
       control.focus({ preventScroll: true, focusVisible: true });
@@ -66,12 +76,16 @@ try {
       const supported =
         CSS.supports("animation-timeline: view()") &&
         CSS.supports("animation-range: exit-crossing 0% exit-crossing 100%");
-      return { supported, atStart, overlap, focused, reversed };
+      return { supported, atStart, overlap, focused, reversed, heroReadability };
     });
     if (geometry.supported) assert.ok(geometry.overlap > geometry.atStart + 5);
     else assert.equal(geometry.overlap, 0);
     assert.ok(Math.abs(geometry.focused - geometry.overlap) < 2);
     assert.ok(Math.abs(geometry.reversed - geometry.overlap) < 2);
+    if (geometry.heroReadability) {
+      assert.equal(geometry.heroReadability.opacity, 1);
+      assert.ok(geometry.heroReadability.pickerClearance >= 0);
+    }
   }
   await page.emulateMedia({ reducedMotion: "reduce" });
   assert.equal(

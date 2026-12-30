@@ -1,8 +1,9 @@
 "use client";
 import { useState } from "react";
 import { Icon, Photo } from "./Media";
-import { properties, stayUrl } from "./content";
+import { loboCampPhoto, properties, stayUrl } from "./content";
 import { useSelection } from "./Selection";
+import { Picture } from "./rebuild/Picture";
 const pins = [
   [0, 238, 182, 258, 144, "Lamai Camp", "lamai"],
   [4, 300, 294, 322, 270, "Lobo Lodge and Camp", "lobo"],
@@ -107,6 +108,7 @@ export default function Locations() {
                 {name}
               </span>
             ))}
+            <span className="minor-pin" style={point(23.5, 168)} aria-hidden />
             <span className="credit" data-audit-text>
               © OpenStreetMap contributors. Terrain: SRTM, Mapzen
             </span>
@@ -134,7 +136,11 @@ export default function Locations() {
           <div className="mobile-card">
             <a key={stay.id} href={stayUrl(selected)} aria-live="polite">
               <span className="map-image">
-                <Photo name={stay.photo} sizes="60rem" />
+                {stay.id === "lobo-camp" ? (
+                  <Picture photo={loboCampPhoto} className="photo" sizes="60rem" decorative />
+                ) : (
+                  <Photo name={stay.photo} sizes="60rem" />
+                )}
               </span>
               <h3>{selected === 0 ? "Lamai Luxury Camp" : stay.name}</h3>
               <small>{stay.access}</small>
@@ -221,10 +227,19 @@ export default function Locations() {
               key={p.id}
             >
               <button aria-pressed={active} onClick={() => select(i)}>
-                <Photo
-                  name={i === 1 ? "eserian-list" : p.photo}
-                  sizes="(min-width: 60.0625rem) 5.833vw, 5.25rem"
-                />
+                {p.id === "lobo-camp" ? (
+                  <Picture
+                    photo={loboCampPhoto}
+                    className="photo"
+                    sizes="(min-width: 60.0625rem) 5.833vw, 5.25rem"
+                    decorative
+                  />
+                ) : (
+                  <Photo
+                    name={i === 1 ? "eserian-list" : p.photo}
+                    sizes="(min-width: 60.0625rem) 5.833vw, 5.25rem"
+                  />
+                )}
                 <span>
                   {i === 0 ? "Lamai Luxury Camp" : p.name}
                   <small>{p.access}</small>

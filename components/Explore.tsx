@@ -1,6 +1,5 @@
 "use client";
 import { RotatingCards } from "./RotatingCards";
-import { PhotoSweep } from "./PhotoSweep";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { Action, Icon, Photo, SafariLogo } from "./Media";
 import {
@@ -116,17 +115,16 @@ export function Stays() {
             return filter && p.region !== filter - 1 ? null : (
               <a
                 key={p.id}
-                className={"tile depth-track " + p.id}
+                className={"tile " + p.id}
                 data-audit={"stay-" + p.id}
                 href={stayUrl(i)}
                 onClick={() => choose(p.name)}
               >
                 <Picture
                   photo={tilePhotos[i]}
-                  className="photo depth-photo"
+                  className="photo"
                   sizes="auto, (max-width: 43.75rem) 28.5rem, (max-width: 47.5rem) 100vw, 65vw"
                 />
-                <PhotoSweep />
                 <div className="tile-top">
                   <span>{i < 4 ? "Open now" : "Opening December 2026"}</span>
                   <Icon name="open" size={52} />

@@ -291,13 +291,17 @@ export function Rooms({
   if (!r) return null;
   return (
     <div className="rooms-feature">
-      <div className="room-scene">
-        <h2 className="room-intro drift-title">{heading}</h2>
+      <div className="room-scene depth-track">
+        <h2 className="room-intro">{heading}</h2>
         {impression && <small className="villa-credit">{r.text[3]}</small>}
         <div className="room-photos">
           {options.map((option, i) => (
-            <div key={option.name} aria-hidden={i !== b.room}>
-              <Picture photo={option.photos[0]} />
+            <div
+              key={option.name}
+              aria-hidden={i !== b.room}
+              data-veranda={option.name === "Tent=Your veranda" || undefined}
+            >
+              <Picture photo={option.photos[0]} className="drift-photo" />
             </div>
           ))}
         </div>
@@ -661,6 +665,8 @@ export function FeatureOptions({
           /the road to|getting to|how to get|getting here|way to/i.test(t),
         ) || "Getting here"
       : section.text[0];
+  const mapTitlePrefix = "The road to ";
+  const splitMapTitle = map && (farmhouse || safariLodge) && heading.startsWith(mapTitlePrefix);
   const campIncluded = lobo === "camp" && group === "included";
   const firstOption = campIncluded ? active.text.indexOf(label(options[0])) : 1;
   const blocks = map
@@ -730,7 +736,14 @@ export function FeatureOptions({
             photo={active.photos[0] || section.photos[0]}
           />
         )}
-        <h2>{heading}</h2>
+        <h2>
+          {splitMapTitle ? (
+            <>
+              {mapTitlePrefix}
+              <span className="map-title-destination">{heading.slice(mapTitlePrefix.length)}</span>
+            </>
+          ) : heading}
+        </h2>
         {safariLodge && group === "included" && selected === 0 && (
           <Picture photo={active.photos[1]} className="coffee-tour-foreground" decorative />
         )}
@@ -772,7 +785,6 @@ export function FeatureOptions({
           {blocks[selected * 2 + 1]}
         </p>
       )}
-      {map && <p className="arrival-description" aria-live="polite">{blocks[selected * 2 + 1]}</p>}
       {map && (
         <div
           className={

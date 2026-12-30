@@ -29,6 +29,7 @@ for (const engine of engines) {
     for (const width of widths) {
       const ctx = await browser.newContext({
         viewport: { width, height: width === 390 ? 844 : 900 },
+        hasTouch: width === 390,
         recordVideo: {
           dir: out + "/motion",
           size: { width, height: width === 390 ? 844 : 900 },
@@ -141,7 +142,7 @@ for (const engine of engines) {
         },
       );
       await check(
-        "Planner selections survive back and next; preview receives the itinerary",
+        "Planner selections survive navigation and submit on desktop and in landscape",
         async () => {
           await page.goto(base + "/plan-your-trip");
           await page
@@ -154,6 +155,24 @@ for (const engine of engines) {
           await next.click();
           await page.getByRole("button", { name: "Mar", exact: true }).click();
           await next.click();
+          const guests = page.locator(".people-picks");
+          await guests.waitFor();
+          const controlsFit = () =>
+            guests.evaluate((panel) => {
+              const actions = document.querySelector(".builder-actions");
+              const panelBottom = panel.getBoundingClientRect().bottom;
+              const bar = actions.getBoundingClientRect();
+              return panelBottom <= bar.top + 1 && bar.bottom <= innerHeight + 1;
+            });
+          assert.ok(await controlsFit(), "Guest counters and actions fit on entry");
+          if (width === 390) {
+            try {
+              await page.setViewportSize({ width: 320, height: 568 });
+              assert.ok(await controlsFit(), "Guest counters fit on a short phone");
+            } finally {
+              await page.setViewportSize({ width: 390, height: 844 });
+            }
+          }
           await page
             .getByRole("button", { name: "More adults", exact: true })
             .click();
@@ -170,12 +189,46 @@ for (const engine of engines) {
           );
           await next.click();
           await next.click();
-          await page.locator("[name=name]").fill("Preview Guest");
-          await page.locator("[name=replyTo]").fill("qa@example.test");
-          await page.getByRole("button", { name: "Send my trip" }).click();
-          await page.locator("[data-audit-overlay=trip-sent]").waitFor();
-          assert.match(await page.locator("dialog[open]").innerText(), /March/);
-          await page.keyboard.press("Escape");
+          try {
+            if (width === 390)
+              await page.setViewportSize({ width: 844, height: 390 });
+            await page.locator("[name=name]").fill("Preview Guest");
+            await page.locator("[name=replyTo]").fill("qa@example.test");
+            const send = page.getByRole("button", { name: "Send my trip" });
+            if (width === 390) await send.tap();
+            else await send.click();
+            await page.locator("[data-audit-overlay=trip-sent]").waitFor();
+            assert.match(await page.locator("dialog[open]").innerText(), /March/);
+            await page.keyboard.press("Escape");
+          } finally {
+            if (width === 390)
+              await page.setViewportSize({ width: 390, height: 844 });
+          }
+        },
+      );
+      await check(
+        "River crossings drawer closes, cycles within Wildlife and links to safaris",
+        async () => {
+          await page.goto(base + "/activities");
+          await page.getByRole("button", { name: "Wildlife", exact: true }).click();
+          const card = page.locator(".activity-grid > button").filter({
+            hasText: "River crossings",
+          });
+          await card.click();
+          const drawer = page.locator("[data-audit-overlay=activity-details]");
+          const content = drawer.locator(".activity-panel-content");
+          await content.evaluate((el) =>
+            el.scrollTo({ top: el.scrollHeight, behavior: "instant" }),
+          );
+          await drawer.getByRole("button", { name: "Next activity" }).click();
+          assert.equal(await drawer.locator("h2").innerText(), "Birdwatching");
+          assert.equal(await content.evaluate((el) => el.scrollTop), 0);
+          await drawer.getByRole("button", { name: "Close", exact: true }).click();
+          assert.ok(await card.evaluate((el) => el === document.activeElement));
+          await card.click();
+          await drawer.getByRole("link", { name: /See the trips/ }).click();
+          await page.waitForURL("**/safaris#itineraries");
+          assert.ok(await page.locator("#itineraries").isVisible());
         },
       );
       await check(

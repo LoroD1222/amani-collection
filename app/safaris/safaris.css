@@ -293,10 +293,6 @@
   .safari-landing .day-card-foot {
     align-items: center;
   }
-  .safari-landing .route-pin:not([data-active="true"])::after {
-    background: white;
-    border: 2px solid var(--ink);
-  }
 }
 @media (min-width: 761px) and (max-width: 1020px) {
   .safari-field summary {

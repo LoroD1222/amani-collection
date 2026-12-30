@@ -202,11 +202,6 @@
     background: var(--paper);
     color: var(--ink);
   }
-  .eserian-stay .stay-closing {
-    min-height: 0;
-    display: block;
-    padding: 0;
-  }
   .eserian-stay .stay-closing > .collection-photo {
     top: 0;
     left: -109.9%;
@@ -216,15 +211,7 @@
     max-width: none;
   }
   .eserian-stay .stay-closing:after {
-    background: linear-gradient(transparent 40%, var(--ink) 75%);
-  }
-  .eserian-stay .stay-closing h2 {
-    padding: 61.54vw var(--g) 8%;
-    font-size: clamp(3rem, 14.9 * var(--type-vw), 4.7rem);
-    max-width: 10ch;
-  }
-  .eserian-stay .closing-row {
-    padding: 0 var(--g) 3.5rem;
+    background: linear-gradient(transparent 37%, var(--ink) 90%);
   }
   .eserian-stay .closing-row > .cta {
     display: none;
