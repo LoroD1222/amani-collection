@@ -95,9 +95,6 @@
     .collection-home > .stays.handoff-in {
       background-color: var(--paper);
     }
-    .collection-home > .handoff-out:has(:focus-visible) {
-      animation: none;
-    }
     @media (max-width: 43.75rem), (max-height: 30rem) {
       .collection-home > .handoff-out {
         --handoff-distance: min(11svh, 4rem);

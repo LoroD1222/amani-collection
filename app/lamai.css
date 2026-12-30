@@ -973,8 +973,9 @@
     display: none;
   }
   .lamai-stay #overview .overview-photos {
-    height: 139.5vw;
-    grid-template-rows: 1.85fr 1fr;
+    height: auto;
+    aspect-ratio: 350 / 428;
+    grid-template-rows: 290fr 130fr;
     gap: 0.5rem;
   }
   .lamai-stay .room-scene {
@@ -1164,7 +1165,12 @@
     min-height: 3.5rem;
     align-items: center;
   }
-  .lamai-stay #overview .stay-pad,
+  .lamai-stay #overview .stay-pad {
+    padding-block: 3.25rem;
+  }
+  .lamai-stay #overview .overview-grid:first-of-type {
+    margin-bottom: 0.75rem;
+  }
   .illustrated-stay #other-stays .stay-pad {
     padding-block: 3.75rem;
   }

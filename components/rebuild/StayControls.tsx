@@ -724,6 +724,9 @@ export function FeatureOptions({
           />
         )}
         <h2>{heading}</h2>
+        {safariLodge && group === "included" && selected === 0 && (
+          <Picture photo={active.photos[1]} className="coffee-tour-foreground" decorative />
+        )}
         {lobo === "camp" && group === "wildlife" && active.photos[1] && (
           <Picture
             photo={active.photos[1]}
@@ -757,8 +760,7 @@ export function FeatureOptions({
           </button>
         ))}
       </div>
-      {((lamai && group === "included") ||
-        (lobo && (group === "included" || group === "wildlife"))) && (
+      {(group === "included" || (lobo && group === "wildlife")) && (
         <p className="included-caption" aria-live="polite">
           {blocks[selected * 2 + 1]}
         </p>

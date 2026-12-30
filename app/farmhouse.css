@@ -457,3 +457,79 @@ button:has(> .carousel-arrow:only-child) {
     font-size: clamp(2.75rem, 12vw, 4rem);
   }
 }
+
+.coffee-tour-foreground {
+  display: none;
+}
+@media (max-width: 43.75rem) {
+  .lodge-features:not(.lobo-stay) #whats-included .scene-feature {
+    container-type: inline-size;
+    min-height: 0;
+    aspect-ratio: 390 / 440;
+    padding: 0;
+  }
+  .lodge-features:not(.lobo-stay) #whats-included .scene-feature h2 {
+    margin: 15.38cqw 1.25rem 0;
+    max-width: 5.3em;
+    font-size: clamp(3.5rem, 18.46cqw, 5rem);
+    line-height: 1;
+  }
+  .lodge-features:not(.lobo-stay) #whats-included .scene-feature::after {
+    background: linear-gradient(to bottom, var(--ink), #272421c2 20%, transparent 70%);
+  }
+  .safari-lodge-stay #whats-included .scene-feature[data-option="0"] > img,
+  .farmhouse-stay #whats-included .scene-feature[data-option="0"] > img,
+  .eserian-stay #whats-included .scene-feature[data-option="0"] > img {
+    inset: var(--photo-top) auto auto var(--photo-left);
+    width: var(--photo-width);
+    max-width: none;
+    height: auto;
+  }
+  .safari-lodge-stay #whats-included {
+    --photo-top: -14.3%;
+    --photo-left: -25.64%;
+    --photo-width: 143.59%;
+  }
+  .farmhouse-stay #whats-included {
+    --photo-top: -57.95%;
+    --photo-left: -23.08%;
+    --photo-width: 143.59%;
+  }
+  .eserian-stay #whats-included {
+    --photo-top: -17.1%;
+    --photo-left: -25.47%;
+    --photo-width: 271.8%;
+  }
+  .safari-lodge-stay #whats-included .coffee-tour-foreground {
+    display: block;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .lodge-features:not(.lobo-stay) #whats-included .feature-strip {
+    gap: 0.625rem 0.75rem;
+    padding: 1rem 1.25rem 0;
+  }
+  .lodge-features:not(.lobo-stay) #whats-included .feature-strip button {
+    min-height: 3rem;
+    border: 0;
+    border-top: 0.25rem solid var(--line);
+    padding: 0.625rem 0 0.5rem;
+    color: var(--muted, #615c56);
+  }
+  .lodge-features:not(.lobo-stay) #whats-included button[aria-pressed="true"] {
+    border-color: var(--clay);
+    color: var(--ink);
+  }
+  .lodge-features:not(.lobo-stay) #whats-included .feature-strip h3 {
+    font: 400 1.25rem/1.2 var(--serif);
+  }
+  .lodge-features:not(.lobo-stay) #whats-included .feature-strip p {
+    display: none;
+  }
+  .lodge-features:not(.lobo-stay) #whats-included .included-caption {
+    padding: 1rem 1.25rem 2.75rem;
+    min-height: calc(3.375rem + 3.75rem);
+    font-size: 1.0625rem;
+    line-height: 1.52;
+  }
+}

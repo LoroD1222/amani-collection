@@ -88,13 +88,17 @@ export function Gallery({
       <div
         className="gallery-stage"
         onTouchStart={(e) => {
-          touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+          const point = e.touches[0];
+          touch.current = e.touches.length === 1 && e.target instanceof HTMLImageElement &&
+            e.target.parentElement === e.currentTarget
+            ? { x: point.clientX, y: point.clientY }
+            : null;
         }}
         onTouchEnd={(e) => {
           const p = e.changedTouches[0],
             start = touch.current;
           touch.current = null;
-          if (!start) return;
+          if (!start || e.touches.length) return;
           const dx = p.clientX - start.x;
           if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(p.clientY - start.y))
             go(dx > 0 ? -1 : 1);
@@ -103,7 +107,12 @@ export function Gallery({
           touch.current = null;
         }}
       >
-        <Picture key={index} photo={photos[index]} priority />
+        <Picture
+          key={index}
+          photo={photos[index]}
+          sizes="(max-width: 43.75rem) max(100vw, 100dvh), 100vw"
+          priority
+        />
         <h3 className="gallery-caption">{photos[index].image}</h3>
         <div className="gallery-control">
           <button onClick={() => go(-1)} aria-label="Previous photo">

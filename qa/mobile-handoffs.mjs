@@ -56,15 +56,21 @@ try {
       }
       const atStart = await measure(0);
       const overlap = await measure(0.65);
+      // Restoring focus to a button after a dialog closes must keep the same edge.
+      const control = el.querySelector("a.cta, button");
+      control.focus({ preventScroll: true, focusVisible: true });
+      const focused = await measure(0.65);
+      control.blur();
       await measure(1);
       const reversed = await measure(0.65);
       const supported =
         CSS.supports("animation-timeline: view()") &&
         CSS.supports("animation-range: exit-crossing 0% exit-crossing 100%");
-      return { supported, atStart, overlap, reversed };
+      return { supported, atStart, overlap, focused, reversed };
     });
     if (geometry.supported) assert.ok(geometry.overlap > geometry.atStart + 5);
     else assert.equal(geometry.overlap, 0);
+    assert.ok(Math.abs(geometry.focused - geometry.overlap) < 2);
     assert.ok(Math.abs(geometry.reversed - geometry.overlap) < 2);
   }
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -91,6 +97,20 @@ try {
   );
 
   await page.goto(base + "/properties/eserian-ngorongoro");
+  await page.locator(".overview-photos button").first().tap();
+  const thumbs = page.locator("dialog[open] .gallery-thumbs");
+  const counter = page.locator("dialog[open] .gallery-control span");
+  const firstPhoto = await counter.innerText();
+  const thumbBox = await thumbs.boundingBox();
+  const thumbY = thumbBox.y + thumbBox.height / 2;
+  await drag({ x: 285, y: thumbY }, { x: 80, y: thumbY });
+  assert.ok(await thumbs.evaluate((el) => el.scrollLeft > 0));
+  assert.equal(await counter.innerText(), firstPhoto);
+  await drag({ x: 285, y: 250 }, { x: 80, y: 245 });
+  await page.waitForFunction((prev) => document.querySelector(".gallery-control span").textContent !== prev, firstPhoto);
+  await page.locator("dialog[open] .panel-close").tap();
+  await scrollGesture(570, 340);
+
   const gallery = page.locator(".food-slider .dish-rail");
   await gallery.evaluate((el) =>
     el.scrollIntoView({ block: "center", behavior: "instant" }),
@@ -99,7 +119,7 @@ try {
   const prev = await title.textContent();
   const box = await gallery.boundingBox();
   const y = Math.max(100, Math.min(600, box.y + box.height / 2));
-  await drag({ x: 280, y }, { x: 80, y: y + 6 });
+  await drag({ x: 345, y }, { x: 40, y: y + 6 });
   await page.waitForFunction(
     (prev) => document.querySelector(".dish-caption h4").textContent !== prev,
     prev,
