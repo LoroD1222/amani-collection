@@ -76,7 +76,11 @@ export function TripCards({
                   aria-label={trip.days.length + " days, " + trip.name}
                   aria-pressed={i === route}
                   onClick={() => select(i)}
-                />
+                >
+                  <span className="trip-duration" data-beach={trip.name === "Safari then sand"}>
+                    {trip.days.length}
+                  </span>
+                </button>
                 {i === route ? (
                   <>
                     <TripCopy trip={trip} />

@@ -79,7 +79,7 @@ export function Stays() {
     setFilter(i);
   }
   return (
-    <section id="stays" data-audit-section="stays" className="stays padded">
+    <section id="stays" data-audit-section="stays" className="stays padded handoff-in">
       <h2>Luxury in wild Tanzania</h2>
       <div className="stay-options">
         <div

@@ -238,3 +238,74 @@
     height: auto;
   }
 }
+
+/* A height-derived aspect ratio can otherwise set a wider intrinsic inline size
+   between the phone layout and the two-column food feature. */
+@media (min-width: 43.8125rem) and (max-width: 47.5rem) {
+  .new-stay .food-feature > .big-scene {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+  }
+}
+.arrival-description { display: none; }
+
+@media (max-width: 43.75rem) {
+  .new-stay #getting-here .feature-strip.direction-tabs {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    align-items: stretch;
+    gap: .625rem;
+    padding: 1.25rem 1.25rem 0;
+  }
+  .new-stay #getting-here .feature-strip.direction-tabs button {
+    min-width: 0;
+    min-height: 3rem;
+    margin: 0;
+    padding: .625rem 0 .375rem;
+    border: 0;
+    border-top: .25rem solid var(--line);
+    border-radius: 0;
+    background: transparent;
+    color: var(--ink);
+    text-align: start;
+  }
+  .new-stay #getting-here .feature-strip.direction-tabs button[aria-pressed="true"] { border-color: var(--clay); }
+  .new-stay #getting-here .feature-strip.direction-tabs h3 { font: 400 1.125rem/1.2 var(--serif); }
+  .new-stay #getting-here .feature-strip.direction-tabs button p,
+  .new-stay #getting-here .feature-strip.direction-tabs button::before { display: none; }
+  .new-stay .arrival-description {
+    display: block;
+    min-height: 5rem;
+    margin: .875rem 1.25rem .5rem;
+    font: 400 1.0625rem/1.52 var(--sans);
+  }
+  .new-stay:is(.eserian-stay,.farmhouse-stay,.safari-lodge-stay) #questions .faq-split {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    padding: 3.75rem 1.25rem 3.25rem;
+    min-height: 0;
+  }
+  .new-stay #questions :is(.faq-wildlife,.faq-garden),
+  .new-stay:is(.eserian-stay,.farmhouse-stay,.safari-lodge-stay) #questions .faq-split > div:first-of-type :is(p,.cta) {
+    display: none;
+  }
+  .new-stay:is(.eserian-stay,.farmhouse-stay,.safari-lodge-stay) #questions h2 {
+    font-size: clamp(3rem,16.92vw,4.125rem);
+    line-height: 1;
+    max-width: 8ch;
+  }
+  body:has(:is(input,textarea,select):focus) .bottom-bar { visibility: hidden; }
+  :is(input,textarea,select) { scroll-margin-block: 5rem 7rem; }
+  #site-menu .drawer-close, header .menu-toggle { min-height: 3rem; }
+  header .menu-toggle { margin-top: env(safe-area-inset-top); }
+  .bottom-bar {
+    padding-inline: max(1.25rem, env(safe-area-inset-left)) max(1.25rem, env(safe-area-inset-right));
+  }
+}
+@media (orientation: landscape) and (max-height: 32rem) {
+  header { padding-inline: max(var(--g), env(safe-area-inset-left)) max(var(--g), env(safe-area-inset-right)); }
+  .collection-dialog .collection-panel { max-height: 100dvh; overflow-y: auto; }
+  .trip-planner .trip-builder:has(input:focus,textarea:focus) .builder-actions { position: static; }
+}

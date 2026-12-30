@@ -183,6 +183,7 @@ async function run(b, engine, width) {
     await ready();
     await hit(touch ? ".bottom-bar .cta" : "header>.cta", "/#plan-your-trip");
     await anchor("plan-your-trip");
+    if (await loc(".party-toggle").isVisible()) await hit(".party-toggle");
     await hit('[aria-label="Increase nights"]');
     await hit('[aria-label="Increase children"]');
     await hit(".send a", "/your-route");

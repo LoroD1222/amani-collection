@@ -5,9 +5,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .collection-home .hero-scenery .headline {
-    transform: translateY(var(--title-drift, 0px));
-  }
 
   .collection-home .scene.current {
     animation: hero-camera-arrival 2.4s cubic-bezier(.16, .7, .22, 1) both;
@@ -27,28 +24,6 @@
       transition: translate 180ms ease-out;
     }
   }
-
-  @supports (animation-timeline: view()) and
-    (animation-range: exit-crossing 0% exit-crossing 100%) {
-    .collection-home .hero > .stage {
-      view-timeline-name: --home-hero;
-    }
-
-    /* Move the photo and its foreground mask together to keep their crops aligned. */
-    .collection-home .hero-scenery {
-      container-type: size;
-      animation: hero-landscape-drift auto linear both;
-      animation-timeline: --home-hero;
-      animation-range: exit-crossing 0% exit-crossing 100%;
-    }
-
-    .collection-home .hero-scenery .headline {
-      animation: hero-title-drift auto linear both;
-      animation-timeline: --home-hero;
-      animation-range: exit-crossing 0% exit-crossing 50%;
-    }
-  }
-
 }
 
 /* The camera settles with enough overscan for the pointer pan. */
@@ -60,24 +35,6 @@
 @keyframes hero-lettering-arrival {
   from { transform: translateY(-0.6em); }
   to { transform: translateY(0); }
-}
-
-@keyframes hero-landscape-drift {
-  from {
-    transform: translateY(0);
-  }
-  to {
-    transform: translateY(90%);
-  }
-}
-
-@keyframes hero-title-drift {
-  from {
-    transform: translateY(0);
-  }
-  to {
-    transform: translateY(-45cqh);
-  }
 }
 
 /* The foreground uses the same crop as the background so the roof crosses the title. */
@@ -576,4 +533,39 @@
 @keyframes section-parallax {
   from { translate: 0 var(--depth-start); }
   to { translate: 0 var(--depth-end); }
+}
+
+
+.collection-home .feature > picture { display: contents; }
+@media (max-width: 43.75rem) {
+  .collection-home .feature {
+    padding: clamp(24rem, 117.95vw, 32rem) var(--g) 1.75rem;
+    background: radial-gradient(ellipse at 40% 50%, #524336, var(--ink) 60%);
+  }
+  .collection-home .feature .garden-back,
+  .collection-home .feature::before,
+  .collection-home .feature::after { display: none; }
+  .collection-home .feature .garden-flowers {
+    inset: clamp(10.5rem, 50.26vw, 14rem) auto auto -3.08%;
+    width: min(98.46%, 29rem);
+    height: auto;
+    mask: none;
+  }
+}
+
+
+.party-toggle { display: none; }
+@media (max-width: 43.75rem) {
+  .planner .party-toggle {
+    display: block;
+    justify-self: start;
+    min-height: 2.75rem;
+    padding: 0;
+    margin-block: -1.125rem;
+    color: var(--ink);
+    background: transparent;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+  .planner .party[data-expanded="false"] { display: none; }
 }

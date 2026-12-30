@@ -21,7 +21,7 @@ function Story() {
     <section
       id="our-story"
       data-audit-section="our-story"
-      className="story ink"
+      className="story ink handoff-out"
     >
       <div className="story-image">
         <Photo
@@ -50,21 +50,24 @@ function Dining() {
   return (
     <section className="dining" id="dining" data-audit-section="dining">
       <div className="feature ink depth-track">
-        <CollectionPhoto
-          className="garden-back depth-layer"
-          photo={{
-            hash: "763334ffdabc8d99ee7eecb80d68120eee862038",
-            image: "Lunch laid out on a garden table at Safari Lodge",
-          }}
-        />
+        <picture>
+          <source media="(max-width: 43.75rem)" srcSet="/media/garden-lunch-mobile.webp" />
+          <CollectionPhoto
+            className="garden-back depth-layer"
+            photo={{
+              hash: "763334ffdabc8d99ee7eecb80d68120eee862038",
+              image: "Lunch laid out on a garden table at Safari Lodge",
+            }}
+          />
+        </picture>
         <h2 className="depth-layer">Come hungry</h2>
-        <CollectionPhoto
-          className="garden-flowers depth-layer"
-          photo={{
-            hash: "763334ffdabc8d99ee7eecb80d68120eee862038",
-            image: "",
-          }}
-        />
+        <picture>
+          <source media="(max-width: 43.75rem)" srcSet="/media/garden-lunch-mobile.webp" />
+          <CollectionPhoto
+            className="garden-flowers depth-layer"
+            photo={{ hash: "763334ffdabc8d99ee7eecb80d68120eee862038", image: "" }}
+          />
+        </picture>
         <div className="row">
           <div>
             <h3 className="subtitle">Lunch in the garden at Safari Lodge</h3>

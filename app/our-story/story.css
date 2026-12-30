@@ -342,3 +342,34 @@
     line-height: 1.48;
   }
 }
+
+
+.story-meaning .story-phone { display: none; }
+@media (max-width: 43.75rem) {
+  .page-our-story .story-cover {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 390 / 487;
+  }
+  .page-our-story .story-cover > .collection-photo {
+    width: 210.26%;
+    height: 105.24%;
+    left: -53.38%;
+    top: -5.34%;
+  }
+  .page-our-story .story-cover h1 { top: 31.54%; left: 6.24%; }
+  .story-meaning .story-wide, .story-founders h2 { display: none; }
+  .story-meaning .story-phone { display: block; }
+  .story-meaning { padding-bottom: 1.75rem; }
+  .story-meaning h2.story-phone {
+    margin-top: 3.625rem;
+    max-width: 20.8125rem;
+    font: 400 clamp(2.75rem,14.1vw,3.4375rem)/1 var(--serif);
+  }
+  .story-meaning p.story-phone { font: 400 1.625rem/1.27 var(--serif); opacity: 1; }
+  .story-founders { aspect-ratio: 390 / 448; }
+  .story-founders img { top: 4.46%; left: -35.9%; height: 95.54%; }
+  .story-founders::after {
+    background: linear-gradient(var(--paper) 4%, transparent 38%), linear-gradient(transparent 64%, var(--ink));
+  }
+}

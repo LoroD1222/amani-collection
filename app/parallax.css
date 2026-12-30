@@ -76,3 +76,36 @@
     }
   }
 }
+
+/* The arriving section keeps its layout box. Its opaque surface passes over
+   the departing section while the scroll timeline holds that section back. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: exit-crossing 0% exit-crossing 100%) {
+    .collection-home > .handoff-out {
+      --handoff-distance: min(24svh, 12rem);
+      animation: section-handoff auto linear both;
+      animation-timeline: view(block);
+      animation-range: exit-crossing 0% exit-crossing 100%;
+    }
+    .collection-home > .handoff-in {
+      position: relative;
+      z-index: 1;
+      isolation: isolate;
+    }
+    .collection-home > .stays.handoff-in {
+      background-color: var(--paper);
+    }
+    .collection-home > .handoff-out:has(:focus-visible) {
+      animation: none;
+    }
+    @media (max-width: 43.75rem), (max-height: 30rem) {
+      .collection-home > .handoff-out {
+        --handoff-distance: min(11svh, 4rem);
+      }
+    }
+  }
+}
+@keyframes section-handoff {
+  from { transform: translateY(0); }
+  to { transform: translateY(var(--handoff-distance)); }
+}

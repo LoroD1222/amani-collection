@@ -540,17 +540,25 @@ export function FeatureOptions({
 }) {
   const [selected, setSelected] = useState(0),
     active = options[selected],
-    touch = useRef(0);
+    touch = useRef<{ x: number; y: number } | null>(null);
   const label = (o: Option) => o.name.split("=").at(-1) || o.name;
   const step = (delta: number) =>
     setSelected((i) => (i + delta + options.length) % options.length);
   const swipe = {
     onTouchStart: (e: React.TouchEvent) => {
-      touch.current = e.touches[0].clientX;
+      const point = e.touches[0];
+      touch.current = e.touches.length === 1 ? { x: point.clientX, y: point.clientY } : null;
     },
     onTouchEnd: (e: React.TouchEvent) => {
-      const dx = e.changedTouches[0].clientX - touch.current;
-      if (Math.abs(dx) > 50) step(dx > 0 ? -1 : 1);
+      const start = touch.current;
+      touch.current = null;
+      if (!start || e.touches.length) return;
+      const point = e.changedTouches[0];
+      const dx = point.clientX - start.x;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(point.clientY - start.y)) step(dx > 0 ? -1 : 1);
+    },
+    onTouchCancel: () => {
+      touch.current = null;
     },
   };
   if (group === "days")
@@ -737,7 +745,7 @@ export function FeatureOptions({
           </div>
         )}
       </div>
-      <div className="feature-strip">
+      <div className={map ? "feature-strip direction-tabs" : "feature-strip"}>
         {options.map((v, i) => (
           <button
             key={v.name}
@@ -750,12 +758,12 @@ export function FeatureOptions({
         ))}
       </div>
       {((lamai && group === "included") ||
-        (lobo === "camp" &&
-          (group === "included" || group === "wildlife"))) && (
+        (lobo && (group === "included" || group === "wildlife"))) && (
         <p className="included-caption" aria-live="polite">
           {blocks[selected * 2 + 1]}
         </p>
       )}
+      {map && <p className="arrival-description" aria-live="polite">{blocks[selected * 2 + 1]}</p>}
       {map && (
         <div
           className={

@@ -245,6 +245,7 @@ async function exercise(b, engine, width) {
     await ready("/");
     await activate(loc(".picker button").nth(1));
     await activate(touch ? ".bottom-bar .cta" : "header>.cta");
+    if (await loc(".party-toggle").isVisible()) await activate(".party-toggle");
     await activate('[aria-label="Increase children"]');
     await activate('[aria-label="Increase nights"]');
     await activate(".send a");

@@ -475,44 +475,6 @@ export default function Hero() {
     };
   }, [play, manual, active, visible]);
   useEffect(() => {
-    if (!visible || !play) return;
-    if (
-      CSS.supports("animation-timeline: view()") &&
-      CSS.supports("animation-range: exit-crossing 0% exit-crossing 100%")
-    )
-      return;
-
-    const scenery = sceneryRef.current;
-    const stage = scenery?.parentElement;
-    if (!scenery || !stage) return;
-
-    // Older browsers sample the visible stage once per scroll frame.
-    let frame = 0;
-    const paint = () => {
-      frame = 0;
-      const { top, height } = stage.getBoundingClientRect();
-      const distance = Math.min(height, Math.max(0, -top));
-      scenery.style.transform = `translateY(${distance * 0.90}px)`;
-      scenery.style.setProperty(
-        "--title-drift",
-        `${-Math.min(distance * 0.90, height * 0.45)}px`,
-      );
-    };
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(paint);
-    };
-    paint();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      scenery.style.removeProperty("transform");
-      scenery.style.removeProperty("--title-drift");
-    };
-  }, [visible, play]);
-  useEffect(() => {
     if (!visible || !play || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     const stage = sceneryRef.current?.parentElement;
     const scene = stage?.querySelector<HTMLElement>(".scene.current");
@@ -562,7 +524,7 @@ export default function Hero() {
       id="home"
       aria-label="Amani Collection"
       data-audit-section="hero"
-      className="hero ink"
+      className="hero ink handoff-out"
     >
       <div className={"stage" + (manual ? " paused" : "")}>
         <Menu property={property} />

@@ -327,3 +327,20 @@
     position: static;
   }
 }
+
+@media (max-width: 43.75rem) {
+  .page-restaurants .restaurant-grid button { background: var(--ink); }
+  .restaurant-grid picture { display: contents; }
+  .page-restaurants .restaurant-grid button picture img {
+    position: absolute;
+    inset: var(--photo-y, 0%) auto auto var(--photo-x);
+    width: var(--photo-width);
+    height: var(--photo-height);
+    max-width: none;
+    object-fit: fill;
+  }
+  #olduvai { --photo-width: 160%; --photo-height: 81.4%; --photo-x: -30%; }
+  #safari-lodge { --photo-width: 151.43%; --photo-height: 82.17%; --photo-x: -31.43%; }
+  #farmhouse { --photo-width: 134.29%; --photo-height: 81.98%; --photo-x: -17.14%; }
+  #eserian { --photo-width: 105.71%; --photo-height: 129.07%; --photo-x: -2.86%; --photo-y: -27.91%; }
+}

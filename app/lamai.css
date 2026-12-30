@@ -768,13 +768,13 @@
     display: none;
   }
   .fire-scene > .collection-photo {
-    height: 332.31vw;
+    height: 160vw;
     width: 221.54vw;
     max-width: none;
-    top: -113.85vw;
+    inset: 0 auto auto 0;
   }
   .fire-scene h2 {
-    min-height: 153.85vw;
+    min-height: 102.56vw;
   }
   .fire-scene::before {
     background: linear-gradient(
@@ -1213,5 +1213,18 @@
   }
   .illustrated-stay .food-slider {
     padding-bottom: 3.375rem;
+  }
+}
+
+@media (max-width: 43.75rem) {
+  .lamai-stay #overview .illustrated-amenities .fact-grid {
+    grid-template-columns: 1fr;
+    row-gap: 1.125rem;
+  }
+  .lamai-stay #overview .illustrated-amenities .fact-grid > div {
+    min-height: 3.125rem;
+    padding: 0 0 0 3.75rem;
+    background-position: left center;
+    background-size: 2.75rem;
   }
 }

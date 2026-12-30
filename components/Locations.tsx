@@ -69,7 +69,7 @@ export default function Locations() {
       id="locations"
       data-audit-section="locations"
       aria-label="Locations"
-      className="locations"
+      className="locations handoff-in"
     >
       <div className="phone-only compact-map">
         <h2 className="depth-layer">Find your way</h2>

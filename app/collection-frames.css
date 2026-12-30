@@ -292,11 +292,11 @@
     right: 1rem;
   }
   .activity-scene {
-    height: min(48dvh, 81.03vw);
+    height: min(63svh, 100.51vw);
   }
   .activity-scene h2 {
     left: 4.6%;
-    top: 24%;
+    top: 19.44%;
     font-size: clamp(2.625rem, 14.81vw, 4.625rem);
   }
   .activity-switch {
@@ -306,7 +306,7 @@
   [data-audit-overlay="restaurant-details"]
     .collection-panel
     > .collection-photo {
-    height: min(42dvh, 69.23vw);
+    height: min(55svh, 87.18vw);
   }
   [data-audit-overlay="restaurant-details"] .panel-copy h2 {
     font-size: 1.875rem;
@@ -722,10 +722,10 @@
 }
 @media (max-width: 43.75rem) {
   .activity-scene > img {
-    top: -23.71%;
+    top: -19.11%;
     left: -4%;
     width: 108%;
-    height: 169.64%;
+    height: 136.75%;
     max-width: none;
   }
   .collection-dialog[data-audit-overlay="activity-details"] .panel-copy {
@@ -2113,4 +2113,12 @@
   .food-slider small {
     margin: 0.25rem 0;
   }
+}
+
+
+.itinerary-link .mobile-trip-link { display: none; }
+@media (max-width: 43.75rem) {
+  .itinerary-link .wide-trip-link { display: none; }
+  .itinerary-link .mobile-trip-link { display: inline-flex; align-items: center; gap: .75rem; }
+  .mobile-trip-link img { width: 4.125rem; height: auto; }
 }

@@ -177,7 +177,7 @@
     aspect-ratio: 1440 / 760;
   }
   .eserian-stay .farm-review-photo {
-    aspect-ratio: 390 / 580;
+    aspect-ratio: 390 / 450;
   }
   .eserian-stay .farm-review-photo h2 {
     max-width: 13ch;
@@ -219,7 +219,7 @@
     background: linear-gradient(transparent 40%, var(--ink) 75%);
   }
   .eserian-stay .stay-closing h2 {
-    padding: 112.8% var(--g) 8%;
+    padding: 61.54vw var(--g) 8%;
     font-size: clamp(3rem, 14.9vw, 4.7rem);
     max-width: 10ch;
   }
@@ -350,10 +350,10 @@
     display: none;
   }
   .eserian-stay .farm-review-photo img {
-    inset: -22.4% auto auto -30.77%;
+    inset: -28.89% auto auto -30.77%;
     width: 164.1%;
     max-width: none;
-    height: 137.93%;
+    height: 177.78%;
   }
   .eserian-stay .arrival-map h2 {
     font-size: clamp(1.75rem, 8vw, 2.75rem);

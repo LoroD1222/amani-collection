@@ -165,7 +165,7 @@
 }
 @media (max-width: 43.75rem) {
   .lobo-camp-stay #whats-included .scene-feature {
-    aspect-ratio: 390/600;
+    aspect-ratio: 390/480;
   }
   .lobo-camp-stay #whats-included [data-option="0"] > img {
     inset: -30% auto auto -19.23%;
@@ -197,13 +197,13 @@
     padding: 0.75rem var(--g) 2.75rem;
   }
   .lobo-camp-stay .camp-opening .big-scene {
-    aspect-ratio: 390/600;
+    aspect-ratio: 390/480;
     padding: 15vw var(--g) 0;
   }
   .lobo-camp-stay .camp-opening .big-scene img {
-    inset: -73% auto auto -59%;
-    width: 221.54%;
-    height: 216%;
+    inset: -18.75% auto auto -10.26%;
+    width: 123.08%;
+    height: 150%;
     max-width: none;
   }
   .lobo-camp-stay .camp-opening .big-scene::after {

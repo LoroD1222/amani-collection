@@ -91,6 +91,7 @@ export default function Planner() {
   const { interest, choose } = useSelection();
   const [chosen, setStops] = useState([1, 2]);
   const [month, setMonth] = useState(6);
+  const [editingParty, setEditingParty] = useState(false);
   const [request, setParty] = useState<Party>({
     nights: 7,
     adults: 2,
@@ -231,7 +232,16 @@ export default function Planner() {
               ))}
             </div>
           </div>
-          <div className="party">
+          <button
+            type="button"
+            className="party-toggle"
+            aria-expanded={editingParty}
+            aria-controls="trip-party"
+            onClick={() => setEditingParty(!editingParty)}
+          >
+            {editingParty ? "Hide nights and guests" : "Edit nights and guests"}
+          </button>
+          <div className="party" id="trip-party" data-expanded={editingParty}>
             {(Object.keys(party) as (keyof Party)[]).map((k) => (
               <div key={k}>
                 <b data-audit-text>{k[0].toUpperCase() + k.slice(1)}</b>

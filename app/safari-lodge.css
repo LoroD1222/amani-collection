@@ -295,16 +295,16 @@
 }
 @media (max-width: 43.75rem) {
   .safari-lodge-stay .farm-review-photo {
-    aspect-ratio: 390/580;
+    aspect-ratio: 390/450;
   }
   .safari-lodge-stay .farm-review-photo .collection-photo {
-    inset: -4.66% auto auto -22.56%;
+    inset: -6% auto auto -22.56%;
     width: 155.13%;
-    height: 138.97%;
+    height: 179.11%;
   }
   .safari-lodge-stay .farm-review-photo h2 {
-    top: 9.8%;
-    font-size: 17.6vw;
+    top: 13.33%;
+    font-size: 16.15vw;
     max-width: 90vw;
     letter-spacing: 0;
   }

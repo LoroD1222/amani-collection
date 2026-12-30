@@ -12,6 +12,7 @@ import { ItineraryMap } from "./ItineraryMap";
 import { DishTable } from "./DishTable";
 import dining from "./dining.json";
 const photo = (hash: string, image: string) => ({ hash, image });
+const diningSlugs = ["olduvai", "safari-lodge", "farmhouse", "eserian"];
 const gameFacts = [
   "Ngorongoro, Tarangire, Serengeti",
   "Early morning, or all day",
@@ -94,13 +95,14 @@ export function Activities() {
           <p>
             Nine trips from Amani Safaris.{" "}
             <span className="desktop-instruction">Open one</span>
-            <span className="mobile-instruction">Tap an animal</span> to see the
+            <span className="mobile-instruction">Pick a trip</span> to see the
             route, day by day.
           </p>
           <Action tone="dark" href="/safaris">
             Visit Amani Safaris
           </Action>
         </div>
+        <h3 className="duration-heading">How many days?</h3>
         <TripCards
           route={route}
           select={(index) => {
@@ -182,7 +184,9 @@ export function Activities() {
               href="/safaris#itineraries"
               onClick={() => setItem(null)}
             >
-              Trips on Amani Safaris <span aria-hidden>→</span>
+              <span className="wide-trip-link">Trips on Amani Safaris</span>
+              <span className="mobile-trip-link"><SafariLogo /> See the trips</span>
+              <span aria-hidden>→</span>
             </a>
           </div>
         </Overlay>
@@ -226,19 +230,25 @@ export function Dining() {
                 <button
                   className="depth-track"
                   key={c.hash}
-                  id={["olduvai", "safari-lodge", "farmhouse", "eserian"][i]}
+                  id={diningSlugs[i]}
                   onClick={(event) => {
                     event.currentTarget.focus({ preventScroll: true });
                     setOpen(i);
                   }}
                 >
                   <PhotoSweep />
-                  <Picture
-                    sizes="(max-width:43.75rem) 100vw, 55vw"
-                    className="drift-photo"
-                    photo={photo(c.hash, "")}
-                    priority={i === 0}
-                  />
+                  <picture>
+                    <source
+                      media="(max-width: 43.75rem)"
+                      srcSet={`/media/${diningSlugs[i]}-dining-mobile.webp`}
+                    />
+                    <Picture
+                      sizes="(max-width:43.75rem) 100vw, 55vw"
+                      className="drift-photo"
+                      photo={photo(c.hash, "")}
+                      priority={i === 0}
+                    />
+                  </picture>
                   <small>{c.text[0]}</small>
                   <Icon name="open" size={52} />
                   <div className="restaurant-card-copy">
@@ -341,7 +351,7 @@ export function Dining() {
                 </div>
               ))}
             </dl>
-            <Action href={whatsApp}>Book a table</Action>
+            <Action href={whatsApp} chat>Book a table</Action>
           </div>
         </Overlay>
       )}
