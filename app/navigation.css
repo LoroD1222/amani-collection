@@ -24,7 +24,6 @@ button[aria-expanded="true"] > .nav-chevron {
   width: 21.875rem;
   max-height: calc(100dvh - var(--stays-top, 5.5rem) - 0.75rem);
   overflow-y: auto;
-  overscroll-behavior: contain;
   padding: 0.4375rem;
   border: 0.0625rem solid #ded7cc;
   border-radius: 1.25rem;

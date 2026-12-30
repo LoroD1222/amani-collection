@@ -86,7 +86,7 @@
   --y: -64.2857%;
   --w: 100%;
   --h: 220.4082%;
-  --mask: url("/media/collection/ba4e2622622095fee99cb8464b1546cf31bcadf8-1440.webp");
+  --mask: url("/media/lamai-roof-mask.webp");
   --pos: center 1.82292vw;
   --size: 100% 61.22449%;
 }
@@ -112,11 +112,16 @@
   object-fit: fill;
 }
 .collection-home .feature .garden-flowers {
-  mask: url("/media/collection/55ad6da4136690f827781aa1f4e5db95642856a7-1440.webp")
+  mask: var(--flower-mask, url("/media/garden-flowers-mask.webp"))
     59.84% top / 45.69% 69.66% no-repeat;
 }
 .collection-home .feature:before {
   background: linear-gradient(#18131042, transparent 43%);
+}
+@media (max-width: 43.75rem) {
+  .collection-home .feature .garden-flowers {
+    --flower-mask: url("/media/garden-flowers-mask-512.webp");
+  }
 }
 .collection-home .restaurants a:first-child .collection-photo {
   transform: scale(1.72);
@@ -163,6 +168,7 @@
   }
   .collection-home .scene.lamai {
     --pos: calc(50% + 0.375rem) 5.4375rem;
+    --mask: url("/media/lamai-roof-mask-512.webp");
   }
   .collection-home .mosaic .tile.eserian > .photo {
     width: 147%;

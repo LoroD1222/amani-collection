@@ -25,7 +25,7 @@ export function Photo({
       className={"photo " + className}
       src={file(widths[widths.length - 1])}
       srcSet={widths.map((w) => file(w) + " " + w + "w").join(", ")}
-      sizes={sizes}
+      sizes={priority || eager || sizes.startsWith("auto") ? sizes : "auto, " + sizes}
       width={width}
       height={height}
       alt={alt}

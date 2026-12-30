@@ -1519,9 +1519,6 @@
     display: none;
   }
 }
-@view-transition {
-  navigation: auto;
-}
 @media (prefers-reduced-motion: no-preference) {
   ::view-transition-group(root) {
     animation-duration: 0.3s;

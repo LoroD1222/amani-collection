@@ -232,7 +232,6 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
           <Picture
             photo={s.photos[0]}
             className="faq-wildlife"
-            loading="eager"
           />
         )}
       </div>

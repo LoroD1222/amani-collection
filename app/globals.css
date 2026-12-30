@@ -11,9 +11,6 @@
 * {
   box-sizing: border-box;
 }
-html {
-  scroll-behavior: smooth;
-}
 body,
 figure,
 h1,
@@ -31,7 +28,7 @@ body {
     400 1.0625rem/1.55 var(--sans),
     sans-serif;
 }
-body:has(dialog[open]) {
+body:has(dialog:modal) {
   overflow: hidden;
 }
 a,
@@ -451,6 +448,14 @@ header .glass-navigation > :is(a, button) {
 .glass-navigation > :focus-visible {
   outline: 0.125rem solid currentColor;
   outline-offset: 0.125rem;
+}
+/* Keep the live controls available during opt-in navigation animations. */
+::view-transition,
+::view-transition-group(*),
+::view-transition-image-pair(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  pointer-events: none;
 }
 ::view-transition-group(.glass-travel) {
   animation-duration: 580ms;

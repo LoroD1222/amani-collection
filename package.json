@@ -9,6 +9,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "node qa/check.mjs",
+    "test:input": "node qa/site-input.mjs",
     "test:site": "node qa/site-integration.mjs",
     "test:journeys": "node qa/rebuild-journeys.mjs",
     "prebuild": "node qa/image-budget.mjs"

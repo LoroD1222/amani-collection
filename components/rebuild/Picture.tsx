@@ -1,4 +1,8 @@
+import widths from "./photo-widths.json";
 import type { PhotoSlot } from "./model";
+type PhotoSize = { width: number; height: number; candidates: number[][] };
+const photoSizes: Record<string, PhotoSize> = widths;
+
 export function Picture({
   photo,
   decorative = false,
@@ -16,6 +20,7 @@ export function Picture({
 }) {
   if (!photo) return null;
   const file = "/media/collection/" + photo.hash;
+  const image = photoSizes[photo.hash];
   return (
     <img
       className={"collection-photo " + className}
@@ -26,11 +31,24 @@ export function Picture({
               .replace(/^(Photo|Picture|Tile): /, "")
               .replace(/^Photo$/, "")
       }
-      width={1440}
-      height={900}
+      width={image?.width ?? 1440}
+      height={image?.height ?? 900}
       src={file + "-1440.webp"}
-      srcSet={file + "-480.webp 480w, " + file + "-1440.webp 1440w"}
-      sizes={sizes}
+      srcSet={
+        image
+          ? image.candidates
+              .map(
+                ([fileWidth, width]) =>
+                  file + "-" + fileWidth + ".webp " + width + "w",
+              )
+              .join(", ")
+          : file + "-480.webp 480w, " + file + "-1440.webp 1440w"
+      }
+      sizes={
+        !priority && loading === "lazy" && !sizes.startsWith("auto")
+          ? "auto, " + sizes
+          : sizes
+      }
       loading={priority ? "eager" : loading}
       fetchPriority={priority ? "high" : undefined}
       decoding="async"

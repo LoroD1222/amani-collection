@@ -5,6 +5,9 @@ import sharp from "sharp";
 const root = "public";
 const limit = 250_000;
 const images = [];
+const icon = "app/icon.png";
+const { width, height } = await sharp(icon).metadata();
+images.push({ path: icon, width, height, bytes: (await stat(icon)).size });
 for (const entry of await readdir(root, {
   recursive: true,
   withFileTypes: true,
