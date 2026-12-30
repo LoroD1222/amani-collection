@@ -237,20 +237,24 @@ button[aria-expanded="true"] > .nav-chevron {
     padding: max(0.75rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left));
   }
   #site-menu .drawer-top {
-    min-height: 3rem;
-    padding: 0;
-    border: 0;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    min-height: 3.25rem;
+    padding-bottom: .375rem;
+    background: var(--ink);
+    border-bottom: 1px solid #ffffff2e;
   }
   #site-menu .drawer-top .logo { width: 7.375rem; filter: none; }
   #site-menu .drawer-close { background: transparent; color: inherit; font-size: 2rem; }
-  #site-menu nav { margin-top: 2.75rem; }
+  #site-menu nav { margin-top: .75rem; }
   #site-menu .drawer-primary > a,
   #site-menu .drawer-stays > button,
   #site-menu .drawer-secondary > a {
     padding: 0;
-    min-height: 4.625rem;
+    min-height: 3.25rem;
     color: inherit;
-    font: 400 clamp(2rem, 9.75vw, 2.375rem)/1.2 var(--serif);
+    font: 400 clamp(1.5rem, 6.5vw, 1.875rem)/1.2 var(--serif);
     border-radius: 0;
     border-bottom: 1px solid #ffffff2e;
   }
@@ -260,8 +264,9 @@ button[aria-expanded="true"] > .nav-chevron {
   }
   #site-menu .drawer-secondary { display: block; padding: 0; margin: 0 0 1rem; border: 0; }
   #site-menu .drawer-secondary a:not(.wide-only) { display: flex; align-items: center; }
-  #site-menu .nav-stay-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 .5rem; }
-  #site-menu .nav-stay-list a { padding: .375rem 0; min-height: 2.75rem; color: inherit; }
-  #site-menu .nav-stay-list a:is(:hover,:focus-visible,[aria-current]) { color: var(--ink); }
-  #site-menu .nav-stay-list :is(img,small) { display: none; }
+  #site-menu .nav-stay-list { display: grid; gap: .125rem; padding-block: .5rem; }
+  #site-menu .nav-stay-list a { gap: .75rem; padding: .25rem; min-height: 2.875rem; color: inherit; }
+  #site-menu .nav-stay-list .photo { display: block; width: 2.5rem; height: 2.5rem; }
+  #site-menu .nav-stay-list small { color: #d4cbc2; }
+  #site-menu .nav-stay-list a:is(:hover,:focus-visible,[aria-current]) { background: #ffffff12; color: var(--paper); }
 }

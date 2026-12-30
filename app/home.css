@@ -466,8 +466,13 @@
   .collection-home .restaurants a:first-child .depth-photo {
     scale: 1;
   }
-  .collection-home :is(.tile, .review-grid button):hover > .depth-photo {
+  .collection-home .tile:hover > .depth-photo {
     scale: 1.46;
+  }
+  .collection-home .glide-photo {
+    --depth-start: -9%;
+    --depth-end: 9%;
+    scale: calc(1.21 + .09 * var(--depth-progress, .5));
   }
   .collection-home .depth-layer,
   .collection-home + footer .depth-layer {
@@ -482,7 +487,17 @@
     --depth-start: -1.75rem;
     --depth-end: 1.75rem;
   }
-  .collection-home .day-number.depth-layer,
+  /* The animal cutout and backdrop share one crop. The numeral slips behind
+     the animal while the link and its description stay in place. */
+  .collection-home .safari-art.depth-layer {
+    --depth-start: -6%;
+    --depth-end: 6%;
+    scale: 1.14;
+  }
+  .collection-home .day-number.depth-layer {
+    --depth-start: 13%;
+    --depth-end: -13%;
+  }
   .collection-home + footer .karibu .depth-layer {
     --depth-start: -20%;
     --depth-end: 20%;
@@ -527,7 +542,15 @@
       animation-timeline: --section-depth;
       animation-range: cover 27% cover 73%;
     }
+    .collection-home .depth-photo.glide-photo {
+      animation-name: home-photo-glide;
+      animation-timing-function: cubic-bezier(.28, .4, .65, .85);
+    }
   }
+}
+@keyframes home-photo-glide {
+  from { translate: 0 var(--depth-start); scale: 1.21; }
+  to { translate: 0 var(--depth-end); scale: 1.3; }
 }
 @keyframes section-parallax {
   from { translate: 0 var(--depth-start); }

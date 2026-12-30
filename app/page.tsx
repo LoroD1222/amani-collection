@@ -48,7 +48,7 @@ function Story() {
 }
 function Dining() {
   return (
-    <section className="dining" id="dining" data-audit-section="dining">
+    <section className="dining handoff-in handoff-out" id="dining" data-audit-section="dining">
       <div className="feature ink depth-track">
         <picture>
           <source media="(max-width: 43.75rem)" srcSet="/media/garden-lunch-mobile.webp" />

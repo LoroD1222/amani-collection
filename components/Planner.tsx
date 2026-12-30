@@ -173,20 +173,20 @@ export default function Planner() {
     <section
       data-audit-section="plan-your-trip"
       id="plan-your-trip"
-      className="planner padded"
+      className="planner padded handoff-in"
     >
       <div className="planner-card">
         <div className="preview ink">
           <span className="preview-picture depth-track">
             <Photo
               name="river"
-              className="depth-photo"
+              className="depth-photo glide-photo"
               alt="Wildebeest crossing the Mara River"
               sizes="(max-width:61.25rem) 100vw, 45vw"
             />
           </span>
           <div>
-            <h2 data-audit="trip-title">Plan your trip</h2>
+            <h2 className="section-arrival" data-audit="trip-title">Plan your trip</h2>
             {routeList}
           </div>
         </div>

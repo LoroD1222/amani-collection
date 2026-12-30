@@ -1227,9 +1227,33 @@
   }
 }
 @media (max-width: 47.5rem) and (prefers-reduced-motion: no-preference) {
-  .dish-plate,
+  .dish-show .dish-plate {
+    transform: translate(calc(var(--phone-x) + var(--slide-x)), calc(var(--phone-y) + var(--slide-y)))
+      scale(calc(var(--phone-scale) * var(--slide-scale)));
+    transition: transform 650ms cubic-bezier(.25,.7,.25,1), opacity 480ms ease;
+  }
   .dish-title {
-    transition: opacity 350ms ease-out;
+    transform: translateX(var(--label-x));
+    transition: transform 520ms cubic-bezier(.25,.7,.25,1), opacity 380ms ease;
+  }
+  .dish-stage .dish-plate img,
+  .dish-stage .dish-shadow {
+    --depth-start: -2cqw;
+    --depth-end: 2cqw;
+  }
+  .dish-stage .dish-title {
+    --depth-start: 3cqw;
+    --depth-end: -3cqw;
+  }
+  .dish-stage :is(.dish-plate img, .dish-title, .dish-shadow) {
+    translate: 0 calc(var(--depth-start) + (var(--depth-end) - var(--depth-start)) * var(--depth-progress, .5));
+  }
+  @supports (animation-timeline: view()) and (animation-range: cover 23% cover 77%) {
+    .dish-stage :is(.dish-plate img, .dish-title, .dish-shadow) {
+      animation: section-parallax auto linear both;
+      animation-timeline: --page-scene;
+      animation-range: cover 23% cover 77%;
+    }
   }
   .dish-show .dish-picks button {
     transition: background-color 350ms ease-out;

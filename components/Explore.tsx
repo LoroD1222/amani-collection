@@ -79,7 +79,7 @@ export function Stays() {
     setFilter(i);
   }
   return (
-    <section id="stays" data-audit-section="stays" className="stays padded handoff-in">
+    <section id="stays" data-audit-section="stays" className="stays padded handoff-in handoff-out">
       <h2>Luxury in wild Tanzania</h2>
       <div className="stay-options">
         <div
@@ -156,10 +156,10 @@ export function Activities() {
     <section
       id="activities"
       data-audit-section="activities"
-      className="activities ink padded"
+      className="activities ink padded handoff-in"
     >
       <div className="row">
-        <h2>One day on safari</h2>
+        <h2 className="section-arrival">One day on safari</h2>
         <p>
           Up before the sun, <br />
           out until the stars.
@@ -176,7 +176,7 @@ export function Activities() {
           >
             <Photo
               name={photo}
-              className="depth-photo"
+              className="depth-photo glide-photo"
               sizes="(max-width:43.75rem) 49.375rem, (max-width:56.25rem) 100vw, 80vw"
             />
             <span className="time">
@@ -220,11 +220,11 @@ export function Safaris() {
   const { choose } = useSelection();
   return (
     <section
-      className="safaris padded"
+      className="safaris padded handoff-out"
       data-audit-section="ready-made-safaris"
       id="ready-made-safaris"
     >
-      <h2 data-audit="safaris-title">How long have you got?</h2>
+      <h2 className="section-arrival" data-audit="safaris-title">How long have you got?</h2>
       <div className="safari-grid">
         {safaris.map(([title, days, photo, copy, slug]) => (
           <a
@@ -233,12 +233,13 @@ export function Safaris() {
             href={"/safaris?itinerary=" + slug + "#itineraries"}
             onClick={() => choose(title)}
           >
-            <Photo name={photo} sizes="(max-width:43.75rem) 100vw, 40vw" />
+            <Photo name={photo} className="safari-art depth-layer" sizes="(max-width:43.75rem) 100vw, 40vw" />
             <span aria-hidden="true" className="day-number depth-layer">
               {days}
             </span>
             <Photo
               name={`${photo}-cut`}
+              className="safari-art depth-layer"
               sizes="(max-width:43.75rem) 100vw, 40vw"
             />
             <div>
@@ -267,13 +268,13 @@ export function Rooms() {
   return (
     <section
       id="find-your-room"
-      className="rooms ink"
+      className="rooms ink handoff-in"
       data-audit-section="find-your-room"
     >
       <h2 className="depth-layer">Find your room</h2>
       <div className="photo room-art depth-track" key={room.hash}>
         <Picture
-          className="photo depth-photo"
+          className="photo depth-photo glide-photo"
           photo={{ hash: room.hash, image: room.title + " at " + room.stay }}
           sizes="(max-width:56.25rem) 100vw, 60vw"
         />
@@ -308,15 +309,15 @@ export function Questions() {
   const [open, setOpen] = useState([0]);
   return (
     <section
-      className="questions ink padded"
+      className="questions ink padded handoff-in handoff-out"
       data-audit-section="questions"
       id="questions"
     >
       <span className="faq-image">
-        <Photo name="questions" className="depth-photo" />
+        <Photo name="questions" className="depth-photo glide-photo" />
       </span>
       <div>
-        <h2>Before you pack</h2>
+        <h2 className="section-arrival">Before you pack</h2>
         <p>Can’t find your answer? Our team in Arusha is on WhatsApp.</p>
         <Action href={whatsApp}>Chat on WhatsApp</Action>
       </div>

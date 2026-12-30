@@ -40,11 +40,11 @@ export default function Reviews() {
     <section
       id="reviews"
       data-audit-section="reviews"
-      className="reviews padded"
+      className="reviews padded handoff-out"
     >
       <div className="row">
         <div>
-          <h2>After staying with us</h2>
+          <h2 className="section-arrival">After staying with us</h2>
           <div className="score">
             <Tripadvisor />
             <span className="rating half" aria-hidden="true">
@@ -69,13 +69,13 @@ export default function Reviews() {
         <figure className="depth-track">
           <Photo
             name="guests"
-            className="wide-only depth-photo"
+            className="wide-only depth-photo glide-photo"
             sizes="(max-width:47.5rem) 100vw, 48vw"
             alt="A guest with a member of the Amani team"
           />
           <Photo
             name="guests-mobile"
-            className="phone-only depth-photo"
+            className="phone-only depth-photo glide-photo"
             alt="A guest with a member of the Amani team"
             sizes="31.625rem"
           />
@@ -99,14 +99,14 @@ export default function Reviews() {
             >
               {photo === "garden-lunch" ? (
                 <Picture
-                  className="photo depth-photo"
+                  className="photo depth-photo glide-photo"
                   photo={{ hash: gardenLunch, image: alt }}
                   sizes="(max-width:43.75rem) 100vw, 25vw"
                 />
               ) : (
                 <Photo
                   name={photo}
-                  className="depth-photo"
+                  className="depth-photo glide-photo"
                   alt={alt}
                   sizes="(max-width:43.75rem) 100vw, 30vw"
                 />

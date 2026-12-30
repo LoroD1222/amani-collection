@@ -33,6 +33,7 @@ export function DishTable({
   }
   return (
     <section
+      id="dishes"
       className="dish-show ink"
       data-audit-section="dishes"
       data-interactive={hasSelected}
@@ -68,7 +69,7 @@ export function DishTable({
         ))}
       </div>
       <div
-        className="dish-stage"
+        className="dish-stage drift-scene"
         style={
           {
             "--phone-light": unit(layout.phoneLightY),
@@ -107,6 +108,9 @@ export function DishTable({
         {dishes.map((d, i) => {
           const [x, y, w, opacity] = layout.plates[i];
           const p = positions[i];
+          // Place each plate on the nearest side of the selected dish, including at wraparound.
+          const half = Math.floor(dishes.length / 2);
+          const slot = (i - index + dishes.length + half) % dishes.length - half;
           const style = {
             "--plate-x": unit(x),
             "--plate-y": unit(y),
@@ -115,6 +119,10 @@ export function DishTable({
             "--phone-x": unit(p.phonePlate[0]),
             "--phone-y": unit(p.phonePlate[1]),
             "--phone-scale": p.phonePlate[2] / 100,
+            "--slide-x": unit(slot * 92),
+            "--slide-y": unit(slot === 0 ? 0 : 12),
+            "--slide-scale": slot === 0 ? 1 : .72,
+            "--label-x": unit(Math.sign(slot) * 12),
             "--title-x": unit(p.title[0]),
             "--title-y": unit(p.title[1]),
             "--size": unit(p.title[2]),
