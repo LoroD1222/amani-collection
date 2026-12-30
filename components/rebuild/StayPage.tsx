@@ -242,10 +242,11 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
       <div className="stay-pad sand">
         <h2>{t[0]}</h2>
         <p>{t[1]}</p>
-        <div className="related-grid">
+        <div className="related-grid depth-track">
           {related.map((p) => (
             <a href={stayUrl(properties.indexOf(p))} key={p.slug}>
               <Picture
+                className="drift-photo"
                 photo={s.photos.find((ph) => ph.image.includes(p.name))}
               />
               <div>
@@ -417,7 +418,7 @@ export function StayPage({ slug }: { slug: string }) {
         }
       >
         <section
-          className="stay-hero ink drift-scene" data-drift-hero
+          className="stay-hero ink drift-scene" data-drift-exit
           data-stay={slug}
           data-audit-section="hero"
         >

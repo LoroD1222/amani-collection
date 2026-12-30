@@ -49,13 +49,13 @@ for (const [engine, width, height] of [
         const r = section.getBoundingClientRect();
         return scrollY + r.top + (r.height - innerHeight) / 2;
       });
-      async function translation(top) {
+      async function translation(top, target = layer) {
         await page.evaluate(
           (y) => scrollTo({ top: y, behavior: "instant" }),
           top,
         );
         await page.waitForTimeout(100);
-        return layer.evaluate((e) => getComputedStyle(e).translate);
+        return target.evaluate((e) => getComputedStyle(e).translate);
       }
       const start = Math.max(0, center - 120);
       assert.notEqual(
@@ -63,6 +63,22 @@ for (const [engine, width, height] of [
         await translation(start + 320),
         route + " motion",
       );
+      if (route === "/our-story") {
+        const scene = page.locator(".year-scene");
+        const [top, distance] = await scene.evaluate((e) => {
+          const box = e.getBoundingClientRect();
+          return [scrollY + box.top, box.height * 0.4];
+        });
+        const background = scene.locator(".drift-art").first();
+        const initial = await translation(top, background);
+        const scrolled = await translation(top + distance, background);
+        assert.notEqual(scrolled, initial, "Story timeline photo motion");
+        assert.equal(
+          await scene.locator(".year-foreground").evaluate((e) => getComputedStyle(e).translate),
+          scrolled,
+          "Story timeline layers stay aligned",
+        );
+      }
       await page.emulateMedia({ reducedMotion: "reduce" });
       assert.equal(await translation(start), "none", route + " reduced motion");
       assert.ok(

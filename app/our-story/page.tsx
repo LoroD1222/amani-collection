@@ -12,7 +12,7 @@ export default function Story() {
   const [hero, meaning, founders, , words] = story;
   return (
     <Detail id="our-story">
-      <section className="stay-hero ink story-cover drift-scene" data-drift-hero data-audit-section="hero">
+      <section className="stay-hero ink story-cover drift-scene" data-drift-exit data-audit-section="hero">
         <Picture
           className="drift-art"
           photo={hero.photos[0]}
@@ -44,8 +44,8 @@ export default function Story() {
         <h2>{founders.text[0]}</h2>
       </section>
       <Years />
-      <section className="story-values" data-audit-section="values">
-        <Picture photo={words.photos[0]} />
+      <section className="story-values drift-scene" data-audit-section="values">
+        <Picture className="drift-photo" photo={words.photos[0]} />
         <div className="story-words">
           {[0, 2, 4].map((i) => (
             <div key={i}>
@@ -59,8 +59,8 @@ export default function Story() {
           <Action href="/plan-your-trip">Plan your trip</Action>
         </div>
       </section>
-      <section className="story-evening" data-audit-section="evening-drinks">
-        <Picture photo={words.photos[0]} />
+      <section className="story-evening drift-scene" data-audit-section="evening-drinks">
+        <Picture className="drift-photo" photo={words.photos[0]} />
         <div>
           <p>{words.text[7]}</p>
           <Action href="/plan-your-trip">Plan your trip</Action>

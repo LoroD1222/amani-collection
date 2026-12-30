@@ -51,7 +51,7 @@ export default async function Page({ searchParams }: PageProps<"/safaris">) {
         </a>
         <section className="safari-cover" aria-labelledby="safari-title">
           <Menu detail />
-          <div className="safari-scene drift-scene" data-drift-hero>
+          <div className="safari-scene drift-scene" data-drift-exit>
             <div className="safari-canvas">
               <picture>
                 <source

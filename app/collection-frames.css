@@ -1301,11 +1301,11 @@
   .dish-stage :is(.dish-plate img, .dish-title, .dish-shadow) {
     translate: 0 calc(var(--depth-start) + (var(--depth-end) - var(--depth-start)) * var(--depth-progress, .5));
   }
-  @supports (animation-timeline: view()) and (animation-range: cover 23% cover 77%) {
+  @supports (animation-timeline: view()) and (animation-range: cover 27% cover 73%) {
     .dish-stage :is(.dish-plate img, .dish-title, .dish-shadow) {
       animation: section-parallax auto linear both;
       animation-timeline: --page-scene;
-      animation-range: cover 23% cover 77%;
+      animation-range: cover 27% cover 73%;
     }
   }
   .dish-show .dish-picks button {
@@ -1465,8 +1465,8 @@
   .excursions button {
     transition-duration: 400ms;
   }
-  .page-our-story [data-audit-section="timeline"] .collection-photo {
-    animation: reveal 450ms ease-out;
+  .page-our-story [data-audit-section="timeline"][data-initial="false"] {
+    --photo-entrance: reveal 450ms ease-out;
   }
   .faq-split details::details-content {
     interpolate-size: allow-keywords;

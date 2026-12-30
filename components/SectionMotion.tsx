@@ -8,7 +8,7 @@ export function SectionMotion() {
   useEffect(() => {
     if (
       CSS.supports("animation-timeline: view()") &&
-      CSS.supports("animation-range: cover 23% cover 77%") &&
+      CSS.supports("animation-range: cover 27% cover 73%") &&
       CSS.supports("animation-range: exit-crossing 0% exit-crossing 100%")
     ) {
       return;
@@ -31,7 +31,7 @@ export function SectionMotion() {
       ),
     );
     const motion = matchMedia("(prefers-reduced-motion: no-preference)");
-    const rangeStart = pathname === "/" ? 0.27 : 0.23;
+    const rangeStart = 0.27;
     const rangeLength = 1 - 2 * rangeStart;
     const visible = new Set<HTMLElement>();
     let frame = 0;
@@ -50,7 +50,7 @@ export function SectionMotion() {
           0,
           Math.min(
             1,
-            target.classList.contains("hero") || target.hasAttribute("data-drift-hero")
+            target.classList.contains("hero") || target.hasAttribute("data-drift-exit")
               ? -top / Math.max(1, height)
               : (travel - rangeStart) / rangeLength,
           ),

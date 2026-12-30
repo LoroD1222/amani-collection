@@ -116,14 +116,14 @@ export function RelatedStays({ section }: { section: Section }) {
     <div className="stay-pad sand">
       <h2>{t[0]}</h2>
       <p>{t[1]}</p>
-      <div className="related-grid">
+      <div className="related-grid depth-track">
         {section.photos.map((photo, i) => {
           const [status, location, name, description, amenities, rate] =
             t.slice(2 + i * 6);
           const property = properties.findIndex((p) => p.name === name);
           return (
             <a key={photo.hash} href={stayUrl(property)}>
-              <Picture photo={photo} />
+              <Picture className="drift-photo" photo={photo} />
               <span className="stay-status">{status}</span>
               <span className="stay-arrow" aria-hidden="true">
                 <Icon name="open" size={52} />

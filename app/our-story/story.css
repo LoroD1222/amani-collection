@@ -102,9 +102,6 @@
     #272421
   );
 }
-.page-our-story [data-initial="true"] .year-scene img {
-  animation: none;
-}
 .year-note {
   position: absolute;
   z-index: 3;

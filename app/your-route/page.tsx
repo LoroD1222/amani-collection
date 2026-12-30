@@ -119,6 +119,7 @@ export default async function Itinerary({
               <Picture
                 name="routeEserian"
                 alt="An Eserian room overlooking the plains"
+                parallax
               />
               <div>
                 <div>
@@ -149,7 +150,7 @@ export default async function Itinerary({
               </div>
             </article>
             <article>
-              <Picture name="routeLamai" alt="A canvas suite at Lamai Camp" />
+              <Picture name="routeLamai" alt="A canvas suite at Lamai Camp" parallax />
               <div>
                 <div>
                   <b>Nights four to seven</b>
@@ -186,7 +187,7 @@ export default async function Itinerary({
         ) : (
           stays.map(({ label, chosen }) => (
             <article key={label}>
-              <Picture name={chosen.photo} alt={chosen.alt} />
+              <Picture name={chosen.photo} alt={chosen.alt} parallax />
               <div>
                 <h3>{label}</h3>
                 <p>{chosen.intro}</p>

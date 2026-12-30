@@ -267,15 +267,16 @@ export function Dining() {
       <div className="dining-reservations">
         <section
           className="reservations-picture drift-scene"
+          data-drift-exit="panel"
           data-audit-section="reservations"
         >
-          <Photo className="reservation-field drift-photo" name="reservations/field" />
+          <Photo className="reservation-field drift-art" name="reservations/field" />
           <h2>
             Book a<br />
             table
           </h2>
           <Photo
-            className="reservation-waiter"
+            className="reservation-waiter drift-art"
             name="reservations/waiter"
             alt="Amani host serving drinks"
             sizes="(max-width:43.75rem) 100vw, 49vw"

@@ -225,7 +225,7 @@ export function TripBuilder({ stay }: { stay: string }) {
           </button>
         ))}
       </div>
-      <div className="builder-grid drift-scene">
+      <div className="builder-grid drift-scene" data-drift-exit={step === 2 ? "panel" : undefined}>
         <div className="builder-main">
           <h1 tabIndex={-1} ref={title}>
             {
@@ -380,7 +380,7 @@ export function TripBuilder({ stay }: { stay: string }) {
         {step !== 3 && (
           <div
             className={
-              "trip-visual " + (step === 0 || step === 4 ? "trip-map" : "depth-track")
+              "trip-visual " + (step === 0 || step === 4 ? "trip-map" : step === 1 ? "depth-track" : "")
             }
           >
             {step === 0 || step === 4 ? (
@@ -424,7 +424,7 @@ export function TripBuilder({ stay }: { stay: string }) {
               <>
                 <PhotoSweep key={step} />
                 <Picture
-                  className={step === 1 ? "drift-photo" : ""}
+                  className={step === 1 ? "drift-photo" : "drift-art"}
                   photo={
                     step === 2
                       ? {
@@ -453,7 +453,7 @@ export function TripBuilder({ stay }: { stay: string }) {
         )}
         {step === 2 && (
           <Picture
-            className="planner-couple"
+            className="planner-couple drift-art"
             photo={{
               hash: "a6db3f6200f23009ab89437b6a8adc0ba7cfc822",
               image: "",

@@ -16,6 +16,7 @@ export function StayDishes({
   const rail = useRef<HTMLDivElement>(null);
   const [selected, setSelected] = useState(0);
   const active = options[selected];
+  const layered = property === "Safari Lodge" || property === "Eserian";
   function select(index: number) {
     const track = rail.current;
     if (!track) return;
@@ -46,8 +47,8 @@ export function StayDishes({
   }
   return (
     <div className="food-feature">
-      <div className="big-scene">
-        <Picture photo={section.photos[0]} />
+      <div className="big-scene depth-track" data-drift-exit={layered ? "panel" : undefined}>
+        <Picture className={layered ? "drift-art" : "drift-photo"} photo={section.photos[0]} />
         <div>
           <h2>{section.text[0]}</h2>
         </div>
@@ -57,7 +58,7 @@ export function StayDishes({
         {property === "Safari Lodge" && (
           <Picture
             photo={section.photos[1]}
-            className="garden-foreground"
+            className="garden-foreground drift-art"
             decorative
           />
         )}
@@ -68,7 +69,7 @@ export function StayDishes({
               <Picture
                 key={layer.hash}
                 photo={layer}
-                className="olduvai-foreground"
+                className="olduvai-foreground drift-art"
               />
             ))}
       </div>

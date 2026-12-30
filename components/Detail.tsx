@@ -78,7 +78,11 @@ export function Cover({
     </div>
   );
   return (
-    <section data-audit-section="cover" className="cover ink drift-scene" data-drift-hero>
+    <section
+      data-audit-section="cover"
+      className="cover ink drift-scene"
+      data-drift-exit={Boolean(photo || cutout) || undefined}
+    >
       {scene}
       <PhotoSweep />
       <Menu detail />
@@ -103,8 +107,26 @@ export function Cover({
     </section>
   );
 }
-export function Picture({ name, alt }: { name: PhotoName; alt: string }) {
-  return <Photo name={name} sizes="(max-width:52.5rem) 100vw, 55vw" alt={alt} />;
+export function Picture({
+  name,
+  alt,
+  parallax = false,
+}: {
+  name: PhotoName;
+  alt: string;
+  parallax?: boolean;
+}) {
+  const image = (
+    <Photo
+      name={name}
+      sizes="(max-width:52.5rem) 100vw, 55vw"
+      alt={alt}
+      className={parallax ? "drift-photo" : undefined}
+    />
+  );
+  return parallax ? (
+    <picture className="photo drift-scene route-photo">{image}</picture>
+  ) : image;
 }
 export function SceneCard({
   title,

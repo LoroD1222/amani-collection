@@ -420,7 +420,7 @@ export function Photos({
   const [start, setStart] = useState<number | null>(null);
   return (
     <>
-      <div className="overview-photos">
+      <div className="overview-photos depth-track">
         {photos.slice(0, 3).map((p, i) => (
           <button
             key={i}
@@ -573,7 +573,7 @@ export function FeatureOptions({
           <h2>{section.text[0]}</h2>
           <p>{section.text[1]}</p>
         </div>
-        <RotatingCards className="excursions" label={section.text[0]} count={options.length} advance={() => step(1)}>
+        <RotatingCards className="excursions depth-track" label={section.text[0]} count={options.length} advance={() => step(1)}>
           {options.map((v, i) => {
             const name =
                 lobo && label(v) === "Birdwatching" ? "Birds" : label(v),
@@ -585,6 +585,7 @@ export function FeatureOptions({
                 onClick={() => setSelected(i)}
               >
                 <Picture
+                  className="drift-photo"
                   photo={v.photos[i]}
                   autoSizes={lobo !== "lodge"}
                   sizes={lobo === "lodge"
@@ -612,8 +613,8 @@ export function FeatureOptions({
   if (group === "food")
     return (
       <div className="food-feature">
-        <div className="big-scene">
-          <Picture photo={section.photos[0]} />
+        <div className="big-scene depth-track">
+          <Picture className="drift-photo" photo={section.photos[0]} />
           <div>
             <h2>{section.text[0]}</h2>
           </div>
@@ -668,6 +669,9 @@ export function FeatureOptions({
   const mapTitlePrefix = "The road to ";
   const splitMapTitle = map && (farmhouse || safariLodge) && heading.startsWith(mapTitlePrefix);
   const campIncluded = lobo === "camp" && group === "included";
+  const coffeeForeground = safariLodge && group === "included" && selected === 0;
+  const lionForeground = lobo === "camp" && group === "wildlife";
+  const layered = Boolean((coffeeForeground || lionForeground) && active.photos[1]);
   const firstOption = campIncluded ? active.text.indexOf(label(options[0])) : 1;
   const blocks = map
     ? active.text.slice(active.text.findIndex((t) => t === heading) + 1)
@@ -677,7 +681,8 @@ export function FeatureOptions({
   return (
     <>
       <div
-        className={"big-scene scene-feature " + (map ? "arrival-map" : "")}
+        className={"big-scene scene-feature " + (map ? "arrival-map" : "depth-track")}
+        data-drift-exit={layered ? "panel" : undefined}
         data-option={selected}
         {...swipe}
       >
@@ -733,6 +738,7 @@ export function FeatureOptions({
         ) : (
           <Picture
             key={selected}
+            className={map ? "" : layered ? "drift-art" : "drift-photo"}
             photo={active.photos[0] || section.photos[0]}
           />
         )}
@@ -744,13 +750,13 @@ export function FeatureOptions({
             </>
           ) : heading}
         </h2>
-        {safariLodge && group === "included" && selected === 0 && (
-          <Picture photo={active.photos[1]} className="coffee-tour-foreground" decorative />
+        {coffeeForeground && (
+          <Picture photo={active.photos[1]} className="coffee-tour-foreground drift-art" decorative />
         )}
-        {lobo === "camp" && group === "wildlife" && active.photos[1] && (
+        {lionForeground && active.photos[1] && (
           <Picture
             photo={active.photos[1]}
-            className="camp-lioness"
+            className="camp-lioness drift-art"
             decorative
           />
         )}
