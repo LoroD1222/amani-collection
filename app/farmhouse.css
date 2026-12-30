@@ -336,13 +336,69 @@ button:has(> .carousel-arrow:only-child) {
   }
 }
 @media (max-width: 43.75rem) {
+  .lodge-features #overview .stay-pad {
+    padding: 3.25rem 1.25rem;
+  }
+  .lodge-features #overview .stay-pad > h2 {
+    margin-bottom: 1.375rem;
+    font-size: clamp(2rem, var(--overview-title-size), 3.5rem);
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+  .eserian-stay { --overview-title-size: 11.25vw; }
+  .farmhouse-stay { --overview-title-size: 13.45vw; }
+  .safari-lodge-stay { --overview-title-size: 14.01vw; }
+  .lobo-stay { --overview-title-size: 11.97vw; }
+  .lobo-camp-stay { --overview-title-size: 10.92vw; }
+
+  .lodge-features #overview .overview-grid:first-of-type {
+    margin: 0 0 0.75rem;
+    gap: 1.875rem;
+  }
+  .lodge-features #overview .overview-grid:first-of-type p {
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+  .lodge-features #overview .overview-grid:first-of-type p + p {
+    margin-top: 0.875rem;
+  }
+  .lodge-features #overview .overview-grid:first-of-type .fact-grid {
+    gap: 0 1rem;
+  }
+  .lodge-features #overview .overview-grid:first-of-type .fact-grid div {
+    padding: 0.875rem 0 1.125rem;
+  }
+  .lodge-features #overview .overview-grid:first-of-type dd {
+    font: 400 1.25rem/1.24 var(--serif);
+    margin: 0.1875rem 0 0;
+  }
+  .lodge-features #overview .stay-pad > .overview-photos {
+    height: auto;
+    aspect-ratio: 350 / 428;
+    grid-template-rows: 290fr 130fr;
+    gap: 0.5rem;
+  }
+  .lodge-features #overview .illustrated-amenities {
+    margin: 2.25rem 0 0;
+    gap: 1.375rem;
+  }
+  .lodge-features #overview .illustrated-amenities h3 {
+    font-size: 1.875rem;
+    line-height: 1.12;
+  }
+  .lodge-features #overview .illustrated-amenities p {
+    margin-top: 0.5rem;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
   .lodge-features #overview .overview-grid:last-child .fact-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
+    row-gap: 1.125rem;
   }
   .lodge-features #overview .overview-grid:last-child .fact-grid div {
-    padding: 3.2rem 0 0;
-    background-position: left top;
+    min-height: 3.125rem;
+    padding: 0 0 0 3.75rem;
+    background-position: left center;
     background-size: 2.75rem;
   }
   .lodge-features .price-card,
