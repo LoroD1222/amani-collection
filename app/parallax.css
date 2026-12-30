@@ -80,6 +80,32 @@
 /* The arriving section keeps its layout box. Its opaque surface passes over
    the departing section while the scroll timeline holds that section back. */
 @media (prefers-reduced-motion: no-preference) {
+  /* Drive the same depth planes with either a native view timeline or
+     a paused animation scrubbed by SectionMotion on older browsers. */
+  .collection-home .hero-scenery,
+  .collection-home .scene .headline {
+    animation: home-landscape-exit 1s linear both paused;
+    animation-delay: calc(-1s * var(--home-exit, 0));
+  }
+  .collection-home .hero-scenery {
+    transform-origin: 50% 48%;
+    animation-timing-function: cubic-bezier(.28, .4, .65, .85);
+  }
+  /* The lower edge stays in shadow while the landscape moves behind it. */
+  .collection-home .stage::after {
+    content: "";
+    position: absolute;
+    inset: 42% 0 0;
+    z-index: 1;
+    background: linear-gradient(transparent, rgb(39 36 33 / .22) 55%, var(--ink));
+    pointer-events: none;
+  }
+  .collection-home .hero-bottom {
+    z-index: 2;
+  }
+  .collection-home .scene .headline {
+    animation-name: home-lettering-exit;
+  }
   @supports (animation-timeline: view()) and (animation-range: exit-crossing 0% exit-crossing 100%) {
     .collection-home > .handoff-out {
       --handoff-distance: min(24svh, 12rem);
@@ -94,28 +120,20 @@
     }
     .collection-home > .stays.handoff-in {
       background-color: var(--paper);
+      box-shadow: 0 -.625rem 1.75rem -.875rem rgb(25 22 18 / .3);
     }
-    /* Keep the photo and its roof mask registered as the camera moves.
-       The lettering travels behind the roof on its own depth plane. */
     .collection-home > .hero .stage {
       view-timeline-name: --home-landscape;
-      --landscape-travel: min(34svh, 17rem);
-      --lettering-travel: min(38svh, 20rem);
-      --landscape-zoom: 1.14;
     }
-    .collection-home .hero-scenery {
-      transform-origin: 50% 62%;
-      animation: home-landscape-exit auto linear both;
+    .collection-home .hero-scenery,
+    .collection-home .scene .headline {
+      animation-duration: auto;
+      animation-play-state: running;
       animation-timeline: --home-landscape;
-      animation-range: exit-crossing 0% exit-crossing 90%;
-    }
-    .collection-home .scene.current .headline {
-      animation: home-lettering-exit auto linear both;
-      animation-timeline: --home-landscape;
-      animation-range: exit-crossing 0% exit-crossing 72%;
+      animation-range: exit-crossing 0% exit-crossing 100%;
     }
     .collection-home > .stays > h2 {
-      animation: home-stays-arrival auto linear both;
+      animation: home-stays-arrival auto cubic-bezier(.22, .45, .42, 1) both;
       animation-timeline: view(block);
       animation-range: entry 0% cover 28%;
     }
@@ -123,22 +141,18 @@
       .collection-home > .handoff-out {
         --handoff-distance: min(11svh, 4rem);
       }
-      .collection-home > .hero .stage {
-        --landscape-travel: min(21svh, 10rem);
-        --lettering-travel: min(26svh, 12rem);
-        --landscape-zoom: 1.08;
-      }
     }
   }
 }
 @keyframes home-landscape-exit {
   from { transform: translateY(0) scale(1); }
-  to { transform: translateY(var(--landscape-travel)) scale(var(--landscape-zoom)); }
+  to { transform: translateY(35%) scale(1.16); }
 }
 @keyframes home-lettering-exit {
-  0% { transform: translateY(0); opacity: 1; }
-  38% { opacity: 1; }
-  100% { transform: translateY(var(--lettering-travel)); opacity: 0; }
+  from { transform: translateY(0); opacity: 1; }
+  7% { opacity: 1; animation-timing-function: ease-in-out; }
+  32% { opacity: 0; }
+  to { transform: translateY(min(70svh, 36rem)); opacity: 0; }
 }
 @keyframes home-stays-arrival {
   from { transform: translateY(clamp(1rem, 4svh, 2.5rem)); }

@@ -15,7 +15,7 @@ export function SectionMotion() {
     }
 
     const sections = document.querySelectorAll<HTMLElement>(
-      ".collection-home > section:not(.hero), .collection-home + footer .karibu, .drift-scene",
+      ".collection-home > section, .collection-home + footer .karibu, .drift-scene",
     );
     // Live collections follow filtered lodge cards and replacement room photos.
     const tracks = new Map(
@@ -50,16 +50,17 @@ export function SectionMotion() {
           0,
           Math.min(
             1,
-            target.hasAttribute("data-drift-hero")
+            target.classList.contains("hero") || target.hasAttribute("data-drift-hero")
               ? -top / Math.max(1, height)
               : (travel - rangeStart) / rangeLength,
           ),
         );
-        return { target, progress: progress.toFixed(4) };
+        const property = target.classList.contains("hero") ? "--home-exit" : "--depth-progress";
+        return { target, property, progress: progress.toFixed(4) };
       });
-      for (const { target, progress } of offsets) {
-        if (target.style.getPropertyValue("--depth-progress") !== progress) {
-          target.style.setProperty("--depth-progress", progress);
+      for (const { target, property, progress } of offsets) {
+        if (target.style.getPropertyValue(property) !== progress) {
+          target.style.setProperty(property, progress);
         }
       }
     };
@@ -86,6 +87,7 @@ export function SectionMotion() {
       window.removeEventListener("resize", schedule);
       tracks.forEach((children, section) => {
         section.style.removeProperty("--depth-progress");
+        section.style.removeProperty("--home-exit");
         for (const child of children) {
           child.style.removeProperty("--depth-progress");
         }

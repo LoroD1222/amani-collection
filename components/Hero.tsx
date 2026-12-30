@@ -65,6 +65,19 @@ function ScenePhoto({
   );
 }
 
+function SceneTitle({ title, index, active }: { title: string; index: number; active: boolean }) {
+  const Heading = active ? "h1" : "div";
+  return (
+    <Heading className="headline" data-audit={active ? "hero-title" : undefined}>
+      <span className="hero-title-reveal">
+        {index === 0 || index === 3 ? (
+          <>Wake up <span className="hero-line">{index === 0 ? "by the Mara" : "on the estate"}</span></>
+        ) : title}
+      </span>
+    </Heading>
+  );
+}
+
 const phonePlaces = [
   ["Lamai Luxury Camp", "Northern Serengeti, under a kilometre from the Mara."],
   ["Eserian Ngorongoro", "Makarot Hills, an hour from the crater floor."],
@@ -543,25 +556,7 @@ export default function Hero() {
               )}
               <ScenePhoto scene={photo} className="land" />
               <div className="grade" />
-              {i === active ? (
-                <h1 data-audit="hero-title" className="headline">
-                  <span className="hero-title-reveal">
-                    {i === 0 ? (
-                      <>
-                        Wake up <span className="hero-line">by the Mara</span>
-                      </>
-                    ) : i === 3 ? (
-                      <>
-                        Wake up <span className="hero-line">on the estate</span>
-                      </>
-                    ) : (
-                      title
-                    )}
-                  </span>
-                </h1>
-              ) : (
-                <div className="headline">{title}</div>
-              )}
+              <SceneTitle title={title} index={i} active={i === active} />
               {i !== 1 && (
                 <div className="front">
                   <ScenePhoto scene={photo} className="land" />

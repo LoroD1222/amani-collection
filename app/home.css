@@ -6,13 +6,18 @@
 
 @media (prefers-reduced-motion: no-preference) {
 
-  .collection-home .scene.current {
-    animation: hero-camera-arrival 2.4s cubic-bezier(.16, .7, .22, 1) both;
+  /* Both sides of a slideshow crossfade keep the same photo registration.
+     Only scrolling changes the camera distance. */
+  .collection-home .scene {
+    scale: 1.035;
   }
 
   .collection-home .hero-title-reveal {
     display: block;
-    animation: hero-lettering-arrival 2.2s cubic-bezier(.16, .7, .22, 1) both;
+  }
+
+  .collection-home .scene.current .hero-title-reveal {
+    animation: hero-lettering-arrival 1.25s cubic-bezier(.2, .65, .25, 1) both;
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -26,14 +31,8 @@
   }
 }
 
-/* The camera settles with enough overscan for the pointer pan. */
-@keyframes hero-camera-arrival {
-  from { scale: 1.16; }
-  to { scale: 1.035; }
-}
-
 @keyframes hero-lettering-arrival {
-  from { transform: translateY(-0.6em); }
+  from { transform: translateY(.55em); }
   to { transform: translateY(0); }
 }
 
