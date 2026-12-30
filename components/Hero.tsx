@@ -115,6 +115,7 @@ export function Menu({
     return () => wide.removeEventListener("change", closeDrawer);
   }, []);
   const path = usePathname();
+  const plannerHref = property ? "/plan-your-trip?stay=" + encodeURIComponent(property) : "/plan-your-trip";
   const hash = useSyncExternalStore(
     trackLocation,
     () => location.hash,
@@ -122,7 +123,7 @@ export function Menu({
   );
   function links(inMenu = false) {
     return navigation.map(([name, id]) => {
-      const href = inMenu && !detail ? "#" + id : destination(id, detail);
+      const href = destination(id, detail);
       const stay = id === "stays" && path.startsWith("/properties/");
       const current =
         href === path ? "page" : stay || href === hash ? "location" : undefined;
@@ -221,8 +222,8 @@ export function Menu({
         <Action href={whatsApp} tone="dark" chat>Chat on WhatsApp</Action>
       ) : detail ? (
         <Action
-          href="/plan-your-trip"
-          current={path === "/your-route" ? "location" : undefined}
+          href={plannerHref}
+          current={path === "/plan-your-trip" ? "page" : undefined}
         >
           Plan your trip
         </Action>
@@ -303,7 +304,7 @@ export function Menu({
               Reviews
             </a>
             <a
-              href={detail ? "/contact#questions" : "#questions"}
+              href="/contact#questions"
               aria-current={
                 path === "/contact"
                   ? "page"
@@ -317,8 +318,8 @@ export function Menu({
           </div>
           {detail ? (
             <Action
-              href="/plan-your-trip"
-              current={path === "/your-route" ? "location" : undefined}
+              href={plannerHref}
+              current={path === "/plan-your-trip" ? "page" : undefined}
             >
               Plan your trip
             </Action>

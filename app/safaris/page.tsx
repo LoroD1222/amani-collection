@@ -84,7 +84,8 @@ export default async function Page({ searchParams }: PageProps<"/safaris">) {
           </div>
           <SafariFinder fields={fields} />
         </section>
-        <SafariRoutes key={length} length={length} month={month} level={level} />
+        <SafariRoutes key={JSON.stringify([length, params.itinerary])} length={length} month={month} level={level}
+          itinerary={typeof params.itinerary === "string" ? params.itinerary : undefined} />
       </main>
       <Footer detail />
       <QuickActions />

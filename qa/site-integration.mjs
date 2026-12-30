@@ -22,6 +22,8 @@ for (const [engine, width, height] of [
     });
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
+    const sectionsByPage = new Map();
+    const internalLinks = new Set();
     for (const route of routes) {
       const response = await page.goto(base + route);
       assert.equal(
@@ -29,6 +31,13 @@ for (const [engine, width, height] of [
         route.includes("does-not-exist") ? 404 : 200,
         route,
       );
+      const inventory = await page.evaluate(() => ({
+        ids: Array.from(document.querySelectorAll("[id]"), node => node.id),
+        links: Array.from(document.querySelectorAll("a[href]"), a => a.href)
+          .filter(href => new URL(href).origin === location.origin),
+      }));
+      sectionsByPage.set(route, new Set(inventory.ids));
+      for (const href of inventory.links) internalLinks.add(href);
       await page.evaluate(() => document.fonts.ready);
       await page.emulateMedia({ reducedMotion: "no-preference" });
       // Exercise a visible layer in main content, independently of the shared footer.
@@ -64,6 +73,39 @@ for (const [engine, width, height] of [
       );
       console.log(engine, width, route);
     }
+    for (const href of internalLinks) {
+      const { pathname, hash } = new URL(href);
+      assert.ok(sectionsByPage.has(pathname), "Unknown destination: " + href);
+      if (hash) assert.ok(sectionsByPage.get(pathname).has(decodeURIComponent(hash.slice(1))), "Missing section: " + href);
+    }
+
+    for (const [label, path, heading] of [
+      ["Activities", "/activities", "Your days"],
+      ["Dining", "/restaurants", "Eat well"],
+      ["Our story", "/our-story", "Peace"],
+    ]) {
+      await page.goto(base);
+      const menu = engine === "webkit" ? page.getByRole("navigation", { name: "Mobile", exact: true }) :
+        page.getByRole("navigation", { name: "Main", exact: true });
+      if (engine === "webkit") await page.locator(".menu-toggle").click();
+      await menu.getByRole("link", { name: label, exact: true }).click();
+      await page.waitForURL(base + path);
+      assert.ok((await page.locator("h1").innerText()).includes(heading));
+    }
+    await page.goto(base);
+    const safari = page.locator(".safari-grid a").nth(2);
+    const name = await safari.locator("h3").innerText();
+    await safari.click();
+    assert.equal(new URL(page.url()).pathname, "/safaris");
+    assert.equal(await page.locator('.trip-card[data-open="true"] h3').textContent(), name);
+
+    await page.goto(base + "/properties/amani-farmhouse");
+    if (engine === "webkit") await page.locator(".menu-toggle").click();
+    const planner = page.locator(engine === "webkit" ? "#site-menu nav" : "header").getByRole("link", { name: "Plan your trip", exact: true }).first();
+    await planner.click();
+    assert.equal(new URL(page.url()).searchParams.get("stay"), "Amani Farmhouse");
+    assert.equal(await page.locator("#nights-2 output").textContent(), "1");
+
     await page.goto(base + "/safaris");
     const finder = page.getByRole("form", { name: "Find a safari" });
     const length = finder.locator('select[name="length"]');

@@ -1,3 +1,4 @@
+import { PhotoSweep } from "../PhotoSweep";
 import type { CSSProperties } from "react";
 import { Action } from "../Media";
 import trips from "./itineraries.json";
@@ -17,6 +18,7 @@ function TripArt({ trip }: { trip: Trip }) {
         decorative
         sizes="(max-width: 760px) 90vw, 34vw"
       />
+      <PhotoSweep />
       <strong className="trip-number drift-title" aria-hidden="true">
         {trip.days.length}
       </strong>

@@ -70,7 +70,7 @@ function Dining() {
             <h3 className="subtitle">Lunch in the garden at Safari Lodge</h3>
             <p>In Arusha, on a coffee estate, for guests and visitors</p>
           </div>
-          <PlanLink light label="Plan your stay" />
+          <PlanLink light property={properties[3].name} label="Plan your stay" />
         </div>
       </div>
       <div className="restaurants">

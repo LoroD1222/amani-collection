@@ -1,4 +1,5 @@
 "use client";
+import { PhotoSweep } from "../PhotoSweep";
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { flushSync } from "react-dom";
@@ -421,8 +422,9 @@ export function TripBuilder({ stay }: { stay: string }) {
               </>
             ) : (
               <>
+                <PhotoSweep key={step} />
                 <Picture
-                  className={step === 2 ? undefined : "drift-photo"}
+                  className="drift-photo"
                   photo={
                     step === 2
                       ? {

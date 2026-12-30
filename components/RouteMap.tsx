@@ -75,7 +75,7 @@ export function RouteMap({
           </span>
           {pins.map(([name, photo, x, y, px, py, i]) => (
             <div className="locator" key={name}>
-              {stop === i && (
+              {(stop === i || (i === 4 && stop === 5)) && (
                 <span style={at(px - 17, py - 17)}>
                   <Icon name="sub-PinHalo" size={52} />
                 </span>
@@ -83,14 +83,14 @@ export function RouteMap({
               <span style={at(px - 3, py - 3)}>
                 <Icon name="sub-Pin1" size={24} />
               </span>
-              <a
-                href={i === 4 ? "/?region=serengeti#stays" : stayUrl(i)}
-                style={at(x, y)}
-                className={stop === i ? "selected-place" : ""}
-              >
-                <Photo name={photo} sizes="2.375rem" />
-                {name}
-              </a>
+              <div className="map-place-links" style={at(x, y)}>
+                {(i === 4 ? [4, 5] : [i]).map((index) => (
+                  <a key={index} href={stayUrl(index)} className={stop === index ? "selected-place" : ""}>
+                    <Photo name={index === 5 ? "camp" : photo} sizes="2.375rem" />
+                    {i === 4 ? (index === 4 ? "Lobo Lodge" : "Lobo Camp") : name}
+                  </a>
+                ))}
+              </div>
             </div>
           ))}
           <small>

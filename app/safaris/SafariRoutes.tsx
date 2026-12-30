@@ -16,10 +16,12 @@ export function SafariRoutes({
   length,
   month,
   level,
+  itinerary,
 }: {
   length: string;
   month: string;
   level: string;
+  itinerary?: string;
 }) {
   const range = dayRanges[length];
   const options = trips.flatMap((trip, i) =>
@@ -27,7 +29,7 @@ export function SafariRoutes({
       ? [i]
       : [],
   );
-  const [route, setRoute] = useState(options[0]);
+  const [route, setRoute] = useState(() => options.find((i) => trips[i].slug === itinerary) ?? options[0]);
   const [day, setDay] = useState(0);
   const trip = trips[route];
   const enquiry = [

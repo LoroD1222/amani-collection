@@ -135,8 +135,9 @@ async function profiles(b, m, engine) {
     .evaluateAll((all) => all.map((a) => a.getAttribute("href")));
   m.linkCount = links.length;
   assert.deepEqual(
-    links.filter((h) => h.startsWith("https://amanisafari.com/")),
-    external.filter((href) => href !== "https://amanisafari.com/"),
+    links.filter((href) => href.startsWith("/safaris?itinerary=")),
+    external.filter((href) => href !== "https://amanisafari.com/").map((href) =>
+      "/safaris?itinerary=" + new URL(href).pathname.split("/")[1] + "#itineraries"),
   );
   assert.equal(await page.locator(".safaris .end-row .cta").getAttribute("href"), "/safaris");
   assert.equal(

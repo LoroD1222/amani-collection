@@ -496,25 +496,6 @@
 
 /* Keep interactive elements stationary while their imagery scrolls. */
 @media (prefers-reduced-motion: no-preference) {
-  /* Sweep across the visible part of the photo while its lettering stays still. */
-  .collection-home .mosaic .tile[data-reveal]::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    pointer-events: none;
-    background: linear-gradient(100deg, transparent, #29251feb 14%, #29251feb);
-    transform: translateX(100%);
-  }
-  .collection-home .mosaic .tile[data-reveal="pending"]::after {
-    transform: translateX(0);
-  }
-  .collection-home .mosaic .tile[data-reveal="entered"]::after {
-    animation: stay-photo-reveal 1050ms cubic-bezier(.45, 0, .25, 1);
-  }
-  .collection-home .mosaic .tile:focus-visible::after {
-    visibility: hidden;
-  }
   .collection-home .depth-photo {
     --depth-start: -20%;
     --depth-end: 20%;
@@ -585,10 +566,6 @@
       animation-range: cover 27% cover 73%;
     }
   }
-}
-@keyframes stay-photo-reveal {
-  from { transform: translateX(0); }
-  to { transform: translateX(100%); }
 }
 @keyframes section-parallax {
   from { translate: 0 var(--depth-start); }

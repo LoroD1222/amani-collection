@@ -1,3 +1,4 @@
+import { PhotoSweep } from "@/components/PhotoSweep";
 import "./story.css";
 import { Detail } from "@/components/Detail";
 import { Action } from "@/components/Media";
@@ -17,6 +18,7 @@ export default function Story() {
           sizes="(max-width: 700px) 266vw, 100vw"
           priority
         />
+        <PhotoSweep />
         <Menu detail />
         <h1 id="content" className="drift-title">Peace</h1>
         <Picture
@@ -33,9 +35,11 @@ export default function Story() {
       </section>
       <section className="story-founders drift-scene" data-audit-section="founders">
         <Picture
+          className="drift-photo"
           photo={founders.photos[0]}
           sizes="(max-width: 700px) 148vw, 100vw"
         />
+        <PhotoSweep />
         <h2 className="drift-title">{founders.text[0]}</h2>
       </section>
       <Years />

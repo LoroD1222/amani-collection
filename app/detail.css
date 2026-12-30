@@ -806,6 +806,10 @@
   background: #faf8f4ce;
   font-size: 0.75rem;
 }
+.map-place-links {
+  display: flex;
+  gap: 0.25rem;
+}
 .locator a {
   display: flex;
   align-items: center;

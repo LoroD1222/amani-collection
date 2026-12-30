@@ -1,3 +1,4 @@
+import { PhotoSweep } from "../PhotoSweep";
 import { LodgeReviews } from "./LodgeReviews";
 import {
   LamaiSeason,
@@ -62,7 +63,8 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
     return (
       <div className="camp-opening">
         <div className="big-scene">
-          <Picture photo={s.photos[0]} />
+          <Picture photo={s.photos[0]} className="drift-photo" />
+          <PhotoSweep />
           <h2>{t[0]}</h2>
         </div>
         <div className="camp-opening-copy">
@@ -80,7 +82,8 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
     return (
       <>
         <div className="big-scene lobo-view">
-          <Picture photo={s.photos[0]} />
+          <Picture photo={s.photos[0]} className="drift-photo" />
+          <PhotoSweep />
           <h2>{t[0]}</h2>
           <Book label={t[1]} />
         </div>
@@ -288,7 +291,8 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
     return (
       <>
         <div className="big-scene scene-feature">
-          <Picture photo={s.photos[0]} />
+          <Picture photo={s.photos[0]} className="drift-photo" />
+          <PhotoSweep />
           <h2>{t[0]}</h2>
         </div>
         <div className="guest-reviews">
@@ -318,7 +322,8 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
     );
     return (
       <div className="big-scene stay-closing">
-        <Picture photo={s.photos[0]} />
+        <Picture photo={s.photos[0]} className="drift-photo" />
+        <PhotoSweep />
         {/closing picture|ready when you are/i.test(s.name) && (
           <span className="closing-mark">
             <Logo />
@@ -352,7 +357,8 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
   return (
     <>
       <div className="big-scene">
-        <Picture photo={s.photos[0]} />
+        <Picture photo={s.photos[0]} className="drift-photo" />
+        <PhotoSweep />
         <div>
           <h2>{title}</h2>
         </div>
@@ -417,12 +423,13 @@ export function StayPage({ slug }: { slug: string }) {
           data-audit-section="hero"
         >
           <StayArt art={art} alt={hero.photos[0].image} />
-          <Menu detail />
+          <Menu detail property={p.name} />
           <h1 className="drift-title">
             <span>{art.desktop.title}</span>
             <span>{art.mobile.title}</span>
           </h1>
           <StayArt art={art} front />
+          <PhotoSweep />
           <div className="stay-booking-row">
             <div>
               {slug === "lobo-luxury-lodge" && (

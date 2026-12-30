@@ -1,3 +1,4 @@
+import { PhotoSweep } from "./PhotoSweep";
 import type { ReactNode } from "react";
 import { Menu } from "./Hero";
 import { Footer } from "./Footer";
@@ -66,7 +67,7 @@ export function Cover({
   children: ReactNode;
 }) {
   const scene = photo && (
-    <div className="cover-scene">
+    <div className="cover-scene drift-art">
       <Photo
         name={photo}
         priority
@@ -79,6 +80,7 @@ export function Cover({
   return (
     <section data-audit-section="cover" className="cover ink drift-scene" data-drift-hero>
       {scene}
+      <PhotoSweep />
       <Menu detail />
       <h1 id="content" className="drift-title">{title}</h1>
       {mask && (
@@ -91,7 +93,7 @@ export function Cover({
           <Photo
             name={cutout}
             priority
-            className="cutout"
+            className="cutout drift-art"
             sizes="(max-width:43.75rem) 100vw, 56vw"
           />
           <div className="fade" />

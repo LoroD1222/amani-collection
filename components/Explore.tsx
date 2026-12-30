@@ -1,5 +1,6 @@
 "use client";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { PhotoSweep } from "./PhotoSweep";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Action, Icon, Photo, SafariLogo } from "./Media";
 import {
   activities,
@@ -61,7 +62,6 @@ export function Stays() {
   );
   const order = phone ? [1, 0, 3, 2, 4, 5] : [0, 1, 2, 3, 4, 5];
   const [filter, setFilter] = useState(0);
-  const mosaic = useRef<HTMLDivElement>(null);
   const { choose } = useSelection();
   useEffect(() => {
     const update = () => setFilter(currentFilter());
@@ -69,25 +69,6 @@ export function Stays() {
     window.addEventListener("popstate", update);
     return () => window.removeEventListener("popstate", update);
   }, []);
-  useEffect(() => {
-    if (!mosaic.current || !("IntersectionObserver" in window)) return;
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        const card = entry.target as HTMLAnchorElement;
-        if (!entry.isIntersecting) {
-          card.dataset.reveal = "pending";
-        } else if (entry.intersectionRatio >= 0.4 ||
-          entry.intersectionRect.height >= (entry.rootBounds?.height ?? Infinity) * 0.65 &&
-          entry.intersectionRect.width >= card.clientWidth * 0.4) {
-          card.dataset.reveal = "entered";
-        }
-      }
-    }, { threshold: [0, 0.1, 0.2, 0.3, 0.4] });
-    for (const card of mosaic.current.querySelectorAll<HTMLAnchorElement>(".tile")) {
-      observer.observe(card);
-    }
-    return () => observer.disconnect();
-  }, [filter]);
   function change(i: number) {
     if (filter === i) return;
     const url = new URL(location.href);
@@ -126,7 +107,6 @@ export function Stays() {
         </div>
         <div
           key={filter}
-          ref={mosaic}
           className={"mosaic" + (filter ? " filtered" : "")}
           aria-live="polite"
         >
@@ -145,6 +125,7 @@ export function Stays() {
                   className="photo depth-photo"
                   sizes="auto, (max-width: 43.75rem) 28.5rem, (max-width: 47.5rem) 100vw, 65vw"
                 />
+                <PhotoSweep />
                 <div className="tile-top">
                   <span>{i < 4 ? "Open now" : "Opening December 2026"}</span>
                   <Icon name="open" size={52} />
@@ -249,10 +230,8 @@ export function Safaris() {
           <a
             key={slug}
             className="depth-track"
-            href={"https://amanisafari.com/" + slug + "/"}
+            href={"/safaris?itinerary=" + slug + "#itineraries"}
             onClick={() => choose(title)}
-            target="_blank"
-            rel="noopener noreferrer"
           >
             <Photo name={photo} sizes="(max-width:43.75rem) 100vw, 40vw" />
             <span aria-hidden="true" className="day-number depth-layer">
@@ -275,7 +254,7 @@ export function Safaris() {
       <div className="row end-row">
         <div className="safari-credit">
           <SafariLogo />
-          <p>See the rest on the Amani Safaris site.</p>
+          <p>Explore all nine Amani safaris.</p>
         </div>
         <Action href="/safaris">More on Amani Safaris</Action>
       </div>
