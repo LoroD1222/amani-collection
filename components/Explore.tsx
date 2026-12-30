@@ -62,7 +62,6 @@ export function Stays() {
   const order = phone ? [1, 0, 3, 2, 4, 5] : [0, 1, 2, 3, 4, 5];
   const [filter, setFilter] = useState(0);
   const mosaic = useRef<HTMLDivElement>(null);
-  const seenStays = useRef(new Set<string>());
   const { choose } = useSelection();
   useEffect(() => {
     const update = () => setFilter(currentFilter());
@@ -74,16 +73,17 @@ export function Stays() {
     if (!mosaic.current || !("IntersectionObserver" in window)) return;
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
-        if (entry.intersectionRatio < 0.25) continue;
         const card = entry.target as HTMLAnchorElement;
-        card.dataset.reveal = "entered";
-        seenStays.current.add(card.pathname);
-        observer.unobserve(card);
+        if (!entry.isIntersecting) {
+          card.dataset.reveal = "pending";
+        } else if (entry.intersectionRatio >= 0.4 ||
+          entry.intersectionRect.height >= (entry.rootBounds?.height ?? Infinity) * 0.65 &&
+          entry.intersectionRect.width >= card.clientWidth * 0.4) {
+          card.dataset.reveal = "entered";
+        }
       }
-    }, { threshold: 0.25 });
+    }, { threshold: [0, 0.1, 0.2, 0.3, 0.4] });
     for (const card of mosaic.current.querySelectorAll<HTMLAnchorElement>(".tile")) {
-      if (seenStays.current.has(card.pathname)) continue;
-      card.dataset.reveal = "pending";
       observer.observe(card);
     }
     return () => observer.disconnect();
