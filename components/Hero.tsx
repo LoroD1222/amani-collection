@@ -440,14 +440,15 @@ export default function Hero() {
   const { choose } = useSelection();
   const heroRef = useRef<HTMLElement>(null);
   const sceneryRef = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(true);
+  const [atHeroTop, setAtHeroTop] = useState(true);
   useEffect(() => {
-    const el = heroRef.current;
-    if (!el) return;
+    const header = heroRef.current?.querySelector("header");
+    if (!header) return;
+    // Hold the selected landscape throughout the scroll into Stays.
     const observer = new IntersectionObserver((entries) =>
-      setVisible(entries[0].isIntersecting),
+      setAtHeroTop(entries[0].isIntersecting),
     );
-    observer.observe(el);
+    observer.observe(header);
     return () => observer.disconnect();
   }, []);
   const scene = scenes[active];
@@ -464,7 +465,7 @@ export default function Hero() {
     };
   }, []);
   useEffect(() => {
-    if (!play || manual || !visible) return;
+    if (!play || manual || !atHeroTop) return;
     const next = (active + 1) % scenes.length;
     const duration = matchMedia("(max-width: 43.75rem)").matches ? 6000 : 7000;
     const warmup = setTimeout(() => prepare(next), duration / 2);
@@ -473,9 +474,9 @@ export default function Hero() {
       clearTimeout(warmup);
       clearTimeout(advance);
     };
-  }, [play, manual, active, visible]);
+  }, [play, manual, active, atHeroTop]);
   useEffect(() => {
-    if (!visible || !play || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (!atHeroTop || !play || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     const stage = sceneryRef.current?.parentElement;
     const scene = stage?.querySelector<HTMLElement>(".scene.current");
     const title = scene?.querySelector<HTMLElement>(".headline");
@@ -511,7 +512,7 @@ export default function Hero() {
       stage.removeEventListener("pointerleave", reset);
       reset();
     };
-  }, [active, visible, play]);
+  }, [active, atHeroTop, play]);
   function select(i: number) {
     prepare(i);
     setActive(i);
