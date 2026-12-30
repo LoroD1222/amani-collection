@@ -386,6 +386,14 @@ async function flow(b, m, engine, touch) {
     for (const delta of ["Next", "Previous"])
       for (let i = 0; i < 6; i++)
         await press('[aria-label="' + delta + ' stay"]');
+    await page.evaluate(() => window.scrollBy({ top: 120, behavior: "instant" }));
+    await page.waitForFunction(
+      () => document.querySelector(".bottom-bar").getBoundingClientRect().top >= innerHeight - 1,
+    );
+    await page.evaluate(() => window.scrollBy({ top: -50, behavior: "instant" }));
+    await page.waitForFunction(
+      () => document.querySelector(".bottom-bar").getBoundingClientRect().bottom <= innerHeight + 1,
+    );
     await press(".bottom-bar button");
     await escape();
     await follow(".bottom-bar .cta");

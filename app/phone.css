@@ -182,6 +182,15 @@
     flex: 1;
     min-width: 0;
   }
+  .bottom-bar[data-tucked]:not(:has(:focus-visible)) {
+    transform: translateY(100%);
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .bottom-bar:not(:has(:focus-visible)) {
+      transition: transform 180ms ease-out;
+    }
+  }
   .bottom-bar :is(button, a:not(.cta)) {
     flex: 0 0 3.5rem;
     height: 3.5rem;

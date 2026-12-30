@@ -349,8 +349,45 @@ export function QuickActions({
   booking = false,
   bookingLabel,
 }: { booking?: boolean; bookingLabel?: string } = {}) {
+  const barRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const bar = barRef.current;
+    if (!bar) return;
+    const mobile = matchMedia("(max-width: 43.75rem)");
+    // Measure from the last turning point so slow swipes count and finger jitter doesn't.
+    let turningPoint = 0;
+    let tucked = false;
+    function onScroll() {
+      const root = document.documentElement;
+      const y = Math.max(0, Math.min(scrollY, root.scrollHeight - root.clientHeight));
+      turningPoint = tucked ? Math.max(turningPoint, y) : Math.min(turningPoint, y);
+      const next = tucked ? y > 0 && turningPoint - y < 12 : y - turningPoint >= 32;
+      if (next === tucked) return;
+      tucked = next;
+      turningPoint = y;
+      bar?.toggleAttribute("data-tucked", tucked);
+    }
+    function reset() {
+      tucked = false;
+      turningPoint = Math.max(0, scrollY);
+      bar?.removeAttribute("data-tucked");
+    }
+    function sync() {
+      reset();
+      window.removeEventListener("scroll", onScroll);
+      if (mobile.matches) window.addEventListener("scroll", onScroll, { passive: true });
+    }
+    sync();
+    mobile.addEventListener("change", sync);
+    window.addEventListener("pageshow", reset);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("pageshow", reset);
+      mobile.removeEventListener("change", sync);
+    };
+  }, []);
   return (
-    <nav aria-label="Quick actions" className="bottom-bar phone-only">
+    <nav ref={barRef} aria-label="Quick actions" className="bottom-bar phone-only">
       {booking ? <Book label={bookingLabel} /> : <PlanLink />}
       <a href={whatsApp} aria-label="Chat on WhatsApp">
         <Icon name="chat" />
