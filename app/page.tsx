@@ -1,6 +1,5 @@
 import { Picture as CollectionPhoto } from "@/components/rebuild/Picture";
 import { Footer } from "@/components/Footer";
-import { HomeSectionMotion } from "@/components/HomeSectionMotion";
 import Hero, { QuickActions } from "@/components/Hero";
 import {
   Stays,
@@ -154,7 +153,6 @@ export default function Home() {
         Skip to stays
       </a>
       <main className="collection-home">
-        <HomeSectionMotion />
         <Hero />
         <Stays />
         <Activities />

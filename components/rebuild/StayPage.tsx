@@ -14,6 +14,10 @@ import { Menu, QuickActions } from "../Hero";
 import { Footer } from "../Footer";
 import { Action, Logo } from "../Media";
 import { properties, stayUrl, whatsApp } from "../content";
+import "@/app/eserian.css";
+import "@/app/safari-lodge.css";
+import "@/app/lobo-lodge.css";
+import "@/app/lobo-camp.css";
 import catalog from "./stays.json";
 import { anchor, type StayDesign, type Section } from "./model";
 import { Picture } from "./Picture";
@@ -408,13 +412,13 @@ export function StayPage({ slug }: { slug: string }) {
         }
       >
         <section
-          className="stay-hero ink"
+          className="stay-hero ink drift-scene" data-drift-hero
           data-stay={slug}
           data-audit-section="hero"
         >
           <StayArt art={art} alt={hero.photos[0].image} />
           <Menu detail />
-          <h1>
+          <h1 className="drift-title">
             <span>{art.desktop.title}</span>
             <span>{art.mobile.title}</span>
           </h1>
@@ -463,6 +467,7 @@ export function StayPage({ slug }: { slug: string }) {
         </SectionTabs>
         {sections.map((s) => (
           <section
+            className="drift-scene"
             id={anchor(s.name)}
             data-audit-section={anchor(s.name)}
             key={s.id}

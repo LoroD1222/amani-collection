@@ -11,14 +11,14 @@ export default function Story() {
   const [hero, meaning, founders, , words] = story;
   return (
     <Detail id="our-story">
-      <section className="stay-hero ink story-cover" data-audit-section="hero">
+      <section className="stay-hero ink story-cover drift-scene" data-drift-hero data-audit-section="hero">
         <Picture
           photo={hero.photos[0]}
           sizes="(max-width: 700px) 266vw, 100vw"
           priority
         />
         <Menu detail />
-        <h1 id="content">Peace</h1>
+        <h1 id="content" className="drift-title">Peace</h1>
         <Picture
           className="story-house"
           photo={hero.photos[1]}
@@ -31,12 +31,12 @@ export default function Story() {
         <h2 className="story-lead">{meaning.text[0]}</h2>
         <p>{meaning.text[1]}</p>
       </section>
-      <section className="story-founders" data-audit-section="founders">
+      <section className="story-founders drift-scene" data-audit-section="founders">
         <Picture
           photo={founders.photos[0]}
           sizes="(max-width: 700px) 148vw, 100vw"
         />
-        <h2>{founders.text[0]}</h2>
+        <h2 className="drift-title">{founders.text[0]}</h2>
       </section>
       <Years />
       <section className="story-values" data-audit-section="values">

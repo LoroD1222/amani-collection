@@ -1543,9 +1543,6 @@
   .collection-panel {
     animation: reveal 0.25s ease-out;
   }
-  .trip-builder .builder-main > h1 {
-    animation: reveal 0.35s ease-out;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(root),

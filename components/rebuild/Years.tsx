@@ -16,13 +16,13 @@ export function Years() {
       data-initial={selection === null}
       aria-label="The years"
     >
-      <div className="year-scene">
+      <div className="year-scene drift-scene">
         <Picture
           key={year.hash}
           photo={{ hash: year.hash, image: year.place }}
           sizes={sizes}
         />
-        <h2>{year.name}</h2>
+        <h2 className="drift-title">{year.name}</h2>
         <Picture
           key={year.foreground}
           className="year-foreground"

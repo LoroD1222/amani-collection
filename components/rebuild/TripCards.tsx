@@ -17,7 +17,7 @@ function TripArt({ trip }: { trip: Trip }) {
         decorative
         sizes="(max-width: 760px) 90vw, 34vw"
       />
-      <strong className="trip-number" aria-hidden="true">
+      <strong className="trip-number drift-title" aria-hidden="true">
         {trip.days.length}
       </strong>
       <Picture

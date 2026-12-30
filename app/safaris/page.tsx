@@ -51,16 +51,16 @@ export default async function Page({ searchParams }: PageProps<"/safaris">) {
         </a>
         <section className="safari-cover" aria-labelledby="safari-title">
           <Menu detail />
-          <div className="safari-scene">
-            <div className="safari-canvas">
+          <div className="safari-scene drift-scene" data-drift-hero>
+            <div className="safari-canvas drift-art">
               <picture>
                 <source
                   media="(max-width: 600px)"
                   srcSet="/media/safari-track-800.webp"
                 />
-                <Image
-                  unoptimized
-                  priority
+                <img
+                  fetchPriority="high"
+                  decoding="async"
                   src="/media/safari-track-1600.webp"
                   alt="Two cheetahs beside a savannah track with a safari vehicle in the distance"
                   width={1600}
@@ -68,7 +68,7 @@ export default async function Page({ searchParams }: PageProps<"/safaris">) {
                   className="safari-track"
                 />
               </picture>
-              <h1 id="safari-title">See them wild</h1>
+              <h1 id="safari-title" className="drift-title">See them wild</h1>
               <Image
                 unoptimized
                 src="/media/safari-track-cheetahs.webp"

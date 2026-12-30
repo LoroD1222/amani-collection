@@ -11,13 +11,10 @@ import "./stay-art.css";
 import "./collection-frames.css";
 import "./navigation.css";
 import "./home.css";
+import "./parallax.css";
 import "./lamai.css";
 import "./responsive.css";
 import "./farmhouse.css";
-import "./eserian.css";
-import "./safari-lodge.css";
-import "./lobo-lodge.css";
-import "./lobo-camp.css";
 const sans = localFont({
   src: "./fonts/instrument-sans.woff2",
   weight: "400 700",

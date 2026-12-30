@@ -8,7 +8,10 @@
     "mobile": {
       "title": "Eserian\nNgorongoro",
       "photo": "be381b69d9d38288f15da8b70cde04504c53b0c5",
-      "foreground": "a4a1b949ccfd67d60e272844df592a448c40e4c0"
+      "foreground": "a4a1b949ccfd67d60e272844df592a448c40e4c0",
+      "photoSize": "170vw",
+      "foregroundSize": "100vw",
+      "foregroundWidth": 975
     }
   },
   "amani-safari-lodge": {
@@ -20,7 +23,10 @@
     "mobile": {
       "title": "Amani\nSafari Lodge",
       "photo": "545988d01328ff92acc0a031d93a7c4b1146f4f9",
-      "foreground": "f7457165ce602866cb72cca2a87cabe28e259aaf"
+      "foreground": "f7457165ce602866cb72cca2a87cabe28e259aaf",
+      "photoSize": "250vw",
+      "foregroundSize": "100vw",
+      "foregroundWidth": 975
     }
   },
   "amani-lamai-luxury-camp": {
@@ -32,7 +38,10 @@
     "mobile": {
       "title": "Lamai\nLuxury Camp",
       "photo": "bb27649af00e2e788c6b24ac236a1e37e1f0d948",
-      "foreground": "ba4e2622622095fee99cb8464b1546cf31bcadf8"
+      "foreground": "ba4e2622622095fee99cb8464b1546cf31bcadf8",
+      "photoSize": "144vw",
+      "foregroundSize": "144vw",
+      "foregroundWidth": 1440
     }
   },
   "amani-farmhouse": {
@@ -44,7 +53,10 @@
     "mobile": {
       "title": "Amani\nFarmhouse",
       "photo": "8e53983ff2ce4caec716fd29ae761406948b002b",
-      "foreground": "de01bad42829d577f1871dc110da2ae1826ac616"
+      "foreground": "de01bad42829d577f1871dc110da2ae1826ac616",
+      "photoSize": "165vw",
+      "foregroundSize": "165vw",
+      "foregroundWidth": 1440
     }
   },
   "lobo-luxury-lodge": {
@@ -56,7 +68,10 @@
     "mobile": {
       "title": "Lobo Luxury\nLodge",
       "photo": "00c800cf0130ae83a7992b05019275dcdc76ba7b",
-      "foreground": "3190a925350baaf00ceea80c20a9693368b625a4"
+      "foreground": "3190a925350baaf00ceea80c20a9693368b625a4",
+      "photoSize": "293vw",
+      "foregroundSize": "293vw",
+      "foregroundWidth": 1440
     }
   },
   "lobo-camp": {
@@ -68,7 +83,10 @@
     "mobile": {
       "title": "Lobo Luxury\nCamp",
       "photo": "f4fafc81531580e2d0fdbe41898c831e53d13fa6",
-      "foreground": "e881c8566df8c5c5282b07be4e8d26b698cfc5e2"
+      "foreground": "e881c8566df8c5c5282b07be4e8d26b698cfc5e2",
+      "photoSize": "180vw",
+      "foregroundSize": "100vw",
+      "foregroundWidth": 975
     }
   }
 }

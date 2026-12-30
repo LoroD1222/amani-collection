@@ -10,7 +10,7 @@ export function LamaiSeason({ section }: { section: Section }) {
     <>
       <div className="lamai-scene crossing-scene">
         <Picture photo={section.photos[0]} />
-        <h2>{title}</h2>
+        <h2 className="drift-title">{title}</h2>
       </div>
       <div className="crossing-season">
         <div>
@@ -54,7 +54,7 @@ export function LamaiFire({ section }: { section: Section }) {
   return (
     <div className="lamai-scene fire-scene">
       <Picture photo={section.photos[0]} />
-      <h2>{title}</h2>
+      <h2 className="drift-title">{title}</h2>
       <div className="fire-booking">
         <p>{copy}</p>
         <Book label={action} />
@@ -67,7 +67,7 @@ export function LamaiReviews({ section }: { section: Section }) {
   const [title, intro, ...lines] = section.text;
   return (
     <div className="lamai-reviews">
-      <h2>{title}</h2>
+      <h2 className="drift-title">{title}</h2>
       <p>{intro}</p>
       <div
         className="review-cards"

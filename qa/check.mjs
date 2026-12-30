@@ -136,8 +136,9 @@ async function profiles(b, m, engine) {
   m.linkCount = links.length;
   assert.deepEqual(
     links.filter((h) => h.startsWith("https://amanisafari.com/")),
-    external,
+    external.filter((href) => href !== "https://amanisafari.com/"),
   );
+  assert.equal(await page.locator(".safaris .end-row .cta").getAttribute("href"), "/safaris");
   assert.equal(
     links.filter((a) => a === "https://wa.me/255742136679").length,
     4,
@@ -416,7 +417,7 @@ async function flow(b, m, engine, touch) {
       (await el.getAttribute("aria-label")).split(" · ")[1],
     );
     assert.equal(
-      await loc(".rooms>.photo").getAttribute("src"),
+      await loc(".room-art img").getAttribute("src"),
       await el.locator("img").getAttribute("src"),
     );
   }

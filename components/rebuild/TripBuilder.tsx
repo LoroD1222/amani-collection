@@ -224,9 +224,9 @@ export function TripBuilder({ stay }: { stay: string }) {
           </button>
         ))}
       </div>
-      <div className="builder-grid">
+      <div className="builder-grid drift-scene">
         <div className="builder-main">
-          <h1 tabIndex={-1} ref={title}>
+          <h1 className="drift-title" tabIndex={-1} ref={title}>
             {
               [
                 "Pick your lodges",
@@ -422,6 +422,7 @@ export function TripBuilder({ stay }: { stay: string }) {
             ) : (
               <>
                 <Picture
+                  className={step === 2 ? undefined : "drift-photo"}
                   photo={
                     step === 2
                       ? {

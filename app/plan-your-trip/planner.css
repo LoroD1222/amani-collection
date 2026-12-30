@@ -134,7 +134,7 @@
   place-items: center;
   padding: 0 1.5rem;
   color: white;
-  background: var(--clay);
+  background: var(--button);
   border-radius: 0.25rem 0 0 0.25rem;
 }
 .trip-planner .planner-forward i {

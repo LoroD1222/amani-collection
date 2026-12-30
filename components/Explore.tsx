@@ -122,7 +122,7 @@ export function Stays() {
                 <Picture
                   photo={tilePhotos[i]}
                   className="photo depth-photo"
-                  sizes="(max-width: 43.75rem) 51.25rem, (max-width: 47.5rem) 100vw, 65vw"
+                  sizes="auto, (max-width: 43.75rem) 28.5rem, (max-width: 47.5rem) 100vw, 65vw"
                 />
                 <div className="tile-top">
                   <span>{i < 4 ? "Open now" : "Opening December 2026"}</span>

@@ -201,7 +201,7 @@
   border-radius: 2px;
 }
 .safari-itineraries .route-pin[data-active="true"] {
-  background: var(--clay);
+  background: var(--button);
   color: white;
 }
 .safari-itineraries .route-pin[data-active="true"] small {
@@ -543,7 +543,7 @@
     margin: 0.25rem 0;
   }
   .mobile-day small:first-child {
-    color: var(--clay);
+    color: var(--button);
     font-weight: 600;
   }
   .mobile-day p {

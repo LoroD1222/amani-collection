@@ -356,6 +356,10 @@ export function QuickActions({
 }
 export default function Hero() {
   const [active, setActive] = useState(0);
+  const [prepared, setPrepared] = useState([0]);
+  function prepare(index: number) {
+    setPrepared((previous) => previous.includes(index) ? previous : [...previous, index]);
+  }
   const [play, setPlay] = useState(false);
   const [manual, setManual] = useState(false);
   const { choose } = useSelection();
@@ -386,11 +390,14 @@ export default function Hero() {
   }, []);
   useEffect(() => {
     if (!play || manual || !visible) return;
-    const timer = setTimeout(
-      () => setActive((i) => (i + 1) % scenes.length),
-      matchMedia("(max-width: 43.75rem)").matches ? 6000 : 7000,
-    );
-    return () => clearTimeout(timer);
+    const next = (active + 1) % scenes.length;
+    const duration = matchMedia("(max-width: 43.75rem)").matches ? 6000 : 7000;
+    const warmup = setTimeout(() => prepare(next), duration / 2);
+    const advance = setTimeout(() => setActive(next), duration);
+    return () => {
+      clearTimeout(warmup);
+      clearTimeout(advance);
+    };
   }, [play, manual, active, visible]);
   useEffect(() => {
     if (!visible || !play) return;
@@ -469,6 +476,7 @@ export default function Hero() {
     };
   }, [active, visible, play]);
   function select(i: number) {
+    prepare(i);
     setActive(i);
     setManual(true);
     choose(properties[scenes[i].property].name);
@@ -484,7 +492,7 @@ export default function Hero() {
       <div className={"stage" + (manual ? " paused" : "")}>
         <Menu property={property} />
         <div className="hero-scenery" ref={sceneryRef}>
-          {scenes.map(({ photo, title }, i) => (
+          {scenes.map(({ photo, title }, i) => (active === i || prepared.includes(i)) && (
             <div
               aria-hidden={i !== active}
               className={"scene " + photo + (i === active ? " current" : "")}

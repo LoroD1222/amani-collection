@@ -291,7 +291,7 @@ export function Rooms({
   return (
     <div className="rooms-feature">
       <div className="room-scene">
-        <h2 className="room-intro">{heading}</h2>
+        <h2 className="room-intro drift-title">{heading}</h2>
         {impression && <small className="villa-credit">{r.text[3]}</small>}
         <div className="room-photos">
           {options.map((option, i) => (
@@ -388,7 +388,7 @@ export function Prices({
         <Picture photo={v?.photos[0] || section.photos[0]} />
         <div key={v?.name}>
           <p>{lines[at + 2]}</p>
-          <h2>{lines[at + 3]}</h2>
+          <h2 className="drift-title">{lines[at + 3]}</h2>
           {v?.photos[1]?.image === "Flamingos in front of the price" && (
             <Picture photo={v.photos[1]} className="rate-foreground" />
           )}
@@ -456,10 +456,10 @@ export function Photos({
                     "-480.webp"
                   }
                 />
-                <Picture photo={p} sizes="65vw" />
+                <Picture photo={p} className="drift-photo" sizes="(max-width: 700px) 84vw, 65vw" />
               </picture>
             ) : (
-              <Picture photo={p} sizes="65vw" />
+              <Picture photo={p} className="drift-photo" sizes="(max-width: 700px) 84vw, 65vw" />
             )}
             {i === 0 && artCaption && (
               <small className="art-caption">{artCaption}</small>

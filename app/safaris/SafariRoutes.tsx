@@ -43,7 +43,7 @@ export function SafariRoutes({
   return (
     <section
       id="itineraries"
-      className="safari-itineraries"
+      className="safari-itineraries drift-scene"
       aria-labelledby="safari-routes-heading"
     >
       <div className="safari-routes-intro">

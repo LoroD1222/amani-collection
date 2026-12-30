@@ -77,10 +77,10 @@ export function Cover({
     </div>
   );
   return (
-    <section data-audit-section="cover" className="cover ink">
+    <section data-audit-section="cover" className="cover ink drift-scene" data-drift-hero>
       {scene}
       <Menu detail />
-      <h1 id="content">{title}</h1>
+      <h1 id="content" className="drift-title">{title}</h1>
       {mask && (
         <div className="foreground" aria-hidden>
           {scene}

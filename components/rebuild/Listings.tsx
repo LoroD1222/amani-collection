@@ -27,7 +27,7 @@ export function Activities() {
   return (
     <div className="catalog-page">
       <Menu detail />
-      <section className="catalog-wall" data-audit-section="activities">
+      <section className="catalog-wall drift-scene" data-audit-section="activities">
         <h1 id="content">
           Your days <span>in Tanzania</span>
         </h1>
@@ -56,6 +56,7 @@ export function Activities() {
             (c, i) =>
               options[filter].includes(c.name) && (
                 <button
+                  className="depth-track"
                   data-activity={i}
                   key={c.name}
                   onClick={(event) => {
@@ -64,6 +65,7 @@ export function Activities() {
                   }}
                 >
                   <Picture
+                    className="drift-photo"
                     photo={photo(c.hash, "")}
                     priority={i === 0}
                     sizes="(max-width:43.75rem) 50vw, 40vw"
@@ -80,7 +82,7 @@ export function Activities() {
       <section
         id="itineraries"
         data-audit-section="itineraries"
-        className="stay-pad sand safari-itineraries"
+        className="stay-pad sand safari-itineraries drift-scene"
       >
         <h2>
           Safaris from <span>3 to 15 days</span>
@@ -193,7 +195,7 @@ export function Dining() {
   return (
     <div className="catalog-page">
       <Menu detail />
-      <section className="catalog-wall" data-audit-section="restaurants">
+      <section className="catalog-wall drift-scene" data-audit-section="restaurants">
         <h1 id="content">
           Eat well in <span>wild Tanzania</span>
         </h1>
@@ -220,6 +222,7 @@ export function Dining() {
               (location === "All locations" ||
                 c.text[1].includes(location)) && (
                 <button
+                  className="depth-track"
                   key={c.hash}
                   id={["olduvai", "safari-lodge", "farmhouse", "eserian"][i]}
                   onClick={(event) => {
@@ -229,6 +232,7 @@ export function Dining() {
                 >
                   <Picture
                     sizes="(max-width:43.75rem) 100vw, 55vw"
+                    className="drift-photo"
                     photo={photo(c.hash, "")}
                     priority={i === 0}
                   />
@@ -249,11 +253,11 @@ export function Dining() {
       <DishTable openRestaurant={setOpen} />
       <div className="dining-reservations">
         <section
-          className="reservations-picture"
+          className="reservations-picture drift-scene"
           data-audit-section="reservations"
         >
           <Photo className="reservation-field" name="reservations/field" />
-          <h2>
+          <h2 className="drift-title">
             Book a<br />
             table
           </h2>

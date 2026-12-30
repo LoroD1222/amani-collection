@@ -19,8 +19,21 @@ export function StayArt({
   const file = (hash: string, width: number) =>
     "/media/collection/" + hash + "-" + width + ".webp";
   return (
-    <picture className={front ? "art-cut" : "art-bg"}>
-      {phone && <source media="(max-width:43.75rem)" srcSet={file(phone, 1440)} />}
+    <picture className={front ? "art-cut drift-art" : "art-bg drift-art"}>
+      {phone && (
+        <source
+          media="(max-width:43.75rem)"
+          srcSet={[
+            file(phone, 480) + " 480w",
+            file(phone, 768) + " 768w",
+            file(phone, 1440) +
+              " " +
+              (front ? art.mobile.foregroundWidth : 1440) +
+              "w",
+          ].join(", ")}
+          sizes={front ? art.mobile.foregroundSize : art.mobile.photoSize}
+        />
+      )}
       <img
         alt={front ? "" : alt}
         src={file(desk || phone, 1440)}

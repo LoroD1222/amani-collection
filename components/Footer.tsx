@@ -1,3 +1,4 @@
+import { SectionMotion } from "./SectionMotion";
 import { Action, Logo, Photo } from "./Media";
 import {
   navigation,
@@ -14,8 +15,9 @@ export function Footer({
 }) {
   return (
     <footer data-audit-section="footer" className="ink" id="footer">
-      <div className="karibu">
-        <h2 className={detail ? undefined : "depth-layer"}>Karibu</h2>
+      <SectionMotion />
+      <div className={detail ? "karibu drift-scene" : "karibu"}>
+        <h2 className={detail ? "drift-title" : "depth-layer"}>Karibu</h2>
         <Photo name="giraffes" sizes="(max-width:43.75rem) 44.4375rem,100vw" />
       </div>
       <div className="columns">

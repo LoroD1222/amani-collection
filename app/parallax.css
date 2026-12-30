@@ -1,0 +1,47 @@
+@media (prefers-reduced-motion: no-preference) {
+  .drift-title {
+    --depth-start: clamp(0.75rem, 2vw, 2rem);
+    --depth-end: calc(-1 * var(--depth-start));
+  }
+  .drift-photo {
+    --depth-start: -7%;
+    --depth-end: 7%;
+    scale: 1.15;
+  }
+  /* Use the same distance for the background and its differently sized cutout. */
+  [data-drift-hero] .drift-art {
+    --depth-start: 0px;
+    --depth-end: min(20svh, 11rem);
+  }
+  [data-drift-hero] .drift-title {
+    --depth-start: 0px;
+    --depth-end: max(-10svh, -5rem);
+  }
+  .drift-scene :is(.drift-title, .drift-art, .drift-photo) {
+    translate: 0
+      calc(
+        var(--depth-start) + (var(--depth-end) - var(--depth-start)) *
+          var(--depth-progress, 0.5)
+      );
+  }
+  [data-drift-hero] {
+    --depth-progress: 0;
+  }
+
+  @supports (animation-timeline: view()) and
+    (animation-range: cover 23% cover 77%) and
+    (animation-range: exit-crossing 0% exit-crossing 100%) {
+    .drift-scene,
+    .drift-scene .depth-track {
+      view-timeline-name: --page-scene;
+    }
+    .drift-scene :is(.drift-title, .drift-art, .drift-photo) {
+      animation: section-parallax auto linear both;
+      animation-timeline: --page-scene;
+      animation-range: cover 23% cover 77%;
+    }
+    [data-drift-hero] :is(.drift-title, .drift-art) {
+      animation-range: exit-crossing 0% exit-crossing 100%;
+    }
+  }
+}

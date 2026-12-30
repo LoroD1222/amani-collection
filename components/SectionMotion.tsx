@@ -1,25 +1,34 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
-export function HomeSectionMotion() {
+export function SectionMotion() {
+  const pathname = usePathname();
   useEffect(() => {
     if (
       CSS.supports("animation-timeline: view()") &&
-      CSS.supports("animation-range: cover 23% cover 77%")
+      CSS.supports("animation-range: cover 23% cover 77%") &&
+      CSS.supports("animation-range: exit-crossing 0% exit-crossing 100%")
     ) {
       return;
     }
 
     const sections = document.querySelectorAll<HTMLElement>(
-      ".collection-home > section:not(.hero), .collection-home + footer .karibu",
+      ".collection-home > section:not(.hero), .collection-home + footer .karibu, .drift-scene",
     );
     // Live collections follow filtered lodge cards and replacement room photos.
     const tracks = new Map(
-      Array.from(sections, (section) => [
-        section,
-        section.getElementsByClassName("depth-track") as HTMLCollectionOf<HTMLElement>,
-      ] as const),
+      Array.from(
+        sections,
+        (section) =>
+          [
+            section,
+            section.getElementsByClassName(
+              "depth-track",
+            ) as HTMLCollectionOf<HTMLElement>,
+          ] as const,
+      ),
     );
     const motion = matchMedia("(prefers-reduced-motion: no-preference)");
     const visible = new Set<HTMLElement>();
@@ -29,14 +38,20 @@ export function HomeSectionMotion() {
       frame = 0;
       const viewport = document.documentElement.clientHeight;
       const targets = Array.from(visible).flatMap((section) => [
-        section, ...(tracks.get(section) ?? []),
+        section,
+        ...(tracks.get(section) ?? []),
       ]);
       const offsets = targets.map((target) => {
         const { top, height } = target.getBoundingClientRect();
         const travel = (viewport - top) / (viewport + height);
         const progress = Math.max(
           0,
-          Math.min(1, (travel - 0.23) / 0.54),
+          Math.min(
+            1,
+            target.hasAttribute("data-drift-hero")
+              ? -top / Math.max(1, height)
+              : (travel - 0.23) / 0.54,
+          ),
         );
         return { target, progress: progress.toFixed(4) };
       });
@@ -90,6 +105,6 @@ export function HomeSectionMotion() {
       motion.removeEventListener("change", sync);
       stop();
     };
-  }, []);
+  }, [pathname]);
   return null;
 }
