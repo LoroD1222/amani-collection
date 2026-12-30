@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Book } from "./rebuild/StayControls";
 import { Action, Logo, Photo, Icon } from "./Media";
 import { Picture } from "./rebuild/Picture";
+import { HeroSource } from "./rebuild/HeroSource";
 import { getArt } from "./rebuild/StayArt";
 import { GlassNavigation } from "./GlassNavigation";
 import {
@@ -27,6 +28,42 @@ const loboCamp = {
   hash: "f27e68aa0a66d4546dbf8982ab0c296db10532be",
   image: "",
 };
+
+const homeHeroPhotos = {
+  lamai: lamaiHero.hash,
+  eserian: getArt("eserian-ngorongoro").desktop.photo,
+  lodge: getArt("amani-safari-lodge").mobile.photo,
+  estate: "2da8a73f",
+};
+
+function ScenePhoto({
+  scene,
+  className,
+}: {
+  scene: keyof typeof homeHeroPhotos;
+  className?: string;
+}) {
+  const sizes = scene === "lamai"
+    ? "(max-width:43.75rem) 35rem,100vw"
+    : scene === "eserian"
+      ? "(max-width:43.75rem) 72rem,100vw"
+      : "(max-width:43.75rem) 62rem,112vw";
+  return (
+    <picture>
+      <HeroSource photo={homeHeroPhotos[scene]} sizes={sizes} />
+      {scene === "lamai" ? (
+        <Picture photo={lamaiHero} className={className} sizes={sizes} priority />
+      ) : (
+        <Photo
+          name={scene === "eserian" ? "eserian-mobile" : scene}
+          className={className}
+          sizes={sizes}
+          eager
+        />
+      )}
+    </picture>
+  );
+}
 
 const phonePlaces = [
   ["Lamai Luxury Camp", "Northern Serengeti, under a kilometre from the Mara."],
@@ -538,25 +575,10 @@ export default function Hero() {
             >
               {i > 1 && (
                 <div className="sky">
-                  <Photo
-                    name={photo}
-                    sizes="(max-width:43.75rem) 62rem,112vw"
-                  />
+                  <ScenePhoto scene={photo} />
                 </div>
               )}
-              {i === 0 ? (
-                <Picture photo={lamaiHero} className="land" priority />
-              ) : (
-                <Photo
-                  name={i === 1 ? "eserian-mobile" : photo}
-                  className="land"
-                  sizes={
-                    i === 1
-                      ? "(max-width:43.75rem) 72rem,100vw"
-                      : "(max-width:43.75rem) 62rem,112vw"
-                  }
-                />
-              )}
+              <ScenePhoto scene={photo} className="land" />
               <div className="grade" />
               {i === active ? (
                 <h1 data-audit="hero-title" className="headline">
@@ -579,15 +601,7 @@ export default function Hero() {
               )}
               {i !== 1 && (
                 <div className="front">
-                  {i === 0 ? (
-                    <Picture photo={lamaiHero} className="land" priority />
-                  ) : (
-                    <Photo
-                      name={photo}
-                      className="land"
-                      sizes="(max-width:43.75rem) 62rem,112vw"
-                    />
-                  )}
+                  <ScenePhoto scene={photo} className="land" />
                   <div className="grade" />
                 </div>
               )}

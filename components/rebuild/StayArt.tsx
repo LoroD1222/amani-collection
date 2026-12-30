@@ -1,3 +1,4 @@
+import { HeroSource } from "./HeroSource";
 import art from "./hero-art.json";
 type Art = (typeof art)[keyof typeof art];
 export function getArt(slug: string): Art {
@@ -20,6 +21,13 @@ export function StayArt({
     "/media/collection/" + hash + "-" + width + ".webp";
   return (
     <picture className={front ? "art-cut drift-art" : "art-bg drift-art"}>
+      {!front && phone && (
+        <HeroSource
+          photo={phone}
+          media="(max-width:43.75rem)"
+          sizes={art.mobile.photoSize}
+        />
+      )}
       {phone && (
         <source
           media="(max-width:43.75rem)"
@@ -34,6 +42,7 @@ export function StayArt({
           sizes={front ? art.mobile.foregroundSize : art.mobile.photoSize}
         />
       )}
+      {!front && desk && <HeroSource photo={desk} sizes="100vw" />}
       <img
         alt={front ? "" : alt}
         src={file(desk || phone, 1440)}

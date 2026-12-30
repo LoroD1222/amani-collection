@@ -1,4 +1,5 @@
-import { readdir, stat, writeFile } from "node:fs/promises";
+import assert from "node:assert/strict";
+import { readdir, readFile, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import sharp from "sharp";
 
@@ -18,6 +19,20 @@ for (const entry of await readdir(root, {
   const bytes = (await stat(path)).size;
   const { width, height } = await sharp(path).metadata();
   images.push({ path, width, height, bytes });
+}
+const heroWidths = JSON.parse(
+  await readFile("components/rebuild/hero-widths.json", "utf8"),
+);
+const assets = new Map(images.map((image) => [image.path, image]));
+for (const [photo, widths] of Object.entries(heroWidths)) {
+  for (const width of widths) {
+    const path = join(root, "media", "heroes", photo + "-" + width + ".avif");
+    assert.equal(
+      assets.get(path)?.width,
+      width,
+      "Missing or mis-sized hero photo " + path,
+    );
+  }
 }
 images.sort((a, b) => b.bytes - a.bytes);
 const failures = images.filter((image) => image.bytes >= limit);
