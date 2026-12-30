@@ -257,7 +257,7 @@
 }
 [data-audit-overlay="restaurant-details"]
   .collection-panel
-  > .collection-photo {
+  > .restaurant-dialog-photo > .collection-photo {
   height: min(40dvh, 22.5rem);
 }
 .restaurant-facts {
@@ -305,7 +305,7 @@
   }
   [data-audit-overlay="restaurant-details"]
     .collection-panel
-    > .collection-photo {
+    > .restaurant-dialog-photo > .collection-photo {
     height: min(55svh, 87.18vw);
   }
   [data-audit-overlay="restaurant-details"] .panel-copy h2 {
@@ -612,6 +612,14 @@
     padding: var(--card-inset);
     grid-column: 1/-1;
   }
+  .restaurant-grid > button > small {
+    position: absolute;
+    top: var(--card-inset);
+    left: var(--card-inset);
+  }
+  .restaurant-card-copy {
+    grid-row: 2;
+  }
   .restaurant-hours dl {
     grid-template-columns: 1fr;
   }
@@ -703,7 +711,7 @@
 }
 [data-audit-overlay="restaurant-details"]
   .collection-panel
-  > .collection-photo {
+  > .restaurant-dialog-photo > .collection-photo {
   object-position: center bottom;
 }
 [data-audit-overlay="restaurant-details"] .panel-copy > p {
@@ -742,9 +750,21 @@
   [data-audit-overlay="activity-details"] .panel-copy .cta.dark {
     display: none;
   }
+  [data-audit-overlay="restaurant-details"] .collection-panel,
+  [data-audit-overlay="restaurant-details"] .panel-copy {
+    display: flex;
+    flex-direction: column;
+  }
+  .restaurant-dialog-photo {
+    display: block;
+    flex: none;
+  }
+  [data-audit-overlay="restaurant-details"] .panel-copy {
+    flex: 1 0 auto;
+  }
   [data-audit-overlay="restaurant-details"] .panel-copy .cta {
     width: 100%;
-    margin-top: 0.5rem;
+    margin-top: auto;
   }
   .restaurant-facts {
     margin: 1.125rem 0;

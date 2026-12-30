@@ -1710,7 +1710,7 @@
 [data-audit-overlay="activity-details"] .collection-panel > .collection-photo,
 [data-audit-overlay="restaurant-details"]
   .collection-panel
-  > .collection-photo {
+  > .restaurant-dialog-photo > .collection-photo {
   width: 100%;
   height: clamp(16.25rem, 45dvh, 35rem);
   max-height: none;

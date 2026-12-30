@@ -315,15 +315,20 @@ export function Dining() {
           title={current.text[2]}
           close={() => setOpen(null)}
         >
-          <Picture
-            photo={photo(
-              open === 0
-                ? "964604f767d89f0bc5363d9d3f52c4be339e8325"
-                : current.hash,
-              current.text[2],
+          <picture className="restaurant-dialog-photo">
+            {open === 0 && (
+              <source media="(max-width: 43.75rem)" srcSet="/media/olduvai-dialog-mobile.webp" />
             )}
-            priority
-          />
+            <Picture
+              photo={photo(
+                open === 0
+                  ? "964604f767d89f0bc5363d9d3f52c4be339e8325"
+                  : current.hash,
+                current.text[2],
+              )}
+              priority
+            />
+          </picture>
           <div className="panel-copy">
             <h2>{current.text[2]}</h2>
             <p>
