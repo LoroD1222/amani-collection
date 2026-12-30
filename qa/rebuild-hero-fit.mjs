@@ -13,6 +13,7 @@ for (const engine of ["chromium", "webkit"]) {
     for (const [width, height] of [
       [320, 568],
       [390, 844],
+      [463, 1074],
       [768, 1024],
       [844, 390],
       [1024, 768],
@@ -47,7 +48,15 @@ for (const engine of ["chromium", "webkit"]) {
           const limit = bar?.height
             ? Math.min(innerHeight, bar.top)
             : innerHeight;
+          const slidePhoto = document.querySelector(".scene.current .land");
+          const photoBox = slidePhoto?.getBoundingClientRect();
           return {
+            fullPhonePhoto: !slidePhoto || innerWidth > 700 || (
+              getComputedStyle(slidePhoto).objectFit === "contain" &&
+              photoBox.left >= -1 && photoBox.right <= innerWidth + 1 &&
+              photoBox.top >= headline.bottom - 1 &&
+              photoBox.bottom <= controls.top + 1
+            ),
             headGap: headline.top - header.bottom,
             copyGap: controls.top - headline.bottom,
             bottomGap: limit - controls.bottom,
@@ -58,6 +67,7 @@ for (const engine of ["chromium", "webkit"]) {
           if (!ok) failures.push(message);
         }
         const id = [engine, width, route, slide].join(" ");
+        expectFit(metrics.fullPhonePhoto, id + " full photo framing");
         expectFit(
           metrics.headGap >= -2,
           id + " header/title " + metrics.headGap,

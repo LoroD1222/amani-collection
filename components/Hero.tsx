@@ -1,5 +1,6 @@
 "use client";
 import { measuredRem } from "./measure";
+import media from "./media.json";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
@@ -23,6 +24,19 @@ const lamaiHero = {
   hash: getArt("amani-lamai-luxury-camp").desktop.photo,
   image: "",
 };
+const framedHero = "(max-width: 43.75rem), (hover: none) and (pointer: coarse)";
+function LamaiLandscape({ priority = false }: { priority?: boolean }) {
+  return (
+    <picture>
+      <source
+        media={framedHero}
+        srcSet={media.lamai.widths.map((w) => `/media/lamai-${w}.webp ${w}w`).join(", ")}
+        sizes="100vw"
+      />
+      <Picture photo={lamaiHero} className="land" priority={priority} />
+    </picture>
+  );
+}
 const loboCamp = {
   hash: "f27e68aa0a66d4546dbf8982ab0c296db10532be",
   image: "",
@@ -416,6 +430,11 @@ export default function Hero() {
     const paint = () => {
       frame = 0;
       const { top, height } = stage.getBoundingClientRect();
+      if (matchMedia(framedHero).matches) {
+        scenery.style.removeProperty("transform");
+        scenery.style.removeProperty("--title-drift");
+        return;
+      }
       const distance = Math.min(height, Math.max(0, -top));
       scenery.style.transform = `translateY(${distance * 0.68}px)`;
       scenery.style.setProperty(
@@ -456,7 +475,7 @@ export default function Hero() {
       title.style.translate = `${-across * 5}% ${-down * 32}px`;
     };
     const move = (event: PointerEvent) => {
-      if (event.pointerType === "touch") return;
+      if (event.pointerType === "touch" || matchMedia(framedHero).matches) return;
       x = event.clientX;
       y = event.clientY;
       if (!frame) frame = requestAnimationFrame(pan);
@@ -502,20 +521,20 @@ export default function Hero() {
                 <div className="sky">
                   <Photo
                     name={photo}
-                    sizes="(max-width:43.75rem) 62rem,112vw"
+                    sizes="(max-width:43.75rem) 100vw,112vw"
                   />
                 </div>
               )}
               {i === 0 ? (
-                <Picture photo={lamaiHero} className="land" priority />
+                <LamaiLandscape priority />
               ) : (
                 <Photo
                   name={i === 1 ? "eserian-mobile" : photo}
                   className="land"
                   sizes={
                     i === 1
-                      ? "(max-width:43.75rem) 72rem,100vw"
-                      : "(max-width:43.75rem) 62rem,112vw"
+                      ? "100vw"
+                      : "(max-width:43.75rem) 100vw,112vw"
                   }
                 />
               )}
@@ -542,12 +561,12 @@ export default function Hero() {
               {i !== 1 && (
                 <div className="front">
                   {i === 0 ? (
-                    <Picture photo={lamaiHero} className="land" priority />
+                    <LamaiLandscape priority />
                   ) : (
                     <Photo
                       name={photo}
                       className="land"
-                      sizes="(max-width:43.75rem) 62rem,112vw"
+                      sizes="(max-width:43.75rem) 100vw,112vw"
                     />
                   )}
                   <div className="grade" />
