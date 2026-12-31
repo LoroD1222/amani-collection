@@ -48,12 +48,6 @@
   top: -3.711%;
   height: 110.3%;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .story-founders .drift-art {
-    --depth-start: -2%;
-    --depth-end: 2%;
-  }
-}
 .story-founders::after,
 .story-values::before {
   content: "";
@@ -285,9 +279,6 @@
     height: 76.429%;
     left: -27%;
     top: 23.571%;
-  }
-  .story-founders .drift-art {
-    --depth-start: 0%;
   }
   .story-founders::after {
     background:

@@ -63,6 +63,33 @@ for (const [engine, width, height] of [
         await translation(start + 320),
         route + " motion",
       );
+      async function photoTravel(target, top, distance) {
+        const position = async (y) => {
+          await translation(y, target);
+          return target.evaluate((e) => e.getBoundingClientRect().top + scrollY);
+        };
+        const before = await position(top);
+        return (await position(top + distance)) - before;
+      }
+      const heroArtwork = page.locator(
+        "main :is(.stay-hero, .safari-scene, .cover)[data-drift-exit] .drift-art:visible",
+      ).first();
+      if (await heroArtwork.count()) {
+        const travel = await photoTravel(heroArtwork, 0, 140);
+        assert.ok(travel >= 70, `${route} moved ${travel.toFixed(1)} px on the first 140 px of scroll`);
+      }
+      if (route === "/activities") {
+        const cardPhoto = page.locator(".activity-grid .drift-photo:visible").first();
+        assert.ok(await photoTravel(cardPhoto, 0, 140) >= 12, "Activity card visibly moves on first scroll");
+      }
+      if (route === "/restaurants") {
+        const photo = page.locator(".reservation-field");
+        const approach = await photo.evaluate((e) => {
+          const stage = e.closest("[data-drift-exit]").getBoundingClientRect();
+          return scrollY + stage.top - innerHeight + 100;
+        });
+        assert.ok(await photoTravel(photo, approach, 140) >= 9, "Dining photo moves while entering the viewport");
+      }
       if (route === "/our-story") {
         const scene = page.locator(".year-scene");
         const [top, distance] = await scene.evaluate((e) => {

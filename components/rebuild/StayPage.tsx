@@ -290,7 +290,7 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
     const quote = t.findIndex((v) => v.includes("“"));
     return (
       <>
-        <div className="big-scene scene-feature">
+        <div className="big-scene scene-feature depth-track">
           <Picture photo={s.photos[0]} className="drift-photo" />
           <PhotoSweep />
           <h2>{t[0]}</h2>
@@ -321,7 +321,7 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
       /^(Plan your stay|Check dates|Ask about dates|Plan your trip)$/i.test(v),
     );
     return (
-      <div className="big-scene stay-closing">
+      <div className="big-scene stay-closing depth-track">
         <Picture photo={s.photos[0]} className="drift-photo" />
         <PhotoSweep />
         {/closing picture|ready when you are/i.test(s.name) && (
@@ -356,7 +356,7 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
   const title = t.find((v) => v.length > 3) || s.name;
   return (
     <>
-      <div className="big-scene">
+      <div className="big-scene depth-track">
         <Picture photo={s.photos[0]} className="drift-photo" />
         <PhotoSweep />
         <div>

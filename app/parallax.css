@@ -30,62 +30,78 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .drift-title {
-    --depth-start: clamp(0.75rem, 2vw, 2rem);
-    --depth-end: calc(-1 * var(--depth-start));
-  }
   .drift-photo {
-    --photo-travel: 12%;
-    --photo-scale: 1.26;
+    --photo-travel: 20%;
+    --photo-scale: 1.42;
     --depth-start: calc(-1 * var(--photo-travel));
     --depth-end: var(--photo-travel);
     scale: var(--photo-scale);
   }
-  :is(.room-photos, .lamai-scene, .reservations-picture, .trip-visual, .mobile-trip-card, .trip-card, .excursions, .related-grid) .drift-photo {
-    --photo-travel: 6%;
-    --photo-scale: 1.13;
+  :is(.room-photos, .lamai-scene, .trip-visual, .mobile-trip-card, .trip-card, .excursions, .related-grid, .wish-grid) .drift-photo {
+    --photo-travel: 10%;
+    --photo-scale: 1.22;
   }
-  :is(.collection-home, [data-drift-exit]) {
+  .collection-home {
     --photo-exit-easing: cubic-bezier(.3, .51, .64, 1);
   }
   [data-drift-exit] {
     --depth-progress: 0;
-    --photo-exit-travel: min(32svh, 17rem);
+    --photo-exit-travel: min(56svh, 35vw, 31rem);
+    --photo-exit-easing: cubic-bezier(.3, .48, .64, .98);
   }
   [data-drift-exit="panel"] {
-    --photo-exit-travel: min(18svh, 8rem);
-  }
-  /* Use the same absolute offset for every layer in a composite. */
-  [data-drift-exit] .drift-art {
-    --depth-start: 0px;
-    --depth-end: var(--photo-exit-travel);
-    animation:
-      section-parallax 1s var(--photo-exit-easing) both paused,
-      var(--photo-entrance, none);
-    animation-delay: calc(-1s * var(--depth-progress)), 0s;
+    --photo-entry-travel: min(16svh, 16vw, 7rem);
+    --photo-exit-travel: min(32svh, 21vw, 14rem);
   }
   .karibu .drift-art {
-    --depth-start: -5%;
-    --depth-end: 5%;
+    --depth-start: -12%;
+    --depth-end: 14%;
   }
-  @media (max-width: 43.75rem), (max-height: 30rem) {
-    .drift-scene .drift-photo {
-      --photo-travel: 3.5%;
-      --photo-scale: 1.08;
-    }
-    [data-drift-exit] {
-      --photo-exit-travel: min(23svh, 7.5rem);
-    }
-    [data-drift-exit="panel"] {
-      --photo-exit-travel: min(12svh, 4.5rem);
-    }
-  }
-  .drift-scene :is(.drift-title, .drift-art, .drift-photo) {
+  .drift-scene :is(.drift-photo, .drift-art) {
     translate: 0
       calc(
         var(--depth-start) + (var(--depth-end) - var(--depth-start)) *
           var(--depth-progress, 0.5)
       );
+  }
+  /* Use the same absolute offset for every layer in a composite. */
+  [data-drift-exit] .drift-art {
+    --depth-start: 0px;
+    --depth-end: var(--photo-exit-travel);
+    translate: 0 0;
+    animation:
+      section-parallax 1s var(--photo-exit-easing) both paused,
+      var(--photo-entrance, none);
+    animation-delay: calc(-1s * var(--depth-progress)), 0s;
+  }
+  [data-drift-exit="panel"] .drift-art {
+    translate: 0 calc(
+      min(0, var(--depth-progress)) * var(--photo-entry-travel) +
+      max(0, var(--depth-progress)) * var(--photo-exit-travel)
+    );
+    animation: var(--photo-entrance, none);
+  }
+  @media (max-width: 43.75rem), (max-height: 30rem) {
+    .drift-photo {
+      --photo-travel: 12%;
+      --photo-scale: 1.26;
+    }
+    :is(.room-photos, .lamai-scene, .trip-visual, .mobile-trip-card, .trip-card, .excursions, .related-grid, .wish-grid) .drift-photo {
+      --photo-travel: 8%;
+      --photo-scale: 1.18;
+    }
+    [data-drift-exit] {
+      --photo-exit-travel: min(49svh, 60vw, 24rem);
+    }
+    .detail .cover[data-drift-exit] {
+      --photo-exit-travel: min(50svh, 80vw, 26rem);
+    }
+    .stay-hero[data-drift-exit] {
+      --photo-exit-travel: min(53svh, 108vw, 27rem);
+    }
+    [data-drift-exit="panel"] {
+      --photo-exit-travel: min(30svh, 23vw, 11rem);
+    }
   }
   /* Carry the overview surface over the hero as the photo scrolls behind it. */
   .new-stay > .stay-hero::before {
@@ -106,16 +122,16 @@
   }
 
   @supports (animation-timeline: view()) and
-    (animation-range: cover 27% cover 73%) and
-    (animation-range: exit-crossing 0% exit-crossing 100%) {
+    (animation-range: cover 23% cover 77%) and
+    (animation-range: entry 0% entry 100%, exit-crossing 0% exit-crossing 100%) {
     .drift-scene,
     .drift-scene .depth-track {
       view-timeline-name: --page-scene;
     }
-    .drift-scene :is(.drift-title, .drift-art, .drift-photo) {
+    .drift-scene :is(.drift-photo, .drift-art) {
       animation: section-parallax auto linear both;
       animation-timeline: --page-scene;
-      animation-range: cover 27% cover 73%;
+      animation-range: cover 23% cover 77%;
     }
     [data-drift-exit] .drift-art {
       animation:
@@ -123,6 +139,15 @@
         var(--photo-entrance, none);
       animation-timeline: --page-scene, auto;
       animation-range: exit-crossing 0% exit-crossing 100%, normal;
+    }
+    [data-drift-exit="panel"] .drift-art {
+      translate: 0 0;
+      animation:
+        panel-photo-entry auto linear backwards,
+        section-parallax auto linear forwards,
+        var(--photo-entrance, none);
+      animation-timeline: --page-scene, --page-scene, auto;
+      animation-range: entry 0% entry 100%, exit-crossing 0% exit-crossing 100%, normal;
     }
     .new-stay > .stay-hero::before {
       animation: stay-overview-edge auto linear both;
@@ -138,6 +163,10 @@
       scale: none;
     }
   }
+}
+@keyframes panel-photo-entry {
+  from { translate: 0 calc(-1 * var(--photo-entry-travel)); }
+  to { translate: 0 0; }
 }
 @keyframes stay-overview-edge {
   from { transform: scaleY(0); }

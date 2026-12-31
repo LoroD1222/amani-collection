@@ -1289,23 +1289,16 @@
     transform: translateX(var(--label-x));
     transition: transform 520ms cubic-bezier(.25,.7,.25,1), opacity 380ms ease;
   }
-  .dish-stage .dish-plate img,
-  .dish-stage .dish-shadow {
-    --depth-start: -2cqw;
-    --depth-end: 2cqw;
-  }
-  .dish-stage .dish-title {
-    --depth-start: 3cqw;
-    --depth-end: -3cqw;
-  }
-  .dish-stage :is(.dish-plate img, .dish-title, .dish-shadow) {
+  .dish-stage :is(.dish-plate img, .dish-shadow) {
+    --depth-start: -5cqw;
+    --depth-end: 5cqw;
     translate: 0 calc(var(--depth-start) + (var(--depth-end) - var(--depth-start)) * var(--depth-progress, .5));
   }
-  @supports (animation-timeline: view()) and (animation-range: cover 27% cover 73%) {
-    .dish-stage :is(.dish-plate img, .dish-title, .dish-shadow) {
+  @supports (animation-timeline: view()) and (animation-range: cover 23% cover 77%) {
+    .dish-stage :is(.dish-plate img, .dish-shadow) {
       animation: section-parallax auto linear both;
       animation-timeline: --page-scene;
-      animation-range: cover 27% cover 73%;
+      animation-range: cover 23% cover 77%;
     }
   }
   .dish-show .dish-picks button {

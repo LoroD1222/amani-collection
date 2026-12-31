@@ -23,7 +23,7 @@ export function Years() {
           photo={{ hash: year.hash, image: year.place }}
           sizes={sizes}
         />
-        <h2 className="drift-title">{year.name}</h2>
+        <h2>{year.name}</h2>
         <Picture
           key={year.foreground}
           className="year-foreground drift-art"

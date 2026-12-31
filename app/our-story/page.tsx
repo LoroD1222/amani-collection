@@ -34,7 +34,7 @@ export default function Story() {
         <h2 className="story-lead">{meaning.text[0]}</h2>
         <p>{meaning.text[1]}</p>
       </section>
-      <section className="story-founders drift-scene" data-audit-section="founders">
+      <section className="story-founders drift-scene" data-drift-exit="panel" data-audit-section="founders">
         <Picture
           className="drift-art"
           photo={founders.photos[0]}

@@ -8,8 +8,8 @@ export function SectionMotion() {
   useEffect(() => {
     if (
       CSS.supports("animation-timeline: view()") &&
-      CSS.supports("animation-range: cover 27% cover 73%") &&
-      CSS.supports("animation-range: exit-crossing 0% exit-crossing 100%")
+      CSS.supports("animation-range: cover 23% cover 77%") &&
+      CSS.supports("animation-range: entry 0% entry 100%, exit-crossing 0% exit-crossing 100%")
     ) {
       return;
     }
@@ -31,10 +31,9 @@ export function SectionMotion() {
       ),
     );
     const motion = matchMedia("(prefers-reduced-motion: no-preference)");
-    const rangeStart = 0.27;
-    const rangeLength = 1 - 2 * rangeStart;
     const visible = new Set<HTMLElement>();
     let frame = 0;
+    const clamp = (value: number) => Math.max(0, Math.min(1, value));
 
     const paint = () => {
       frame = 0;
@@ -45,17 +44,20 @@ export function SectionMotion() {
       ]);
       const offsets = targets.map((target) => {
         const { top, height } = target.getBoundingClientRect();
-        const travel = (viewport - top) / (viewport + height);
-        const progress = Math.max(
-          0,
-          Math.min(
-            1,
-            target.classList.contains("hero") || target.hasAttribute("data-drift-exit")
-              ? -top / Math.max(1, height)
-              : (travel - rangeStart) / rangeLength,
-          ),
-        );
-        const property = target.classList.contains("hero") ? "--home-exit" : "--depth-progress";
+        const homeHero = target.classList.contains("hero");
+        const exit = target.dataset.driftExit;
+        let progress: number;
+        if (exit === "panel" && top > 0) {
+          // Approach ends when the section is fully visible or reaches the top edge.
+          progress = clamp((viewport - top) / Math.max(1, Math.min(viewport, height))) - 1;
+        } else if (homeHero || exit !== undefined) {
+          progress = clamp(-top / Math.max(1, height));
+        } else {
+          const rangeStart = target.closest(".drift-scene") ? 0.23 : 0.27;
+          const travel = (viewport - top) / (viewport + height);
+          progress = clamp((travel - rangeStart) / (1 - 2 * rangeStart));
+        }
+        const property = homeHero ? "--home-exit" : "--depth-progress";
         return { target, property, progress: progress.toFixed(4) };
       });
       for (const { target, property, progress } of offsets) {

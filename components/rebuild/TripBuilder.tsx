@@ -323,6 +323,7 @@ export function TripBuilder({ stay }: { stay: string }) {
                 {wishes.map((w) => (
                   <button
                     key={w.label}
+                    className="depth-track"
                     aria-label={w.label}
                     aria-pressed={activities.includes(w.label)}
                     onClick={() =>
@@ -334,6 +335,7 @@ export function TripBuilder({ stay }: { stay: string }) {
                     }
                   >
                     <Picture
+                      className="drift-photo"
                       photo={{ hash: w.hash, image: "" }}
                       sizes="(max-width:43.75rem) 48vw, 25vw"
                     />

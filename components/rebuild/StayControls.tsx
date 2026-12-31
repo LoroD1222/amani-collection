@@ -348,6 +348,7 @@ export function Prices({
     v = rateFor(options, b.month, b.people);
   const lines = v?.text || section.text,
     at = lines.lastIndexOf("Prices");
+  const foreground = v?.photos[1]?.image === "Flamingos in front of the price" ? v.photos[1] : undefined;
   return (
     <div className="price-card">
       <div>
@@ -389,13 +390,13 @@ export function Prices({
           </div>
         )}
       </div>
-      <div className="rate-picture">
-        <Picture photo={v?.photos[0] || section.photos[0]} />
+      <div className="rate-picture depth-track" data-drift-exit={foreground ? "panel" : undefined}>
+        <Picture className={foreground ? "drift-art" : "drift-photo"} photo={v?.photos[0] || section.photos[0]} />
         <div key={v?.name}>
           <p>{lines[at + 2]}</p>
-          <h2 className="drift-title">{lines[at + 3]}</h2>
-          {v?.photos[1]?.image === "Flamingos in front of the price" && (
-            <Picture photo={v.photos[1]} className="rate-foreground" />
+          <h2>{lines[at + 3]}</h2>
+          {foreground && (
+            <Picture photo={foreground} className="rate-foreground drift-art" />
           )}
           <h3>{lines[at + 4]}</h3>
           <p>{lines[at + 5]}</p>
