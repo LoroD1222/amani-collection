@@ -249,6 +249,15 @@
     aspect-ratio: 672/560;
   }
 }
+@media (min-width: 43.8125rem) and (max-width: 60rem) {
+  .lobo-stay .stay-booking-row {
+    display: grid;
+    gap: 1rem;
+  }
+  .lobo-stay .stay-booking-row > div:first-child {
+    background-size: min(7.78vw, 7rem) auto;
+  }
+}
 @media (max-width: 43.75rem) {
   .lobo-stay .lobo-hero-caption {
     display: block;

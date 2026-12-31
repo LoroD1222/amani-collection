@@ -1,6 +1,8 @@
 import { HeroSource } from "./HeroSource";
 import art from "./hero-art.json";
+import photoWidths from "./photo-widths.json";
 type Art = (typeof art)[keyof typeof art];
+const photos: Record<string, { candidates: number[][] }> = photoWidths;
 export function getArt(slug: string): Art {
   return art[slug as keyof typeof art];
 }
@@ -31,14 +33,15 @@ export function StayArt({
       {phone && (
         <source
           media="(max-width:43.75rem)"
-          srcSet={[
-            file(phone, 480) + " 480w",
-            file(phone, 768) + " 768w",
-            file(phone, 1440) +
-              " " +
-              (front ? art.mobile.foregroundWidth : 1440) +
-              "w",
-          ].join(", ")}
+          srcSet={(
+            photos[phone]?.candidates ?? [
+              [480, 480],
+              [768, 768],
+              [1440, front ? art.mobile.foregroundWidth : 1440],
+            ]
+          )
+            .map(([fileWidth, width]) => file(phone, fileWidth) + " " + width + "w")
+            .join(", ")}
           sizes={front ? art.mobile.foregroundSize : art.mobile.photoSize}
         />
       )}
