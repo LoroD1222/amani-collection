@@ -15,7 +15,7 @@ export function SectionMotion() {
     }
 
     const sections = document.querySelectorAll<HTMLElement>(
-      ".collection-home > section, .collection-home + footer .karibu, .drift-scene",
+      ".collection-home > section, .drift-scene",
     );
     // Live collections follow filtered lodge cards and replacement room photos.
     const tracks = new Map(

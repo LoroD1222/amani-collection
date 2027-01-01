@@ -153,6 +153,11 @@
   top: -57.658%;
   left: 0;
 }
+/* These photos already extend beyond the frame in the authored layout. */
+.page-our-story :is(.story-values, .story-evening) > .drift-photo {
+  --photo-travel: 4%;
+  --photo-scale: 1;
+}
 .story-values::before {
   background:
     linear-gradient(

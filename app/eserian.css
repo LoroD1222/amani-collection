@@ -151,7 +151,7 @@
     height: auto;
     aspect-ratio: 1360 / 648;
   }
-  .eserian-stay .stay-closing > .collection-photo {
+  .eserian-stay .closing-art > .collection-photo {
     inset: 7.22% auto auto -18.19%;
     width: 169.33%;
     max-width: none;
@@ -164,8 +164,10 @@
 }
 
 @media (max-width: 43.75rem) {
-  .eserian-stay .arrival-map h2 {
-    font-size: clamp(2.25rem, 10.4 * var(--type-vw), 3.5rem);
+  .eserian-stay #getting-here .arrival-map h2 {
+    top: 12%;
+    font-size: clamp(2.5rem, 16.9 * var(--type-vw), 5.25rem);
+    line-height: 1;
   }
   .eserian-map[data-route="airport"] .wide-map {
     display: none;
@@ -173,8 +175,11 @@
   .eserian-map .phone-map {
     display: block;
   }
-  .eserian-stay .arrival-map:has(.eserian-map:not([data-route="airport"])) {
-    aspect-ratio: 1440 / 760;
+  .eserian-map:not([data-route="airport"]) svg {
+    position: absolute;
+    inset: auto 0 0;
+    height: auto;
+    mask-image: linear-gradient(transparent, black 19%);
   }
   .eserian-stay .farm-review-photo {
     aspect-ratio: 390 / 450;
@@ -202,7 +207,7 @@
     background: var(--paper);
     color: var(--ink);
   }
-  .eserian-stay .stay-closing > .collection-photo {
+  .eserian-stay .closing-art > .collection-photo {
     top: 0;
     left: -109.9%;
     width: 450.17%;
@@ -254,7 +259,7 @@
         transparent 41.24%
       );
   }
-  .eserian-stay .stay-closing > div {
+  .eserian-stay .stay-closing > .closing-copy {
     container-type: inline-size;
   }
   .eserian-stay .stay-closing h2 {
@@ -341,10 +346,6 @@
     width: 164.1%;
     max-width: none;
     height: 177.78%;
-  }
-  .eserian-stay .arrival-map h2 {
-    font-size: clamp(1.75rem, 8 * var(--type-vw), 2.75rem);
-    line-height: 1.1;
   }
   .eserian-stay #getting-here .feature-strip {
     grid-template-columns: minmax(0, 1fr);

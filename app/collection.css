@@ -100,8 +100,12 @@
   top: 0;
   left: 0;
   width: var(--tab-width);
-  height: var(--tab-height);
-  transform: translate3d(var(--tab-x), var(--tab-y), 0);
+  height: var(--tab-pill-height, var(--tab-height));
+  transform: translate3d(
+    var(--tab-x),
+    calc(var(--tab-center) - var(--tab-pill-height, var(--tab-height)) / 2),
+    0
+  );
   border-radius: 62.4375rem;
   border: 0.0625rem solid rgb(105 77 48 / 14%);
   background: linear-gradient(145deg, #fffaf0cf, #e7dbcbcf 70%, #f4ecdfbf);
@@ -126,8 +130,8 @@
     text-decoration: underline;
   }
 }
-.new-stay section {
-  scroll-margin-top: 4rem;
+.new-stay :is(section, .arrival-map) {
+  scroll-margin-top: var(--stay-tab-offset, 4rem);
 }
 .stay-pad,
 .feature-options,
@@ -642,9 +646,15 @@
   }
 
   .section-tabs {
+    --tab-pill-height: 2.25rem;
     min-height: 3.5rem;
     align-items: center;
-    padding: 0.75rem 1.25rem;
+    padding: 0.375rem 1.25rem;
+  }
+  .section-tabs a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
   }
   .stay-pad,
   .feature-options {
@@ -1551,53 +1561,9 @@
   }
 }
 @media (max-width: 43.75rem) {
-  .new-stay {
-    display: flex;
-    flex-direction: column;
-  }
-  .new-stay > [data-audit-section="hero"] {
-    order: 0;
-  }
-  .new-stay > .section-tabs {
-    order: 1;
-  }
-  .new-stay > #overview {
-    order: 2;
-  }
-  .new-stay > :is(#rooms, #the-tents, #the-villas) {
-    order: 3;
-  }
-  .new-stay > #whats-included {
-    order: 4;
-  }
-  .new-stay > #prices {
-    order: 5;
-  }
-  .new-stay > #things-to-do {
-    order: 6;
-  }
-  .new-stay > section {
-    order: 7;
-  }
-  .new-stay > #reviews {
-    order: 8;
-  }
-  .new-stay > #getting-here {
-    order: 9;
-  }
-  .new-stay > #questions {
-    order: 10;
-  }
-  .new-stay
-    > section:is(
-      [id*="call-to-action"],
-      #the-view-is-ready,
-      #be-one-of-the-first
-    ) {
-    order: 11;
-  }
-  .new-stay > #other-stays {
-    order: 12;
+  .new-stay ~ .bottom-bar:is(:not([data-past-stay-hero]), [data-over-map]) {
+    visibility: hidden;
+    pointer-events: none;
   }
   .new-stay ~ .bottom-bar .cta {
     width: auto;

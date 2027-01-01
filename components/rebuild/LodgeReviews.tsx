@@ -17,8 +17,11 @@ export function LodgeReviews({
   );
   return (
     <>
-      <div className="farm-review-photo">
-        <Picture photo={section.photos[0]} />
+      <div className="farm-review-photo depth-track">
+        <Picture
+          photo={section.photos[0]}
+          className={safariLodge ? "drift-art" : "drift-photo"}
+        />
         <div>
           <h2>{title}</h2>
           {eserian && <p>{byline}</p>}
@@ -27,7 +30,7 @@ export function LodgeReviews({
           <Picture
             photo={section.photos[1]}
             decorative
-            className="review-foreground"
+            className="review-foreground drift-art"
           />
         )}
       </div>

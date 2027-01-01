@@ -348,14 +348,6 @@
   .lobo-stay .arrival-map:has(source) img {
     object-fit: cover;
   }
-  .lobo-stay .arrival-map:not(:has(source)) {
-    aspect-ratio: 1;
-    background: #f0ebe1;
-  }
-  .lobo-stay .arrival-map:not(:has(source)) img {
-    object-fit: contain;
-    object-position: bottom;
-  }
   .lobo-stay #other-stays h2 {
     font-size: clamp(2.7rem, 11.7 * var(--type-vw), 4rem);
   }

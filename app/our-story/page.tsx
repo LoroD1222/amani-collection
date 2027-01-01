@@ -1,4 +1,3 @@
-import { PhotoSweep } from "@/components/PhotoSweep";
 import "./story.css";
 import { Detail } from "@/components/Detail";
 import { Action } from "@/components/Media";
@@ -19,7 +18,6 @@ export default function Story() {
           sizes="(max-width: 700px) 266vw, 100vw"
           priority
         />
-        <PhotoSweep />
         <Menu detail />
         <h1 id="content">Peace</h1>
         <Picture
@@ -40,7 +38,6 @@ export default function Story() {
           photo={founders.photos[0]}
           sizes="(max-width: 700px) 148vw, 100vw"
         />
-        <PhotoSweep />
         <h2>{founders.text[0]}</h2>
       </section>
       <Years />

@@ -1,4 +1,3 @@
-import { PhotoSweep } from "./PhotoSweep";
 import type { ReactNode } from "react";
 import { Menu } from "./Hero";
 import { Footer } from "./Footer";
@@ -84,7 +83,6 @@ export function Cover({
       data-drift-exit={Boolean(photo || cutout) || undefined}
     >
       {scene}
-      <PhotoSweep />
       <Menu detail />
       <h1 id="content">{title}</h1>
       {mask && (

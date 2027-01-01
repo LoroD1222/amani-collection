@@ -248,10 +248,6 @@
   .lamai-stay {
     font-size: clamp(0.875rem, 1.18 * var(--type-vw), 1.25rem);
   }
-  .lamai-stay .stay-hero .art-bg img {
-    height: 207.69%;
-    transform: translateY(-33.333%);
-  }
   .lamai-stay .stay-booking-row > div:first-child {
     padding-left: 9.58vw;
     background: url("/media/lamai-map.svg") left center / 7.78vw auto no-repeat;
@@ -835,10 +831,16 @@
     max-width: 5.1em;
   }
   .lamai-map-art {
-    width: auto;
+    width: 100%;
+    height: auto;
+    left: 0;
+  }
+  .lamai-stay .arrival-map:not([data-option="0"]) {
+    background: linear-gradient(var(--paper) 15%, #eee9da 72%);
+  }
+  .lamai-map-art[data-mode="road"] {
+    width: 128%;
     max-width: none;
-    height: 72%;
-    left: -30%;
   }
   .lamai-stay #getting-here .feature-strip {
     grid-template-columns: 1fr;
@@ -1099,11 +1101,6 @@
     position: absolute;
     bottom: 0.75rem;
     right: var(--g);
-  }
-  .lamai-stay .lamai-map-art[data-mode="plane"] {
-    width: 100%;
-    height: auto;
-    left: 0;
   }
 }
 

@@ -1,4 +1,3 @@
-import { PhotoSweep } from "../PhotoSweep";
 import { LodgeReviews } from "./LodgeReviews";
 import {
   LamaiSeason,
@@ -62,9 +61,8 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
   if (camp && s.name === "Be one of the first")
     return (
       <div className="camp-opening">
-        <div className="big-scene">
+        <div className="big-scene depth-track">
           <Picture photo={s.photos[0]} className="drift-photo" />
-          <PhotoSweep />
           <h2>{t[0]}</h2>
         </div>
         <div className="camp-opening-copy">
@@ -81,9 +79,8 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
   if (lobo && s.name === "The view is ready")
     return (
       <>
-        <div className="big-scene lobo-view">
+        <div className="big-scene lobo-view depth-track">
           <Picture photo={s.photos[0]} className="drift-photo" />
-          <PhotoSweep />
           <h2>{t[0]}</h2>
           <Book label={t[1]} />
         </div>
@@ -292,7 +289,6 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
       <>
         <div className="big-scene scene-feature depth-track">
           <Picture photo={s.photos[0]} className="drift-photo" />
-          <PhotoSweep />
           <h2>{t[0]}</h2>
         </div>
         <div className="guest-reviews">
@@ -322,14 +318,15 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
     );
     return (
       <div className="big-scene stay-closing depth-track">
-        <Picture photo={s.photos[0]} className="drift-photo" />
-        <PhotoSweep />
+        <div className="closing-art">
+          <Picture photo={s.photos[0]} className="drift-photo" />
+        </div>
         {/closing picture|ready when you are/i.test(s.name) && (
           <span className="closing-mark">
             <Logo />
           </span>
         )}
-        <div>
+        <div className="closing-copy">
           <h2>{t[0]}</h2>
           <div className="closing-row">
             <div>
@@ -358,7 +355,6 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
     <>
       <div className="big-scene depth-track">
         <Picture photo={s.photos[0]} className="drift-photo" />
-        <PhotoSweep />
         <div>
           <h2>{title}</h2>
         </div>
@@ -429,7 +425,6 @@ export function StayPage({ slug }: { slug: string }) {
             <span>{art.mobile.title}</span>
           </h1>
           <StayArt art={art} front />
-          <PhotoSweep />
           <div className="stay-booking-row">
             <div>
               {slug === "lobo-luxury-lodge" && (

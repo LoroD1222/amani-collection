@@ -391,10 +391,23 @@ export function QuickActions({
     const bar = barRef.current;
     if (!bar) return;
     const mobile = matchMedia("(max-width: 43.75rem)");
+    const stayHero = bar.parentElement?.querySelector(".new-stay > .stay-hero");
+    const map = bar.parentElement?.querySelector(".new-stay .arrival-map");
+    const updatePlacement = () => {
+      if (stayHero) {
+        bar.toggleAttribute("data-past-stay-hero", stayHero.getBoundingClientRect().bottom <= 0);
+      }
+      if (map) {
+        const { top, bottom } = map.getBoundingClientRect();
+        const barTop = innerHeight - bar.offsetHeight;
+        bar.toggleAttribute("data-over-map", top < barTop && bottom > barTop);
+      }
+    };
     // Measure from the last turning point so slow swipes count and finger jitter doesn't.
     let turningPoint = 0;
     let tucked = false;
     function onScroll() {
+      updatePlacement();
       const root = document.documentElement;
       const y = Math.max(0, Math.min(scrollY, root.scrollHeight - root.clientHeight));
       turningPoint = tucked ? Math.max(turningPoint, y) : Math.min(turningPoint, y);
@@ -408,6 +421,7 @@ export function QuickActions({
       tucked = false;
       turningPoint = Math.max(0, scrollY);
       bar?.removeAttribute("data-tucked");
+      updatePlacement();
     }
     function sync() {
       reset();
@@ -416,9 +430,11 @@ export function QuickActions({
     }
     sync();
     mobile.addEventListener("change", sync);
+    window.addEventListener("resize", reset);
     window.addEventListener("pageshow", reset);
     return () => {
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", reset);
       window.removeEventListener("pageshow", reset);
       mobile.removeEventListener("change", sync);
     };
@@ -610,7 +626,7 @@ export default function Hero() {
             )}
             <span>
               {i === 4 ? "Lobo Lodge" : "Lobo Camp"}
-              <small>Opens Dec 2026</small>
+              <small>Ask about dates</small>
             </span>
           </a>
         ))}

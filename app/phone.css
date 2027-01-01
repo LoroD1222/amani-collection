@@ -1286,7 +1286,6 @@
     filter: none;
   }
   .karibu:after {
-    top: 11.6875rem;
     height: 11.25rem;
     background: linear-gradient(transparent, #27242180 50%, var(--ink) 88%);
   }

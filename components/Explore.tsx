@@ -126,7 +126,7 @@ export function Stays() {
                   sizes="auto, (max-width: 43.75rem) 28.5rem, (max-width: 47.5rem) 100vw, 65vw"
                 />
                 <div className="tile-top">
-                  <span>{i < 4 ? "Open now" : "Opening December 2026"}</span>
+                  <span>{i < 4 ? "Open now" : "Ask about dates"}</span>
                   <Icon name="open" size={52} />
                 </div>
                 <div className="tile-copy">
@@ -312,7 +312,7 @@ export function Questions() {
   const [open, setOpen] = useState([0]);
   return (
     <section
-      className="questions ink padded handoff-in handoff-out"
+      className="questions ink padded handoff-in"
       data-audit-section="questions"
       id="questions"
     >

@@ -64,8 +64,8 @@
 @media (min-width: 43.8125rem) {
   .safari-lodge-stay .stay-hero[data-stay]::after {
     background:
-      linear-gradient(#223a5c85, #223a5c75 40%, #223a5c59 68%, transparent)
-        top / 100% max(33%, 14rem) no-repeat,
+      linear-gradient(#272421ad, #27242170 52%, transparent)
+        top / 100% max(42%, 14rem) no-repeat,
       radial-gradient(
         ellipse 43% 37.5% at 14% 96%,
         #272421e6,

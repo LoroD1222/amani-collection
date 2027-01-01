@@ -482,6 +482,9 @@
 .collection-home .room-art {
   overflow: clip;
 }
+.collection-home .questions {
+  overflow: clip;
+}
 
 /* Keep interactive elements stationary while their imagery scrolls. */
 @media (prefers-reduced-motion: no-preference) {
@@ -500,8 +503,7 @@
     --depth-end: 9%;
     scale: calc(1.21 + .09 * var(--depth-progress, .5));
   }
-  .collection-home .depth-layer,
-  .collection-home + footer .depth-layer {
+  .collection-home .depth-layer {
     --depth-start: -9%;
     --depth-end: 9%;
   }
@@ -524,33 +526,23 @@
     --depth-start: 13%;
     --depth-end: -13%;
   }
-  .collection-home + footer .karibu .depth-layer {
-    --depth-start: -20%;
-    --depth-end: 20%;
-  }
-
   /* A little overscan keeps the story frame filled at both ends of the pan. */
   .collection-home .story-image > .depth-photo {
     --depth-start: -8%;
     --depth-end: 8%;
     scale: 1.10;
   }
-  .collection-home .feature h2.depth-layer {
-    --depth-start: clamp(1.5rem, 4vw, 3.5rem);
+  .collection-home .feature .depth-layer {
+    --depth-start: clamp(-1.25rem, -2svh, -0.75rem);
     --depth-end: calc(-1 * var(--depth-start));
   }
-  .collection-home .questions {
-    overflow: clip;
-  }
-  .collection-home :is(.depth-photo, .depth-layer),
-  .collection-home + footer .depth-layer {
+  .collection-home :is(.depth-photo, .depth-layer) {
     translate: 0 calc(var(--depth-start) + (var(--depth-end) - var(--depth-start)) * var(--depth-progress, .5));
   }
 
   @supports (animation-timeline: view()) and (animation-range: cover 27% cover 73%) {
     .collection-home > section:not(.hero),
-    .collection-home .depth-track,
-    .collection-home + footer .karibu {
+    .collection-home .depth-track {
       view-timeline-name: --section-depth;
     }
     @media (max-width: 43.75rem) {
@@ -562,8 +554,7 @@
         view-timeline-name: none;
       }
     }
-    .collection-home :is(.depth-photo, .depth-layer),
-    .collection-home + footer .depth-layer {
+    .collection-home :is(.depth-photo, .depth-layer) {
       animation: section-parallax auto linear both;
       animation-timeline: --section-depth;
       animation-range: cover 27% cover 73%;
@@ -583,10 +574,48 @@
   to { translate: 0 var(--depth-end); }
 }
 
+@media (min-width: 43.8125rem) {
+  /* The lion is at the lower edge of the source. Keep that edge in frame as the FAQ grows. */
+  .collection-home .faq-image > .photo {
+    top: auto;
+    bottom: 0;
+    height: auto;
+    transform-origin: left bottom;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .collection-home .faq-image > .glide-photo {
+      --depth-start: 0px;
+      --depth-end: 0px;
+      scale: calc(1.07 - 0.07 * var(--depth-progress, 0.5));
+      animation-name: faq-photo-depth;
+    }
+  }
+}
+@keyframes faq-photo-depth {
+  from { scale: 1.07; }
+  to { scale: 1; }
+}
 
 @media (max-width: 43.75rem) {
   .collection-home .feature .depth-layer {
     --depth-start: -2%;
     --depth-end: 2%;
+  }
+  /* Attach the fade to the photo so its edge stays hidden through the pan. */
+  .collection-home .story-image > .photo {
+    mask-image: linear-gradient(black 58%, #000d 72%, transparent 100%);
+  }
+  .collection-home .story::before {
+    background: linear-gradient(var(--ink), #27242199 45%, transparent) top / 100% 11.875rem no-repeat;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .collection-home .questions .depth-photo.glide-photo {
+      --depth-start: -4%;
+      --depth-end: 0%;
+      bottom: -0.875rem;
+      scale: 1.08;
+      transform-origin: center bottom;
+      animation-name: section-parallax;
+    }
   }
 }

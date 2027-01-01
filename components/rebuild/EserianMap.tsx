@@ -22,7 +22,7 @@ const routeLabels: MapLabel[][] = [
 ];
 const phoneLabels: MapLabel[] = [
   ["Arusha", 254, 318, 22],
-  ["Kilimanjaro airport", 242, 385, 15],
+  ["Kilimanjaro airport", 237, 385, 14],
   ["Ngorongoro Crater", 101, 272, 13],
   ["Lake Manyara", 127, 413, 13],
 ];

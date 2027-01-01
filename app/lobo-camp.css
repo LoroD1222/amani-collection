@@ -34,7 +34,8 @@
 }
 .lobo-camp-stay #lions-for-neighbours .scene-feature h2 {
   top: 12%;
-  font-size: calc(9.7 * var(--type-vw));
+  z-index: 2;
+  font-size: min(9.45 * var(--type-vw), 10rem);
   letter-spacing: -0.03em;
 }
 .lobo-camp-stay #lions-for-neighbours [data-option="0"] > img:first-child {

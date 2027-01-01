@@ -1,5 +1,4 @@
 "use client";
-import { PhotoSweep } from "../PhotoSweep";
 import { useRef, useState } from "react";
 import { Menu } from "../Hero";
 import { CarouselArrow, Action, Icon, Photo, SafariLogo } from "../Media";
@@ -78,7 +77,6 @@ export function Activities() {
                     setItem(i);
                   }}
                 >
-                  <PhotoSweep />
                   <Picture
                     className="drift-photo"
                     photo={photo(c.hash, "")}
@@ -236,7 +234,6 @@ export function Dining() {
                     setOpen(i);
                   }}
                 >
-                  <PhotoSweep />
                   <picture>
                     <source
                       media="(max-width: 43.75rem)"

@@ -79,7 +79,7 @@ function Dining() {
             image: "Lunch laid out on a garden table at Safari Lodge",
           }}
         />
-        <h2 className="depth-layer">Come hungry</h2>
+        <h2>Come hungry</h2>
         <CollectionPhoto
           className="garden-flowers depth-layer"
           photo={{ hash: "763334ffdabc8d99ee7eecb80d68120eee862038", image: "" }}

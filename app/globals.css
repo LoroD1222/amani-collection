@@ -1777,17 +1777,18 @@ figcaption small {
   position: absolute;
   top: 5.55556vw;
   height: 46.875vw;
+  mask-image: linear-gradient(black 70%, transparent);
 }
 .karibu:after {
-  top: 26.38889vw;
-  height: 26.11111vw;
+  inset: auto 0 0;
+  height: 51%;
   z-index: 1;
   background: linear-gradient(
     transparent,
     #2724211f 35%,
     #27242180 62%,
     #272421e6 84%,
-    var(--ink) 97%
+    var(--ink) 88%
   );
 }
 .columns,

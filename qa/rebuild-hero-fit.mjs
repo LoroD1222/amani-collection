@@ -66,9 +66,10 @@ for (const engine of ["chromium", "webkit"]) {
           const headline = rect(".scene.current .headline, .stay-hero h1");
           const controls = rect(".hero-bottom, .stay-booking-row");
           const header = rect("header");
-          const bar = rect(".bottom-bar");
-          const limit = bar?.height
-            ? Math.min(innerHeight, bar.top)
+          const bar = document.querySelector(".bottom-bar");
+          const bounds = bar?.getBoundingClientRect();
+          const limit = bounds?.height && getComputedStyle(bar).visibility === "visible"
+            ? Math.min(innerHeight, bounds.top)
             : innerHeight;
           return {
             headGap: headline.top - header.bottom,
@@ -105,6 +106,12 @@ for (const engine of ["chromium", "webkit"]) {
           .locator(".picker button")
           .nth(i)
           .evaluate((el) => el.click());
+        await page.waitForFunction(
+          (index) =>
+            document.querySelectorAll(".picker button")[index]
+              ?.getAttribute("aria-pressed") === "true",
+          i,
+        );
         // Cutout bounds measured in the original 1440-wide photos.
         const expected = [[0, 656, 1440], null, [380, 145, 842], [445, 268, 500]][i];
         const roof = await checkRoof();
@@ -140,6 +147,24 @@ for (const engine of ["chromium", "webkit"]) {
         const route = "/properties/" + slug;
         await page.goto(base + route);
         await check(route);
+        const registered = await page.locator(".stay-hero").evaluate((hero) => {
+          const background = hero.querySelector(".art-bg");
+          const foreground = hero.querySelector(".art-cut");
+          if (!foreground?.querySelector("img")?.getClientRects().length) return null;
+          const whole = background.getBoundingClientRect();
+          const cut = foreground.getBoundingClientRect();
+          return { x: cut.left - whole.left, y: (cut.top - whole.top) * 1440 / whole.width };
+        });
+        if (registered) {
+          const offset = {
+            "amani-lamai-luxury-camp": 656,
+            "amani-farmhouse": 656,
+            "lobo-luxury-lodge": 0,
+            "lobo-camp": 357,
+          }[slug];
+          assert.ok(Math.abs(registered.x) < 1 && Math.abs(registered.y - offset) < 1,
+            `${engine} ${width} ${slug} hero foreground position`);
+        }
       }
       await page.close();
     }

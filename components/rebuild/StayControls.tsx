@@ -547,6 +547,7 @@ export function FeatureOptions({
   const [selected, setSelected] = useState(0),
     active = options[selected],
     touch = useRef<{ x: number; y: number } | null>(null);
+  const mapPanel = useRef<HTMLDivElement>(null);
   const label = (o: Option) => o.name.split("=").at(-1) || o.name;
   const step = (delta: number) =>
     setSelected((i) => (i + delta + options.length) % options.length);
@@ -667,8 +668,8 @@ export function FeatureOptions({
           /the road to|getting to|how to get|getting here|way to/i.test(t),
         ) || "Getting here"
       : section.text[0];
-  const mapTitlePrefix = "The road to ";
-  const splitMapTitle = map && (farmhouse || safariLodge) && heading.startsWith(mapTitlePrefix);
+  const mapTitlePrefix = eserian ? "The road " : "The road to ";
+  const splitMapTitle = map && (farmhouse || safariLodge || eserian) && heading.startsWith(mapTitlePrefix);
   const campIncluded = lobo === "camp" && group === "included";
   const coffeeForeground = safariLodge && group === "included" && selected === 0;
   const lionForeground = lobo === "camp" && group === "wildlife";
@@ -683,6 +684,8 @@ export function FeatureOptions({
     <>
       <div
         className={"big-scene scene-feature " + (map ? "arrival-map" : "depth-track")}
+        id={map ? "transfer-map" : undefined}
+        ref={map ? mapPanel : undefined}
         data-drift-exit={layered ? "panel" : undefined}
         data-option={selected}
         {...swipe}
@@ -780,7 +783,19 @@ export function FeatureOptions({
           <button
             key={v.name}
             aria-pressed={selected === i}
-            onClick={() => setSelected(i)}
+            aria-controls={map ? "transfer-map" : undefined}
+            onClick={() => {
+              setSelected(i);
+              if (!map || !matchMedia("(max-width: 43.75rem)").matches) return;
+              const panel = mapPanel.current;
+              const tabs = panel?.closest("main")?.querySelector(".section-tabs");
+              if (panel && panel.getBoundingClientRect().top < (tabs?.getBoundingClientRect().bottom ?? 0)) {
+                panel.scrollIntoView({
+                  block: "start",
+                  behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+                });
+              }
+            }}
           >
             <h3>{blocks[i * 2] || label(v)}</h3>
             <p>{blocks[i * 2 + 1]}</p>

@@ -42,10 +42,7 @@
     bottom: 1.5rem;
   }
   .new-stay .stay-hero[data-stay] {
-    max-height: max(
-      30rem,
-      calc(100svh - 5.25rem - env(safe-area-inset-bottom))
-    );
+    max-height: max(34rem, min(100lvh, 52rem));
   }
   .collection-home .hero .picker {
     position: relative;
