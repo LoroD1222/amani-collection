@@ -48,6 +48,10 @@
   z-index: -1;
   background: var(--shade);
 }
+.page-restaurants .restaurant-grid .drift-photo {
+  --photo-scale: 1.06;
+  --photo-travel: 3%;
+}
 .page-restaurants .restaurant-card-copy::before {
   content: none;
 }
@@ -123,6 +127,15 @@
   .page-restaurants .restaurant-grid {
     grid-template-columns: 452fr 424fr 452fr;
   }
+  .restaurant-grid[data-complete="true"] {
+    grid-template-areas:
+      "olduvai olduvai safari-lodge"
+      "eserian farmhouse farmhouse";
+  }
+  .restaurant-grid[data-complete="true"] > #olduvai { grid-area: olduvai; }
+  .restaurant-grid[data-complete="true"] > #safari-lodge { grid-area: safari-lodge; }
+  .restaurant-grid[data-complete="true"] > #eserian { grid-area: eserian; }
+  .restaurant-grid[data-complete="true"] > #farmhouse { grid-area: farmhouse; }
   .page-restaurants
     .restaurant-grid[data-complete="true"]
     > button:nth-child(-n + 2) {
@@ -140,14 +153,14 @@
     inset: var(--crop-top) auto auto var(--crop-left);
   }
   .restaurant-grid #olduvai {
-    --crop-width: 137.6%;
-    --crop-top: -48.6%;
-    --crop-left: -12.9%;
+    --crop-width: 100%;
+    --crop-top: 0%;
+    --crop-left: 0%;
   }
   .restaurant-grid #safari-lodge {
-    --crop-width: 153.11%;
+    --crop-width: 159.29%;
     --crop-top: 0%;
-    --crop-left: -43.54%;
+    --crop-left: -33.19%;
     --shade: linear-gradient(
       #1f1c1a4d,
       transparent 20%,
@@ -158,20 +171,28 @@
     );
   }
   .restaurant-grid #farmhouse {
-    --crop-width: 238.1%;
-    --crop-top: -28.32%;
-    --crop-left: -64.29%;
-  }
-  .restaurant-grid #eserian {
-    --crop-width: 109.6%;
-    --crop-top: -15.5%;
-    --crop-left: -9.1%;
+    --crop-width: 100%;
+    --crop-top: -19.64%;
+    --crop-left: 0%;
     --shade: linear-gradient(
       #1f1c1a4d,
       transparent 20%,
       #1f1c1a0a 55%,
       #1f1c1a9e 69.5%,
       #1f1c1afa 84%,
+      #1f1c1a
+    );
+  }
+  .restaurant-grid #eserian {
+    --crop-width: 100%;
+    --crop-top: -10.71%;
+    --crop-left: 0%;
+    --shade: linear-gradient(
+      #1f1c1a5c,
+      transparent 22%,
+      #1f1c1a0a 42%,
+      #1f1c1a9e 58%,
+      #1f1c1afa 74%,
       #1f1c1a
     );
   }
@@ -232,9 +253,8 @@
     height: 70%;
     background: linear-gradient(
       transparent,
-      #272421a8 45%,
-      #272421ed 75%,
-      #272421fa
+      #27242199 38%,
+      var(--ink) 68%
     );
   }
   .page-restaurants .restaurant-grid > button > .media-icon,
@@ -330,9 +350,7 @@
 
 @media (max-width: 43.75rem) {
   .page-restaurants .restaurant-grid button { background: var(--ink); }
-  .restaurant-grid picture { display: contents; }
-  .page-restaurants .restaurant-grid button picture img {
-    position: absolute;
+  .page-restaurants .restaurant-grid button .collection-photo {
     inset: var(--photo-y, 0%) auto auto var(--photo-x);
     width: var(--photo-width);
     height: var(--photo-height);

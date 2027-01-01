@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import { Menu } from "../Hero";
 import { CarouselArrow, Action, Icon, Photo, SafariLogo } from "../Media";
 import { whatsApp } from "../content";
@@ -12,6 +12,14 @@ import { DishTable } from "./DishTable";
 import dining from "./dining.json";
 const photo = (hash: string, image: string) => ({ hash, image });
 const diningSlugs = ["olduvai", "safari-lodge", "farmhouse", "eserian"];
+const diningWideLayout = "(min-width: 47.5625rem)";
+
+function subscribeDiningLayout(notify: () => void) {
+  const query = matchMedia(diningWideLayout);
+  query.addEventListener("change", notify);
+  return () => query.removeEventListener("change", notify);
+}
+
 const gameFacts = [
   "Ngorongoro, Tarangire, Serengeti",
   "Early morning, or all day",
@@ -196,6 +204,12 @@ export function Dining() {
   const [location, setLocation] = useState("All locations"),
     [open, setOpen] = useState<number | null>(null);
   const current = open === null ? null : dining.cards[open];
+  const wide = useSyncExternalStore(
+    subscribeDiningLayout,
+    () => matchMedia(diningWideLayout).matches,
+    () => false,
+  );
+  const order = wide ? [0, 1, 3, 2] : [0, 1, 2, 3];
   return (
     <div className="catalog-page">
       <Menu detail />
@@ -221,31 +235,27 @@ export function Dining() {
           className="restaurant-grid"
           data-complete={location === "All locations"}
         >
-          {dining.cards.map(
-            (c, i) =>
-              (location === "All locations" ||
-                c.text[1].includes(location)) && (
+          {order
+            .filter((i) => location === "All locations" || dining.cards[i].text[1].includes(location))
+            .map((i) => {
+              const c = dining.cards[i];
+              const slug = diningSlugs[i];
+              return (
                 <button
                   className="depth-track"
-                  key={c.hash}
-                  id={diningSlugs[i]}
+                  key={slug}
+                  id={slug}
                   onClick={(event) => {
                     event.currentTarget.focus({ preventScroll: true });
                     setOpen(i);
                   }}
                 >
-                  <picture>
-                    <source
-                      media="(max-width: 43.75rem)"
-                      srcSet={`/media/${diningSlugs[i]}-dining-mobile.webp`}
-                    />
-                    <Picture
-                      sizes="(max-width:43.75rem) 100vw, 55vw"
-                      className="drift-photo"
-                      photo={photo(c.hash, "")}
-                      priority={i === 0}
-                    />
-                  </picture>
+                  <Picture
+                    sizes="(max-width:43.75rem) 145vw, (max-width:47.5rem) 100vw, 62vw"
+                    className="drift-photo"
+                    photo={photo(c.hash, "")}
+                    priority={i === 0}
+                  />
                   <small>{c.text[0]}</small>
                   <Icon name="open" size={52} />
                   <div className="restaurant-card-copy">
@@ -256,8 +266,8 @@ export function Dining() {
                     <b>{c.text[5]}</b>
                   </div>
                 </button>
-              ),
-          )}
+              );
+            })}
         </div>
       </section>
       <DishTable openRestaurant={setOpen} />
