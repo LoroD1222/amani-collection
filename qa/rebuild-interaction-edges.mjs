@@ -28,7 +28,7 @@ for (const engine of ["chromium", "webkit"]) {
           page.locator(".hero .picker button[aria-pressed=true]").innerText();
         const start = await selected();
         await page.locator("footer").scrollIntoViewIfNeeded();
-        await page.waitForTimeout(width === 390 ? 6200 : 7200);
+        await page.waitForTimeout(8200);
         assert.equal(await selected(), start);
         await page.locator(".hero").scrollIntoViewIfNeeded();
         // Explicit visibility emulation, separate from the preceding real offscreen test.
@@ -39,7 +39,7 @@ for (const engine of ["chromium", "webkit"]) {
           });
           document.dispatchEvent(new Event("visibilitychange"));
         });
-        await page.waitForTimeout(width === 390 ? 6200 : 7200);
+        await page.waitForTimeout(8200);
         assert.equal(await selected(), start);
         await page.evaluate(() => {
           delete document.hidden;

@@ -62,6 +62,15 @@
   --roof-y: 268;
   --roof-width: 500;
 }
+.collection-home .scene:is(.lobo-lodge, .lobo-camp) {
+  --x: 0;
+  --y: 0;
+  --w: 100%;
+  --h: 100%;
+}
+.collection-home .scene:is(.lobo-lodge, .lobo-camp) .land {
+  object-fit: cover;
+}
 .collection-home .picker img.collection-photo {
   flex-shrink: 0;
   object-fit: cover;
@@ -137,6 +146,10 @@
   }
 }
 @media (max-width: 43.75rem) {
+  .collection-home .scene:is(.lobo-lodge, .lobo-camp) .headline {
+    font-size: min(calc(55 * var(--s)), 12.5vw);
+    line-height: 1.05;
+  }
   .collection-home .scene.lodge {
     --x: calc(50cqw - 31.0625rem);
     --y: 6.0275rem;

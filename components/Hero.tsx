@@ -33,14 +33,35 @@ const homeHeroPhotos = {
   lodge: getArt("amani-safari-lodge").mobile.photo,
   estate: "2da8a73f",
 };
+const heroRotationDelay = 8000;
+type ScenePhotoName = (typeof scenes)[number]["photo"];
 
 function ScenePhoto({
   scene,
   className,
 }: {
-  scene: keyof typeof homeHeroPhotos;
+  scene: ScenePhotoName;
   className?: string;
 }) {
+  if (scene === "lobo-lodge" || scene === "lobo-camp") {
+    const art = getArt(scene === "lobo-lodge" ? "lobo-luxury-lodge" : scene);
+    return (
+      <picture>
+        <HeroSource
+          photo={art.mobile.photo}
+          sizes={art.mobile.photoSize}
+          media="(max-width:43.75rem)"
+        />
+        <HeroSource photo={art.desktop.photo} sizes="100vw" />
+        <Picture
+          photo={{ hash: art.desktop.photo, image: "" }}
+          className={className}
+          sizes="100vw"
+          loading="eager"
+        />
+      </picture>
+    );
+  }
   const sizes = scene === "lamai"
     ? "(max-width:43.75rem) 35rem,100vw"
     : scene === "eserian"
@@ -84,6 +105,8 @@ const phonePlaces = [
     "Mringa Coffee Estate, just off the road to the parks.",
   ],
   ["Amani Farmhouse", "Dolly Estate, a golf and wildlife estate near Arusha."],
+  [properties[4].name, properties[4].area + ". Artist’s impression."],
+  [properties[5].name, properties[5].area + ". Artist’s impression."],
 ];
 function trackLocation(update: () => void) {
   window.addEventListener("hashchange", update);
@@ -459,27 +482,28 @@ export function QuickActions({
   );
 }
 export default function Hero() {
-  const [active, setActive] = useState(0);
+  const [selection, setSelection] = useState({ index: 0, manual: false });
+  const { index: active, manual } = selection;
   const [prepared, setPrepared] = useState([0]);
   function prepare(index: number) {
     setPrepared((previous) => previous.includes(index) ? previous : [...previous, index]);
   }
   const [play, setPlay] = useState(false);
-  const [manual, setManual] = useState(false);
+  const [keyboardFocus, setKeyboardFocus] = useState(false);
   const { choose } = useSelection();
   const heroRef = useRef<HTMLElement>(null);
-  const [atHeroTop, setAtHeroTop] = useState(true);
+  const [heroVisible, setHeroVisible] = useState(false);
   useEffect(() => {
-    const header = heroRef.current?.querySelector("header");
-    if (!header) return;
-    // Hold the selected landscape throughout the scroll into Stays.
+    const hero = heroRef.current;
+    if (!hero) return;
     const observer = new IntersectionObserver((entries) =>
-      setAtHeroTop(entries[0].isIntersecting),
+      setHeroVisible(entries[0].isIntersecting),
     );
-    observer.observe(header);
+    observer.observe(hero);
     return () => observer.disconnect();
   }, []);
   const scene = scenes[active];
+  const illustration = "illustration" in scene;
   const property = properties[scene.property].name;
   useEffect(() => {
     const media = matchMedia("(prefers-reduced-motion: reduce)");
@@ -493,20 +517,26 @@ export default function Hero() {
     };
   }, []);
   useEffect(() => {
-    if (!play || manual || !atHeroTop) return;
-    const next = (active + 1) % scenes.length;
-    const duration = matchMedia("(max-width: 43.75rem)").matches ? 6000 : 7000;
-    const warmup = setTimeout(() => prepare(next), duration / 2);
-    const advance = setTimeout(() => setActive(next), duration);
+    if (!play || keyboardFocus || !heroVisible) return;
+    const next = (selection.index + 1) % scenes.length;
+    const warmup = setTimeout(() => prepare(next), heroRotationDelay / 2);
+    let advance = setTimeout(rotate, heroRotationDelay);
+    function rotate() {
+      if (document.hidden || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (document.querySelector("dialog[open]")) {
+        advance = setTimeout(rotate, heroRotationDelay);
+        return;
+      }
+      setSelection({ index: next, manual: false });
+    }
     return () => {
       clearTimeout(warmup);
       clearTimeout(advance);
     };
-  }, [play, manual, active, atHeroTop]);
+  }, [play, keyboardFocus, selection, heroVisible]);
   function select(i: number) {
     prepare(i);
-    setActive(i);
-    setManual(true);
+    setSelection({ index: i, manual: true });
     choose(properties[scenes[i].property].name);
   }
   return (
@@ -516,6 +546,10 @@ export default function Hero() {
       aria-label="Amani Collection"
       data-audit-section="hero"
       className="hero ink handoff-out"
+      onFocus={(e) => setKeyboardFocus(e.target.matches(":focus-visible"))}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setKeyboardFocus(false);
+      }}
     >
       <div className={"stage" + (manual ? " paused" : "")}>
         <Menu property={property} />
@@ -526,7 +560,7 @@ export default function Hero() {
               className={"scene " + photo + (i === active ? " current" : "")}
               key={photo}
             >
-              {i > 1 && (
+              {(photo === "lodge" || photo === "estate") && (
                 <div className="sky">
                   <ScenePhoto scene={photo} />
                 </div>
@@ -534,7 +568,7 @@ export default function Hero() {
               <ScenePhoto scene={photo} className="land" />
               <div className="grade" />
               <SceneTitle title={title} index={i} active={i === active} />
-              {i !== 1 && (
+              {(photo === "lamai" || photo === "lodge" || photo === "estate") && (
                 <div className="front">
                   <ScenePhoto scene={photo} className="land" />
                   <div className="grade" />
@@ -545,7 +579,7 @@ export default function Hero() {
         </div>
         <div className="hero-bottom row">
           <div className="place" aria-live={manual ? "polite" : "off"}>
-            <Icon name={scene.photo + "-map"} size={112} />
+            <Icon name={illustration ? "lobo-lodge/location" : scene.photo + "-map"} size={112} />
             <div>
               <h2 className="subtitle">
                 <span className="wide-only">{scene.location}</span>
@@ -553,7 +587,7 @@ export default function Hero() {
               </h2>
               <p>
                 <span className="wide-only">
-                  {scene.copy} One of six Amani lodges and camps in Tanzania.
+                  {scene.copy} {illustration ? "Artist’s impression." : "One of six Amani lodges and camps in Tanzania."}
                 </span>
                 <span className="phone-only">{phonePlaces[active][1]}</span>
               </p>
@@ -575,7 +609,6 @@ export default function Hero() {
       </div>
       <div
         className="picker"
-        onFocus={() => setManual(true)}
         role="group"
         aria-label="Featured stays"
       >
@@ -587,7 +620,9 @@ export default function Hero() {
             onClick={() => select(i)}
             onKeyDown={(e) => {
               if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-                const next = (i + (e.key === "ArrowRight" ? 1 : 3)) % 4;
+                e.preventDefault();
+                const step = e.key === "ArrowRight" ? 1 : -1;
+                const next = (i + step + scenes.length) % scenes.length;
                 select(next);
                 e.currentTarget.parentElement
                   ?.querySelectorAll("button")
@@ -600,35 +635,20 @@ export default function Hero() {
             )}
             {i === 0 ? (
               <Picture photo={lamaiHero} className="photo" sizes="3.75rem" />
+            ) : photo === "lobo-camp" ? (
+              <Picture photo={loboCampPhoto} decorative className="photo" sizes="3.75rem" />
             ) : (
               <Photo
                 className={i === 1 ? "wide-only" : ""}
-                name={i === 1 ? "eserian-picker" : photo}
+                name={i === 1 ? "eserian-picker" : photo === "lobo-lodge" ? properties[property].photo : photo}
                 sizes="3.75rem"
               />
             )}
             <span>
               {label}
-              <small>{regions[properties[property].region]}</small>
+              <small>{property >= 4 ? "Ask about dates" : regions[properties[property].region]}</small>
             </span>
           </button>
-        ))}
-        {([4, 5] as const).map((i) => (
-          <a
-            key={i}
-            href={stayUrl(i)}
-            onClick={() => choose(properties[i].name)}
-          >
-            {i === 5 ? (
-              <Picture photo={loboCampPhoto} decorative className="photo" sizes="3.75rem" />
-            ) : (
-              <Photo name={properties[i].photo} sizes="3.75rem" />
-            )}
-            <span>
-              {i === 4 ? "Lobo Lodge" : "Lobo Camp"}
-              <small>Ask about dates</small>
-            </span>
-          </a>
         ))}
       </div>
     </section>

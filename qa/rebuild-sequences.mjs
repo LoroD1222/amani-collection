@@ -296,6 +296,20 @@ export async function checkSequences(out) {
             await p.locator(".hero .actions a").first().isVisible(),
             true,
           );
+          assert.equal(await picker.count(), 6);
+          await p.evaluate(() => {
+            const hero = document.querySelector(".hero");
+            const header = hero.querySelector("header");
+            const picker = hero.querySelector(".picker");
+            window.scrollTo({
+              top: Math.max(
+                header.getBoundingClientRect().bottom + 16,
+                picker.getBoundingClientRect().bottom - innerHeight + 24,
+              ),
+              behavior: "instant",
+            });
+          });
+          const sceneClasses = ["lamai", "eserian", "lodge", "estate", "lobo-lodge", "lobo-camp"];
           const cycles = await p.evaluate(async () => {
             const events = [];
             const first = performance.now();
@@ -304,7 +318,7 @@ export async function checkSequences(out) {
               const t = setTimeout(() => {
                 obs.disconnect();
                 reject(Error("Autoplay loop timed out"));
-              }, 40000);
+              }, 55000);
               const obs = new MutationObserver(() => {
                 const i = [
                   ...document.querySelectorAll(".hero .picker button"),
@@ -313,9 +327,10 @@ export async function checkSequences(out) {
                   events.push({
                     index: i,
                     at: Math.round(performance.now() - first),
+                    sceneClass: document.querySelector(".hero .scene.current").className,
                   });
                   last = i;
-                  if (events.length === 4) {
+                  if (events.length === 6) {
                     clearTimeout(t);
                     obs.disconnect();
                     resolve();
@@ -332,8 +347,15 @@ export async function checkSequences(out) {
           });
           assert.deepEqual(
             cycles.map((i) => i.index),
-            [1, 2, 3, 0],
+            [1, 2, 3, 4, 5, 0],
           );
+          for (const [i, cycle] of cycles.entries()) {
+            assert.equal(cycle.sceneClass, "scene " + sceneClasses[cycle.index] + " current");
+            if (i > 0) {
+              const interval = cycle.at - cycles[i - 1].at;
+              assert.ok(interval >= 7000 && interval <= 10000, "Autoplay interval " + interval);
+            }
+          }
           const sceneTiming = () =>
             p.locator(".scene.current").evaluate((e) => ({
               duration: getComputedStyle(e).transitionDuration,
@@ -351,14 +373,14 @@ export async function checkSequences(out) {
           assert.equal(manual.duration, phone ? "0.35s" : "0.7s");
           assert.equal(manual.easing, phone ? "ease-out" : "ease-in-out");
           await p.emulateMedia({ reducedMotion: "reduce" });
-          await wait(phone ? 6200 : 7200);
+          await wait(8200);
           assert.equal(
             await picker.nth(1).getAttribute("aria-pressed"),
             "true",
           );
           return {
             cycles,
-            expectedDelayMs: phone ? 6000 : 7000,
+            expectedDelayMs: 8000,
             autoplay,
             manual,
             reference: phone ? "120:1788" : "29:751",

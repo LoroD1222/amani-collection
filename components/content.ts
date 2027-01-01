@@ -131,6 +131,24 @@ export const scenes = [
     location: "Dolly Estate, Arusha",
     copy: "On a golf and wildlife estate.",
   },
+  {
+    property: 4,
+    label: "Lobo Lodge",
+    photo: "lobo-lodge",
+    title: properties[4].name,
+    location: properties[4].area,
+    copy: properties[4].intro,
+    illustration: true,
+  },
+  {
+    property: 5,
+    label: "Lobo Camp",
+    photo: "lobo-camp",
+    title: properties[5].name,
+    location: properties[5].area,
+    copy: properties[5].intro,
+    illustration: true,
+  },
 ] as const;
 export const activities = [
   [
