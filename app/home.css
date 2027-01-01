@@ -4,6 +4,18 @@
   pointer-events: none;
 }
 
+/* The lower fade follows the photo edge through each crop and scroll position. */
+.collection-home .scene .land {
+  mask-image: linear-gradient(black calc(100% - clamp(4.5rem, 15svh, 11rem)), transparent);
+}
+
+/* Soften the end of the roof cutout before it reaches the photo's fade. */
+.collection-home .scene .front {
+  mask: var(--mask) var(--pos) / var(--size) no-repeat,
+    linear-gradient(black 36%, transparent 51%);
+  mask-composite: intersect;
+}
+
 @media (prefers-reduced-motion: no-preference) {
 
   .collection-home .hero-title-reveal {
@@ -30,7 +42,12 @@
   --h: calc(var(--w) * 1.5);
   --x: calc((100cqw - var(--w)) / 2);
   --headline-size: min(var(--title), 8.1875rem, 16.5 * var(--type-svh));
-  --headline-top: clamp(7.25rem, 23.46939cqh, 14.375rem);
+  /* The chairs end about 570 source pixels below the roof peak. */
+  --headline-top: clamp(
+    7.25rem,
+    min(23.46939cqh, calc(100svh - 1rem - var(--w) * 570 / 1440 - var(--headline-size) * 93 / 131)),
+    14.375rem
+  );
   --roofline: calc(var(--headline-top) + var(--headline-size) * 93 / 131);
   --y: calc(var(--roofline) - var(--w) * 953 / 1440);
   --mask: url("/media/lamai-roof-mask.webp");
@@ -71,6 +88,13 @@
 .collection-home .scene:is(.lobo-lodge, .lobo-camp) .land {
   object-fit: cover;
 }
+.collection-home .scene.lobo-camp {
+  --h: min(calc(100% - 2rem), 88svh);
+}
+.collection-home .scene.lobo-camp .land {
+  object-position: center bottom;
+  mask-image: linear-gradient(black 91%, transparent);
+}
 .collection-home .picker img.collection-photo {
   flex-shrink: 0;
   object-fit: cover;
@@ -109,6 +133,12 @@
   background: linear-gradient(#18131042, transparent 43%);
 }
 @media (max-width: 43.75rem) {
+  .collection-home .scene.lobo-camp {
+    --h: min(calc(100% - 4rem), 80svh);
+  }
+  .collection-home .scene.lobo-camp .land {
+    object-position: 35% bottom;
+  }
   .collection-home .feature .garden-flowers {
     --flower-mask: url("/media/garden-flowers-mask-512.webp");
   }
@@ -554,7 +584,7 @@
     scale: 1.10;
   }
   .collection-home .feature .depth-layer {
-    --depth-start: clamp(-1.25rem, -2svh, -0.75rem);
+    --depth-start: clamp(-3rem, -4.5svh, -1.75rem);
     --depth-end: calc(-1 * var(--depth-start));
   }
   .collection-home :is(.depth-photo, .depth-layer) {
@@ -579,6 +609,9 @@
       animation: section-parallax auto linear both;
       animation-timeline: --section-depth;
       animation-range: cover 27% cover 73%;
+    }
+    .collection-home .feature .depth-layer {
+      animation-range: cover 17% cover 64%;
     }
     .collection-home .depth-photo.glide-photo {
       animation-name: home-photo-glide;
@@ -619,8 +652,7 @@
 
 @media (max-width: 43.75rem) {
   .collection-home .feature .depth-layer {
-    --depth-start: -2%;
-    --depth-end: 2%;
+    --depth-start: -4.5%;
   }
   /* Attach the fade to the photo so its edge stays hidden through the pan. */
   .collection-home .story-image > .photo {

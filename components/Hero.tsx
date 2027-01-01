@@ -561,15 +561,15 @@ export default function Hero() {
               key={photo}
             >
               {(photo === "lodge" || photo === "estate") && (
-                <div className="sky">
+                <div className="sky hero-art">
                   <ScenePhoto scene={photo} />
                 </div>
               )}
-              <ScenePhoto scene={photo} className="land" />
-              <div className="grade" />
+              <ScenePhoto scene={photo} className="land hero-art" />
+              <div className="grade hero-art" />
               <SceneTitle title={title} index={i} active={i === active} />
               {(photo === "lamai" || photo === "lodge" || photo === "estate") && (
-                <div className="front">
+                <div className="front hero-art">
                   <ScenePhoto scene={photo} className="land" />
                   <div className="grade" />
                 </div>

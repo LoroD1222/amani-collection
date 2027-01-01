@@ -153,8 +153,14 @@
     animation-delay: calc(-1s * var(--home-exit, 0));
   }
   .collection-home .hero-scenery {
+    --home-art-travel: clamp(3.5rem, 13svh, 9rem);
     transform-origin: 50% 48%;
     animation-timing-function: var(--photo-exit-easing);
+  }
+  /* Move the main image and its registered cutout by the same amount. */
+  .collection-home .hero-art {
+    animation: home-art-parallax 1s ease-out both paused;
+    animation-delay: calc(-1s * min(var(--home-exit, 0) / .68, 1));
   }
   /* The lower edge stays in shadow while the landscape moves behind it. */
   .collection-home .stage::after {
@@ -198,6 +204,11 @@
       animation-timeline: --home-landscape;
       animation-range: exit-crossing 0% exit-crossing 100%;
     }
+    .collection-home .hero-art {
+      animation: home-art-parallax auto ease-out both;
+      animation-timeline: --home-landscape;
+      animation-range: exit-crossing 0% exit-crossing 68%;
+    }
     .collection-home > .stays > h2,
     .collection-home .section-arrival {
       animation: home-stays-arrival auto cubic-bezier(.22, .45, .42, 1) both;
@@ -219,7 +230,11 @@
 }
 @keyframes home-landscape-exit {
   from { transform: translateY(0) scale(1); }
-  to { transform: translateY(55%) scale(1.12); }
+  to { transform: translateY(18%) scale(1.035); }
+}
+@keyframes home-art-parallax {
+  from { translate: 0 0; }
+  to { translate: 0 var(--home-art-travel); }
 }
 @keyframes home-stays-arrival {
   from { transform: translateY(clamp(1rem, 4svh, 2.5rem)); }

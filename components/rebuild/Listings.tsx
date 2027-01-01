@@ -155,7 +155,7 @@ export function Activities() {
                   item === 0
                     ? "187818d82193105c262f3403b45df03d63e9ef65"
                     : current.hash,
-                  "",
+                  item === 2 ? "A hiker follows a ranger through woodland in Katavi National Park" : "",
                 )}
                 sizes="(max-width: 37.5rem) 100vw, 37.5rem"
                 priority
@@ -171,6 +171,13 @@ export function Activities() {
               )}
             </div>
             <div className="panel-copy">
+              {item === 2 && (
+                <small className="activity-photo-credit">
+                  Katavi National Park ·{" "}
+                  <a href="https://commons.wikimedia.org/wiki/File:Walking_Safari_in_Katavi_National_Park.jpg">Brian Harries</a>
+                  {" · "}<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> (cropped)
+                </small>
+              )}
               <p>{current.description}</p>
               {item === 0 && (
                 <dl className="fact-grid">

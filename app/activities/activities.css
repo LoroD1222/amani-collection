@@ -27,6 +27,24 @@
 .page-activities .activity-grid button::after {
   background: linear-gradient(transparent 50%, #27242180 84%, #272421d1);
 }
+.page-activities .activity-grid [data-activity="0"] .collection-photo {
+  --photo-travel: 10%;
+  --photo-scale: 1.22;
+  object-position: 73% center;
+}
+.page-activities .activity-grid [data-activity="2"] .collection-photo {
+  --photo-travel: 8%;
+  --photo-scale: 1.2;
+  object-position: 53% center;
+}
+.page-activities .activity-photo-credit {
+  display: block;
+  color: #272421d9;
+  margin-bottom: .75rem;
+}
+.page-activities .activity-photo-credit a {
+  text-decoration: underline;
+}
 .page-activities #itineraries {
   padding: clamp(3.5rem, 6.57vw, 7rem) 0 0;
   background: var(--cream);
@@ -680,12 +698,6 @@
     height: 112%;
     left: -54.99%;
   }
-  .activity-grid[data-complete="true"] button[data-activity="2"] img {
-    width: 253.46%;
-    height: 125%;
-    top: -18.75%;
-    left: -5.76%;
-  }
   .activity-grid[data-complete="true"] button[data-activity="4"] img {
     width: 168%;
     height: 105%;
@@ -717,6 +729,9 @@
 }
 
 @media (max-width: 760px) {
+  .page-activities .activity-grid[data-complete="false"] [data-activity="0"] .collection-photo {
+    object-position: 83% center;
+  }
   .page-activities .catalog-wall h1 span,
   .page-activities #itineraries > h2 span {
     display: block;

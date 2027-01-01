@@ -43,8 +43,9 @@ export function SectionMotion() {
         ...(tracks.get(section) ?? []),
       ]);
       const offsets = targets.map((target) => {
-        const { top, height } = target.getBoundingClientRect();
         const homeHero = target.classList.contains("hero");
+        const stage = homeHero ? target.querySelector(".stage") ?? target : target;
+        const { top, height } = stage.getBoundingClientRect();
         const exit = target.dataset.driftExit;
         let progress: number;
         if (exit === "panel" && top > 0) {
@@ -53,9 +54,11 @@ export function SectionMotion() {
         } else if (homeHero || exit !== undefined) {
           progress = clamp(-top / Math.max(1, height));
         } else {
-          const rangeStart = target.closest(".drift-scene") ? 0.23 : 0.27;
+          const diningFeature = target.classList.contains("feature");
+          const rangeStart = diningFeature ? 0.17 : target.closest(".drift-scene") ? 0.23 : 0.27;
+          const rangeEnd = diningFeature ? 0.64 : 1 - rangeStart;
           const travel = (viewport - top) / (viewport + height);
-          progress = clamp((travel - rangeStart) / (1 - 2 * rangeStart));
+          progress = clamp((travel - rangeStart) / (rangeEnd - rangeStart));
         }
         const property = homeHero ? "--home-exit" : "--depth-progress";
         return { target, property, progress: progress.toFixed(4) };

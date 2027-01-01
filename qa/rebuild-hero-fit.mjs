@@ -101,7 +101,7 @@ for (const engine of ["chromium", "webkit"]) {
           );
         receipts.push({ engine, width, height, route, slide, ...metrics });
       }
-      for (let i = 0; i < 4; i++) {
+      for (let i = 0; i < 6; i++) {
         await page
           .locator(".picker button")
           .nth(i)
@@ -112,6 +112,9 @@ for (const engine of ["chromium", "webkit"]) {
               ?.getAttribute("aria-pressed") === "true",
           i,
         );
+        const photoFade = await page.locator(".scene.current > picture > .land")
+          .evaluate((photo) => getComputedStyle(photo).maskImage);
+        assert.match(photoFade, /linear-gradient/, `${engine} ${width} slide ${i} photo fades at its lower edge`);
         // Cutout bounds measured in the original 1440-wide photos.
         const expected = [[0, 656, 1440], null, [380, 145, 842], [445, 268, 500]][i];
         const roof = await checkRoof();
@@ -134,6 +137,53 @@ for (const engine of ["chromium", "webkit"]) {
             engine + " " + width + " Lamai frame " + frame + " expected " + design));
         }
         await check("/", i);
+      }
+      if (width === 390 || (width === 1440 && height === 800)) {
+        await page.locator(".picker button").first().evaluate((el) => el.click());
+        const scene = page.locator(".scene.current.lamai");
+        await scene.waitFor();
+        const chairs = await scene.locator("picture > .land").first().evaluate((image) => {
+          const box = image.getBoundingClientRect();
+          return box.top + box.width * 1530 / 1440;
+        });
+        assert.ok(chairs < height, `${engine} ${width} Lamai chairs extend below the opening viewport`);
+        await page.emulateMedia({ reducedMotion: "no-preference" });
+        const scroll = async (y) => {
+          await page.evaluate((top) => scrollTo({top, behavior: "instant"}), y);
+          await page.waitForTimeout(100);
+        };
+        await scroll(140);
+        const motion = await scene.evaluate((el) => ({
+          art: getComputedStyle(el.querySelector("picture > .land")).translate,
+          cutout: getComputedStyle(el.querySelector(".front")).translate,
+          title: getComputedStyle(el.querySelector(".headline")).translate,
+          titleReveal: getComputedStyle(el.querySelector(".hero-title-reveal")).animationName,
+        }));
+        assert.equal(motion.art, motion.cutout, "Roof cutout follows the source photo");
+        assert.equal(motion.title, "none", "Photo moves independently of the title");
+        assert.equal(motion.titleReveal, "hero-lettering-arrival");
+        assert.ok(parseFloat(motion.art.split(" ")[1]) >= 15, `${engine} ${width} home hero parallax`);
+
+        const dining = page.locator("#dining .feature");
+        const approach = await dining.evaluate((el) => {
+          const box = el.getBoundingClientRect();
+          return scrollY + box.top - innerHeight + (innerHeight + box.height) * .3;
+        });
+        const pictureOffset = () => dining.evaluate((el) =>
+          el.querySelector(".garden-back").getBoundingClientRect().top - el.getBoundingClientRect().top,
+        );
+        await scroll(approach);
+        const start = await pictureOffset();
+        await scroll(approach + 160);
+        assert.ok(await pictureOffset() - start >= 9, `${engine} ${width} dining parallax`);
+        assert.equal(
+          await dining.locator(".garden-back").evaluate((el) => getComputedStyle(el).translate),
+          await dining.locator(".garden-flowers").evaluate((el) => getComputedStyle(el).translate),
+          "Dining flower cutout follows the main photo",
+        );
+        await page.emulateMedia({ reducedMotion: "reduce" });
+        assert.equal(await scene.locator("picture > .land").first().evaluate((el) => getComputedStyle(el).translate), "none");
+        await scroll(0);
       }
       const picker = page.getByRole("group", { name: "Featured stays" });
       await picker.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));

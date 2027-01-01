@@ -40,7 +40,12 @@
 }
 .stay-hero[data-stay="amani-lamai-luxury-camp"] {
   height: 72.2222vw;
-  --stay-photo-top: calc(-50vw + var(--stay-tablet-art-offset));
+  --stay-photo-rest: calc(-50vw + var(--stay-tablet-art-offset));
+  --stay-photo-top: clamp(
+    calc(var(--stay-photo-rest) - 2.75rem),
+    calc(100svh - var(--stay-photo-width) * 1530 / 1440 - 4.25rem),
+    var(--stay-photo-rest)
+  );
   --stay-photo-width: 100vw;
 }
 .stay-hero[data-stay="amani-lamai-luxury-camp"] .art-bg {
@@ -123,10 +128,15 @@
 }
 .stay-hero[data-stay="lobo-camp"] {
   height: 59.7222vw;
+  --lobo-camp-top: clamp(
+    calc(-16.2791% - 6rem),
+    calc(100svh - 108.3333vw * 900 / 1440 - 4.5rem),
+    -16.2791%
+  );
 }
 .stay-hero[data-stay="lobo-camp"] .art-bg {
   left: 0%;
-  top: -16.2791%;
+  top: var(--lobo-camp-top);
   width: 108.3333%;
   height: auto;
   aspect-ratio: 1440 / 960;
@@ -139,10 +149,11 @@
   font-size: min(9.82867 * var(--type-vw), 8.846rem);
   width: auto;
   height: auto;
+  z-index: 2;
 }
 .stay-hero[data-stay="lobo-camp"] .art-cut {
   left: 0%;
-  top: calc(-16.2791% + 108.3333vw * 357 / 1440);
+  top: calc(var(--lobo-camp-top) + 108.3333vw * 357 / 1440);
   width: 108.3333%;
   height: auto;
   aspect-ratio: 1440 / 199;
