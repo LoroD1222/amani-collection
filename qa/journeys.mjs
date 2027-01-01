@@ -163,7 +163,7 @@ async function test(engine, width, b) {
         window.scrollTo(0, document.documentElement.scrollHeight),
       );
       await p.waitForTimeout(180);
-      const privacy = await p.locator(".legal a").boundingBox();
+      const privacy = await p.getByRole("link", { name: "Privacy policy" }).boundingBox();
       const bar = await p.locator(".bottom-bar").boundingBox();
       assert.ok(privacy.y + privacy.height <= bar.y);
       run.lastControlClearance = bar.y - privacy.y - privacy.height;

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { SectionMotion } from "./SectionMotion";
 import { Action, Logo, Photo } from "./Media";
 import {
@@ -68,7 +69,24 @@ export function Footer({
         </div>
       </div>
       <div className="legal row">
-        <small>© 2026 Amani Collection</small>
+        <div className="footer-copyright">
+          <small>© 2026 Amani Collection</small>
+          <a
+            className="footer-credit"
+            href="https://www.safaridigital.co.tz/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Website by Safari Digital"
+          >
+            <span>Website by</span>
+            <Image
+              src="/media/safari-digital-elephant.svg"
+              alt=""
+              width={317}
+              height={248}
+            />
+          </a>
+        </div>
         <a href="/privacy-policy">Privacy policy</a>
       </div>
     </footer>

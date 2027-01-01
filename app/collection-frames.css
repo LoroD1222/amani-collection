@@ -974,17 +974,11 @@
   .stay-closing > .closing-art {
     mask-image: linear-gradient(black 72%, transparent);
   }
-  :is(.farmhouse-stay, .safari-lodge-stay) .closing-art > .collection-photo {
-    max-width: none;
-    height: auto;
-  }
-  .farmhouse-stay .closing-art > .collection-photo {
-    left: -65.3846%;
-    width: 184.6154%;
-  }
   .safari-lodge-stay .closing-art > .collection-photo {
     left: -64.359%;
     width: 380.2564%;
+    max-width: none;
+    height: auto;
   }
   .stay-closing h2 {
     min-height: var(--closing-art-height);
@@ -994,6 +988,22 @@
     font-size: clamp(2.75rem, 14.9 * var(--type-vw), 5.375rem);
     line-height: 1;
     letter-spacing: -0.025em;
+  }
+  :is(.farmhouse-stay, .eserian-stay) .stay-closing {
+    --closing-art-height: clamp(20rem, 104vw, 34rem);
+    padding-top: var(--closing-art-height);
+  }
+  :is(.farmhouse-stay, .eserian-stay) .stay-closing > .closing-art {
+    mask-image: none;
+  }
+  :is(.farmhouse-stay, .eserian-stay) .stay-closing::after {
+    background: linear-gradient(transparent 76%, var(--ink));
+  }
+  :is(.farmhouse-stay, .eserian-stay) .stay-closing h2 {
+    min-height: 0;
+    display: block;
+    padding: 0.625rem var(--g) 0;
+    font-size: clamp(2.25rem, 10vw, 4rem);
   }
   .closing-row {
     display: block;

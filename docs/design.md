@@ -45,6 +45,6 @@ The five Lobo Camp activity cards use AVIF crops of Amani’s supplied photos fr
 
 ## Responsive photo exports
 
-The larger WebP variants retain the asset IDs of their Amani-supplied originals. The Eserian closing banner uses a phone crop of the same lion photograph, asset `0a65ab69f6ba7a0218ee7bec803ad674dca783b8`. [Figma asset inventory](https://www.figma.com/design/kdqktcMqSfhAqtr56ZStRY/amani-collections)
+The larger WebP variants retain the asset IDs of their Amani-supplied originals. The Farmhouse closing banner uses the house and pool on desktop (`ac0e5277ccb61447ee76e1f5b6817be6ed228d44`) and the portrait of the pool and loungers on phones (`37b4f0d150bc85e3b36867cd63f75ee27536ea77`). The Eserian closing banner uses the cheetahs from its safari section (`4ba39c1de32651335fb422678bf940d47dc57835`). [Figma asset inventory](https://www.figma.com/design/kdqktcMqSfhAqtr56ZStRY/amani-collections)
 
 Itinerary stops with a larger photo already assigned to their destination reuse that photo in place of the 300-pixel design exports.

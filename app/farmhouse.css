@@ -37,6 +37,17 @@ button:has(> .carousel-arrow:only-child) {
 .farmhouse-stay .overview-photos button:nth-child(2) img {
   object-position: 62% 38%;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .farmhouse-stay .closing-art .drift-photo {
+    --photo-travel: 4%;
+    --photo-scale: 1.1;
+  }
+}
+@media (max-width: 43.75rem) {
+  .farmhouse-stay .closing-art .collection-photo {
+    object-position: center 62%;
+  }
+}
 .farmhouse-stay #overview .fact-grid div:nth-child(1) {
   --amenity: url("/media/farmhouse/pool.svg");
 }

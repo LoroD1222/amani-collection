@@ -71,15 +71,6 @@
   background: var(--ink);
   isolation: isolate;
 }
-.eserian-stay .stay-closing::after {
-  background: linear-gradient(
-    180deg,
-    var(--paper),
-    transparent 32%,
-    transparent 53%,
-    var(--ink) 85%
-  );
-}
 .eserian-stay .stay-closing .closing-mark {
   z-index: 1;
 }
@@ -158,10 +149,7 @@
     aspect-ratio: 1360 / 648;
   }
   .eserian-stay .closing-art .collection-photo {
-    inset: 7.22% auto auto -18.19%;
-    width: 169.33%;
-    max-width: none;
-    height: 78.56%;
+    height: 84%;
   }
 
   .eserian-stay #other-stays h2 {
@@ -213,14 +201,8 @@
     background: var(--paper);
     color: var(--ink);
   }
-  .eserian-stay .stay-closing {
-    --closing-art-height: clamp(24rem, 125vw, 36rem);
-  }
   .eserian-stay .closing-art .collection-photo {
-    object-position: 42% center;
-  }
-  .eserian-stay .stay-closing:after {
-    background: linear-gradient(transparent 37%, var(--ink) 90%);
+    object-position: 16% center;
   }
   .eserian-stay .closing-row > .cta {
     display: none;
@@ -248,19 +230,17 @@
     background:
       linear-gradient(
         to bottom,
-        transparent 53.6%,
-        #27242152 66.6%,
-        #272421b8 76.8%,
-        var(--ink) 84.54%
+        transparent 58%,
+        #27242152 70%,
+        #272421db 80.5%,
+        var(--ink) 84%
       ),
       linear-gradient(
         to bottom,
-        var(--paper) 7.22%,
-        #faf8f4db 11.96%,
-        #faf8f499 17.32%,
-        #faf8f452 23.09%,
-        #faf8f41f 29.69%,
-        transparent 41.24%
+        var(--paper) 2%,
+        #faf8f4db 9%,
+        #faf8f499 14%,
+        transparent 25%
       );
   }
   .eserian-stay .stay-closing > .closing-copy {

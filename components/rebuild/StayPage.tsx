@@ -321,14 +321,19 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
     return (
       <div className="big-scene stay-closing depth-track">
         <div className="closing-art">
-          {eserian ? (
+          {farmhouse ? (
             <picture>
               <PictureSource
                 media="(max-width: 43.75rem)"
-                photo={{ hash: "eserian-lion-closing", image: "" }}
-                sizes="145vw"
+                photo={s.photos[2]}
+                sizes="110vw"
               />
-              <Picture photo={s.photos[0]} className="drift-photo" autoSizes={false} sizes="170vw" />
+              <Picture
+                photo={s.photos[0]}
+                className="drift-photo"
+                autoSizes={false}
+                sizes="110vw"
+              />
             </picture>
           ) : (
             <Picture
@@ -336,6 +341,19 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
               className="drift-photo"
               autoSizes={!safariLodge}
               sizes={safariLodge ? "(max-width: 700px) 165vw, 124vw" : "100vw"}
+              crops={
+                eserian
+                  ? [
+                      {
+                        media: "(max-width: 43.75rem)",
+                        width: "100vw",
+                        height: "clamp(20rem, 104vw, 34rem)",
+                        scale: 1.08,
+                      },
+                      { width: "100vw", height: "56.6vw", scale: 1.08 },
+                    ]
+                  : undefined
+              }
             />
           )}
         </div>

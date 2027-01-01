@@ -246,8 +246,8 @@
     ],
     "photos": [
      {
-      "image": "Photo: a lion on a rock",
-      "hash": "0a65ab69f6ba7a0218ee7bec803ad674dca783b8"
+      "image": "Photo: two cheetahs beside a safari track",
+      "hash": "4ba39c1de32651335fb422678bf940d47dc57835"
      },
      {
       "image": "Logo shape",
@@ -5793,12 +5793,16 @@
     ],
     "photos": [
      {
-      "image": "Photo: the pool at the Farmhouse",
-      "hash": "14dfba1f69f2536d01a7c6cf31da65eaf690393f"
+      "image": "Photo: the Farmhouse swimming pool and gardens",
+      "hash": "farmhouse-closing-exterior"
      },
      {
       "image": "Logo shape",
       "hash": "7b383287a78bb391e89302be54166848f6f73afc"
+     },
+     {
+      "image": "Photo: the pool and the loungers",
+      "hash": "37b4f0d150bc85e3b36867cd63f75ee27536ea77"
      }
     ]
    },

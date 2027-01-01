@@ -61,7 +61,7 @@
   "31bad8e76105a40e77c4638cf881320666bc05c8": {"width":1440,"height":810,"candidates":[[160,160],[480,480],[864,864],[1440,1440],[1920,1920]]},
   "32115d83a6d1f6ad7f33925eb41a613614400ac2": {"width":1440,"height":920,"candidates":[[160,160],[480,480],[864,864],[1440,1440]]},
   "350dfb870b023adaf6d49e2e128056ea154c7e90": {"width":1440,"height":960,"candidates":[[160,160],[480,480],[864,864],[1440,1440]]},
-  "37b4f0d150bc85e3b36867cd63f75ee27536ea77": {"width":1440,"height":2160,"candidates":[[160,160],[480,480],[1440,1440]]},
+  "37b4f0d150bc85e3b36867cd63f75ee27536ea77": {"width":1440,"height":2160,"candidates":[[160,160],[480,480],[864,864],[1440,1440]]},
   "3a6be6c52a3c4ea8d62638a27b27e4ae64dfc50c": {"width":1440,"height":960,"candidates":[[160,160],[480,480],[864,864],[1440,1440]]},
   "3c12eaf811a5b5de25cbe4a5e719cf66c80585c7": {"width":1080,"height":1350,"candidates":[[160,160],[480,480],[864,864],[1440,1080]]},
   "3d2e1ef81376fcf60c2e8cb23909156d41c1d260": {"width":1440,"height":900,"candidates":[[160,160],[480,480],[864,864],[1440,1440]]},
@@ -74,7 +74,7 @@
   "4a4f79fb6ffeb7bf91d55c1465f4b50f641e0230": {"width":512,"height":342,"candidates":[[160,160],[480,480],[1440,512]]},
   "4a5ccb5437d0a9ec386f5fe97b5a3271a34ce652": {"width":1024,"height":683,"candidates":[[160,160],[480,480],[864,864],[1440,1024]]},
   "4b4bae7b04d1e6dcde3b0e1ae5545cfaeef95551": {"width":1440,"height":900,"candidates":[[160,160],[480,480],[864,864],[1440,1440]]},
-  "4ba39c1de32651335fb422678bf940d47dc57835": {"width":1440,"height":810,"candidates":[[160,160],[480,480],[864,864],[1440,1440]]},
+  "4ba39c1de32651335fb422678bf940d47dc57835": {"width":1440,"height":810,"candidates":[[160,160],[480,480],[864,864],[1440,1440],[1920,1920]]},
   "4bd1b01bcde82c95fb42b3a26d0e7d186474f842": {"width":880,"height":1120,"candidates":[[160,160],[480,480],[1440,880]]},
   "4e77b1c35a2a09f267aaf67167485d835d9779d3": {"width":384,"height":512,"candidates":[[160,160],[480,384]]},
   "501c86a87d0a2ad944d219fb586c2317912d922b": {"width":512,"height":384,"candidates":[[160,160],[480,480],[1440,512]]},
@@ -230,5 +230,5 @@
   "lobo-walking-safari-card": {"format":"avif","width":1080,"height":1080,"candidates":[[480,480],[864,864],[1440,1080]]},
   "lobo-mara-river-card": {"format":"avif","width":1080,"height":1080,"candidates":[[480,480],[864,864],[1440,1080]]},
   "lobo-central-serengeti-card": {"format":"avif","width":600,"height":600,"candidates":[[480,480],[1440,600]]},
-  "eserian-lion-closing": {"width":710,"height":600,"candidates":[[480,480],[1440,710]]}
+  "farmhouse-closing-exterior": {"format":"avif","width":1920,"height":1282,"candidates":[[864,864],[1440,1440],[1920,1920]]}
 }

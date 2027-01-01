@@ -231,7 +231,7 @@ async function run(b, engine, width) {
   });
   await check("privacy", async () => {
     await ready();
-    await hit("footer .legal a", "/privacy-policy");
+    await hit('footer .legal a[href="/privacy-policy"]', "/privacy-policy");
     for (const id of ["company", "collection", "use", "marketing"]) {
       await hit('a[href="#' + id + '"]', "/privacy-policy#" + id);
       await anchor(id);
