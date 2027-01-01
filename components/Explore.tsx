@@ -42,6 +42,11 @@ const tilePhotos = [
     image: "Lobo Luxury Camp overlooking the valley",
   },
 ];
+const wideEserianTile = {
+  hash: "0278e6030fffb544562a3612f441ecc8a210fc82",
+  image: "The Eserian balcony overlooking the plains",
+};
+const stayPhotoSizes = "(max-width: 43.75rem) 38rem, (max-width: 47.5rem) 100vw, 65vw";
 function currentFilter() {
   const region = new URLSearchParams(location.search).get("region");
   return Math.max(
@@ -112,7 +117,9 @@ export function Stays() {
         >
           {order.map((i) => {
             const p = properties[i];
-            return filter && p.region !== filter - 1 ? null : (
+            if (filter && p.region !== filter - 1) return null;
+            const wideTile = Boolean(filter && p.id === "eserian" && !phone);
+            return (
               <a
                 key={p.id}
                 className={"tile " + p.id}
@@ -121,9 +128,10 @@ export function Stays() {
                 onClick={() => choose(p.name)}
               >
                 <Picture
-                  photo={tilePhotos[i]}
+                  photo={wideTile ? wideEserianTile : tilePhotos[i]}
                   className="photo"
-                  sizes="auto, (max-width: 43.75rem) 28.5rem, (max-width: 47.5rem) 100vw, 65vw"
+                  sizes={wideTile ? "100vw" : stayPhotoSizes}
+                  autoSizes={!wideTile}
                 />
                 <div className="tile-top">
                   <span>{i < 4 ? "Open now" : "Ask about dates"}</span>

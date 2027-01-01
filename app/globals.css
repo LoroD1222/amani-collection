@@ -732,7 +732,7 @@ header .glass-navigation a[aria-current] {
 .filters button:first-child {
   min-width: 8.25rem;
 }
-.filters button:hover,
+.filters button:not([aria-pressed="true"]):hover,
 .months button:hover {
   background: #e5dacf;
 }

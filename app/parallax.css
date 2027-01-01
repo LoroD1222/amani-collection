@@ -184,7 +184,7 @@
     content: "";
     position: absolute;
     animation-name: home-shadow-arrival;
-    inset: 42% 0 0;
+    inset: var(--home-shadow-top, 42%) 0 0;
     z-index: 1;
     background: linear-gradient(transparent, rgb(39 36 33 / .22) 55%, var(--ink));
     pointer-events: none;

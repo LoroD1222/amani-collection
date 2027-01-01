@@ -88,12 +88,23 @@
 .collection-home .scene:is(.lobo-lodge, .lobo-camp) .land {
   object-fit: cover;
 }
-.collection-home .scene.lobo-camp {
-  --h: min(calc(100% - 2rem), 88svh);
+.collection-home .stage:has(.scene.lobo-camp.current) {
+  --home-shadow-top: 68%;
 }
 .collection-home .scene.lobo-camp .land {
   object-position: center bottom;
-  mask-image: linear-gradient(black 91%, transparent);
+  mask-image: none;
+}
+.collection-home .scene.lobo-camp .grade {
+  background: linear-gradient(
+    #272421c7,
+    #27242199 13%,
+    #2724218f 36%,
+    #27242114 60%,
+    #27242114 76%,
+    #27242160 88%,
+    var(--ink)
+  );
 }
 .collection-home .picker img.collection-photo {
   flex-shrink: 0;
@@ -129,11 +140,23 @@
   background: linear-gradient(#18131042, transparent 43%);
 }
 @media (max-width: 43.75rem) {
-  .collection-home .scene.lobo-camp {
-    --h: min(calc(100% - 4rem), 80svh);
+  .collection-home .stage:has(.scene.lobo-camp.current) .hero-bottom {
+    bottom: max(1.5rem, calc(100% + var(--bar) - 100svh + 0.5rem));
   }
   .collection-home .scene.lobo-camp .land {
     object-position: 35% bottom;
+  }
+  .collection-home .scene.lobo-camp .grade {
+    background: linear-gradient(
+      #272421c7,
+      #27242199 12%,
+      #2724216b 27%,
+      #2724211f 38%,
+      #2724211f 66%,
+      #27242136 74%,
+      #272421bd 89%,
+      var(--ink)
+    );
   }
   .collection-home .feature .garden-flowers {
     --flower-mask: url("/media/garden-flowers-mask-512.webp");
@@ -168,6 +191,21 @@
     height: 142.8%;
     left: -27.85%;
     top: -42.8%;
+  }
+  .collection-home .mosaic.filtered .tile.eserian > .photo {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-position: center 54%;
+  }
+  .collection-home .mosaic.filtered .tile.eserian::before {
+    background: linear-gradient(
+      #1f1c1a26,
+      transparent 48%,
+      #1f1c1a86 64%,
+      #1f1c1ae6 90%,
+      #1f1c1af5
+    );
   }
   .collection-home .mosaic .tile.farmhouse > .photo {
     width: 125%;
