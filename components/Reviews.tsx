@@ -2,11 +2,14 @@
 import { useState, useRef } from "react";
 import { CarouselArrow, Photo, Action, Tripadvisor } from "./Media";
 import { Picture } from "./rebuild/Picture";
-const gardenLunch = "763334ffdabc8d99ee7eecb80d68120eee862038";
+const reviewPhotos = {
+  "lodge-garden": "534545c55d684e1d04978da3eaa3882932f06683",
+  "garden-lunch": "763334ffdabc8d99ee7eecb80d68120eee862038",
+};
 const reviews = [
   [
-    "visit",
-    "A guest and staff member in the garden",
+    "lodge-garden",
+    "Garden lawn in front of Amani Safari Lodge",
     "Unforgettable moments and great stay",
     "Thanks to Mamacita for traditional singing and dancing after dinner- we had the time of our lives.",
     "Tripadvisor guest",
@@ -29,6 +32,34 @@ const reviews = [
     "Tripadvisor review",
   ],
 ] as const;
+
+function ReviewPhoto({
+  name,
+  alt,
+  thumbnail = false,
+}: {
+  name: (typeof reviews)[number][0];
+  alt: string;
+  thumbnail?: boolean;
+}) {
+  const motion = thumbnail ? "depth-photo glide-photo" : "";
+  if (name === "coffee")
+    return (
+      <Photo
+        name={name}
+        alt={alt}
+        className={motion}
+        sizes={thumbnail ? "(max-width:43.75rem) 100vw, 30vw" : undefined}
+      />
+    );
+  return (
+    <Picture
+      className={thumbnail ? "photo " + motion : "photo"}
+      photo={{ hash: reviewPhotos[name], image: alt }}
+      sizes={thumbnail ? "(max-width:43.75rem) 100vw, 25vw" : undefined}
+    />
+  );
+}
 
 export default function Reviews() {
   const [slide, setSlide] = useState(0);
@@ -97,20 +128,7 @@ export default function Reviews() {
                 modal.current?.showModal();
               }}
             >
-              {photo === "garden-lunch" ? (
-                <Picture
-                  className="photo depth-photo glide-photo"
-                  photo={{ hash: gardenLunch, image: alt }}
-                  sizes="(max-width:43.75rem) 100vw, 25vw"
-                />
-              ) : (
-                <Photo
-                  name={photo}
-                  className="depth-photo glide-photo"
-                  alt={alt}
-                  sizes="(max-width:43.75rem) 100vw, 30vw"
-                />
-              )}
+              <ReviewPhoto name={photo} alt={alt} thumbnail />
             </button>
             <div>
               <Tripadvisor />
@@ -140,14 +158,7 @@ export default function Reviews() {
         >
           ×
         </button>
-        {reviews[slide][0] === "garden-lunch" ? (
-          <Picture
-            className="photo"
-            photo={{ hash: gardenLunch, image: reviews[slide][1] }}
-          />
-        ) : (
-          <Photo name={reviews[slide][0]} alt={reviews[slide][1]} />
-        )}
+        <ReviewPhoto name={reviews[slide][0]} alt={reviews[slide][1]} />
         <div className="row">
           <button aria-label="Previous photo" onClick={() => move(-1)}>
             <CarouselArrow previous />
