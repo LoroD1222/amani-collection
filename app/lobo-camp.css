@@ -15,6 +15,15 @@
 .lobo-camp-stay #whats-included .scene-feature {
   color: var(--ink);
 }
+.lobo-camp-stay #whats-included .scene-feature[data-option="0"] > .collection-photo {
+  object-position: center 71%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lobo-camp-stay #whats-included .scene-feature[data-option="0"] > .drift-photo {
+    --photo-travel: 5%;
+    --photo-scale: 1.12;
+  }
+}
 .lobo-camp-stay #whats-included .scene-feature::after {
   background: linear-gradient(
     var(--paper),
@@ -147,11 +156,6 @@
   .lobo-camp-stay #other-stays h2 {
     font-size: calc(8.15 * var(--type-vw));
   }
-  .lobo-camp-stay #whats-included .scene-feature[data-option="0"] img {
-    inset: -171.7% auto auto 0;
-    width: 100%;
-    height: 308.57%;
-  }
   .lobo-camp-stay #whats-included .scene-feature h2 {
     top: 11%;
   }
@@ -163,11 +167,11 @@
   .lobo-camp-stay #whats-included .scene-feature {
     aspect-ratio: 390/480;
   }
-  .lobo-camp-stay #whats-included [data-option="0"] > img {
-    inset: -30% auto auto -19.23%;
-    width: 133.33%;
-    max-width: none;
-    height: 130%;
+  .lobo-camp-stay #whats-included .scene-feature h2 {
+    font-size: clamp(2.75rem, 14.5 * var(--type-vw), 3.75rem);
+  }
+  .lobo-camp-stay #whats-included .scene-feature[data-option="0"] > .collection-photo {
+    object-position: center 88%;
   }
   .lobo-camp-stay #lions-for-neighbours .scene-feature {
     aspect-ratio: 390/560;

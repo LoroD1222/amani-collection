@@ -42,10 +42,11 @@ const phoneMapsById: Record<string, {
   leaders?: Record<string, number[]>;
 }> = phoneMaps;
 
-const dayPhotoFilters: Record<string, string> = {
-  "890da6eabd5531b8462a4b483dc9ea3fdaeecbb1": "saturate(0.91) brightness(1.16)",
-  "545988d01328ff92acc0a031d93a7c4b1146f4f9": "saturate(0.67) brightness(1.02)",
-  "ac0e5277ccb61447ee76e1f5b6817be6ed228d44": "saturate(0.48) brightness(1.025)",
+const dayPhotoStyles: Record<string, CSSProperties> = {
+  "283f10206093b8825755dbfb476f53a94d247896": { objectPosition: "72% center" },
+  "890da6eabd5531b8462a4b483dc9ea3fdaeecbb1": { filter: "saturate(0.91) brightness(1.16)" },
+  "545988d01328ff92acc0a031d93a7c4b1146f4f9": { filter: "saturate(0.67) brightness(1.02)" },
+  "ac0e5277ccb61447ee76e1f5b6817be6ed228d44": { filter: "saturate(0.48) brightness(1.025)" },
 };
 
 function DayPhoto({ state, mobile = false }: { state: MapState; mobile?: boolean }) {
@@ -65,7 +66,7 @@ function DayPhoto({ state, mobile = false }: { state: MapState; mobile?: boolean
   return (
     <Picture
       className={className}
-      style={dayPhotoFilters[state.photo] ? { filter: dayPhotoFilters[state.photo] } : undefined}
+      style={dayPhotoStyles[state.photo]}
       photo={{ hash: state.photo, image: "" }}
       sizes={mobile ? "min(73.33vw, 24rem)" : "22vw"}
     />

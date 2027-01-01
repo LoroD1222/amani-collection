@@ -336,7 +336,7 @@ export function Menu({
             aria-label="Close navigation"
             onClick={() => dialog.current?.close()}
           >
-            <span aria-hidden="true">×</span>
+            <Icon name="close" size={18} />
           </button>
         </div>
         <nav

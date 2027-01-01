@@ -2,22 +2,22 @@
   letter-spacing: 0;
 }
 .safari-lodge-stay .illustrated-amenities .fact-grid > :nth-child(1) {
-  --amenity: url("/media/farmhouse/pool.png");
+  --amenity: url("/media/farmhouse/pool.svg");
 }
 .safari-lodge-stay .illustrated-amenities .fact-grid > :nth-child(2) {
-  --amenity: url("/media/safari-lodge/spa.png");
+  --amenity: url("/media/safari-lodge/spa.svg");
 }
 .safari-lodge-stay .illustrated-amenities .fact-grid > :nth-child(3) {
-  --amenity: url("/media/safari-lodge/coffee.png");
+  --amenity: url("/media/safari-lodge/coffee.svg");
 }
 .safari-lodge-stay .illustrated-amenities .fact-grid > :nth-child(4) {
-  --amenity: url("/media/farmhouse/meals.png");
+  --amenity: url("/media/farmhouse/meals.svg");
 }
 .safari-lodge-stay .illustrated-amenities .fact-grid > :nth-child(5) {
-  --amenity: url("/media/farmhouse/palm.png");
+  --amenity: url("/media/farmhouse/palm.svg");
 }
 .safari-lodge-stay .illustrated-amenities .fact-grid > :nth-child(6) {
-  --amenity: url("/media/safari-lodge/arrival.png");
+  --amenity: url("/media/safari-lodge/arrival.svg");
 }
 .safari-lodge-stay #overview .illustrated-amenities dd {
   font: 400 clamp(0.9375rem, 1.18 * var(--type-vw), 1.125rem)/1.5 var(--sans);

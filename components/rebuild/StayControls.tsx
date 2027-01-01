@@ -4,6 +4,7 @@ import { EserianMap } from "./EserianMap";
 import {
   createContext,
   useContext,
+  useLayoutEffect,
   useState,
   useRef,
   type ReactNode,
@@ -45,6 +46,18 @@ function rateFor(rates: Option[], month: number, group: string) {
       r.name.endsWith("=" + group),
   );
 }
+const arrivalDateFormat = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+const calendarDayOffsets: Partial<Record<string, number>> = {
+  ArrowLeft: -1,
+  ArrowRight: 1,
+  ArrowUp: -7,
+  ArrowDown: 7,
+};
+
 function ArrivalCalendar({
   value,
   onChange,
@@ -52,14 +65,21 @@ function ArrivalCalendar({
   value: string;
   onChange: (day: string) => void;
 }) {
-  const today = new Date();
   const [shown, setShown] = useState(() =>
-    value
-      ? new Date(value + "T12:00:00")
-      : new Date(today.getFullYear(), today.getMonth(), 1),
+    value ? new Date(value + "T12:00:00") : new Date(),
   );
+  const calendarDays = useRef<HTMLDivElement>(null);
+  const focusDay = useRef(false);
+  useLayoutEffect(() => {
+    if (!focusDay.current) return;
+    focusDay.current = false;
+    calendarDays.current
+      ?.querySelector<HTMLButtonElement>('button[tabindex="0"]')
+      ?.focus();
+  }, [shown]);
   const year = shown.getFullYear(),
-    month = shown.getMonth();
+    month = shown.getMonth(),
+    focusedDay = shown.getDate();
   const format = (day: number) =>
     [
       year,
@@ -70,7 +90,15 @@ function ArrivalCalendar({
   const days = new Date(year, month + 1, 0).getDate();
   const heading = months[month] + " " + year;
   return (
-    <div className="arrival-calendar" aria-label="Arrival date">
+    <section
+      className="arrival-calendar"
+      aria-labelledby="booking-arrival-heading"
+      aria-describedby="booking-calendar-help"
+    >
+      <h3 id="booking-arrival-heading">Arrival date</h3>
+      <p className="sr-only" id="booking-calendar-help">
+        Use the arrow keys to move between dates. Press Enter or Space to select.
+      </p>
       <div className="calendar-nav">
         <strong aria-live="polite">{heading}</strong>
         {[-1, 1].map((delta) => (
@@ -84,7 +112,7 @@ function ArrivalCalendar({
           </button>
         ))}
       </div>
-      <div className="calendar-days">
+      <div className="calendar-days" ref={calendarDays}>
         {["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"].map((day) => (
           <small key={day}>{day}</small>
         ))}
@@ -95,26 +123,32 @@ function ArrivalCalendar({
             style={i === 0 ? { gridColumnStart: offset + 1 } : undefined}
             aria-label={months[month] + " " + (i + 1) + ", " + year}
             aria-pressed={value === format(i + 1)}
-            onClick={() => onChange(format(i + 1))}
+            tabIndex={i + 1 === focusedDay ? 0 : -1}
+            onFocus={() => {
+              if (i + 1 !== focusedDay) setShown(new Date(year, month, i + 1));
+            }}
+            onKeyDown={(event) => {
+              const offset = calendarDayOffsets[event.key];
+              if (typeof offset !== "number") return;
+              event.preventDefault();
+              focusDay.current = true;
+              setShown(new Date(year, month, i + 1 + offset));
+            }}
+            onClick={() => {
+              if (i + 1 !== focusedDay) setShown(new Date(year, month, i + 1));
+              onChange(format(i + 1));
+            }}
           >
             {i + 1}
           </button>
         ))}
       </div>
-      <label>
-        Arrival
-        <input
-          type="date"
-          value={value}
-          onChange={(event) => {
-            const next = event.target.value;
-            onChange(next);
-            if (next) setShown(new Date(next + "T12:00:00"));
-          }}
-          required
-        />
-      </label>
-    </div>
+      <output className="calendar-selection">
+        {value
+          ? arrivalDateFormat.format(new Date(value + "T12:00:00"))
+          : "Choose a day"}
+      </output>
+    </section>
   );
 }
 export function StayControls({
@@ -139,9 +173,11 @@ export function StayControls({
     [summary, setSummary] = useState<string[]>([]);
   const roomName = rooms[room]?.text[0] || name,
     selectedMonth = date ? Number(date.slice(5, 7)) - 1 : month;
-  const rate = rateFor(rates, selectedMonth, people)?.text.find((t) =>
+  const selectedRate = rateFor(rates, selectedMonth, people);
+  const rate = selectedRate?.text.find((t) =>
     /^\$[\d,]+$/.test(t),
   );
+  const validNights = Number.isInteger(nights) && nights >= 1 && nights <= 60;
   const details = [
     name,
     roomName,
@@ -168,65 +204,82 @@ export function StayControls({
           title={"Check dates at " + name}
           close={() => setView("")}
         >
-          <div className="booking-grid">
-            <div className="booking-room">
-              <Picture photo={rooms[room]?.photos[0] || photo} priority />
+          <div className="booking-content">
+            <div className="booking-heading">
+              <Picture
+                photo={rooms[room]?.photos[0] || photo}
+                decorative
+                priority
+                sizes="4.5rem"
+              />
               <div>
-                <small>Your room</small>
-                <h3>{roomName}</h3>
+                <h2>Check dates</h2>
+                <p>{name}</p>
+                {roomName !== name && <small>{roomName}</small>}
               </div>
             </div>
-            <div className="panel-copy">
-              <h2>When are you coming?</h2>
-              <div className="collection-form">
-                <ArrivalCalendar
-                  value={date}
-                  onChange={(next) => {
-                    setDate(next);
-                    if (next) setMonth(Number(next.slice(5, 7)) - 1);
-                  }}
-                />
-                <label>
-                  How many of you?
-                  <select
-                    value={people}
-                    onChange={(e) => setPeople(e.target.value)}
-                  >
-                    {Array.from(
-                      new Set(
-                        rates.length
-                          ? rates.map((r) => r.name.split("People=")[1])
-                          : ["One", "Two", "Family"],
-                      ),
-                    ).map((p) => (
-                      <option key={p}>{p}</option>
-                    ))}
-                  </select>
-                </label>
-                <label>
-                  How many nights?
-                  <input
-                    type="number"
-                    min="1"
-                    max="60"
-                    value={nights || ""}
-                    onChange={(e) => setNights(Number(e.target.value))}
-                  />
-                </label>
-              </div>
-              <p>
-                {rate
-                  ? rate +
-                    " · " +
-                    rateFor(rates, selectedMonth, people)?.text.at(-4)
-                  : "Price on request"}
-              </p>
+            <div className="booking-details">
+              <ArrivalCalendar
+                value={date}
+                onChange={(next) => {
+                  setDate(next);
+                  if (next) setMonth(Number(next.slice(5, 7)) - 1);
+                }}
+              />
+              <section
+                className="booking-stay"
+                aria-labelledby="booking-stay-heading"
+              >
+                <h3 id="booking-stay-heading">Guests and nights</h3>
+                <div className="collection-form">
+                  <label>
+                    Guests
+                    <select
+                      value={people}
+                      onChange={(e) => setPeople(e.target.value)}
+                    >
+                      {Array.from(
+                        new Set(
+                          rates.length
+                            ? rates.map((r) => r.name.split("People=")[1])
+                            : ["One", "Two", "Family"],
+                        ),
+                      ).map((p) => (
+                        <option key={p}>{p}</option>
+                      ))}
+                    </select>
+                  </label>
+                  <label>
+                    Nights
+                    <input
+                      type="number"
+                      min="1"
+                      max="60"
+                      value={nights || ""}
+                      onChange={(e) => setNights(Number(e.target.value))}
+                    />
+                  </label>
+                </div>
+                <div className="booking-rate" aria-live="polite">
+                  <span>Nightly rate</span>
+                  <strong>{rate || "Price on request"}</strong>
+                  {rate && <small>{selectedRate?.text.at(-4)}</small>}
+                </div>
+              </section>
+            </div>
+            <section
+              className="booking-contact"
+              aria-labelledby="booking-contact-heading"
+            >
+              <h3 id="booking-contact-heading">Contact details</h3>
               <Enquiry
-                disabled={
-                  !date ||
-                  nights < 1 ||
-                  nights > 60 ||
-                  !Number.isInteger(nights)
+                disabled={!date || !validNights}
+                submitHint={
+                  !date
+                    ? "Choose an arrival date to continue."
+                    : !validNights
+                      ? "Enter between 1 and 60 nights."
+                      : undefined
                 }
                 label="Send request"
                 summary={details.join(" · ")}
@@ -235,10 +288,7 @@ export function StayControls({
                   setView("sent");
                 }}
               />
-              {!date && (
-                <small>Choose an arrival date to send a request.</small>
-              )}
-            </div>
+            </section>
           </div>
         </Overlay>
       )}
@@ -551,6 +601,18 @@ export function FeatureOptions({
   const label = (o: Option) => o.name.split("=").at(-1) || o.name;
   const step = (delta: number) =>
     setSelected((i) => (i + delta + options.length) % options.length);
+  function selectExcursion(card: HTMLButtonElement, index: number) {
+    setSelected(index);
+    if (!lamai || !matchMedia("(max-width: 43.75rem)").matches) return;
+    const rail = card.parentElement;
+    if (!rail) return;
+    const railBox = rail.getBoundingClientRect();
+    const cardBox = card.getBoundingClientRect();
+    rail.scrollTo({
+      left: rail.scrollLeft + cardBox.left - railBox.left + (cardBox.width - railBox.width) / 2,
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+    });
+  }
   const swipe = {
     onTouchStart: (e: React.TouchEvent) => {
       const point = e.touches[0];
@@ -584,7 +646,7 @@ export function FeatureOptions({
               <button
                 key={v.name}
                 aria-pressed={selected === i}
-                onClick={() => setSelected(i)}
+                onClick={(event) => selectExcursion(event.currentTarget, i)}
               >
                 <Picture
                   className="drift-photo"

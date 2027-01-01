@@ -745,15 +745,12 @@
   text-align: left;
 }
 .trip-planner .wish-grid span::after {
-  content: "+";
-  display: grid;
-  place-items: center;
+  content: "";
   flex: none;
   width: 1.65em;
   aspect-ratio: 1;
-  background: var(--planner-cream);
+  background: var(--planner-cream) url("/media/more.svg") center / 1.125rem no-repeat;
   border-radius: 0.15rem;
-  font-family: var(--sans);
 }
 .trip-planner .wish-grid [aria-pressed="true"] span,
 .trip-planner .planner-details li {
@@ -761,8 +758,8 @@
   color: white;
 }
 .trip-planner .wish-grid [aria-pressed="true"] span::after {
-  content: "✓";
-  background: var(--clay);
+  background-color: var(--clay);
+  background-image: url("/media/tick.svg");
 }
 .trip-planner .planner-details {
   background: white;

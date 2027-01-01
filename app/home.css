@@ -107,16 +107,12 @@
 .collection-home .pin:not([aria-pressed="true"]):not(:hover) {
   opacity: 0.78;
 }
+.collection-home .review-grid figure > .photo {
+  object-position: center top;
+}
 .collection-home .review-photo-caption {
   padding-inline: .5rem;
   text-align: center;
-}
-.collection-home .review-photo-caption small {
-  display: block;
-  margin-top: .25rem;
-}
-.collection-home .review-photo-caption a {
-  text-decoration: underline;
 }
 /* The two layers share one image plane. Only the flowers obscure the headline. */
 .collection-home .feature :is(.garden-back, .garden-flowers) {
@@ -285,9 +281,6 @@
   }
   .collection-home .activities {
     padding-bottom: 2.15vw;
-  }
-  .collection-home .activities .row:first-child p {
-    font-size: calc(2.083 * var(--type-vw));
   }
   .collection-home .panels {
     margin: 3.889vw 0 2.5vw;
@@ -553,6 +546,12 @@
     --depth-start: -9%;
     --depth-end: 9%;
     scale: calc(1.21 + .09 * var(--depth-progress, .5));
+  }
+  .collection-home .review-grid figure > .depth-photo {
+    --depth-start: -4%;
+    --depth-end: 0%;
+    transform-origin: center top;
+    scale: 1.08;
   }
   .collection-home .depth-layer {
     --depth-start: -9%;

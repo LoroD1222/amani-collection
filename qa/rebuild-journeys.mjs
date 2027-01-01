@@ -126,7 +126,31 @@ for (const engine of engines) {
           await page.locator(".stay-booking-row button").first().click();
           const dialog = page.locator("dialog[open]");
           assert.match(await dialog.innerText(), /Twin with a view/);
-          await dialog.locator("input[type=date]").fill("2027-02-10");
+          const request = dialog.getByRole("button", { name: "Send request" });
+          assert.ok(await request.isDisabled());
+          const month = await dialog.locator(".calendar-nav strong").textContent();
+          await dialog.getByRole("button", { name: "Next month" }).press("Enter");
+          assert.notEqual(await dialog.locator(".calendar-nav strong").textContent(), month);
+          const days = dialog.locator(".calendar-days button");
+          await page.keyboard.press("Tab");
+          assert.ok(
+            await days.first().evaluate((el) => el === document.activeElement),
+          );
+          await page.keyboard.press("ArrowRight");
+          const day = days.nth(1);
+          assert.ok(await day.evaluate((el) => el === document.activeElement));
+          await page.keyboard.press("Enter");
+          assert.equal(await day.getAttribute("aria-pressed"), "true");
+          assert.ok(await request.isEnabled());
+          const arrivalDate = new Date(
+            (await day.getAttribute("aria-label")) + " UTC",
+          )
+            .toISOString()
+            .slice(0, 10);
+          const nights = dialog.getByLabel("Nights", { exact: true });
+          await nights.fill("61");
+          assert.ok(await request.isDisabled());
+          await nights.fill("3");
           await dialog.locator("[name=name]").fill("Preview Guest");
           await dialog.locator("[name=replyTo]").fill("invalid");
           await dialog.locator("form button").click();
@@ -136,7 +160,7 @@ for (const engine of engines) {
             (r) => r.url().endsWith("/api/enquiry") && r.method() === "POST",
           );
           await dialog.locator("form button").click();
-          assert.match((await sent).postData(), /2027-02-10/);
+          assert.ok((await sent).postDataJSON().summary.includes(arrivalDate));
           await page.locator("[data-audit-overlay=request-sent]").waitFor();
           await page.keyboard.press("Escape");
         },

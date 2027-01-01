@@ -1,6 +1,6 @@
 "use client";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { CarouselArrow, Action } from "../Media";
+import { CarouselArrow, Action, Icon } from "../Media";
 import { Picture } from "./Picture";
 import type { PhotoSlot } from "./model";
 import { whatsApp } from "../content";
@@ -53,7 +53,7 @@ export function Overlay({
           onClick={close}
           aria-label="Close"
         >
-          ×
+          <Icon name="close" size={18} />
         </button>
         {children}
       </div>

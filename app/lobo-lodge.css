@@ -23,16 +23,16 @@
   bottom: auto;
 }
 .lobo-stay .illustrated-amenities .fact-grid > :nth-child(1) {
-  --amenity: url("/media/farmhouse/pool.png");
+  --amenity: url("/media/farmhouse/pool.svg");
 }
 .lobo-stay .illustrated-amenities .fact-grid > :nth-child(2) {
-  --amenity: url("/media/safari-lodge/spa.png");
+  --amenity: url("/media/safari-lodge/spa.svg");
 }
 .lobo-stay .illustrated-amenities .fact-grid > :nth-child(3) {
   --amenity: url("/media/lobo-lodge/gym.svg");
 }
 .lobo-stay .illustrated-amenities .fact-grid > :nth-child(4) {
-  --amenity: url("/media/farmhouse/meals.png");
+  --amenity: url("/media/farmhouse/meals.svg");
 }
 .lobo-stay .illustrated-amenities .fact-grid > :nth-child(5) {
   --amenity: url("/media/lobo-lodge/wine.svg");
@@ -411,11 +411,7 @@
       font: 600 clamp(0.75rem, 1.111 * var(--type-vw), 1rem)/1.4 var(--sans);
     }
     .excursions [aria-pressed="false"] small::after {
-      content: "";
-      width: 1.25rem;
-      height: 1.25rem;
       margin: 0;
-      background: url("/media/plus.svg") center / contain no-repeat;
     }
     .excursions h3 { line-height: 1.26; }
     .excursions [aria-pressed="true"] h3 { line-height: 1.06; }

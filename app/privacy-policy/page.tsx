@@ -14,7 +14,7 @@ export default function Privacy() {
           <a href="#collection">What we may collect</a>
           <a href="#use">How we use it</a>
           <a href="#marketing">Marketing</a>
-          <a href="#credits">Photo and map credits</a>
+          <a href="#credits">Map and media licenses</a>
         </nav>
         <div>
           <article id="company">
@@ -52,18 +52,13 @@ export default function Privacy() {
             </p>
           </article>
           <article id="credits">
-            <h2>Photo and map credits</h2>
-            <p>
-              Some trip planner photos come from Wikimedia Commons, by Arnold
-              Tibaijuka, ArunprakashN92, Eric Kilby, George Lamson, Giles Laurent,
-              LizaLotter, Rasheedhrasheed, Reginald Victor Runyoro, Richard Mortel,
-              Timothy A. Gonsalves and Zenith4237 (CC BY and CC BY-SA).
-            </p>
+            <h2>Map and media licenses</h2>
             <p>
               Land seen from the air: Sentinel-2 cloudless by EOX IT Services GmbH
               (contains modified Copernicus Sentinel data 2016), terrain from SRTM
               and Mapzen, roads © OpenStreetMap contributors.
             </p>
+            <p><a href="/media-licenses.txt">Media license notices</a></p>
           </article>
           <p className="policy-note">
             Preview only. The full privacy policy is pending review.

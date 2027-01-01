@@ -387,6 +387,10 @@ async function flow(b, m, engine, touch) {
     for (const delta of ["Next", "Previous"])
       for (let i = 0; i < 6; i++)
         await press('[aria-label="' + delta + ' stay"]');
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    await page.waitForFunction(
+      () => scrollY === 0 && !document.querySelector(".bottom-bar").hasAttribute("data-tucked"),
+    );
     await page.evaluate(() => window.scrollBy({ top: 120, behavior: "instant" }));
     await page.waitForFunction(
       () => document.querySelector(".bottom-bar").getBoundingClientRect().top >= innerHeight - 1,
@@ -517,21 +521,23 @@ async function rotation(b) {
   await p.clock.install();
   await ready(p);
   await p.clock.pauseAt(new Date(Date.now() + 1200));
-  await p.clock.fastForward(7100);
   for (const title of [
     "Wake up above the plains",
     "The quiet side of Arusha",
     "Wake up on the estate",
+    "Lobo Luxury Lodge",
+    "Lobo Luxury Camp",
     "Wake up by the Mara",
   ]) {
+    await p.clock.fastForward(8100);
     await p.waitForFunction(
       (t) => document.querySelector("h1")?.textContent === t,
       title,
+      { timeout: 5000 },
     );
-    await p.clock.fastForward(7100);
   }
   await p.locator(".picker button").nth(2).press("Enter");
-  await p.clock.fastForward(8000);
+  await p.clock.fastForward(8100);
   assert.match(await p.locator("h1").textContent(), /quiet/);
   await p.emulateMedia({ reducedMotion: "reduce" });
   await ready(p);

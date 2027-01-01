@@ -715,13 +715,6 @@
 .ask summary::-webkit-details-marker {
   display: none;
 }
-.ask summary:after {
-  content: "+";
-  font: 1.5rem/1 var(--sans);
-}
-.ask details[open] summary:after {
-  content: "−";
-}
 .ask details p {
   font: 1.0625rem/1.55 var(--sans);
   max-width: 40.625rem;

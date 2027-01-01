@@ -241,10 +241,6 @@
 .safari-options button:is(:hover, :focus-visible, [aria-pressed="true"]) {
   background: #f0ebe1;
 }
-.safari-landing .trip-card .cta span {
-  display: flex;
-  align-items: center;
-}
 .safari-landing .safari-quote-label {
   font: 600 clamp(0.9rem, 1.18 * var(--type-vw), 1.25rem)/1.55 var(--sans);
   color: var(--button);

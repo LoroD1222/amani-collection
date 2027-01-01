@@ -1,14 +1,13 @@
 "use client";
 import { useState, useRef } from "react";
-import { CarouselArrow, Photo, Action, Tripadvisor } from "./Media";
+import { CarouselArrow, Photo, Action, Icon, Tripadvisor } from "./Media";
 const tripadvisorUrl =
   "https://www.tripadvisor.com/Hotel_Review-g23352548-d20183642-Reviews-Amani_Safari_Lodge-Olorieni_Arusha_Arusha_Region.html";
 const reviews = [
   {
-    photo: "review-safari-bar",
-    alt: "An Amani Safari Lodge team member at the bar with guests",
-    position: "center 36%",
-    photoCredit: "Becky B",
+    photo: "review-lodge-guest",
+    alt: "A guest on the front steps of Amani Safari Lodge",
+    position: "center 56%",
     title: "Unforgettable moments and great stay",
     quote: "Thanks to Mamacita for traditional singing and dancing after dinner- we had the time of our lives.",
     person: "Tripadvisor guest",
@@ -18,7 +17,6 @@ const reviews = [
     photo: "review-coffee-tour",
     alt: "A guide showing guests a coffee plant at Amani Safari Lodge",
     position: "62% 31%",
-    photoCredit: "Belen O",
     title: "I’d come back",
     quote: "The food was spectacular and of course the staff super friendly… You even get to roast the coffee you’ll drink afterwards. We loved it.",
     person: "Belen O",
@@ -28,7 +26,6 @@ const reviews = [
     photo: "review-garden-group",
     alt: "Four people standing together in the Amani Safari Lodge garden",
     position: "center 50%",
-    photoCredit: "Ed",
     title: "Great service and very relaxing",
     quote: "The lodge is very relaxing, garden’s beautiful and the food amazing… The staff are wonderfully friendly, fun whilst attentive.",
     person: "Ed",
@@ -73,13 +70,13 @@ export default function Reviews() {
         <figure className="depth-track">
           <Photo
             name="guests"
-            className="wide-only depth-photo glide-photo"
+            className="wide-only depth-photo"
             sizes="(max-width:47.5rem) 100vw, 48vw"
             alt="A guest with a member of the Amani team"
           />
           <Photo
             name="guests-mobile"
-            className="phone-only depth-photo glide-photo"
+            className="phone-only depth-photo"
             alt="A guest with a member of the Amani team"
             sizes="31.625rem"
           />
@@ -135,7 +132,7 @@ export default function Reviews() {
           aria-label="Close gallery"
           onClick={() => modal.current?.close()}
         >
-          ×
+          <Icon name="close" size={18} />
         </button>
         <Photo name={current.photo} alt={current.alt} sizes="min(49dvh, 95vw)" />
         <div className="row">
@@ -144,9 +141,6 @@ export default function Reviews() {
           </button>
           <p className="review-photo-caption" aria-live="polite">
             {current.alt}
-            <small>
-              Photo by {current.photoCredit} on <a href={tripadvisorUrl}>Tripadvisor</a>
-            </small>
           </p>
           <button aria-label="Next photo" onClick={() => move(1)}>
             <CarouselArrow />

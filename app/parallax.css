@@ -72,6 +72,18 @@
       --photo-exit-travel: min(17svh, 15vw, 5rem);
     }
   }
+  /* Pull both parts of the tent up together while the title drifts down. */
+  .lamai-stay .stay-hero {
+    --photo-exit-travel: clamp(-2.5rem, -4.2svh, -1.25rem);
+  }
+  .lamai-stay .stay-hero > h1 {
+    --depth-start: 0px;
+    --depth-end: clamp(0.875rem, 2.8svh, 1.75rem);
+  }
+  .lamai-stay .stay-hero > :is(.drift-art, h1) {
+    animation: section-parallax 1s ease-out both paused;
+    animation-delay: calc(-1s * min(1, var(--depth-progress) / .4));
+  }
   /* Carry the overview surface over the hero as the photo scrolls behind it. */
   .new-stay > .stay-hero::before {
     content: "";
@@ -117,6 +129,11 @@
         var(--photo-entrance, none);
       animation-timeline: --page-scene, --page-scene, auto;
       animation-range: entry 0% entry 100%, exit-crossing 0% exit-crossing 100%, normal;
+    }
+    .lamai-stay .stay-hero > :is(.drift-art, h1) {
+      animation: section-parallax auto ease-out both;
+      animation-timeline: --page-scene;
+      animation-range: exit-crossing 0% exit-crossing 40%;
     }
     .new-stay > .stay-hero::before {
       animation: stay-overview-edge auto linear both;

@@ -12,7 +12,7 @@ function Enquiry({ trip, close }: { trip: Trip; close: () => void }) {
   return (
     <>
       <button aria-label="Close enquiry" className="close" onClick={close}>
-        ×
+        <Icon name="close" size={18} />
       </button>
       <h3 id="enquiry-title">Your trip</h3>
       <p>

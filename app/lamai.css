@@ -1,3 +1,9 @@
+@property --lamai-excursion-fade {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 89.29%;
+}
+
 .lamai-stay {
   --scene-shade: linear-gradient(
     to bottom,
@@ -15,6 +21,11 @@
     transparent 62%,
     #272421e0
   );
+}
+.lamai-stay .excursions > button:focus-visible {
+  outline: 0.125rem solid var(--paper);
+  outline-offset: -0.25rem;
+  box-shadow: inset 0 0 0 0.375rem var(--ink);
 }
 .lamai-stay .lamai-scene {
   position: relative;
@@ -389,18 +400,44 @@
     );
   }
   .illustrated-stay .excursions [aria-pressed="false"] small::after {
-    content: "+";
+    content: "";
     float: right;
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
     margin-left: 0.5em;
+    background: url("/media/plus.svg") center / contain no-repeat;
   }
   .lamai-stay :is(#whats-included .scene-feature, .food-feature .big-scene, .crossing-scene, .sunset-scene) {
     container-type: inline-size;
   }
   .lamai-stay .excursions button {
     border: 0.0625rem solid rgb(255 255 255 / 16%);
+    flex: 1 1 0;
   }
-  .lamai-stay .excursions [aria-pressed="true"] {
-    flex: 0 0 40.59%;
+  .lamai-stay .excursions button[aria-pressed="true"] {
+    flex: 3.2 1 0;
+  }
+  .lamai-stay .excursions {
+    flex-wrap: nowrap;
+  }
+  .lamai-stay .excursions button > div {
+    display: grid;
+    grid-template-rows: auto 0fr;
+    overflow-wrap: anywhere;
+  }
+  .lamai-stay .excursions button[aria-pressed="true"] > div {
+    grid-template-rows: auto 1fr;
+  }
+  .lamai-stay .excursions button p {
+    min-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+  }
+  .lamai-stay .excursions button[aria-pressed="true"] p {
+    opacity: 1;
+    visibility: visible;
   }
   .lamai-stay .excursions small {
     display: flex;
@@ -439,10 +476,53 @@
     object-position: 30.2% center;
   }
   .lamai-stay .excursions button::after {
-    background: linear-gradient(#27242199, #27242142 15%, #27242105 32%, #2724211a 63%, #272421b8 79%, var(--ink) 89.29%);
+    --lamai-excursion-fade: 89.29%;
+    background: linear-gradient(
+      #27242199,
+      #27242142 15%,
+      #27242105 32%,
+      #2724211a calc(var(--lamai-excursion-fade) - 26%),
+      #272421b8 calc(var(--lamai-excursion-fade) - 10%),
+      var(--ink) var(--lamai-excursion-fade)
+    );
   }
   .lamai-stay .excursions [aria-pressed="true"]::after {
-    background: linear-gradient(#27242199, #27242142 15%, #27242105 32%, #2724211a 53%, #272421b8 69%, var(--ink) 78.57%);
+    --lamai-excursion-fade: 78.57%;
+  }
+  @media (max-width: 60rem) {
+    .lamai-stay .excursions button[aria-pressed="true"] {
+      flex-grow: 2.6;
+    }
+    .lamai-stay .excursions h3 {
+      font-size: clamp(0.875rem, 1.7vw, 1rem);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .lamai-stay .excursions {
+      --card-resize: 520ms cubic-bezier(.25, .7, .3, 1);
+    }
+    .lamai-stay .excursions button {
+      transition: flex-grow var(--card-resize), padding-inline var(--card-resize);
+    }
+    .lamai-stay .excursions button > div {
+      transition: grid-template-rows var(--card-resize);
+    }
+    .lamai-stay .excursions h3 {
+      transition: font-size var(--card-resize);
+    }
+    .lamai-stay .excursions button p {
+      transition: opacity 140ms ease-out, visibility 0s 140ms;
+    }
+    .lamai-stay .excursions button[aria-pressed="true"] p {
+      transition: opacity 260ms ease-out 180ms;
+    }
+    .lamai-stay .excursions button::after {
+      transition: --lamai-excursion-fade var(--card-resize);
+    }
+    .lamai-stay .excursions button > .collection-photo {
+      transition: height var(--card-resize), top var(--card-resize),
+        object-position var(--card-resize), transform 360ms ease-out;
+    }
   }
   .crossing-scene::before {
     background: linear-gradient(#2724219e, #27242180 16%, #2724213d 37%, transparent 62%);
@@ -1037,6 +1117,17 @@
   .illustrated-stay .excursions button {
     scroll-snap-align: center;
   }
+  .lamai-stay .excursions button {
+    min-width: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .lamai-stay .excursions button > .collection-photo {
+      transition: scale 450ms ease-out;
+    }
+    .lamai-stay .excursions button[aria-pressed="true"] > .collection-photo {
+      --photo-scale: 1.23;
+    }
+  }
   .lamai-stay .fire-scene h2 {
     max-width: 6.6em;
   }
@@ -1111,7 +1202,7 @@
   .lamai-stay .section-tabs {
     line-height: 1.35;
   }
-  .illustrated-stay .excursions [aria-pressed="false"] p {
+  .illustrated-stay:not(.lamai-stay) .excursions [aria-pressed="false"] p {
     display: none;
   }
   .lamai-stay .sunset-notes {

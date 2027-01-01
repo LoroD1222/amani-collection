@@ -50,34 +50,52 @@ for (const [engine, width, height] of [
         const r = section.getBoundingClientRect();
         return scrollY + r.top + (r.height - innerHeight) / 2;
       });
-      async function translation(top, target = layer) {
-        await page.evaluate(
-          (y) => scrollTo({ top: y, behavior: "instant" }),
-          top,
-        );
+      async function translation(top, target = layer, previous) {
+        await page.evaluate(async (y) => {
+          scrollTo({ top: y, behavior: "instant" });
+          await new Promise((resolve) =>
+            requestAnimationFrame(() => requestAnimationFrame(resolve)),
+          );
+        }, top);
         await page.waitForTimeout(100);
+        if (previous !== undefined) {
+          await page.waitForFunction(
+            ({ node, before }) => getComputedStyle(node).translate !== before,
+            { node: await target.elementHandle(), before: previous },
+            { timeout: 2500 },
+          );
+        }
         return target.evaluate((e) => getComputedStyle(e).translate);
       }
       const start = Math.max(0, center - 120);
+      const initialTranslation = await translation(start);
       assert.notEqual(
-        await translation(start),
-        await translation(start + 320),
+        initialTranslation,
+        await translation(start + 320, layer, initialTranslation),
         route + " motion",
       );
       async function photoTravel(target, top, distance) {
-        const position = async (y) => {
-          await translation(y, target);
-          return target.evaluate((e) => e.getBoundingClientRect().top + scrollY);
-        };
-        const before = await position(top);
-        return (await position(top + distance)) - before;
+        const position = () => target.evaluate((e) => e.getBoundingClientRect().top + scrollY);
+        const before = await translation(top, target);
+        const startPosition = await position();
+        await translation(top + distance, target, before);
+        return (await position()) - startPosition;
       }
       const heroArtwork = page.locator(
         "main :is(.stay-hero, .safari-scene, .cover)[data-drift-exit] .drift-art:visible",
       ).first();
       if (await heroArtwork.count()) {
         const travel = await photoTravel(heroArtwork, 0, 140);
-        assert.ok(travel >= 70, `${route} moved ${travel.toFixed(1)} px on the first 140 px of scroll`);
+        if (route === "/properties/amani-lamai-luxury-camp") {
+          assert.ok(travel <= -12 && travel >= -40, `Lamai tent moved ${travel.toFixed(1)} px`);
+          const headline = page.locator(".stay-hero h1");
+          const titleTravel = await photoTravel(headline, 0, 140);
+          assert.ok(titleTravel >= 8 && titleTravel <= 28, `Lamai heading moved ${titleTravel.toFixed(1)} px`);
+          const cutout = page.locator(".stay-hero .art-cut");
+          assert.equal(await translation(140, cutout), await translation(140, heroArtwork), "Lamai cutout stays aligned with the tent");
+        } else {
+          assert.ok(travel >= 70, `${route} moved ${travel.toFixed(1)} px on the first 140 px of scroll`);
+        }
       }
       if (route === "/" && width >= 701) {
         const faqPhoto = page.locator("#questions .faq-image img");
@@ -124,7 +142,7 @@ for (const [engine, width, height] of [
         });
         const background = scene.locator(".drift-art").first();
         const initial = await translation(top, background);
-        const scrolled = await translation(top + distance, background);
+        const scrolled = await translation(top + distance, background, initial);
         assert.notEqual(scrolled, initial, "Story timeline photo motion");
         assert.equal(
           await scene.locator(".year-foreground").evaluate((e) => getComputedStyle(e).translate),
@@ -190,6 +208,10 @@ for (const [engine, width, height] of [
     }
     for (const href of internalLinks) {
       const { pathname, hash } = new URL(href);
+      if (pathname === "/media-licenses.txt") {
+        assert.equal((await page.request.get(href)).status(), 200);
+        continue;
+      }
       assert.ok(sectionsByPage.has(pathname), "Unknown destination: " + href);
       if (hash) assert.ok(sectionsByPage.get(pathname).has(decodeURIComponent(hash.slice(1))), "Missing section: " + href);
     }

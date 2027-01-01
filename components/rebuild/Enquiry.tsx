@@ -1,9 +1,10 @@
 "use client";
-import { useRef, useState, type FormEvent } from "react";
+import { useId, useRef, useState, type FormEvent } from "react";
 export function Enquiry({
   label,
   summary,
   disabled = false,
+  submitHint,
   formId,
   draft,
   onDraftChange,
@@ -21,11 +22,13 @@ export function Enquiry({
     message: string;
   }) => void;
   disabled?: boolean;
+  submitHint?: string;
   done: () => void;
 }) {
   const [error, setError] = useState(""),
     [pending, setPending] = useState(false),
     busy = useRef(false);
+  const hintId = useId();
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (busy.current || disabled) return;
@@ -116,8 +119,17 @@ export function Enquiry({
       </label>
       <small>Preview only. Use test details.</small>
       {error && <p role="alert">{error}</p>}
+      {submitHint && (
+        <small className="enquiry-hint" id={hintId}>
+          {submitHint}
+        </small>
+      )}
       {!formId && (
-        <button className="solid-action" disabled={disabled || pending}>
+        <button
+          className="solid-action"
+          disabled={disabled || pending}
+          aria-describedby={submitHint ? hintId : undefined}
+        >
           {pending ? "Checking…" : label}
         </button>
       )}

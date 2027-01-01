@@ -12,13 +12,15 @@ export function fullItinerary(trip: Trip) {
 
 function TripArt({ trip, expanded }: { trip: Trip; expanded: boolean }) {
   const motion = expanded ? "drift-photo" : "";
+  const sizes = "(max-width: 760px) 90vw, min(40vw, 42rem)";
   return (
     <>
       <Picture
         className={motion}
         photo={{ hash: trip.photo, image: "" }}
         decorative
-        sizes="(max-width: 760px) 90vw, 34vw"
+        sizes={sizes}
+        autoSizes={false}
       />
       <strong className="trip-number" aria-hidden="true">
         {trip.days.length}
@@ -27,7 +29,8 @@ function TripArt({ trip, expanded }: { trip: Trip; expanded: boolean }) {
         photo={{ hash: trip.cutout, image: "" }}
         decorative
         className={["trip-cutout", motion].filter(Boolean).join(" ")}
-        sizes="(max-width: 760px) 90vw, 34vw"
+        sizes={sizes}
+        autoSizes={false}
       />
     </>
   );

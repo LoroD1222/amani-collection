@@ -158,10 +158,7 @@ export function Activities() {
     >
       <div className="row">
         <h2 className="section-arrival">One day on safari</h2>
-        <p>
-          Up before the sun, <br />
-          out until the stars.
-        </p>
+        <p>Up before the sun, out until the stars.</p>
       </div>
       <RotatingCards
         className="panels"

@@ -40,7 +40,9 @@
 }
 .stay-hero[data-stay="amani-lamai-luxury-camp"] {
   height: 72.2222vw;
-  --stay-photo-rest: calc(-50vw + var(--stay-tablet-art-offset));
+  --stay-photo-rest: calc(
+    -50vw + var(--stay-tablet-art-offset) + clamp(0rem, (58rem - 100vw) / 12, 1rem)
+  );
   --stay-photo-top: clamp(
     calc(var(--stay-photo-rest) - 2.75rem),
     calc(100svh - var(--stay-photo-width) * 1530 / 1440 - 4.25rem),
@@ -53,7 +55,7 @@
 }
 .stay-hero[data-stay="amani-lamai-luxury-camp"] h1 {
   left: 2.5076%;
-  top: max(7.25rem, 12.0998%);
+  top: max(8.625rem, 12.0998%);
   width: 95%;
   height: 12.5%;
   font-size: min(9.00752 * var(--type-vw), 8.107rem);
@@ -64,22 +66,26 @@
   left: 0%;
   aspect-ratio: 1440 / 600;
 }
+@media (43.75rem < width <= 60rem) {
+  .stay-hero[data-stay="amani-lamai-luxury-camp"] h1 {
+    top: max(8rem, 12.0998%);
+  }
+}
 .stay-hero[data-stay="amani-farmhouse"] {
   height: 69.4444vw;
-  --stay-photo-top: calc(-65.9% + var(--stay-tablet-art-offset));
+  /* Anchor the roof in the same place when the viewport shortens the hero. */
+  --farmhouse-roof-offset: calc(var(--stay-photo-width) * 873 / 1440);
+  --stay-photo-top: calc(clamp(12.25rem, 6.75rem + 9.75vw, 16rem) - var(--farmhouse-roof-offset));
   --stay-photo-width: 100vw;
 }
 .stay-hero[data-stay="amani-farmhouse"] .art-bg {
   left: 0%;
 }
 .stay-hero[data-stay="amani-farmhouse"] h1 {
-  left: 2.7173%;
-  top: max(7.25rem, 12.8042%);
-  width: 94.6528%;
-  height: 14.5%;
-  font-size: min(10.07306 * var(--type-vw), 9.066rem);
-  width: auto;
-  height: auto;
+  left: var(--g);
+  top: clamp(8.375rem, 10vw, 9.25rem);
+  font-size: min(8 * var(--type-vw), 7.25rem);
+  z-index: 2;
 }
 .stay-hero[data-stay="amani-farmhouse"] .art-cut {
   left: 0%;
@@ -171,7 +177,12 @@
   .stay-hero:is([data-stay="lobo-luxury-lodge"], [data-stay="amani-farmhouse"])::after {
     background:
       linear-gradient(#2724218c, #27242133 22%, transparent 44%),
-      linear-gradient(to top, #272421e0, transparent 38%);
+      linear-gradient(to top, #272421e0, transparent var(--stay-booking-fade, 38%));
+  }
+}
+@media (43.75rem < width <= 60rem) {
+  .stay-hero[data-stay="amani-farmhouse"] {
+    --stay-booking-fade: 55%;
   }
 }
 @media (max-width: 43.75rem) {
@@ -236,23 +247,15 @@
   }
   .stay-hero[data-stay="amani-farmhouse"] {
     height: 194.8718vw;
-    --stay-photo-top: calc(-55.8974vw + clamp(0rem, (24rem - 100vw) / 3.5, 1.125rem));
-    --stay-photo-width: 164.1026vw;
+    --stay-photo-top: calc(max(11rem, 46vw) - var(--farmhouse-roof-offset));
+    --stay-photo-width: 152vw;
   }
-  .stay-hero[data-stay="amani-farmhouse"] .art-bg {
-    left: -20.7692%;
+  .stay-hero[data-stay="amani-farmhouse"] :is(.art-bg, .art-cut) {
+    left: -14%;
   }
   .stay-hero[data-stay="amani-farmhouse"] h1 {
-    left: 5.055%;
-    top: max(5rem, 12.0438%);
-    width: 69.2308%;
-    height: 12.6316%;
-    font-size: calc(12.20513 * var(--type-vw));
-    width: auto;
-    height: auto;
-  }
-  .stay-hero[data-stay="amani-farmhouse"] .art-cut {
-    left: -20.7692%;
+    top: clamp(5.5rem, 23.5vw, 6.5rem);
+    font-size: clamp(2.375rem, 10.5 * var(--type-vw), 3.75rem);
   }
   .stay-hero[data-stay="lobo-luxury-lodge"] {
     height: 194.8718vw;

@@ -35,15 +35,12 @@
 .page-activities .activity-grid [data-activity="2"] .collection-photo {
   --photo-travel: 8%;
   --photo-scale: 1.2;
-  object-position: 53% center;
+  object-position: center 72%;
 }
-.page-activities .activity-photo-credit {
-  display: block;
-  color: #272421d9;
-  margin-bottom: .75rem;
-}
-.page-activities .activity-photo-credit a {
-  text-decoration: underline;
+.page-activities .activity-grid [data-activity="9"] .collection-photo {
+  --photo-travel: 6%;
+  --photo-scale: 1.14;
+  object-position: center;
 }
 .page-activities #itineraries {
   padding: clamp(3.5rem, 6.57vw, 7rem) 0 0;
@@ -74,6 +71,29 @@
 .safari-credit-row .cta {
   margin-left: auto;
   flex-shrink: 0;
+}
+.safari-credit-row .cta.dark > span {
+  padding-inline-end: 0.5rem;
+}
+.safari-credit-row .cta.dark:focus-visible {
+  outline-color: var(--deep);
+  box-shadow: none;
+}
+@media (hover: hover) {
+  .safari-credit-row .cta.dark:hover {
+    background-color: var(--deep);
+  }
+  .safari-credit-row .cta.dark:hover > span {
+    box-shadow: none;
+  }
+  .safari-credit-row .cta.dark:hover > i {
+    background-color: transparent;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .safari-credit-row .cta.dark {
+    transition: background-color 180ms ease-out;
+  }
 }
 .mobile-instruction,
 .mobile-trip-card,
@@ -173,9 +193,6 @@
 .trip-name {
   font: 400 clamp(0.75rem, 1.11 * var(--type-vw), 1.2rem)/1.24 var(--serif);
 }
-.trip-card .trip-copy {
-  inset: auto 1.95vw 7.4vw;
-}
 .trip-copy h3 {
   font-size: clamp(1.45rem, 2.64 * var(--type-vw), 3rem);
   margin: 0.28em 0 0.18em;
@@ -187,12 +204,6 @@
 .trip-copy p,
 .trip-copy small {
   font-size: clamp(0.875rem, 1.18 * var(--type-vw), 1.25rem);
-}
-.trip-card .cta {
-  position: absolute;
-  bottom: 1.94vw;
-  left: 1.94vw;
-  z-index: 3;
 }
 .safari-itineraries .route-preview {
   --map-label-clay: #b4602a;
@@ -285,12 +296,10 @@
 }
 .safari-itineraries .day-picker button {
   background: transparent;
-  min-width: clamp(1.5rem, 2.08vw, 2.5rem);
-  min-height: clamp(1.5rem, 2.08vw, 2.5rem);
   font-size: clamp(0.8rem, 1.04 * var(--type-vw), 1.1rem);
 }
 .safari-itineraries .day-picker button[aria-pressed="true"] {
-  background: var(--map-label-clay);
+  background: var(--button);
 }
 .safari-itineraries .day-picker button:not([aria-pressed="true"]) {
   color: #272421b3;
@@ -345,6 +354,37 @@
   }
 }
 @media (min-width: 761px) {
+  .trip-card[data-open="true"] {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: clamp(0.625rem, 1.4vw, 1.375rem);
+    padding: clamp(0.75rem, 1.95vw, 2.5rem);
+  }
+  .trip-card :is(.trip-copy, .cta) {
+    position: relative;
+    inset: auto;
+    min-width: 0;
+  }
+  .trip-card .cta {
+    align-self: flex-start;
+    max-width: 100%;
+    z-index: 3;
+  }
+  .trip-card .cta > span {
+    display: grid;
+    min-width: 0;
+    padding-inline: clamp(0.625rem, 1.5vw, 1.375rem);
+    white-space: normal;
+    text-align: center;
+  }
+  .trip-card .cta > i {
+    flex: none;
+  }
+  .page-activities .safari-itineraries .route-preview {
+    margin-top: 0.75rem;
+    background-color: var(--cream);
+  }
   .safari-itineraries .day-reading p {
     opacity: 0.8;
   }
@@ -721,10 +761,6 @@
     height: 110%;
     top: -7.2%;
     left: -32.72%;
-  }
-  .activity-grid[data-complete="true"] button[data-activity="9"] img {
-    width: 256.14%;
-    left: -103.69%;
   }
 }
 

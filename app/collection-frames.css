@@ -169,8 +169,8 @@
   )[open] {
   justify-items: end;
 }
-.collection-dialog[data-audit-overlay="restaurant-details"][open] {
-  background: #242320;
+.collection-dialog[data-audit-overlay="restaurant-details"]::backdrop {
+  background: rgb(39 36 33 / 26%);
 }
 [data-audit-overlay="activity-details"]::backdrop {
   background: rgb(25 22 18 / 68%);
@@ -724,11 +724,6 @@
 [data-audit-overlay="activity-details"] .fact-grid {
   gap: 0.75rem 1.125rem;
   margin: 0 0 1rem;
-}
-[data-audit-overlay="restaurant-details"]
-  .collection-panel
-  > .restaurant-dialog-photo > .collection-photo {
-  object-position: center bottom;
 }
 [data-audit-overlay="restaurant-details"] .panel-copy > p {
   margin: 0.75rem 0;
@@ -1569,8 +1564,7 @@
 #itineraries .route-cards > button[aria-pressed="true"] {
   flex-grow: 4.8;
 }
-.route-cards strong,
-.route-cards span {
+.route-cards > button :is(strong, span) {
   position: relative;
   z-index: 1;
   display: block;
@@ -1729,6 +1723,7 @@
   font-size: clamp(0.8125rem, 1 * var(--type-vw), 1.125rem);
 }
 .route-preview .day-picker {
+  --day-button-size: clamp(1.5625rem, 2.08vw, 2.5rem);
   display: flex;
   flex-wrap: wrap;
   gap: 0.1875rem;
@@ -1742,6 +1737,17 @@
   min-width: 1.5625rem;
   min-height: 1.5625rem;
   padding: 0.125rem 0.25rem;
+}
+.route-preview .day-picker button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--day-button-size);
+  height: var(--day-button-size);
+  padding: 0;
+  text-align: center;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 .route-preview .day-picker button[aria-pressed="true"] {
   color: white;
@@ -1826,7 +1832,9 @@
   .day-reading strong {
     padding-right: 0;
   }
-  .route-preview .day-picker button,
+  .route-preview .day-picker {
+    --day-button-size: 2.125rem;
+  }
   .day-arrows button {
     min-width: 2.125rem;
     min-height: 2.125rem;

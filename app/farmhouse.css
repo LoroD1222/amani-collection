@@ -24,23 +24,37 @@ button:has(> .carousel-arrow:only-child) {
   --farm-edge: var(--content-gutter, var(--g));
   --farm-space: clamp(3.75rem, 7.64vw, 6.875rem);
 }
+.farmhouse-stay .overview-photos .collection-photo {
+  --photo-travel: 5%;
+  --photo-scale: 1.12;
+}
+.farmhouse-stay .overview-photos > button:first-child > .collection-photo {
+  --photo-travel: 0%;
+  --photo-scale: 1;
+  animation: none;
+  transform: none;
+}
+.farmhouse-stay .overview-photos button:nth-child(2) img {
+  object-position: 62% 38%;
+}
 .farmhouse-stay #overview .fact-grid div:nth-child(1) {
-  --amenity: url("/media/farmhouse/pool.png");
+  --amenity: url("/media/farmhouse/pool.svg");
 }
 .farmhouse-stay #overview .fact-grid div:nth-child(2) {
-  --amenity: url("/media/farmhouse/golf.png");
+  --amenity: url("/media/farmhouse/golf.svg");
 }
 .farmhouse-stay #overview .fact-grid div:nth-child(3) {
-  --amenity: url("/media/farmhouse/cycling.png");
+  --amenity: url("/media/farmhouse/cycling.svg");
 }
 .farmhouse-stay #overview .fact-grid div:nth-child(4) {
-  --amenity: url("/media/farmhouse/meals.png");
+  --amenity: url("/media/farmhouse/meals.svg");
 }
 .farmhouse-stay #overview .fact-grid div:nth-child(5) {
-  --amenity: url("/media/farmhouse/palm.png");
+  --amenity: url("/media/farmhouse/palm.svg");
 }
 .farmhouse-stay #overview .fact-grid div:nth-child(6) {
-  --amenity: url("/media/farmhouse/fire.png");
+  --amenity: url("/media/lamai/fireplace.svg");
+  background-size: auto clamp(1.875rem, 3.9vw, 3.5rem);
 }
 .lodge-features #overview .overview-grid:last-child .fact-grid dd {
   font: 1rem/1.5 var(--sans);
@@ -303,13 +317,6 @@ button:has(> .carousel-arrow:only-child) {
 .lodge-features .faq-split summary::-webkit-details-marker {
   display: none;
 }
-.lodge-features .faq-split summary:after {
-  content: "+";
-  font: 1.5rem var(--sans);
-}
-.lodge-features .faq-split details[open] summary:after {
-  content: "−";
-}
 .lodge-features .faq-split details p {
   margin-top: 0.75rem;
 }
@@ -544,6 +551,20 @@ button:has(> .carousel-arrow:only-child) {
   }
   .lodge-features #other-stays h2 {
     font-size: clamp(2.75rem, 12 * var(--type-vw), 4rem);
+  }
+}
+
+@media (max-width: 47.5rem) {
+  .farmhouse-stay #overview .stay-pad > .overview-photos {
+    height: auto;
+    aspect-ratio: auto;
+    grid-template-rows: auto auto;
+  }
+  .farmhouse-stay .overview-photos > button {
+    aspect-ratio: 4 / 3;
+  }
+  .farmhouse-stay .overview-photos > button:first-child {
+    aspect-ratio: 1440 / 962;
   }
 }
 

@@ -347,10 +347,10 @@
       1100
     ]
   },
-  "review-safari-bar": {
-    "width": 1100,
-    "height": 1467,
-    "widths": [360, 720, 1100]
+  "review-lodge-guest": {
+    "width": 720,
+    "height": 788,
+    "widths": [360, 720]
   },
   "review-coffee-tour": {
     "width": 1100,

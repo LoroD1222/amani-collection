@@ -5635,12 +5635,12 @@
     ],
     "photos": [
      {
-      "image": "Photo: reading by the pool",
-      "hash": "589f41dcc7ce0d7e1bba357b56ac97c398991687"
+      "image": "Photo: the Farmhouse and pool",
+      "hash": "ac0e5277ccb61447ee76e1f5b6817be6ed228d44"
      },
      {
-      "image": "Photo: the Farmhouse",
-      "hash": "a2ca75947378bd0437fa8a246549cbbbdff68f73"
+      "image": "Photo: reading by the pool",
+      "hash": "589f41dcc7ce0d7e1bba357b56ac97c398991687"
      },
      {
       "image": "Photo: the living room",
@@ -6233,6 +6233,30 @@
     }
    ],
    "gallery": [
+    {
+     "name": "Photo=The Farmhouse and pool",
+     "text": [
+      "The Farmhouse and pool"
+     ],
+     "photos": [
+      {
+       "image": "Photo",
+       "hash": "ac0e5277ccb61447ee76e1f5b6817be6ed228d44"
+      }
+     ]
+    },
+    {
+     "name": "Photo=The Farmhouse from the garden",
+     "text": [
+      "The Farmhouse from the garden"
+     ],
+     "photos": [
+      {
+       "image": "Photo",
+       "hash": "a2ca75947378bd0437fa8a246549cbbbdff68f73"
+      }
+     ]
+    },
     {
      "name": "Photo=By the pool",
      "text": [

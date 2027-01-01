@@ -114,7 +114,7 @@ function Counter({
         disabled={value <= min}
         onClick={() => change(value - 1)}
       >
-        −
+        <Icon name="less" size={18} />
       </button>
       <output aria-label={label}>{value}</output>
       <button
@@ -122,7 +122,7 @@ function Counter({
         disabled={value >= max}
         onClick={() => change(value + 1)}
       >
-        +
+        <Icon name="more" size={18} />
       </button>
     </div>
   );
