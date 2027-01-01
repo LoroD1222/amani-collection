@@ -10,6 +10,10 @@
     --photo-travel: 10%;
     --photo-scale: 1.22;
   }
+  .new-stay .excursions .drift-photo {
+    --photo-travel: 4%;
+    --photo-scale: 1.1;
+  }
   .collection-home {
     --photo-exit-easing: cubic-bezier(.3, .51, .64, 1);
   }

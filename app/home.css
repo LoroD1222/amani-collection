@@ -140,9 +140,6 @@
   background: linear-gradient(#18131042, transparent 43%);
 }
 @media (max-width: 43.75rem) {
-  .collection-home .stage:has(.scene.lobo-camp.current) .hero-bottom {
-    bottom: max(1.5rem, calc(100% + var(--bar) - 100svh + 0.5rem));
-  }
   .collection-home .scene.lobo-camp .land {
     object-position: 35% bottom;
   }

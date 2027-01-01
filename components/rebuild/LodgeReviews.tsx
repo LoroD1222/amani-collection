@@ -1,5 +1,6 @@
 import { Action, Tripadvisor } from "../Media";
 import { Picture } from "./Picture";
+import { featurePhotoCrops } from "./photo-crops";
 import type { Section } from "./model";
 
 export function LodgeReviews({
@@ -21,6 +22,7 @@ export function LodgeReviews({
         <Picture
           photo={section.photos[0]}
           className={safariLodge ? "drift-art" : "drift-photo"}
+          crops={featurePhotoCrops}
         />
         <div>
           <h2>{title}</h2>

@@ -4,13 +4,22 @@
 .lobo-camp-stay .illustrated-amenities .fact-grid > :nth-child(6) {
   --amenity: url("/media/lobo-camp/sunset-deck.svg");
 }
-.lobo-camp-stay .days-wall {
-  background: #f0ebe1;
-  color: var(--ink);
-}
 .lobo-camp-stay .excursions button {
   background-color: var(--ink);
   color: var(--paper);
+}
+.lobo-camp-stay .excursions button::after {
+  background: linear-gradient(
+    #27242199,
+    transparent 28% 53%,
+    #27242170 72%,
+    var(--ink) 97%
+  );
+}
+@media (min-width: 47.5625rem) and (max-width: 64rem) {
+  .lobo-camp-stay .excursions button[aria-pressed="false"] {
+    flex-basis: 0;
+  }
 }
 .lobo-camp-stay #whats-included .scene-feature {
   color: var(--ink);
@@ -83,40 +92,36 @@
   color: var(--paper);
 }
 .lobo-camp-stay .camp-opening .big-scene {
-  aspect-ratio: 1440 / 1080;
+  aspect-ratio: 16 / 9;
   min-height: 0;
   align-items: flex-start;
-  padding: 7.2vw var(--farm-edge) 0;
+  padding: clamp(2rem, 5vw, 5rem) var(--farm-edge) 0;
 }
-.lobo-camp-stay .camp-opening .big-scene img {
-  height: 200%;
-  top: -67.6%;
+.lobo-camp-stay .camp-opening .collection-photo {
+  object-position: center 78%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lobo-camp-stay .camp-opening .drift-photo {
+    --photo-travel: 3%;
+    --photo-scale: 1.08;
+  }
 }
 .lobo-camp-stay .camp-opening .big-scene::after {
   background:
-    linear-gradient(
-      var(--ink),
-      #272421f2 6%,
-      #272421cc 16%,
-      #2724218c 29%,
-      #27242138 45%,
-      transparent 65%
-    ),
-    linear-gradient(transparent 59%, #27242173 76%, var(--ink));
+    linear-gradient(#272421c7, #27242163 24%, transparent 48%),
+    linear-gradient(transparent 86%, var(--ink));
 }
 .lobo-camp-stay .camp-opening h2 {
   margin: 0;
-  font-size: calc(11.68 * var(--type-vw));
+  font-size: clamp(3.25rem, 7.5vw, 8rem);
   line-height: 1;
   letter-spacing: -0.03em;
 }
 .camp-opening-copy {
-  position: absolute;
-  bottom: 6.85%;
-  inset-inline: var(--farm-edge);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.67vw;
+  gap: 1.5rem;
+  padding: 1.25rem var(--farm-edge) clamp(2.5rem, 5vw, 4.5rem);
 }
 .camp-opening-copy > p {
   max-width: 32ch;
@@ -143,9 +148,6 @@
   .lobo-camp-stay #overview h2 {
     font-size: calc(6.54 * var(--type-vw));
     letter-spacing: -0.02em;
-  }
-  .lobo-camp-stay .camp-opening h2 {
-    font-size: calc(11.5 * var(--type-vw));
   }
   .lobo-camp-stay .overview-photos button:first-child img {
     object-position: 50% 73%;
@@ -197,28 +199,14 @@
     padding: 0.75rem var(--g) 2.75rem;
   }
   .lobo-camp-stay .camp-opening .big-scene {
-    aspect-ratio: 390/480;
-    padding: 15vw var(--g) 0;
-  }
-  .lobo-camp-stay .camp-opening .big-scene img {
-    inset: -18.75% auto auto -10.26%;
-    width: 123.08%;
-    height: 150%;
-    max-width: none;
-  }
-  .lobo-camp-stay .camp-opening .big-scene::after {
-    background:
-      linear-gradient(var(--paper), #faf8f4a6 19%, transparent 47%),
-      linear-gradient(transparent 60%, var(--ink));
+    aspect-ratio: 4 / 5;
+    padding-inline: var(--g);
   }
   .lobo-camp-stay .camp-opening h2 {
-    color: var(--ink);
-    font-size: calc(18.46 * var(--type-vw));
-    max-width: 8ch;
+    font-size: clamp(2.375rem, 11.25vw, 4.5rem);
+    max-width: 11ch;
   }
   .camp-opening-copy {
-    position: static;
-    display: grid;
     grid-template-columns: 1fr;
     gap: 0.5rem;
     padding: 1.25rem var(--g) 3.5rem;

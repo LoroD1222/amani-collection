@@ -840,7 +840,7 @@
   min-height: clamp(36.25rem, 68vw, 75rem);
 }
 .closing-art,
-.closing-art > .collection-photo {
+.closing-art .collection-photo {
   position: absolute;
   inset: 0;
 }

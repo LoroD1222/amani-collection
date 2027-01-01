@@ -30,3 +30,21 @@ Each section uses `[data-audit-section="ID"]` where ID is the first column below
 - The four review cards are from the later Figma frame. The [Tripadvisor listing](https://www.tripadvisor.com/Hotel_Review-g23352548-d20183642-Reviews-Amani_Safari_Lodge-Olorieni_Arusha_Arusha_Region.html) corroborates the rating. Its indexed review total differed from 203, so neither that count nor the award is shown. One [October 2025 excerpt](https://www.tripadvisor.com/Hotel_Review-g23352548-d20183642-Reviews-or30-Amani_Safari_Lodge-Olorieni_Arusha_Arusha_Region.html) was independently located. Confirm source URLs and reuse rights for all quotes and guest photographs before launch. Reconfirm quoted rates, inclusions, check-in policies and both December 2026 Lobo statuses before publication.
 
 The Lake Natron sunrise image used in Activities and the itinerary day cards is distributed under the standard Unsplash License. [Source image](https://unsplash.com/photos/CzjRYNAMaN0), [license](https://unsplash.com/license).
+
+## Lobo Camp activity photography
+
+The five Lobo Camp activity cards use AVIF crops of Amani’s supplied photos from the “Lobo Camp, where to go” component. The crops retain the original subjects and keep each one in frame as its card expands. [Figma component](https://www.figma.com/design/kdqktcMqSfhAqtr56ZStRY/amani-collections?node-id=548-10451)
+
+| Card | Original asset ID |
+| --- | --- |
+| Game drives | `81ffa284d4de111f131103e4c8008f2d3011a3be` |
+| Night drives | `d4d428a8688fe299630576a19dbf7816ea6ff993` |
+| Walking safaris | `31bad8e76105a40e77c4638cf881320666bc05c8` |
+| The Mara River | `c2b878f4725385ae295afc25deef4da2fea69668` |
+| Central Serengeti | `560a8dddca065024489284db65151ae9d2da57e5` |
+
+## Responsive photo exports
+
+The larger WebP variants retain the asset IDs of their Amani-supplied originals. The Eserian closing banner uses a phone crop of the same lion photograph, asset `0a65ab69f6ba7a0218ee7bec803ad674dca783b8`. [Figma asset inventory](https://www.figma.com/design/kdqktcMqSfhAqtr56ZStRY/amani-collections)
+
+Itinerary stops with a larger photo already assigned to their destination reuse that photo in place of the 300-pixel design exports.

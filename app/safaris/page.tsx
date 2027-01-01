@@ -55,8 +55,9 @@ export default async function Page({ searchParams }: PageProps<"/safaris">) {
             <div className="safari-canvas">
               <picture>
                 <source
-                  media="(max-width: 600px)"
-                  srcSet="/media/safari-track-800.webp"
+                  type="image/webp"
+                  srcSet="/media/safari-track-800.webp 800w, /media/safari-track-1600.webp 1600w"
+                  sizes="(max-width: 600px) 48rem, 112vw"
                 />
                 <img
                   fetchPriority="high"

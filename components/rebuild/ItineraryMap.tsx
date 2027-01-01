@@ -68,7 +68,9 @@ function DayPhoto({ state, mobile = false }: { state: MapState; mobile?: boolean
       className={className}
       style={dayPhotoStyles[state.photo]}
       photo={{ hash: state.photo, image: "" }}
-      sizes={mobile ? "min(73.33vw, 24rem)" : "22vw"}
+      crops={mobile
+        ? [{ width: "min(73.33vw, 24rem)", height: "min(45.13vw, 15rem)" }]
+        : [{ width: "22vw", height: "18vw" }]}
     />
   );
 }

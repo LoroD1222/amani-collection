@@ -13,9 +13,26 @@ import { whatsApp } from "../content";
 import { months } from "../trip";
 import { CarouselArrow, Action, Icon } from "../Media";
 import { Overlay, Confirmation, Gallery } from "./Overlay";
-import { Picture } from "./Picture";
+import { Picture, PictureSource, type PhotoCrop } from "./Picture";
+import { featurePhotoCrops, roomPhotoCrops } from "./photo-crops";
 import { Enquiry } from "./Enquiry";
 import type { Option, PhotoSlot, Section } from "./model";
+
+const excursionCrops: readonly PhotoCrop[] = [
+  { media: "(max-width: 43.75rem)", width: "74.36vw", height: "102.56vw", scale: 1.1 },
+  { width: "40vw", height: "39vw", scale: 1.1 },
+];
+
+const overviewCrops: readonly PhotoCrop[][] = [
+  [
+    { media: "(max-width: 43.75rem)", width: "90vw", height: "75vw", scale: 1.18 },
+    { width: "65vw", height: "46vw", scale: 1.22 },
+  ],
+  [
+    { media: "(max-width: 43.75rem)", width: "44vw", height: "34vw", scale: 1.18 },
+    { width: "32vw", height: "23vw", scale: 1.22 },
+  ],
+];
 
 const Booking = createContext({
   open: () => {},
@@ -351,7 +368,7 @@ export function Rooms({
               aria-hidden={i !== b.room}
               data-veranda={option.name === "Tent=Your veranda" || undefined}
             >
-              <Picture photo={option.photos[0]} className="drift-photo" />
+              <Picture photo={option.photos[0]} className="drift-photo" crops={roomPhotoCrops} />
             </div>
           ))}
         </div>
@@ -504,18 +521,15 @@ export function Photos({
           >
             {(i === 2 && mobileAlternate) || (i === 0 && mobileCover) ? (
               <picture>
-                <source
+                <PictureSource
                   media="(max-width:43.75rem)"
-                  srcSet={
-                    "/media/collection/" +
-                    (i === 0 ? mobileCover : mobileAlternate)?.hash +
-                    "-480.webp"
-                  }
+                  photo={i === 0 ? mobileCover : mobileAlternate}
+                  crops={overviewCrops[i === 0 ? 0 : 1]}
                 />
-                <Picture photo={p} className="drift-photo" sizes="(max-width: 700px) 84vw, 65vw" />
+                <Picture photo={p} className="drift-photo" crops={overviewCrops[i === 0 ? 0 : 1]} />
               </picture>
             ) : (
-              <Picture photo={p} className="drift-photo" sizes="(max-width: 700px) 84vw, 65vw" />
+              <Picture photo={p} className="drift-photo" crops={overviewCrops[i === 0 ? 0 : 1]} />
             )}
             {i === 0 && artCaption && (
               <small className="art-caption">{artCaption}</small>
@@ -651,10 +665,7 @@ export function FeatureOptions({
                 <Picture
                   className="drift-photo"
                   photo={v.photos[i]}
-                  autoSizes={lobo !== "lodge"}
-                  sizes={lobo === "lodge"
-                    ? `(max-width: 47.5rem) 100vw, ${i === 0 ? "min(92vw, 95rem)" : "min(62vw, 64rem)"}`
-                    : undefined}
+                  crops={excursionCrops}
                 />
                 <small>{v.text[at - 1]}</small>
                 <div>
@@ -678,7 +689,7 @@ export function FeatureOptions({
     return (
       <div className="food-feature">
         <div className="big-scene depth-track">
-          <Picture className="drift-photo" photo={section.photos[0]} />
+          <Picture className="drift-photo" photo={section.photos[0]} crops={featurePhotoCrops} />
           <div>
             <h2>{section.text[0]}</h2>
           </div>
@@ -806,6 +817,7 @@ export function FeatureOptions({
             key={selected}
             className={map ? "" : layered ? "drift-art" : "drift-photo"}
             photo={active.photos[0] || section.photos[0]}
+            crops={group === "included" && !layered ? featurePhotoCrops : undefined}
           />
         )}
         <h2>

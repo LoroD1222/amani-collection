@@ -3,7 +3,7 @@ import { useRef, useState, useSyncExternalStore } from "react";
 import { Menu } from "../Hero";
 import { CarouselArrow, Action, Icon, Photo, SafariLogo } from "../Media";
 import { whatsApp } from "../content";
-import { Picture } from "./Picture";
+import { Picture, PictureSource, type PhotoCrop } from "./Picture";
 import { Overlay } from "./Overlay";
 import wall from "./activity-wall.json";
 import { TripCards } from "./TripCards";
@@ -13,6 +13,10 @@ import dining from "./dining.json";
 const photo = (hash: string, image: string) => ({ hash, image });
 const diningSlugs = ["olduvai", "safari-lodge", "farmhouse", "eserian"];
 const diningWideLayout = "(min-width: 47.5625rem)";
+const restaurantCrops: readonly PhotoCrop[] = [
+  { media: "(max-width: 47.5rem)", width: "94vw", height: "clamp(22.5rem, 110.26vw, 33.75rem)", scale: 1.06 },
+  { width: "66vw", height: "46vw", scale: 1.06 },
+];
 
 function subscribeDiningLayout(notify: () => void) {
   const query = matchMedia(diningWideLayout);
@@ -85,16 +89,23 @@ export function Activities() {
                     setItem(i);
                   }}
                 >
-                  <Picture
-                    className="drift-photo"
-                    photo={photo(c.hash, "")}
-                    priority={i === 0}
-                    sizes={
-                      c.hash === "lake-natron-sunrise"
-                        ? "(max-width:47.5rem) 95vw, 60vw"
-                        : "(max-width:43.75rem) 50vw, 40vw"
-                    }
-                  />
+                  <picture>
+                    <PictureSource
+                      media="(max-width: 47.5rem)"
+                      photo={photo(c.hash, "")}
+                      crops={[
+                        filter === "Everything" && i % 3 === 0
+                          ? { width: "94vw", height: "67.69vw", scale: 1.22 }
+                          : { width: "48vw", height: "59.49vw", scale: 1.18 },
+                      ]}
+                    />
+                    <Picture
+                      className="drift-photo"
+                      photo={photo(c.hash, "")}
+                      priority={i === 0}
+                      sizes={i === 0 ? "max(55vw, 53rem)" : "40vw"}
+                    />
+                  </picture>
                   <div>
                     <h2>{c.name}</h2>
                     <small>{c.note}</small>
@@ -256,7 +267,7 @@ export function Dining() {
                   }}
                 >
                   <Picture
-                    sizes="(max-width:43.75rem) 145vw, (max-width:47.5rem) 100vw, 62vw"
+                    crops={restaurantCrops}
                     className="drift-photo"
                     photo={photo(c.hash, "")}
                     priority={i === 0}

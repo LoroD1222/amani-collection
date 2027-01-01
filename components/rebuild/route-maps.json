@@ -218,8 +218,7 @@
             "MG",
             "AM"
           ],
-          "photo": "1a92c443ae5b4ebcf9c6dedfd6e30ff40c78fc1f",
-          "localPhoto": true
+          "photo": "6c723f716226f1333b7552a68c1e97b11415e40b"
         }
       ]
     },
@@ -341,8 +340,7 @@
             "MG",
             "GE"
           ],
-          "photo": "28fd4b03db439b27a3ea27930b6f6daf65219cc5",
-          "localPhoto": true
+          "photo": "283f10206093b8825755dbfb476f53a94d247896"
         },
         {
           "node": "364:3645",
@@ -467,8 +465,7 @@
             "MG",
             "GE"
           ],
-          "photo": "adb2a08d10070cd899eb5e93b1bf0516a9bef5cd",
-          "localPhoto": true
+          "photo": "283f10206093b8825755dbfb476f53a94d247896"
         },
         {
           "node": "364:3927",
@@ -649,8 +646,7 @@
             "FA",
             "AM"
           ],
-          "photo": "1a92c443ae5b4ebcf9c6dedfd6e30ff40c78fc1f",
-          "localPhoto": true
+          "photo": "6c723f716226f1333b7552a68c1e97b11415e40b"
         },
         {
           "node": "364:4247",
@@ -834,8 +830,7 @@
             "MG",
             "GE"
           ],
-          "photo": "adb2a08d10070cd899eb5e93b1bf0516a9bef5cd",
-          "localPhoto": true
+          "photo": "283f10206093b8825755dbfb476f53a94d247896"
         },
         {
           "node": "364:4944",
@@ -848,8 +843,7 @@
             "MG",
             "AM"
           ],
-          "photo": "28fd4b03db439b27a3ea27930b6f6daf65219cc5",
-          "localPhoto": true
+          "photo": "283f10206093b8825755dbfb476f53a94d247896"
         },
         {
           "node": "364:5026",
@@ -857,8 +851,7 @@
           "legs": [
             "AZ"
           ],
-          "photo": "3442c41d242690c638240001635196f6da527b08",
-          "localPhoto": true
+          "photo": "e42728458d3573b44b3b325b2c47eaac09d56647"
         },
         {
           "node": "364:5104",
@@ -870,8 +863,7 @@
           "node": "364:5180",
           "active": "Zanzibar",
           "legs": [],
-          "photo": "3442c41d242690c638240001635196f6da527b08",
-          "localPhoto": true
+          "photo": "e42728458d3573b44b3b325b2c47eaac09d56647"
         }
       ]
     },
@@ -1020,8 +1012,7 @@
           "node": "364:5438",
           "active": "Tarangire",
           "legs": [],
-          "photo": "6a068b484a0b7c17d2a7c85c29095e830a39aab2",
-          "localPhoto": true
+          "photo": "890da6eabd5531b8462a4b483dc9ea3fdaeecbb1"
         },
         {
           "node": "364:5526",
@@ -1038,8 +1029,7 @@
             "MG",
             "GE"
           ],
-          "photo": "1a92c443ae5b4ebcf9c6dedfd6e30ff40c78fc1f",
-          "localPhoto": true
+          "photo": "283f10206093b8825755dbfb476f53a94d247896"
         },
         {
           "node": "364:5708",
@@ -1070,8 +1060,7 @@
             "SB",
             "BL"
           ],
-          "photo": "876955c64322663c1cc4ef299fb79e9792305690",
-          "localPhoto": true
+          "photo": "c2b878f4725385ae295afc25deef4da2fea69668"
         },
         {
           "node": "364:5978",
@@ -1079,8 +1068,7 @@
           "legs": [
             "LA"
           ],
-          "photo": "873cb9c65cbdb419436297490a25932827994ef1",
-          "localPhoto": true
+          "photo": "545988d01328ff92acc0a031d93a7c4b1146f4f9"
         }
       ]
     },
@@ -1332,8 +1320,7 @@
           "legs": [
             "AZ"
           ],
-          "photo": "3442c41d242690c638240001635196f6da527b08",
-          "localPhoto": true
+          "photo": "e42728458d3573b44b3b325b2c47eaac09d56647"
         },
         {
           "node": "364:7041",
@@ -1560,8 +1547,7 @@
           "legs": [
             "AT"
           ],
-          "photo": "6a068b484a0b7c17d2a7c85c29095e830a39aab2",
-          "localPhoto": true
+          "photo": "890da6eabd5531b8462a4b483dc9ea3fdaeecbb1"
         },
         {
           "node": "364:7392",
@@ -1584,8 +1570,7 @@
           "node": "364:7638",
           "active": "Tarangire",
           "legs": [],
-          "photo": "3847b2b70e046df28bbd64592968319a57eacaf2",
-          "localPhoto": true
+          "photo": "890da6eabd5531b8462a4b483dc9ea3fdaeecbb1"
         },
         {
           "node": "364:7758",
@@ -1885,8 +1870,7 @@
           "node": "364:8886",
           "active": "Tarangire",
           "legs": [],
-          "photo": "3847b2b70e046df28bbd64592968319a57eacaf2",
-          "localPhoto": true
+          "photo": "890da6eabd5531b8462a4b483dc9ea3fdaeecbb1"
         },
         {
           "node": "364:9013",
@@ -1910,8 +1894,7 @@
           "node": "364:9275",
           "active": "Central Serengeti",
           "legs": [],
-          "photo": "876955c64322663c1cc4ef299fb79e9792305690",
-          "localPhoto": true
+          "photo": "560a8dddca065024489284db65151ae9d2da57e5"
         },
         {
           "node": "364:9402",
@@ -1976,8 +1959,7 @@
           "legs": [
             "YA"
           ],
-          "photo": "873cb9c65cbdb419436297490a25932827994ef1",
-          "localPhoto": true
+          "photo": "545988d01328ff92acc0a031d93a7c4b1146f4f9"
         },
         {
           "node": "364:10307",
@@ -1985,8 +1967,7 @@
           "legs": [
             "AZ"
           ],
-          "photo": "3442c41d242690c638240001635196f6da527b08",
-          "localPhoto": true
+          "photo": "e42728458d3573b44b3b325b2c47eaac09d56647"
         },
         {
           "node": "364:10436",

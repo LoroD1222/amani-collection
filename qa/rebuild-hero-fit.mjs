@@ -13,8 +13,10 @@ for (const engine of ["chromium", "webkit"]) {
     for (const [width, height] of [
       [320, 568],
       [360, 800],
+      [375, 667],
       [390, 844],
       [430, 932],
+      [667, 375],
       [768, 1024],
       [844, 390],
       [1024, 768],
@@ -94,11 +96,13 @@ for (const engine of ["chromium", "webkit"]) {
         if (route === "/") {
           expectFit(metrics.heroHeight > height, id + " hero height " + metrics.heroHeight);
           expectFit(metrics.pickerGap >= 0, id + " picker overlaps controls");
-        } else if (height >= 568)
+        }
+        if (width <= 700 || height <= 448 || route !== "/") {
           expectFit(
             metrics.bottomGap >= -1,
             id + " action " + metrics.bottomGap,
           );
+        }
         receipts.push({ engine, width, height, route, slide, ...metrics });
       }
       for (let i = 0; i < 6; i++) {
@@ -114,7 +118,12 @@ for (const engine of ["chromium", "webkit"]) {
         );
         const photoFade = await page.locator(".scene.current > picture > .land")
           .evaluate((photo) => getComputedStyle(photo).maskImage);
-        assert.match(photoFade, /linear-gradient/, `${engine} ${width} slide ${i} photo fades at its lower edge`);
+        if (i === 5) {
+          // Lobo Camp uses the full photo and a separate gradient over it.
+          assert.equal(photoFade, "none");
+        } else {
+          assert.match(photoFade, /linear-gradient/, `${engine} ${width} slide ${i} photo fades at its lower edge`);
+        }
         // Cutout bounds measured in the original 1440-wide photos.
         const expected = [[0, 656, 1440], null, [380, 145, 842], [445, 268, 500]][i];
         const roof = await checkRoof();

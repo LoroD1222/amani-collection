@@ -2,6 +2,7 @@
 import { useRef, useState } from "react";
 import { CarouselArrow, Action } from "../Media";
 import { Picture } from "./Picture";
+import { featurePhotoCrops } from "./photo-crops";
 import type { Option, Section } from "./model";
 
 export function StayDishes({
@@ -48,7 +49,11 @@ export function StayDishes({
   return (
     <div className="food-feature">
       <div className="big-scene depth-track" data-drift-exit={layered ? "panel" : undefined}>
-        <Picture className={layered ? "drift-art" : "drift-photo"} photo={section.photos[0]} />
+        <Picture
+          className={layered ? "drift-art" : "drift-photo"}
+          photo={section.photos[0]}
+          crops={featurePhotoCrops}
+        />
         <div>
           <h2>{section.text[0]}</h2>
         </div>

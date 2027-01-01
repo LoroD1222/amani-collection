@@ -20,7 +20,8 @@ import "@/app/lobo-lodge.css";
 import "@/app/lobo-camp.css";
 import catalog from "./stays.json";
 import { anchor, type StayDesign, type Section } from "./model";
-import { Picture } from "./Picture";
+import { Picture, PictureSource } from "./Picture";
+import { featurePhotoCrops, relatedStayCrops } from "./photo-crops";
 import {
   StayControls,
   Book,
@@ -62,7 +63,7 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
     return (
       <div className="camp-opening">
         <div className="big-scene depth-track">
-          <Picture photo={s.photos[0]} className="drift-photo" />
+          <Picture photo={s.photos[0]} className="drift-photo" crops={featurePhotoCrops} />
           <h2>{t[0]}</h2>
         </div>
         <div className="camp-opening-copy">
@@ -80,7 +81,7 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
     return (
       <>
         <div className="big-scene lobo-view depth-track">
-          <Picture photo={s.photos[0]} className="drift-photo" />
+          <Picture photo={s.photos[0]} className="drift-photo" crops={featurePhotoCrops} />
           <h2>{t[0]}</h2>
           <Book label={t[1]} />
         </div>
@@ -245,6 +246,7 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
               <Picture
                 className="drift-photo"
                 photo={s.photos.find((ph) => ph.image.includes(p.name))}
+                crops={relatedStayCrops}
               />
               <div>
                 <small>{p.area}</small>
@@ -319,7 +321,23 @@ function SectionBody({ s, stay }: { s: Section; stay: StayDesign }) {
     return (
       <div className="big-scene stay-closing depth-track">
         <div className="closing-art">
-          <Picture photo={s.photos[0]} className="drift-photo" />
+          {eserian ? (
+            <picture>
+              <PictureSource
+                media="(max-width: 43.75rem)"
+                photo={{ hash: "eserian-lion-closing", image: "" }}
+                sizes="145vw"
+              />
+              <Picture photo={s.photos[0]} className="drift-photo" autoSizes={false} sizes="170vw" />
+            </picture>
+          ) : (
+            <Picture
+              photo={s.photos[0]}
+              className="drift-photo"
+              autoSizes={!safariLodge}
+              sizes={safariLodge ? "(max-width: 700px) 165vw, 124vw" : "100vw"}
+            />
+          )}
         </div>
         {/closing picture|ready when you are/i.test(s.name) && (
           <span className="closing-mark">

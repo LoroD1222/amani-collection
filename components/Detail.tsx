@@ -71,7 +71,11 @@ export function Cover({
         name={photo}
         priority
         sizes={
-          photo === "balloonSky" ? "(max-width: 43.75rem) 100vw, 135vw" : "100vw"
+          photo === "thanks"
+            ? "(max-width: 43.75rem) 290vw, 120vw"
+            : photo === "balloonSky"
+              ? "(max-width: 43.75rem) 100vw, 135vw"
+              : "100vw"
         }
       />
     </div>

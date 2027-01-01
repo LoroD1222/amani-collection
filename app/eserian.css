@@ -83,6 +83,12 @@
 .eserian-stay .stay-closing .closing-mark {
   z-index: 1;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .eserian-stay .closing-art .drift-photo {
+    --photo-scale: 1.08;
+    --photo-travel: 3%;
+  }
+}
 .eserian-stay .food-feature > .big-scene {
   height: auto;
   min-height: 0;
@@ -151,7 +157,7 @@
     height: auto;
     aspect-ratio: 1360 / 648;
   }
-  .eserian-stay .closing-art > .collection-photo {
+  .eserian-stay .closing-art .collection-photo {
     inset: 7.22% auto auto -18.19%;
     width: 169.33%;
     max-width: none;
@@ -207,13 +213,11 @@
     background: var(--paper);
     color: var(--ink);
   }
-  .eserian-stay .closing-art > .collection-photo {
-    top: 0;
-    left: -109.9%;
-    width: 450.17%;
-    height: auto;
-    aspect-ratio: 1756 / 549;
-    max-width: none;
+  .eserian-stay .stay-closing {
+    --closing-art-height: clamp(24rem, 125vw, 36rem);
+  }
+  .eserian-stay .closing-art .collection-photo {
+    object-position: 42% center;
   }
   .eserian-stay .stay-closing:after {
     background: linear-gradient(transparent 37%, var(--ink) 90%);

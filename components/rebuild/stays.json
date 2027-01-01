@@ -2359,8 +2359,8 @@
     ],
     "photos": [
      {
-      "image": "Photo: a safari car on the road, with zebras",
-      "hash": "e49c23d38c42699a845093ba8801c3bd435e6423"
+      "image": "Photo: a safari guest watching zebras in Ngorongoro Crater",
+      "hash": "283f10206093b8825755dbfb476f53a94d247896"
      },
      {
       "image": "Logo shape",
@@ -5741,7 +5741,7 @@
      },
      {
       "image": "Photo",
-      "hash": "e49c23d38c42699a845093ba8801c3bd435e6423"
+      "hash": "283f10206093b8825755dbfb476f53a94d247896"
      },
      {
       "image": "Photo",
@@ -5989,7 +5989,7 @@
       },
       {
        "image": "Photo",
-       "hash": "e49c23d38c42699a845093ba8801c3bd435e6423"
+       "hash": "283f10206093b8825755dbfb476f53a94d247896"
       },
       {
        "image": "Photo",
@@ -6027,7 +6027,7 @@
       },
       {
        "image": "Photo",
-       "hash": "e49c23d38c42699a845093ba8801c3bd435e6423"
+       "hash": "283f10206093b8825755dbfb476f53a94d247896"
       },
       {
        "image": "Photo",
@@ -6065,7 +6065,7 @@
       },
       {
        "image": "Photo",
-       "hash": "e49c23d38c42699a845093ba8801c3bd435e6423"
+       "hash": "283f10206093b8825755dbfb476f53a94d247896"
       },
       {
        "image": "Photo",
@@ -6103,7 +6103,7 @@
       },
       {
        "image": "Photo",
-       "hash": "e49c23d38c42699a845093ba8801c3bd435e6423"
+       "hash": "283f10206093b8825755dbfb476f53a94d247896"
       },
       {
        "image": "Photo",
@@ -6141,7 +6141,7 @@
       },
       {
        "image": "Photo",
-       "hash": "e49c23d38c42699a845093ba8801c3bd435e6423"
+       "hash": "283f10206093b8825755dbfb476f53a94d247896"
       },
       {
        "image": "Photo",
@@ -9487,24 +9487,24 @@
     ],
     "photos": [
      {
-      "image": "Photo",
-      "hash": "81ffa284d4de111f131103e4c8008f2d3011a3be"
+      "image": "A cheetah looking across the grass",
+      "hash": "lobo-game-drive-card"
      },
      {
-      "image": "Photo: elephants in the evening light",
-      "hash": "d4d428a8688fe299630576a19dbf7816ea6ff993"
+      "image": "Elephants walking through grass at dusk",
+      "hash": "lobo-night-drive-card"
      },
      {
-      "image": "Photo",
-      "hash": "31bad8e76105a40e77c4638cf881320666bc05c8"
+      "image": "Giraffes standing together on the plains",
+      "hash": "lobo-walking-safari-card"
      },
      {
-      "image": "Photo",
-      "hash": "c2b878f4725385ae295afc25deef4da2fea69668"
+      "image": "A wildebeest herd crossing the Mara River",
+      "hash": "lobo-mara-river-card"
      },
      {
-      "image": "Photo",
-      "hash": "560a8dddca065024489284db65151ae9d2da57e5"
+      "image": "Wildebeest running past safari vehicles in the Serengeti",
+      "hash": "lobo-central-serengeti-card"
      }
     ]
    },
@@ -9576,8 +9576,8 @@
     ],
     "photos": [
      {
-      "image": "Photo: the Lobo Valley",
-      "hash": "f4fafc81531580e2d0fdbe41898c831e53d13fa6"
+      "image": "Photo: a stone cabin overlooking the Lobo Valley",
+      "hash": "f27e68aa0a66d4546dbf8982ab0c296db10532be"
      }
     ]
    },
@@ -10161,24 +10161,24 @@
      ],
      "photos": [
       {
-       "image": "Photo",
-       "hash": "81ffa284d4de111f131103e4c8008f2d3011a3be"
+       "image": "A cheetah looking across the grass",
+       "hash": "lobo-game-drive-card"
       },
       {
-       "image": "Photo: elephants in the evening light",
-       "hash": "d4d428a8688fe299630576a19dbf7816ea6ff993"
+       "image": "Elephants walking through grass at dusk",
+       "hash": "lobo-night-drive-card"
       },
       {
-       "image": "Photo",
-       "hash": "31bad8e76105a40e77c4638cf881320666bc05c8"
+       "image": "Giraffes standing together on the plains",
+       "hash": "lobo-walking-safari-card"
       },
       {
-       "image": "Photo",
-       "hash": "c2b878f4725385ae295afc25deef4da2fea69668"
+       "image": "A wildebeest herd crossing the Mara River",
+       "hash": "lobo-mara-river-card"
       },
       {
-       "image": "Photo",
-       "hash": "560a8dddca065024489284db65151ae9d2da57e5"
+       "image": "Wildebeest running past safari vehicles in the Serengeti",
+       "hash": "lobo-central-serengeti-card"
       }
      ]
     },
@@ -10199,24 +10199,24 @@
      ],
      "photos": [
       {
-       "image": "Photo",
-       "hash": "81ffa284d4de111f131103e4c8008f2d3011a3be"
+       "image": "A cheetah looking across the grass",
+       "hash": "lobo-game-drive-card"
       },
       {
-       "image": "Photo: elephants in the evening light",
-       "hash": "d4d428a8688fe299630576a19dbf7816ea6ff993"
+       "image": "Elephants walking through grass at dusk",
+       "hash": "lobo-night-drive-card"
       },
       {
-       "image": "Photo",
-       "hash": "31bad8e76105a40e77c4638cf881320666bc05c8"
+       "image": "Giraffes standing together on the plains",
+       "hash": "lobo-walking-safari-card"
       },
       {
-       "image": "Photo",
-       "hash": "c2b878f4725385ae295afc25deef4da2fea69668"
+       "image": "A wildebeest herd crossing the Mara River",
+       "hash": "lobo-mara-river-card"
       },
       {
-       "image": "Photo",
-       "hash": "560a8dddca065024489284db65151ae9d2da57e5"
+       "image": "Wildebeest running past safari vehicles in the Serengeti",
+       "hash": "lobo-central-serengeti-card"
       }
      ]
     },
@@ -10237,24 +10237,24 @@
      ],
      "photos": [
       {
-       "image": "Photo",
-       "hash": "81ffa284d4de111f131103e4c8008f2d3011a3be"
+       "image": "A cheetah looking across the grass",
+       "hash": "lobo-game-drive-card"
       },
       {
-       "image": "Photo: elephants in the evening light",
-       "hash": "d4d428a8688fe299630576a19dbf7816ea6ff993"
+       "image": "Elephants walking through grass at dusk",
+       "hash": "lobo-night-drive-card"
       },
       {
-       "image": "Photo",
-       "hash": "31bad8e76105a40e77c4638cf881320666bc05c8"
+       "image": "Giraffes standing together on the plains",
+       "hash": "lobo-walking-safari-card"
       },
       {
-       "image": "Photo",
-       "hash": "c2b878f4725385ae295afc25deef4da2fea69668"
+       "image": "A wildebeest herd crossing the Mara River",
+       "hash": "lobo-mara-river-card"
       },
       {
-       "image": "Photo",
-       "hash": "560a8dddca065024489284db65151ae9d2da57e5"
+       "image": "Wildebeest running past safari vehicles in the Serengeti",
+       "hash": "lobo-central-serengeti-card"
       }
      ]
     },
@@ -10275,24 +10275,24 @@
      ],
      "photos": [
       {
-       "image": "Photo",
-       "hash": "81ffa284d4de111f131103e4c8008f2d3011a3be"
+       "image": "A cheetah looking across the grass",
+       "hash": "lobo-game-drive-card"
       },
       {
-       "image": "Photo: elephants in the evening light",
-       "hash": "d4d428a8688fe299630576a19dbf7816ea6ff993"
+       "image": "Elephants walking through grass at dusk",
+       "hash": "lobo-night-drive-card"
       },
       {
-       "image": "Photo",
-       "hash": "31bad8e76105a40e77c4638cf881320666bc05c8"
+       "image": "Giraffes standing together on the plains",
+       "hash": "lobo-walking-safari-card"
       },
       {
-       "image": "Photo",
-       "hash": "c2b878f4725385ae295afc25deef4da2fea69668"
+       "image": "A wildebeest herd crossing the Mara River",
+       "hash": "lobo-mara-river-card"
       },
       {
-       "image": "Photo",
-       "hash": "560a8dddca065024489284db65151ae9d2da57e5"
+       "image": "Wildebeest running past safari vehicles in the Serengeti",
+       "hash": "lobo-central-serengeti-card"
       }
      ]
     },
@@ -10313,24 +10313,24 @@
      ],
      "photos": [
       {
-       "image": "Photo",
-       "hash": "81ffa284d4de111f131103e4c8008f2d3011a3be"
+       "image": "A cheetah looking across the grass",
+       "hash": "lobo-game-drive-card"
       },
       {
-       "image": "Photo: elephants in the evening light",
-       "hash": "d4d428a8688fe299630576a19dbf7816ea6ff993"
+       "image": "Elephants walking through grass at dusk",
+       "hash": "lobo-night-drive-card"
       },
       {
-       "image": "Photo",
-       "hash": "31bad8e76105a40e77c4638cf881320666bc05c8"
+       "image": "Giraffes standing together on the plains",
+       "hash": "lobo-walking-safari-card"
       },
       {
-       "image": "Photo",
-       "hash": "c2b878f4725385ae295afc25deef4da2fea69668"
+       "image": "A wildebeest herd crossing the Mara River",
+       "hash": "lobo-mara-river-card"
       },
       {
-       "image": "Photo",
-       "hash": "560a8dddca065024489284db65151ae9d2da57e5"
+       "image": "Wildebeest running past safari vehicles in the Serengeti",
+       "hash": "lobo-central-serengeti-card"
       }
      ]
     }

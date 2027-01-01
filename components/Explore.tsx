@@ -13,6 +13,7 @@ import {
 } from "./content";
 import { PlanLink, useSelection } from "./Selection";
 import { Picture } from "./rebuild/Picture";
+import { relatedStayCrops, roomPhotoCrops } from "./rebuild/photo-crops";
 import questions from "./questions.json";
 
 const filters = ["All locations", ...regions];
@@ -46,7 +47,6 @@ const wideEserianTile = {
   hash: "0278e6030fffb544562a3612f441ecc8a210fc82",
   image: "The Eserian balcony overlooking the plains",
 };
-const stayPhotoSizes = "(max-width: 43.75rem) 38rem, (max-width: 47.5rem) 100vw, 65vw";
 function currentFilter() {
   const region = new URLSearchParams(location.search).get("region");
   return Math.max(
@@ -130,8 +130,8 @@ export function Stays() {
                 <Picture
                   photo={wideTile ? wideEserianTile : tilePhotos[i]}
                   className="photo"
-                  sizes={wideTile ? "100vw" : stayPhotoSizes}
-                  autoSizes={!wideTile}
+                  crops={wideTile ? undefined : relatedStayCrops}
+                  autoSizes={false}
                 />
                 <div className="tile-top">
                   <span>{i < 4 ? "Open now" : "Ask about dates"}</span>
@@ -284,7 +284,7 @@ export function Rooms() {
         <Picture
           className="photo depth-photo glide-photo"
           photo={{ hash: room.hash, image: room.title + " at " + room.stay }}
-          sizes="(max-width:56.25rem) 100vw, 60vw"
+          crops={roomPhotoCrops}
         />
       </div>
       <div className="room-copy" aria-live="polite">

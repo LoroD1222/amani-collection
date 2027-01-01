@@ -2,6 +2,7 @@ import { Icon } from "../Media";
 import { properties, stayUrl } from "../content";
 import { Book } from "./StayControls";
 import { Picture } from "./Picture";
+import { relatedStayCrops } from "./photo-crops";
 import type { Section } from "./model";
 
 export function LamaiSeason({ section }: { section: Section }) {
@@ -123,7 +124,7 @@ export function RelatedStays({ section }: { section: Section }) {
           const property = properties.findIndex((p) => p.name === name);
           return (
             <a key={photo.hash} href={stayUrl(property)}>
-              <Picture className="drift-photo" photo={photo} />
+              <Picture className="drift-photo" photo={photo} crops={relatedStayCrops} />
               <span className="stay-status">{status}</span>
               <span className="stay-arrow" aria-hidden="true">
                 <Icon name="open" size={52} />
