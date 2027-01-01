@@ -1420,9 +1420,6 @@
   .review-grid figure blockquote {
     max-width: 16.625rem;
   }
-  .review-grid article:nth-child(2) img.photo {
-    object-position: center 55%;
-  }
   .hero .place > img {
     height: 4.25rem;
   }

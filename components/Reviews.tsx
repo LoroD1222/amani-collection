@@ -1,68 +1,44 @@
 "use client";
 import { useState, useRef } from "react";
 import { CarouselArrow, Photo, Action, Tripadvisor } from "./Media";
-import { Picture } from "./rebuild/Picture";
-const reviewPhotos = {
-  "lodge-garden": "534545c55d684e1d04978da3eaa3882932f06683",
-  "garden-lunch": "763334ffdabc8d99ee7eecb80d68120eee862038",
-};
+const tripadvisorUrl =
+  "https://www.tripadvisor.com/Hotel_Review-g23352548-d20183642-Reviews-Amani_Safari_Lodge-Olorieni_Arusha_Arusha_Region.html";
 const reviews = [
-  [
-    "lodge-garden",
-    "Garden lawn in front of Amani Safari Lodge",
-    "Unforgettable moments and great stay",
-    "Thanks to Mamacita for traditional singing and dancing after dinner- we had the time of our lives.",
-    "Tripadvisor guest",
-    "October 2025",
-  ],
-  [
-    "coffee",
-    "Coffee roasting demonstration on the lawn",
-    "I’d come back",
-    "The food was spectacular and of course the staff super friendly… You even get to roast the coffee you’ll drink afterwards. We loved it.",
-    "Belen O",
-    "April 2024, from Spanish",
-  ],
-  [
-    "garden-lunch",
-    "Lunch set out on a garden table at Safari Lodge",
-    "Great service and very relaxing",
-    "The lodge is very relaxing, garden’s beautiful and the food amazing… The staff are wonderfully friendly, fun whilst attentive.",
-    "Ed",
-    "Tripadvisor review",
-  ],
+  {
+    photo: "review-safari-bar",
+    alt: "An Amani Safari Lodge team member at the bar with guests",
+    position: "center 36%",
+    photoCredit: "Becky B",
+    title: "Unforgettable moments and great stay",
+    quote: "Thanks to Mamacita for traditional singing and dancing after dinner- we had the time of our lives.",
+    person: "Tripadvisor guest",
+    date: "October 2025",
+  },
+  {
+    photo: "review-coffee-tour",
+    alt: "A guide showing guests a coffee plant at Amani Safari Lodge",
+    position: "62% 31%",
+    photoCredit: "Belen O",
+    title: "I’d come back",
+    quote: "The food was spectacular and of course the staff super friendly… You even get to roast the coffee you’ll drink afterwards. We loved it.",
+    person: "Belen O",
+    date: "April 2024, from Spanish",
+  },
+  {
+    photo: "review-garden-group",
+    alt: "Four people standing together in the Amani Safari Lodge garden",
+    position: "center 50%",
+    photoCredit: "Ed",
+    title: "Great service and very relaxing",
+    quote: "The lodge is very relaxing, garden’s beautiful and the food amazing… The staff are wonderfully friendly, fun whilst attentive.",
+    person: "Ed",
+    date: "Tripadvisor review",
+  },
 ] as const;
-
-function ReviewPhoto({
-  name,
-  alt,
-  thumbnail = false,
-}: {
-  name: (typeof reviews)[number][0];
-  alt: string;
-  thumbnail?: boolean;
-}) {
-  const motion = thumbnail ? "depth-photo glide-photo" : "";
-  if (name === "coffee")
-    return (
-      <Photo
-        name={name}
-        alt={alt}
-        className={motion}
-        sizes={thumbnail ? "(max-width:43.75rem) 100vw, 30vw" : undefined}
-      />
-    );
-  return (
-    <Picture
-      className={thumbnail ? "photo " + motion : "photo"}
-      photo={{ hash: reviewPhotos[name], image: alt }}
-      sizes={thumbnail ? "(max-width:43.75rem) 100vw, 25vw" : undefined}
-    />
-  );
-}
 
 export default function Reviews() {
   const [slide, setSlide] = useState(0);
+  const current = reviews[slide];
   const modal = useRef<HTMLDialogElement>(null);
   function move(by: number) {
     setSlide((i) => (i + by + reviews.length) % reviews.length);
@@ -89,10 +65,7 @@ export default function Reviews() {
             <p>Amani Safari Lodge</p>
           </div>
         </div>
-        <Action
-          tone="dark"
-          href="https://www.tripadvisor.com/Hotel_Review-g23352548-d20183642-Reviews-Amani_Safari_Lodge-Olorieni_Arusha_Arusha_Region.html"
-        >
+        <Action tone="dark" href={tripadvisorUrl}>
           Read all the reviews
         </Action>
       </div>
@@ -118,7 +91,7 @@ export default function Reviews() {
             Tripadvisor guest<small>Travelled in a group of 14</small>
           </figcaption>
         </figure>
-        {reviews.map(([photo, alt, title, quote, person, date], i) => (
+        {reviews.map(({ photo, alt, position, title, quote, person, date }, i) => (
           <article key={photo}>
             <button
               className="depth-track"
@@ -128,7 +101,13 @@ export default function Reviews() {
                 modal.current?.showModal();
               }}
             >
-              <ReviewPhoto name={photo} alt={alt} thumbnail />
+              <Photo
+                name={photo}
+                alt={alt}
+                className="depth-photo glide-photo"
+                sizes="(max-width:43.75rem) 18rem, 20vw"
+                style={{ objectPosition: position }}
+              />
             </button>
             <div>
               <Tripadvisor />
@@ -158,12 +137,17 @@ export default function Reviews() {
         >
           ×
         </button>
-        <ReviewPhoto name={reviews[slide][0]} alt={reviews[slide][1]} />
+        <Photo name={current.photo} alt={current.alt} sizes="min(49dvh, 95vw)" />
         <div className="row">
           <button aria-label="Previous photo" onClick={() => move(-1)}>
             <CarouselArrow previous />
           </button>
-          <p aria-live="polite">{reviews[slide][1]}</p>
+          <p className="review-photo-caption" aria-live="polite">
+            {current.alt}
+            <small>
+              Photo by {current.photoCredit} on <a href={tripadvisorUrl}>Tripadvisor</a>
+            </small>
+          </p>
           <button aria-label="Next photo" onClick={() => move(1)}>
             <CarouselArrow />
           </button>

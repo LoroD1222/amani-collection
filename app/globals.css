@@ -2390,15 +2390,6 @@ footer :is(.columns nav, .columns > div:last-child, .legal) a:focus-visible::aft
   border-radius: 0;
   flex: none;
 }
-.review-grid article:nth-child(2) img.photo {
-  object-position: center 62%;
-}
-.review-grid article:nth-child(3) img.photo {
-  object-position: center 96%;
-}
-.review-grid article:nth-child(4) img.photo {
-  object-position: center 79%;
-}
 .review-grid article > div {
   display: flex;
   flex-direction: column;

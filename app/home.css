@@ -83,8 +83,16 @@
 .collection-home .pin:not([aria-pressed="true"]):not(:hover) {
   opacity: 0.78;
 }
-.collection-home .review-grid article:last-child img.photo {
-  object-position: center;
+.collection-home .review-photo-caption {
+  padding-inline: .5rem;
+  text-align: center;
+}
+.collection-home .review-photo-caption small {
+  display: block;
+  margin-top: .25rem;
+}
+.collection-home .review-photo-caption a {
+  text-decoration: underline;
 }
 /* The two layers share one image plane. Only the flowers obscure the headline. */
 .collection-home .feature :is(.garden-back, .garden-flowers) {
