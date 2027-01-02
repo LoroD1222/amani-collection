@@ -469,20 +469,22 @@ async function flow(b, m, engine, touch) {
     for (const verb of ["Increase", "Decrease"])
       await press('[aria-label="' + verb + " " + k + '"]');
   await follow(".room-copy .cta");
-  await press(".send button");
-  await loc(".enquiry select").selectOption({ label: "Amani Farmhouse" });
-  assert.equal(await loc(".enquiry select").inputValue(), "Amani Farmhouse");
-  assert.ok((await loc(".enquiry select").boundingBox()).height >= 44);
-  await escape(touch ? null : ".send button");
-  await press(".send button");
-  await press(".submit");
-  assert.ok(await loc(".enquiry input:invalid").count());
-  await loc("input[name=name]").fill("Synthetic Guest");
-  await loc("input[name=email]").fill("test@example.invalid");
-  await loc("textarea").fill("Synthetic preview");
-  await loc(".enquiry select").selectOption({
-    label: touch ? "Lakes to Lamai" : "Amani Farmhouse",
-  });
+  const route = page.getByRole("link", { name: "Get my route" });
+  assert.equal(await loc(".send button").count(), 0);
+  const destination = new URL(await route.getAttribute("href"), origin);
+  assert.equal(destination.pathname, "/your-route");
+  await press(route);
+  await page.waitForURL(destination.href);
+  destination.searchParams.set("property", touch ? "" : "Amani Farmhouse");
+  destination.searchParams.set("safari", touch ? "Lakes to Lamai" : "");
+  await page.goto(destination.href);
+  const form = page.getByRole("form", { name: "Send your route" });
+  const submit = form.getByRole("button", { name: /Send my route|Testing|Try again/ });
+  await press(submit);
+  assert.ok(await form.locator("input:invalid").count());
+  await form.getByLabel("Your name").fill("Synthetic Guest");
+  await form.getByLabel("Email").fill("test@example.invalid");
+  await form.locator("textarea").fill("Synthetic preview");
   await accessibility(
     page,
     engine + (touch ? "-touch" : "-keyboard") + "-enquiry",
@@ -503,13 +505,13 @@ async function flow(b, m, engine, touch) {
       });
     } else await route.fulfill({ status: 200, json: { fixture: true } });
   });
-  await press(".submit");
-  assert.ok(await loc(".submit").isDisabled());
-  await loc("form [role=alert]").waitFor();
+  await press(submit);
+  assert.ok(await submit.isDisabled());
+  await form.getByRole("alert").waitFor();
   await page.screenshot({
     path: dir + "/" + engine + (touch ? "-phone" : "-desktop") + "-retry.png",
   });
-  await press(".submit");
+  await press(submit);
   await page.waitForURL("**/thank-you");
   assert.equal(new URL(page.url()).search, "");
   await loc(".page-thank-you").waitFor();

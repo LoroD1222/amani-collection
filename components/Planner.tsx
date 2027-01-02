@@ -1,91 +1,9 @@
 "use client";
-import { useRef, useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { regions, properties, safaris } from "./content";
-import { readTrip, limits, months, type Party, type Trip } from "./trip";
-import { useEnquiry } from "./useEnquiry";
+import { readTrip, limits, months, type Party } from "./trip";
 import { Photo, Icon } from "./Media";
 import { useSelection } from "./Selection";
-
-function Enquiry({ trip, close }: { trip: Trip; close: () => void }) {
-  const { interest, choose } = useSelection();
-  const { submit, pending, error } = useEnquiry(trip);
-  return (
-    <>
-      <button aria-label="Close enquiry" className="close" onClick={close}>
-        <Icon name="close" size={18} />
-      </button>
-      <h3 id="enquiry-title">Your trip</h3>
-      <p>
-        {trip.regions.join(" · ")} · {trip.nights}{" "}
-        {trip.nights === 1 ? "night" : "nights"} in {trip.month} ·{" "}
-        {trip.adults + trip.children}{" "}
-        {trip.adults + trip.children === 1 ? "guest" : "guests"}
-      </p>
-      <form
-        method="post"
-        action="/api/enquiry"
-        aria-busy={pending}
-        onSubmit={submit}
-      >
-        <p className="notice">
-          Preview only. Use test details. No enquiry will be sent or saved.
-        </p>
-        <label>
-          Property or safari
-          <select value={interest} onChange={(e) => choose(e.target.value)}>
-            <option value="">No preference</option>
-            <optgroup label="Stays">
-              {properties.map((p) => (
-                <option key={p.id}>{p.name}</option>
-              ))}
-            </optgroup>
-            <optgroup label="Safaris">
-              {safaris.map(([title]) => (
-                <option key={title}>{title}</option>
-              ))}
-            </optgroup>
-          </select>
-        </label>
-        <label>
-          Name
-          <input
-            name="name"
-            required
-            pattern=".*\S.*"
-            maxLength={100}
-            autoComplete="off"
-          />
-        </label>
-        <label>
-          Email
-          <input
-            name="email"
-            type="email"
-            required
-            maxLength={254}
-            autoComplete="off"
-          />
-        </label>
-        <label>
-          Message (optional)
-          <textarea name="message" maxLength={2000} rows={3} />
-        </label>
-        <input
-          type="text"
-          name="website"
-          hidden
-          tabIndex={-1}
-          autoComplete="off"
-          aria-label="Leave blank"
-        />
-        {error && <p role="alert">{error}</p>}
-        <button className="submit" disabled={pending}>
-          {pending ? "Checking…" : error ? "Try again" : "Test enquiry"}
-        </button>
-      </form>
-    </>
-  );
-}
 
 export default function Planner() {
   const { interest, choose } = useSelection();
@@ -110,11 +28,6 @@ export default function Planner() {
     });
     return () => cancelAnimationFrame(frame);
   }, [choose]);
-  const [attempt, setAttempt] = useState(0);
-  const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    if (attempt) ref.current?.showModal();
-  }, [attempt]);
   const property = properties.find((p) => p.name === interest);
   const safari = safaris.find((s) => s[0] === interest);
   const stops =
@@ -281,13 +194,6 @@ export default function Planner() {
             </div>
             <div className="phone-only itinerary">{routeList}</div>
             <div className="route-actions">
-              <button
-                className="direct-enquiry"
-                disabled={!stops.length}
-                onClick={() => setAttempt((a) => a + 1)}
-              >
-                Enquire directly
-              </button>
               <a
                 className="cta clay"
                 aria-disabled={!stops.length}
@@ -306,20 +212,6 @@ export default function Planner() {
           </div>
         </div>
       </div>
-      <dialog
-        ref={ref}
-        className="enquiry"
-        aria-labelledby="enquiry-title"
-        onClose={() => setAttempt(0)}
-      >
-        {attempt > 0 && (
-          <Enquiry
-            key={attempt}
-            trip={trip}
-            close={() => ref.current?.close()}
-          />
-        )}
-      </dialog>
     </section>
   );
 }

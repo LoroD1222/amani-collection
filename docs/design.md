@@ -18,7 +18,7 @@ Each section uses `[data-audit-section="ID"]` where ID is the first column below
 | find-your-room | 31:643 | 124:1661 | 9484 / 800 | “Find your room” opens on the Eserian King suite. Lamai Camp 31:578, Safari Lodge 31:598 and Farmhouse 31:618 change the room, photograph, description and link to the selected stay. |
 | reviews | 27:203 | 124:1691 | 10284 / 1054 | “After staying with us” uses four revised cards, credited in the frame, and the supplied Tripadvisor logo. The three smaller photos open the gallery. See review caveats below. |
 | questions | 8:238 | 125:1582 | 11338 / 711 | “Before you pack” uses the revised lion photograph. All five answers come from Figma instance overrides. 58:725 starts open, 58:731, 58:737, 58:743 and 58:749 closed. Each toggles between 58:710 and 58:716 independently. |
-| plan-your-trip | 8:271 | 125:1620 | 12049 / 909 | Wildebeest crossing, route markers, regional cards and three counters. Initial state is July, seven nights, two adults, Ngorongoro and Serengeti. Get my route leads to `/your-route`. Enquire directly opens the original fixture dialog. One optional selection maps to separate property or safari fields. |
+| plan-your-trip | 8:271 | 125:1620 | 12049 / 909 | Wildebeest crossing, route markers, regional cards and three counters. Initial state is July, seven nights, two adults, Ngorongoro and Serengeti. Get my route leads to `/your-route`. One optional selection maps to separate property or safari fields. |
 | footer | 66:1104 | 125:1743 | 12958 / 1143 | “Karibu” with giraffe cutout, contact links, WhatsApp, existing property links, internal navigation and the local privacy draft. No social icons or profiles were supplied in this frame. |
 
 ## Behavior and outstanding approvals

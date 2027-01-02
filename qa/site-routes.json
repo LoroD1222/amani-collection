@@ -5,7 +5,7 @@
     "/",
     "6:44",
     "Brand link, recovery buttons and shared section links",
-    "Filter all six stays, select rooms and regions, open reviews and questions, build a route or enquire directly.",
+    "Filter all six stays, select rooms and regions, open reviews and questions, and build a route.",
     "Mobile frame 118:1080. The original brief asks for All six. Desktop Figma says All locations. The review count and award need confirmation."
   ],
   [
@@ -49,7 +49,7 @@
     "Thank You",
     "/thank-you",
     "157:2385",
-    "Successful Contact, itinerary or direct enquiry",
+    "Successful contact or itinerary enquiry",
     "Show preview confirmation after mock acceptance and return home. Excluded from indexing.",
     "Confirmation explicitly says no enquiry was sent or saved."
   ],

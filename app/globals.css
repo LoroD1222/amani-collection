@@ -1732,39 +1732,6 @@ figcaption small {
 .send small {
   margin-top: 0.25rem;
 }
-.enquiry form,
-.enquiry label {
-  display: grid;
-  gap: 0.75rem;
-}
-.enquiry p {
-  margin: 0.75rem 0;
-}
-.enquiry label {
-  gap: 0.25rem;
-  font-size: 1rem;
-  font-weight: 600;
-}
-.enquiry input:not([hidden]),
-.enquiry textarea,
-.enquiry select {
-  border: 0.0625rem solid #756e65;
-  border-radius: 0.25rem;
-  background: white;
-  min-width: 0;
-  width: 100%;
-  padding: 0.625rem;
-  font-weight: 400;
-}
-.enquiry select {
-  /* Native WebKit menus override min-height but honor a specified height. */
-  height: max(2.75rem, 2.75em);
-}
-.enquiry .notice {
-  background: #f0e7db;
-  padding: 0.625rem;
-  font-size: 0.9375rem;
-}
 .submit {
   color: white;
   padding: 0.875rem;

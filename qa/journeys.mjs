@@ -63,14 +63,11 @@ async function test(engine, width, b) {
       if (touch) await el.tap();
       else await el.press("Enter");
     };
+    const routeLink = p.getByRole("link", { name: "Get my route" });
     const check = async (from, value) => {
-      await activate(".send button");
-      await p.locator(".enquiry[open]").waitFor();
-      const actual = await p.locator(".enquiry select").inputValue();
-      assert.equal(actual, value, from);
+      const { searchParams } = new URL(await routeLink.getAttribute("href"), base);
+      assert.equal(searchParams.get("property") || searchParams.get("safari"), value, from);
       run.journeys.push({ from, value });
-      await p.keyboard.press("Escape");
-      await p.locator("dialog[open]").waitFor({ state: "hidden" });
     };
     run.targets = await p
       .locator("a:visible")
@@ -129,7 +126,7 @@ async function test(engine, width, b) {
       await activate(link);
       await check(await link.innerText(), "Amani Farmhouse");
     }
-    await activate(".send button");
+    await p.goto(new URL(await routeLink.getAttribute("href"), base).href);
     await p.locator("input[name=name]").focus();
     await p.keyboard.press("Tab");
     await p.locator("input[name=email]:focus").waitFor();
@@ -142,7 +139,7 @@ async function test(engine, width, b) {
     await p.screenshot({
       path: dir + "/" + engine + "-" + width + "-focus.png",
     });
-    await p.keyboard.press("Escape");
+    await p.goBack();
     if (touch) {
       for (const id of [
         "stays",

@@ -2934,7 +2934,7 @@
       ],
       "expect": [
         {
-          "selector": ".send button:disabled"
+          "selector": ".send a[aria-disabled=true]:not([href])"
         }
       ],
       "sections": [

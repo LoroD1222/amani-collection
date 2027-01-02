@@ -1,13 +1,5 @@
 .route-actions {
   display: flex;
-  align-items: flex-end;
-  flex-direction: column-reverse;
-}
-.direct-enquiry {
-  font-size: 0.9375rem;
-  min-height: 2.75rem;
-  text-decoration: underline;
-  text-underline-offset: 0.25rem;
 }
 .route-actions a[aria-disabled="true"] {
   opacity: 0.55;
@@ -1384,20 +1376,8 @@ html:has(.reserve) {
   .detail .more-days {
     padding-top: 0.625rem;
   }
-  .route-actions {
-    align-items: stretch;
-  }
 }
 @media (max-width: 43.75rem) {
-  .route-actions {
-    position: relative;
-  }
-  .direct-enquiry {
-    position: absolute;
-    top: calc(100% + 2rem);
-    align-self: center;
-    color: var(--ink);
-  }
   .detail {
     --sub: clamp(2rem, 9vw, 3rem);
     --edge: 1.25rem;
@@ -1923,13 +1903,6 @@ html:has(.reserve) {
   }
   .detail .years p {
     width: min(100%, 17.3611vw);
-  }
-}
-@media (min-width: 80rem) {
-  .route-actions {
-    flex-direction: row;
-    align-items: center;
-    gap: 1.5rem;
   }
 }
 /* Keep the linked contact heading consistent with the other footer headings. */
