@@ -285,7 +285,7 @@
   to { translate: 0 var(--home-art-travel); }
 }
 @keyframes home-stays-arrival {
-  from { transform: translateY(clamp(1rem, 4svh, 2.5rem)); }
+  from { transform: translateY(var(--section-arrival-distance, clamp(1rem, 4svh, 2.5rem))); }
   to { transform: translateY(0); }
 }
 @keyframes section-handoff {
