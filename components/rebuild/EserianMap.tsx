@@ -22,7 +22,7 @@ const routeLabels: MapLabel[][] = [
 ];
 const phoneLabels: MapLabel[] = [
   ["Arusha", 254, 318, 22],
-  ["Kilimanjaro airport", 237, 385, 14],
+  ["Kilimanjaro airport", 242, 387, 15],
   ["Ngorongoro Crater", 101, 272, 13],
   ["Lake Manyara", 127, 413, 13],
 ];
@@ -72,20 +72,25 @@ export function EserianMap({ route }: { route: number }) {
                 ".webp"
               }
             />
-            <circle
-              cx={x}
-              cy={y}
-              r={phone ? 19 : 42}
-              fill="var(--clay)"
-              opacity=".2"
-            />
-            <Marker x={x} y={y} radius={phone ? 9 : 16} />
-            {route === 0 && (
-              <Marker
-                x={phone ? 356 : 1143}
-                y={phone ? 359 : 590}
-                radius={phone ? 8 : 15}
-              />
+            {phone ? (
+              <>
+                <defs>
+                  <linearGradient id="eserian-phone-map-fade" x2="0" y2="100%">
+                    <stop offset="52%" stopColor="var(--paper)" />
+                    <stop offset="72%" stopColor="var(--paper)" stopOpacity=".7" />
+                    <stop offset="100%" stopColor="var(--paper)" stopOpacity="0" />
+                  </linearGradient>
+                </defs>
+                <rect width="390" height="190" fill="url(#eserian-phone-map-fade)" />
+                <image x="26.24" y="286.74" width="18" height="18" href="/media/eserian/stay-pin-mobile.svg" />
+                <image x="348.34" y="351.2" width="16" height="16" href="/media/eserian/airport-pin-mobile.svg" />
+              </>
+            ) : (
+              <>
+                <circle cx={x} cy={y} r="42" fill="var(--clay)" opacity=".2" />
+                <Marker x={x} y={y} radius={16} />
+                {route === 0 && <Marker x={1143} y={590} radius={15} />}
+              </>
             )}
             {route === 1 && (
               <>
@@ -114,17 +119,19 @@ export function EserianMap({ route }: { route: number }) {
                 preserveAspectRatio="xMidYMid slice"
                 href="/media/pinEserian-100.webp"
               />
-              <text x="71" y="41" fill="white" fontSize="23">
+              <text x="71" y="41" fill="white" fontSize="23" fontWeight={phone ? 600 : undefined}>
                 Eserian
               </text>
             </g>
             {labels.map(([text, left, top, size]) => (
               <text
                 key={text}
-                className="map-place"
+                className={phone && size < 22 ? "map-place map-detail-label" : "map-place"}
                 x={left}
                 y={top}
                 fontSize={size}
+                fontWeight={phone && size < 22 ? (size === 15 ? 600 : 500) : undefined}
+                fillOpacity={phone && size === 13 ? 0.75 : undefined}
               >
                 {text}
               </text>

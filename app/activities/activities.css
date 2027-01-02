@@ -1,7 +1,6 @@
 .page-activities .catalog-page {
   --edge: clamp(1.25rem, 2.78vw, 4rem);
   --cream: #f0ebe1;
-  --terrain: url("/media/collection/acc0c5128e15ae43454018376dde88ce3fa3237b-1440.webp");
 }
 .page-activities .catalog-wall .choice-row {
   gap: 0.5rem;

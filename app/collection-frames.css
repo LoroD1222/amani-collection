@@ -1587,14 +1587,22 @@
   font-size: clamp(6.25rem, 16 * var(--type-vw), 20rem);
 }
 .route-preview {
+  --terrain: url("/media/collection/acc0c5128e15ae43454018376dde88ce3fa3237b-1440.webp");
   position: relative;
   background:
     linear-gradient(0deg, #f0ebe1 0%, #f0ebe100 57%),
-    url("/media/collection/acc0c5128e15ae43454018376dde88ce3fa3237b-1440.webp")
-      center bottom/100% auto no-repeat,
+    var(--terrain) center bottom / 100% auto no-repeat,
     #e3dbc4;
   padding: 0 0 2.778vw;
   color: var(--ink);
+}
+@supports (background-image: image-set(url("") type("image/avif") 1x)) {
+  .route-preview {
+    --terrain: image-set(
+      url("/media/collection/acc0c5128e15ae43454018376dde88ce3fa3237b-2880.avif") type("image/avif") 1x,
+      url("/media/collection/acc0c5128e15ae43454018376dde88ce3fa3237b-1440.webp") type("image/webp") 1x
+    );
+  }
 }
 .route-terrain {
   position: relative;

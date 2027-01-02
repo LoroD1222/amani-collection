@@ -489,6 +489,9 @@ button:has(> .carousel-arrow:only-child) {
     aspect-ratio: 390/430;
     background: var(--paper);
   }
+  .farmhouse-stay .arrival-map[data-option="0"]::after {
+    display: none;
+  }
   .lodge-features .arrival-map h2 {
     font-size: clamp(2.25rem, 10.4 * var(--type-vw), 3.5rem);
   }

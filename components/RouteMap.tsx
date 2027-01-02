@@ -84,12 +84,21 @@ export function RouteMap({
                 <Icon name="sub-Pin1" size={24} />
               </span>
               <div className="map-place-links" style={at(x, y)}>
-                {(i === 4 ? [4, 5] : [i]).map((index) => (
-                  <a key={index} href={stayUrl(index)} className={stop === index ? "selected-place" : ""}>
-                    <Photo name={index === 5 ? "camp" : photo} sizes="2.375rem" />
-                    {i === 4 ? (index === 4 ? "Lobo Lodge" : "Lobo Camp") : name}
+                {i === 4 ? (
+                  <span className={"map-place-badge" + (stop === 4 || stop === 5 ? " selected-place" : "")}>
+                    <Photo name={photo} sizes="2.375rem" />
+                    <span>
+                      <a href={stayUrl(4)} aria-label="Lobo Luxury Lodge">Lobo Lodge</a>
+                      {" and "}
+                      <a href={stayUrl(5)} aria-label="Lobo Luxury Camp">Camp</a>
+                    </span>
+                  </span>
+                ) : (
+                  <a href={stayUrl(i)} className={"map-place-badge" + (stop === i ? " selected-place" : "")}>
+                    <Photo name={photo} sizes="2.375rem" />
+                    {name}
                   </a>
-                ))}
+                )}
               </div>
             </div>
           ))}

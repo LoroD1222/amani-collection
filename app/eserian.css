@@ -169,6 +169,12 @@
   .eserian-map .phone-map {
     display: block;
   }
+  .eserian-map .phone-map .map-place {
+    stroke: none;
+  }
+  .eserian-map .map-detail-label {
+    font-family: var(--sans);
+  }
   .eserian-map:not([data-route="airport"]) svg {
     position: absolute;
     inset: auto 0 0;

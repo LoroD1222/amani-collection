@@ -1,7 +1,6 @@
 .safari-landing {
   --edge: var(--g);
   --cream: #faf8f4;
-  --terrain: url("/media/collection/acc0c5128e15ae43454018376dde88ce3fa3237b-1440.webp");
   background: var(--cream);
 }
 

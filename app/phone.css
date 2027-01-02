@@ -648,6 +648,7 @@
     padding-inline: 1.25rem;
   }
   .compact-map h2 {
+    font-size: calc(46.706 * var(--s));
     line-height: 3.125rem;
   }
   .compact-map p {

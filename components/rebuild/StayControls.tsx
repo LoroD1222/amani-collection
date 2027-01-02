@@ -1,6 +1,7 @@
 "use client";
 import { RotatingCards } from "../RotatingCards";
 import { EserianMap } from "./EserianMap";
+import { PhoneDirectionsLabels } from "./PhoneDirectionsLabels";
 import {
   createContext,
   useContext,
@@ -611,7 +612,6 @@ export function FeatureOptions({
   const [selected, setSelected] = useState(0),
     active = options[selected],
     touch = useRef<{ x: number; y: number } | null>(null);
-  const mapPanel = useRef<HTMLDivElement>(null);
   const label = (o: Option) => o.name.split("=").at(-1) || o.name;
   const step = (delta: number) =>
     setSelected((i) => (i + delta + options.length) % options.length);
@@ -735,14 +735,18 @@ export function FeatureOptions({
   const routeNames = lobo
     ? ["plane", "road", "mara"]
     : ["airport", "crater", "serengeti"];
+  const phoneMap = lamai
+    ? "/media/lamai/map-plane-phone"
+    : `/media/${regionalMap}/map-${routeNames[0]}-mobile`;
+  const phoneMapSources = `${phoneMap}.webp 780w, ${phoneMap}-1170.webp 1170w`;
   const map = group === "map",
     heading = map
       ? active.text.find((t) =>
           /the road to|getting to|how to get|getting here|way to/i.test(t),
         ) || "Getting here"
       : section.text[0];
-  const mapTitlePrefix = eserian ? "The road " : "The road to ";
-  const splitMapTitle = map && (farmhouse || safariLodge || eserian) && heading.startsWith(mapTitlePrefix);
+  const mapTitlePrefix = "The road to ";
+  const splitMapTitle = map && (farmhouse || safariLodge) && heading.startsWith(mapTitlePrefix);
   const campIncluded = lobo === "camp" && group === "included";
   const coffeeForeground = safariLodge && group === "included" && selected === 0;
   const lionForeground = lobo === "camp" && group === "wildlife";
@@ -758,7 +762,6 @@ export function FeatureOptions({
       <div
         className={"big-scene scene-feature " + (map ? "arrival-map" : "depth-track")}
         id={map ? "transfer-map" : undefined}
-        ref={map ? mapPanel : undefined}
         data-drift-exit={layered ? "panel" : undefined}
         data-option={selected}
         {...swipe}
@@ -770,7 +773,8 @@ export function FeatureOptions({
             {selected === 0 && (
               <source
                 media="(max-width:43.75rem)"
-                srcSet={`/media/${regionalMap}/map-${routeNames[0]}-mobile.webp`}
+                srcSet={phoneMapSources}
+                sizes="100vw"
               />
             )}
             <img
@@ -791,7 +795,8 @@ export function FeatureOptions({
             {selected === 0 && (
               <source
                 media="(max-width:43.75rem)"
-                srcSet="/media/lamai/map-plane-phone.webp"
+                srcSet={phoneMapSources}
+                sizes="100vw"
               />
             )}
             <img
@@ -819,6 +824,9 @@ export function FeatureOptions({
             photo={active.photos[0] || section.photos[0]}
             crops={group === "included" && !layered ? featurePhotoCrops : undefined}
           />
+        )}
+        {map && selected === 0 && (lamai || farmhouse || safariLodge || lobo) && (
+          <PhoneDirectionsLabels stay={lamai ? "lamai" : regionalMap} />
         )}
         <h2>
           {splitMapTitle ? (
@@ -858,18 +866,7 @@ export function FeatureOptions({
             key={v.name}
             aria-pressed={selected === i}
             aria-controls={map ? "transfer-map" : undefined}
-            onClick={() => {
-              setSelected(i);
-              if (!map || !matchMedia("(max-width: 43.75rem)").matches) return;
-              const panel = mapPanel.current;
-              const tabs = panel?.closest("main")?.querySelector(".section-tabs");
-              if (panel && panel.getBoundingClientRect().top < (tabs?.getBoundingClientRect().bottom ?? 0)) {
-                panel.scrollIntoView({
-                  block: "start",
-                  behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
-                });
-              }
-            }}
+            onClick={() => setSelected(i)}
           >
             <h3>{blocks[i * 2] || label(v)}</h3>
             <p>{blocks[i * 2 + 1]}</p>
@@ -882,16 +879,17 @@ export function FeatureOptions({
         </p>
       )}
       {map && (
-        <div
-          className={
-            eserian || safariLodge || lobo ? "transfer-row" : "section-link"
-          }
-        >
-          {illustratedStay && <p>{section.text.at(-2)}</p>}
-          <Action tone="dark" href={whatsApp} chat={illustratedStay}>
-            Ask about transfers
-          </Action>
-        </div>
+        <>
+          <p className="phone-only direction-description" aria-live="polite">
+            {blocks[selected * 2 + 1]}
+          </p>
+          <div className={eserian || safariLodge || lobo ? "transfer-row" : "section-link"}>
+            {illustratedStay && <p>{section.text.at(-2)}</p>}
+            <Action tone="dark" href={whatsApp} chat>
+              Ask about transfers
+            </Action>
+          </div>
+        </>
       )}
     </>
   );

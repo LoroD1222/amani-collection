@@ -324,31 +324,71 @@
   .new-stay .map-title-destination {
     display: block;
   }
+  .phone-directions-labels {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: var(--ink);
+    font-family: var(--sans);
+    font-weight: 600;
+    pointer-events: none;
+  }
+  .phone-directions-labels [data-label="region"] {
+    font-family: var(--serif);
+    font-weight: 400;
+  }
+  .phone-directions-labels [data-label="airstrip"] {
+    font-weight: 500;
+  }
+  .phone-directions-labels [data-label="stay"] {
+    fill: white;
+  }
+  .new-stay #getting-here .scene-feature.arrival-map h2 {
+    position: absolute;
+    inset: 3rem var(--g) auto;
+    margin: 0;
+    max-width: none;
+    font-size: clamp(1.625rem, 8.205 * var(--type-vw), 2rem);
+    line-height: 1.12;
+    letter-spacing: normal;
+  }
   .new-stay #getting-here .feature-strip.direction-tabs {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-    padding: 0.75rem var(--g) 0.625rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.625rem;
+    padding: 1.25rem var(--g) 0;
   }
   .new-stay #getting-here .feature-strip.direction-tabs button {
-    min-height: 2.75rem;
+    min-height: 3rem;
     margin: 0;
-    padding: 1.125rem 0;
+    padding: 0.625rem 0 0.375rem;
     border: 0;
+    border-top: 0.25rem solid var(--line);
     text-align: start;
   }
-  .new-stay #getting-here .feature-strip.direction-tabs button + button {
-    border-top: 0.0625rem solid var(--line);
+  .new-stay #getting-here .feature-strip.direction-tabs button[aria-pressed="true"] {
+    border-top-color: var(--clay);
   }
-  .new-stay #getting-here .feature-strip.direction-tabs button[aria-pressed="true"] h3 {
-    color: var(--deep);
+  .new-stay #getting-here .feature-strip.direction-tabs button[aria-pressed="false"] h3 {
+    opacity: 0.68;
   }
   .new-stay #getting-here .feature-strip.direction-tabs h3 {
-    font: 400 1.5rem/1.2 var(--serif);
+    color: var(--ink);
+    font: 400 1.125rem/1.2 var(--serif);
+    overflow-wrap: break-word;
   }
   .new-stay #getting-here .feature-strip.direction-tabs p {
-    margin-top: 0.3125rem;
-    font: 400 1.0625rem/1.48 var(--sans);
+    display: none;
+  }
+  .new-stay #getting-here .direction-description {
+    margin: 0.875rem var(--g) 0;
+    padding-bottom: 0.5rem;
+    color: #56514d;
+    font: 400 1.0625rem/1.53 var(--sans);
+  }
+  .new-stay #getting-here :is(.transfer-row, .section-link) {
+    padding: 0.5rem var(--g) 3.75rem;
   }
   .new-stay:is(.eserian-stay,.farmhouse-stay,.safari-lodge-stay) #questions .faq-split {
     display: flex;
