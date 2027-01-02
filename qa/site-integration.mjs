@@ -87,10 +87,10 @@ for (const [engine, width, height] of [
       if (await heroArtwork.count()) {
         const travel = await photoTravel(heroArtwork, 0, 140);
         if (route === "/properties/amani-lamai-luxury-camp") {
-          assert.ok(travel <= -12 && travel >= -40, `Lamai tent moved ${travel.toFixed(1)} px`);
+          assert.ok(travel <= -26 && travel >= -70, `Lamai tent moved ${travel.toFixed(1)} px`);
           const headline = page.locator(".stay-hero h1");
           const titleTravel = await photoTravel(headline, 0, 140);
-          assert.ok(titleTravel >= 8 && titleTravel <= 28, `Lamai heading moved ${titleTravel.toFixed(1)} px`);
+          assert.ok(titleTravel >= 20 && titleTravel <= 45, `Lamai heading moved ${titleTravel.toFixed(1)} px`);
           const cutout = page.locator(".stay-hero .art-cut");
           assert.equal(await translation(140, cutout), await translation(140, heroArtwork), "Lamai cutout stays aligned with the tent");
         } else {

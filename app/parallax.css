@@ -78,15 +78,37 @@
   }
   /* Pull both parts of the tent up together while the title drifts down. */
   .lamai-stay .stay-hero {
-    --photo-exit-travel: clamp(-2.5rem, -4.2svh, -1.25rem);
+    --photo-exit-travel: clamp(-5.75rem, -9.5svh, -3.5rem);
+    --lamai-title-travel: clamp(2.5rem, 6.25svh, 3.75rem);
   }
   .lamai-stay .stay-hero > h1 {
     --depth-start: 0px;
-    --depth-end: clamp(0.875rem, 2.8svh, 1.75rem);
+    --depth-end: var(--lamai-title-travel);
   }
   .lamai-stay .stay-hero > :is(.drift-art, h1) {
     animation: section-parallax 1s ease-out both paused;
-    animation-delay: calc(-1s * min(1, var(--depth-progress) / .4));
+    animation-delay: calc(-1s * min(1, var(--depth-progress) / .52));
+  }
+  /* Keep the lettering readable as the roof passes in front of it. */
+  .lamai-stay .stay-hero > .art-cut {
+    opacity: 0.58;
+  }
+  @media (max-width: 43.75rem) {
+    .lamai-stay .stay-hero {
+      --photo-exit-travel: clamp(-3.75rem, -7svh, -2.75rem);
+      --lamai-title-travel: clamp(2rem, 5.75svh, 2.875rem);
+    }
+  }
+  @media (orientation: landscape) and (max-height: 28rem) {
+    .lamai-stay .stay-hero {
+      --photo-exit-travel: max(-1.75rem, -6svh);
+      --lamai-title-travel: min(0.875rem, 3.5svh);
+    }
+  }
+  @media (max-width: 43.75rem), (orientation: landscape) and (max-height: 28rem) {
+    .lamai-stay .stay-hero > .art-bg {
+      mask-image: linear-gradient(black 91%, transparent);
+    }
   }
   /* Carry the overview surface over the hero as the photo scrolls behind it. */
   .new-stay > .stay-hero::before {
@@ -137,7 +159,7 @@
     .lamai-stay .stay-hero > :is(.drift-art, h1) {
       animation: section-parallax auto ease-out both;
       animation-timeline: --page-scene;
-      animation-range: exit-crossing 0% exit-crossing 40%;
+      animation-range: exit-crossing 0% exit-crossing 52%;
     }
     .new-stay > .stay-hero::before {
       animation: stay-overview-edge auto linear both;
@@ -174,9 +196,14 @@
     animation-delay: calc(-1s * var(--home-exit, 0));
   }
   .collection-home .hero-scenery {
-    --home-art-travel: clamp(3.5rem, 13svh, 9rem);
+    --home-art-travel: clamp(4.5rem, 17svh, 11rem);
     transform-origin: 50% 48%;
     animation-timing-function: var(--photo-exit-easing);
+  }
+  @media (max-height: 28rem) and (orientation: landscape) {
+    .collection-home .hero-scenery {
+      --home-art-travel: clamp(3.5rem, 13svh, 9rem);
+    }
   }
   /* Move the main image and its registered cutout by the same amount. */
   .collection-home .hero-art {

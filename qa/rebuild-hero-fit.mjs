@@ -171,7 +171,9 @@ for (const engine of ["chromium", "webkit"]) {
         assert.equal(motion.art, motion.cutout, "Roof cutout follows the source photo");
         assert.equal(motion.title, "none", "Photo moves independently of the title");
         assert.equal(motion.titleReveal, "hero-lettering-arrival");
-        assert.ok(parseFloat(motion.art.split(" ")[1]) >= 15, `${engine} ${width} home hero parallax`);
+        const photoTravel = parseFloat(motion.art.split(" ")[1]);
+        assert.ok(photoTravel >= (width < 701 ? 48 : 40),
+          `${engine} ${width} home hero parallax moved ${photoTravel.toFixed(1)} px`);
 
         const dining = page.locator("#dining .feature");
         const approach = await dining.evaluate((el) => {
