@@ -33,13 +33,15 @@
 }
 @media (max-width: 43.75rem) {
   .collection-home .hero {
+    --hero-stage-height: max(41rem, calc(100lvh - 2.5rem));
+    --hero-cta-offset: max(1.5rem, calc(var(--hero-stage-height) + var(--bar) - 100svh + 0.5rem));
     height: auto;
   }
   .collection-home .stage {
-    height: max(41rem, calc(100lvh - 2.5rem));
+    height: var(--hero-stage-height);
   }
   .collection-home .hero-bottom {
-    bottom: max(1.5rem, calc(100% + var(--bar) - 100svh + 0.5rem));
+    bottom: var(--hero-cta-offset);
   }
   .new-stay .stay-hero[data-stay] {
     max-height: max(34rem, min(100lvh, 52rem));
@@ -48,6 +50,12 @@
     position: relative;
     inset: auto;
     padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 43.75rem) and (orientation: portrait) {
+  .collection-home .hero .picker {
+    /* Follow the CTA as it moves above the fixed bar and mobile browser chrome. */
+    margin-block-start: calc(1.25rem - var(--hero-cta-offset));
   }
 }
 @media (orientation: landscape) and (max-height: 35rem) {
