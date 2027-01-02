@@ -4,6 +4,10 @@
 .lobo-camp-stay .illustrated-amenities .fact-grid > :nth-child(6) {
   --amenity: url("/media/lobo-camp/sunset-deck.svg");
 }
+.lobo-camp-stay #things-to-do .days-wall {
+  background: #f0ebe1;
+  color: var(--ink);
+}
 .lobo-camp-stay .excursions button {
   background-color: var(--ink);
   color: var(--paper);
